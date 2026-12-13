@@ -212,7 +212,7 @@ Deno.serve(async (req) => {
     if (!uid) return json({ error: "niet ingelogd" }, 401);
     if (body.action === "test") {
       const en = body.lang === "en";
-      await deliver(uid, "test:" + Date.now(), en ? "TWF notifications are on ✓" : "TWF-meldingen staan aan ✓", en ? "This is what a TWF notification looks like." : "Zo ziet een melding van TWF eruit.", false);
+      await deliver(uid, "test:" + Date.now(), en ? "Test notification ✓" : "Testmelding ✓", en ? "Notifications are on. This is what they look like." : "Meldingen staan aan. Zo zien ze eruit.", false);
       return json({ ok: true });
     }
     // TWF Mac-app (open): haalt nieuwe meldingen op, alleen recente worden getoond
