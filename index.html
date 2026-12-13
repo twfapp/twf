@@ -1923,6 +1923,52 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 .atsug button{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);text-align:left;font-weight:600;font-size:13px;color:var(--ink2)}.atsug button:hover{border-color:var(--accent);color:var(--ink)}
 .atsug button span{flex:1}.atsug button.on{border-color:var(--amber);color:var(--ink)}.atsug button em{font-style:normal;font-size:11px;font-weight:800;color:var(--amber)}
 .adm-only{display:none!important}body.is-admin .adm-only{display:flex!important}
+
+/* v12.3 funded-coach, levels & certificaten */
+.chip.acc{background:rgba(76,116,255,.14);color:var(--accent);border-color:transparent}
+:where(.jpage) .fhint{display:flex;align-items:center;gap:14px;border-color:rgba(76,116,255,.35);background:linear-gradient(90deg,rgba(76,116,255,.10),transparent 70%)}
+:where(.jpage) .fhint b{display:block;font-size:15px} :where(.jpage) .fhint small{display:block;color:var(--ink2);margin-top:3px;line-height:1.45}
+@media(max-width:600px){:where(.jpage) .fhint{flex-wrap:wrap}:where(.jpage) .fhint>div{flex:1 1 calc(100% - 110px)!important}:where(.jpage) .fhint .btn{flex:1}}
+.fhi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(76,116,255,.14);color:var(--accent)}
+:where(.jpage) .fcoach{background:radial-gradient(120% 140% at 0% 0%,rgba(76,116,255,.10),transparent 55%),var(--panel)}
+.fch{display:flex;align-items:center;gap:12px;margin-bottom:16px} .fch b{display:block;font-size:16px} .fch small{display:block;color:var(--ink3);margin-top:2px;font-size:13px}
+.fmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.fm{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;min-width:0}
+.fml{font-size:12.5px;color:var(--ink3);font-weight:600} .fmv{font-size:22px;font-weight:700;margin:5px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .fmv em{font-style:normal;color:var(--ink3);font-size:14px;font-weight:600}
+.fmb{height:6px;border-radius:4px;background:var(--line);overflow:hidden} .fmb i{display:block;height:100%;border-radius:4px;transition:width .5s}
+.fms{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.4}
+.ftips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:14px}
+.ftip{display:flex;gap:11px;padding:11px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.ftip>i{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:var(--accent)} .ftip.ok>i{background:var(--pos)} .ftip.warn>i{background:var(--amber)} .ftip.bad>i{background:var(--neg)}
+.ftip.bad{border-color:rgba(242,54,69,.35)} .ftip b{display:block;margin-bottom:2px} .ftip span{color:var(--ink2)}
+.fcsec{font-weight:700;margin:18px 0 10px;font-size:14px} .fcsec small{font-weight:500;color:var(--ink3);margin-left:6px}
+.sufw{position:relative} .sufw span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:13px;pointer-events:none} .sufw .inp{padding-right:44px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel2);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.seg2 button{height:38px;border-radius:9px;border:0;background:none;color:var(--ink2);font:inherit;font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.seg2 button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.certbtn{display:flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:9px;border:1px solid rgba(212,165,49,.45);background:linear-gradient(135deg,rgba(212,165,49,.16),rgba(212,165,49,.04));color:#e7c262;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;flex:none}
+.certbtn:hover{background:rgba(212,165,49,.22)}
+@media(max-width:600px){.certbtn span{display:none}.certbtn{padding:0 9px}}
+.lvbox .boxh{flex-wrap:wrap;gap:8px}
+.lvnext{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:14px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);margin-bottom:14px}
+.lvnext small{display:block;color:var(--ink3);font-size:12px} .lvnext b{font-size:14.5px} .lvnext .mono{font-size:13px;color:var(--ink2);white-space:nowrap}
+.lvbar{height:8px;border-radius:5px;background:var(--line);overflow:hidden} .lvbar i{display:block;height:100%;border-radius:5px}
+@media(max-width:640px){.lvnext{grid-template-columns:1fr}}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.lv{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:16px 8px 13px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:transform .15s}
+.lv:hover{transform:translateY(-2px)}
+.lv.on{border-color:color-mix(in srgb,var(--c0) 60%,transparent);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c0) 28%,transparent),transparent 70%),var(--panel2)}
+.lv.on::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.13) 50%,transparent 65%);transform:translateX(-100%);animation:lvshine 4.5s ease-in-out infinite}
+@keyframes lvshine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.lvm{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px;background:var(--line);color:var(--ink3)}
+.lv.on .lvm{background:linear-gradient(135deg,var(--c2),var(--c0) 30%,var(--c1) 50%,var(--c0) 70%,var(--c2));color:#0b0f1a;box-shadow:0 6px 22px color-mix(in srgb,var(--c0) 45%,transparent),inset 0 0 0 3px rgba(255,255,255,.25)}
+.lv.on .lvm b{font-size:16px;font-weight:800;letter-spacing:.02em}
+.lv>b{font-size:13px} .lv small{font-size:11.5px;color:var(--ink3)}
+.lv.lock{opacity:.62} .lv.lock .lvm{border:1.5px dashed var(--line2);background:transparent}
+.modal.sm.certpanel{max-width:1000px}.modal.sm.fpanel{max-width:660px}.certpanel .mcont{padding-top:6px}
+.certwrap{position:relative;border-radius:14px;overflow:hidden;background:#05070d;aspect-ratio:1.414;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.certwrap img{width:100%;height:100%;display:block;opacity:0;transition:opacity .35s} .certwrap img.on{opacity:1}
+.certload{position:absolute;inset:0;display:grid;place-items:center;color:#c9a54a;font-weight:600}
 </style>
 </head>
 <body class="">
@@ -2069,7 +2115,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.2.6', BUILD: '2026-11-22'
+  VERSION: 'v12.3', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2557,6 +2603,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.3':{nl:['Nieuw: funded-coach in de Journal — winstdoel, consistency, daglimiet, drawdown en handelsdagen live bijgehouden per funded- of challenge-rekening','Meldingen: “vergeet niet te traden”, consistency-waarschuwing, bijna bij je doel, klaar voor payout en limieten','Payout-certificaten: een strak certificaat voor elke payout met je naam, bedrag, rekening en welke payout het is — downloaden, printen of delen','Payout-levels van 1K tot 1M: vergrendeld tot je ze haalt, elk met een eigen certificaat'],en:['New: funded coach in the Journal — profit target, consistency, daily limit, drawdown and trading days tracked live per funded or challenge account','Notifications: “don’t forget to trade”, consistency warning, close to target, ready for payout and limits','Payout certificates: a sleek certificate for every payout with your name, amount, account and payout number — download, print or share','Payout levels from 1K to 1M: locked until you reach them, each with its own certificate']},
   'v12.2.6':{nl:['Nieuwe Admin-pagina (alleen voor de beheerder): AI-sleutel, firm-regels, AI-meldingen, gemelde prop-regels, data-aanvragen, nieuwskalender en markten op één plek'],en:['New Admin page (admin only): AI key, firm rules, AI reports, reported prop rules, data requests, news calendar and markets in one place']},
   'v12.2.5':{nl:['Tekst bij lijnen weer standaard in het midden van de lijn (lijn netjes onderbroken, ook bij Add text)','Opslaan van templates en presets: bestaande namen verschijnen terwijl je typt; kies er één en bevestig om die bij te werken'],en:['Text on lines back in the middle of the line by default (line neatly interrupted, also for Add text)','Saving templates and presets: existing names appear as you type; pick one and confirm to update it']},
   'v12.2.4':{nl:['Tekst bij lijnen staat nu netjes bóven de lijn (Add text glitchte en korte lijnen verdwenen)','Winst in een positie altijd blauw, verlies rood — ook bij een short'],en:['Text on lines now sits neatly above the line (Add text glitched and short lines disappeared)','Profit in a position always blue, loss red — also for a short']},
@@ -7729,7 +7776,7 @@ async function fetchPayouts(){ const {data,error}=await sb.from('payouts').selec
 async function fetchAdjs(){ const {data,error}=await sb.from('adjustments').select('*').eq('user_id',ME.id).order('date',{ascending:false}); if(error){ D.adjs=[]; D.adjMissing=true; return } D.adjMissing=false; D.adjs=(data||[]).map(r=>({id:r.id,kind:r.kind,amount:Number(r.amount)||0,date:r.date,note:r.note||'',account:r.account_id||null})) }
 async function fetchLive(){ try{ const {data,error}=await sb.from('live_accounts').select('*').eq('user_id',ME.id).order('created_at',{ascending:true}); D.live=error?[]:(data||[]); D.liveMissing=!!error }catch(e){ D.live=[]; D.liveMissing=true } }
 /* backtest: rechtstreeks uit de Backtest-database (bt_items), anders oude bt_trades */
-async function loadAll(){ await fetchSettings(); await Promise.all([fetchTrades(),fetchPayouts(),fetchAdjs(),fetchBt(),fetchGroups(),fetchLive()]) }
+async function loadAll(){ await fetchSettings(); await Promise.all([fetchTrades(),fetchPayouts(),fetchAdjs(),fetchBt(),fetchGroups(),fetchLive(),fetchFcfg()]) }
 
 /* ---------------- rekening-context ---------------- */
 function curCcy(){ const A=acct(); return A.ccy }
@@ -7782,7 +7829,7 @@ function acctListHtml(){ const live={kind:'live'}; const A0=S.acct;
   const row=(key,cls,title,sub,right)=>`<button data-acct="${key}" class="${A0===key?'on':''}"><span class="ad ${cls}">${ic(cls==='live'?'plug':'chart',18)}</span><span style="min-width:0"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="ar">${right}</span></button>`;
   const LA=(()=>{ const s=S.acct; S.acct='live'; const a=acct(); S.acct=s; return a })();
   let h=`<div class="acctlist"><div class="grp">Live</div>`+row('live','live',D.live.length?L('Hoofdrekening','Main account'):L('Live-rekening','Live account'),'MT5'+(SETTINGS.login?' · '+SETTINGS.login:'')+' · '+LA.trades.length+' trades',S.blur?'••••':fmtM(balanceOf(LA),LA.ccy,{dp:2}))+
-    D.live.map(la=>{ const s0=S.acct; S.acct='live:'+la.id; const A=acct(); S.acct=s0; return row('live:'+la.id,'live',la.name||'Live','MT5'+(la.login?' · '+la.login:'')+' · '+A.trades.length+' trades',S.blur?'••••':fmtM(balanceOf(A),A.ccy,{dp:2})) }).join('')+
+    D.live.map(la=>{ const s0=S.acct; S.acct='live:'+la.id; const A=acct(); S.acct=s0; return row('live:'+la.id,'live',la.name||'Live',((D.fcfg[la.id]||{}).type==='funded'?'Funded · ':'')+'MT5'+(la.login?' · '+la.login:'')+' · '+A.trades.length+' trades',S.blur?'••••':fmtM(balanceOf(A),A.ccy,{dp:2})) }).join('')+
     `<button class="addacct" data-addlive>${ic('plus',18)}<span><b>${L('Live-rekening toevoegen','Add live account')}</b><small>${L('Met een eigen API-sleutel voor de EA','With its own API key for the EA')}</small></span></button>`;
   if(D.bt.sessions.length){ h+=`<div class="grp">Backtest</div>`+D.bt.sessions.map(s=>{ const A={kind:'bt',trades:s.trades,payouts:[],adjs:[],capital:s.capital,ccy:s.ccy}; return row('bt:'+s.id,'bt',s.name,(s.type==='propfirm'?'Prop firm':'Backtest')+(s.acctName?' · '+s.acctName:'')+' · '+s.trades.length+' trades',fmtM(balanceOf(A),s.ccy,{dp:2})) }).join('') }
   else h+=`<div class="grp">Backtest</div><div class="muted" style="padding:6px 4px 2px;font-size:13px">${L('Nog geen backtest-sessies. Maak er een in Backtest.','No backtest sessions yet. Create one in Backtest.')}</div>`;
@@ -7795,7 +7842,7 @@ function openAcctPicker(anchor){
   const r=anchor.getBoundingClientRect(); p.style.left=Math.min(r.left,innerWidth-p.offsetWidth-10)+'px'; p.style.top=(r.bottom+8)+'px';
   closeAll=()=>p.remove(); pick(p); const ad=p.querySelector('[data-addlive]'); if(ad) ad.onclick=()=>{ closeAll(); newLive() };
   setTimeout(()=>{ const off=e=>{ if(!p.contains(e.target)){ p.remove(); document.removeEventListener('mousedown',off) } }; document.addEventListener('mousedown',off) },0) }
-function liveForm(la){ return `<div class="field"><label>${L('Naam','Name')}</label><input class="inp" id="lvN" value="${esc(la?la.name:'')}" placeholder="${L('bijv. FTMO 10K','e.g. FTMO 10K')}"></div>
+function liveForm(la){ const fu=la?((D.fcfg[la.id]||{}).type==='funded'):false; return `<div class="field"><label>${L('Soort rekening','Account type')}</label><div class="seg2" id="lvT"><button type="button" data-v="live" class="${fu?'':'on'}">${ic('wallet',15)} ${L('Eigen geld (live)','Own money (live)')}</button><button type="button" data-v="funded" class="${fu?'on':''}">${ic('trophy',15)} ${L('Funded / challenge','Funded / challenge')}</button></div></div><div class="field"><label>${L('Naam','Name')}</label><input class="inp" id="lvN" value="${esc(la?la.name:'')}" placeholder="${L('bijv. FTMO 10K','e.g. FTMO 10K')}"></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label>${L('Startkapitaal','Starting capital')}</label><input class="inp" id="lvC" inputmode="decimal" value="${la?la.capital??'':'10000'}"></div>
   <div class="field"><label>${L('Valuta','Currency')}</label><select class="inp" id="lvCu">${['€','$','£','CHF'].map(c=>`<option ${(la?la.currency:'€')===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label>${L('MT5-accountnummer (optioneel)','MT5 account number (optional)')}</label><input class="inp" id="lvL" inputmode="numeric" value="${esc(la?la.login||'':'')}"></div>
@@ -7803,18 +7850,21 @@ function liveForm(la){ return `<div class="field"><label>${L('Naam','Name')}</la
 function liveRead(p){ const q=s=>p.querySelector(s); return { name:q('#lvN').value.trim()||'Live', capital:parseFloat(String(q('#lvC').value).replace(',','.'))||0, currency:q('#lvCu').value, login:q('#lvL').value.trim()||null, server:q('#lvS').value.trim()||null } }
 function newLive(){ if(D.liveMissing){ toast(L('Nog niet beschikbaar','Not available yet'),L('De database is nog niet bijgewerkt voor extra rekeningen.','The database is not yet updated for extra accounts.'),'bad'); return }
   const p=panel(L('Nieuwe live-rekening','New live account'),liveForm(null)+`<p class="muted" style="margin:4px 0 0;font-size:13px;line-height:1.5">${L('Je krijgt meteen een eigen API-sleutel. Die plak je in de TWF Journal EA op dit MT5-account.','You get its own API key right away. Paste it into the TWF Journal EA on this MT5 account.')}</p>`,`<button class="btn btn-g" data-x2>${L('Annuleren','Cancel')}</button><button class="btn btn-p" data-ok>${L('Aanmaken','Create')}</button>`);
-  p.querySelector('[data-x2]').onclick=()=>p.close();
-  p.querySelector('[data-ok]').onclick=async e=>{ const b=e.currentTarget; b.disabled=true; const v=liveRead(p);
+  p.querySelector('[data-x2]').onclick=()=>p.close(); segBind(p);
+  p.querySelector('[data-ok]').onclick=async e=>{ const b=e.currentTarget; b.disabled=true; const v=liveRead(p), wantF=segVal(p)==='funded';
     const {data,error}=await sb.from('live_accounts').insert({...v,user_id:ME.id}).select().single(); b.disabled=false;
     if(error){ toast(L('Aanmaken mislukt','Create failed'),error.message,'bad'); return }
     await fetchLive(); S.acct='live:'+data.id; lsSet('twfj_acct',S.acct); p.close(); haptic('ok'); go('mt5');
-    setTimeout(()=>showKey(data),isPhone()?260:30) } }
-function showKey(la){ const p=panel(L('Rekening aangemaakt','Account created'),`<div class="empty" style="padding:6px 0 14px"><div class="ei" style="color:var(--pos)">${ic('check',24)}</div><h4>${esc(la.name)}</h4><div>${L('Plak deze API-sleutel in de TWF Journal EA op dit MT5-account.','Paste this API key into the TWF Journal EA on this MT5 account.')}</div></div>
+    setTimeout(()=>showKey(data,wantF),isPhone()?260:30) } }
+function segBind(p){ p.querySelectorAll('#lvT [data-v]').forEach(b=>b.onclick=()=>{ p.querySelectorAll('#lvT [data-v]').forEach(x=>x.classList.toggle('on',x===b)) }) }
+const segVal=p=>{ const o=p.querySelector('#lvT .on'); return o?o.dataset.v:'live' };
+function showKey(la,thenFunded){ const p=panel(L('Rekening aangemaakt','Account created'),`<div class="empty" style="padding:6px 0 14px"><div class="ei" style="color:var(--pos)">${ic('check',24)}</div><h4>${esc(la.name)}</h4><div>${L('Plak deze API-sleutel in de TWF Journal EA op dit MT5-account.','Paste this API key into the TWF Journal EA on this MT5 account.')}</div></div>
    <div class="keyf"><input class="inp" value="${esc(la.api_key)}" readonly><button class="btn btn-p" data-cp>${ic('copy',16)} ${L('Kopieer','Copy')}</button></div>`,`<button class="btn btn-p" data-x2>${L('Klaar','Done')}</button>`);
-  p.querySelector('[data-cp]').onclick=()=>copyText(la.api_key); p.querySelector('[data-x2]').onclick=()=>p.close() }
+  p.querySelector('[data-cp]').onclick=()=>copyText(la.api_key); p.querySelector('[data-x2]').onclick=()=>{ p.close(); if(thenFunded) setTimeout(()=>openFunded(acct()),isPhone()?260:30) } }
 function editLive(la){ const p=panel(L('Rekening bewerken','Edit account'),liveForm(la),`<button class="btn btn-danger" data-del>${ic('trash',16)}</button><button class="btn btn-g" data-x2>${L('Annuleren','Cancel')}</button><button class="btn btn-p" data-ok>${L('Opslaan','Save')}</button>`);
-  p.querySelector('[data-x2]').onclick=()=>p.close();
-  p.querySelector('[data-ok]').onclick=async()=>{ const {error}=await sb.from('live_accounts').update(liveRead(p)).eq('id',la.id).eq('user_id',ME.id); if(error){ toast(L('Opslaan mislukt','Save failed'),error.message,'bad'); return } await fetchLive(); p.close(); render(); toast(L('Opgeslagen','Saved'),'','ok',1500) };
+  p.querySelector('[data-x2]').onclick=()=>p.close(); segBind(p);
+  p.querySelector('[data-ok]').onclick=async()=>{ const wantF=segVal(p)==='funded', wasF=(D.fcfg[la.id]||{}).type==='funded'; const {error}=await sb.from('live_accounts').update(liveRead(p)).eq('id',la.id).eq('user_id',ME.id); if(error){ toast(L('Opslaan mislukt','Save failed'),error.message,'bad'); return } await fetchLive();
+    if(wasF&&!wantF){ try{ await saveFcfg(la.id,null) }catch(e){} } p.close(); render(); toast(L('Opgeslagen','Saved'),'','ok',1500); if(wantF&&!wasF) setTimeout(()=>openFunded(withAcct('live:'+la.id,A=>A)),isPhone()?260:30) };
   p.querySelector('[data-del]').onclick=async()=>{ const n=D.trades.filter(t=>t.account===la.id).length;
     if(!(await askConfirm(L(`Rekening "${la.name}" en de ${n} trades erop verwijderen? De API-sleutel werkt daarna niet meer.`,`Delete account "${la.name}" and its ${n} trades? The API key stops working.`),L('Verwijderen','Delete'),true,L('VERWIJDEREN','DELETE')))) return;
     for(const t of ['trades','payouts','adjustments']) await sb.from(t).delete().eq('user_id',ME.id).eq('account_id',la.id);
@@ -7845,7 +7895,7 @@ function pgOverview(){
   const fine=SETTINGS.boeteEnabled&&A.kind==='live'?(tr.filter(t=>!t.hadPlan).length*(SETTINGS.boeteBedrag||0)):0;
   return head(`${greet()}, ${esc((SETTINGS.name||'Trader').split(' ')[0])}`,`<span style="font-style:italic">${esc(quote())}</span>`,addBtn())+
   (fine>0?`<div class="box finebar" style="display:flex;align-items:center;gap:14px;margin-bottom:18px;border-color:rgba(224,163,58,.4)"><span class="chip amber">${ic('target',14)} ${L('Boete','Fine')}</span><div style="flex:1">${fmtM(fine,A.ccy)} ${L('open','open')}${SETTINGS.goedDoel?` ${L('voor','for')} <b>${esc(SETTINGS.goedDoel)}</b>`:''} · ${tr.filter(t=>!t.hadPlan).length} ${L('trade(s) zonder plan','trade(s) without a plan')}</div><button class="btn btn-g" data-go="discipline">${L('Bekijk','View')}</button></div>`:'')+
-  `<div class="jgrid">
+  `<div class="jgrid">${coachCard(A)}
     <div class="box hero2 c12"><div class="hl"><div><div class="lab">${A.kind==='live'?ic('plug',15):ic('chart',15)} ${esc(A.name)} · ${L('Saldo','Balance')} <button class="ib" data-act="blur" style="width:28px;height:28px" title="${L('Verbergen','Hide')}">${ic(S.blur?'eyeoff':'eye',15)}</button></div>
       <div class="bal mono ${S.blur?'blur':''}">${fmtM(bal,A.ccy)}</div>
       <div class="chg"><span class="chip ${chg>=0?'pos':'neg'}">${fmtM(chg,A.ccy,{sign:1})} · ${S.range==='All'?L('totaal','total'):S.range}</span><span class="chip">${(STEPLBL[step]||(()=>''))()}</span><span class="chip ${ret>=0?'pos':'neg'}">${fmtPct(ret)} ${L('rendement','return')}</span></div></div>
@@ -8080,11 +8130,12 @@ const ADJ={deposit:[()=>L('Storting','Deposit'),'dep','plus'],upgrade:[()=>'Upgr
 function pgCapital(){ const A=acct();
   if(A.kind==='bt'){ const s=A.session; return head(L('Kapitaal','Capital'),esc(A.name),'')+`<div class="jgrid"><div class="c12"><div class="kgrid">${kc(L('Startsaldo','Starting balance'),fmtM(s.capital,A.ccy),'','Backtest','coins')}${kc(L('Saldo nu','Balance now'),fmtM(balanceOf(A),A.ccy),'','','wallet')}${kc(L('Rendement','Return'),fmtPct(retPct(A)),retPct(A)>=0?'pos':'neg','','chart')}</div></div>
     <div class="box c12"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="chip">${ic('info',14)} Backtest</span><span class="muted">${L('Kapitaal van backtest-rekeningen stel je in bij Handelsrekeningen in Backtest.','Capital of backtest accounts is set under Trading accounts in Backtest.')}</span><button class="btn btn-g" data-act="openbt" style="margin-left:auto">${L('Open Backtest','Open Backtest')}</button></div></div></div>` }
-  const st=capSteps(A), cr=D.adjs.filter(a=>a.kind==='credit').reduce((s,a)=>s+a.amount,0), po=D.payouts.reduce((s,p)=>s+p.amount,0);
+  const st=capSteps(A), cr=A.adjs.filter(a=>a.kind==='credit').reduce((s,a)=>s+a.amount,0), po=A.payouts.reduce((s,p)=>s+p.amount,0);
   return head(L('Kapitaal','Capital'),L('Startkapitaal, stortingen, upgrades, credits en payouts.','Starting capital, deposits, upgrades, credits and payouts.'),`<button class="btn btn-g" data-act="adj">${ic('plus',16)} ${L('Storting / upgrade','Deposit / upgrade')}</button><button class="btn btn-p" data-act="payout">${ic('plus',16)} Payout</button>`)+
-  `<div class="jgrid"><div class="c12"><div class="kgrid">${kc(L('Startkapitaal','Starting capital'),fmtM(A.capital,A.ccy,{dp:2}),'',`<a class="link" data-go="settings" data-stab="profile">${L('Wijzigen','Change')}</a>`,'coins')}${kc(L('Kapitaal nu','Capital now'),fmtM(capNow(A),A.ccy,{dp:2}),'',st.length?`${st.length} ${L('wijziging(en)','change(s)')}`:L('geen wijzigingen','no changes'),'wallet')}${kc(L('Saldo','Balance'),S.blur?'••••':fmtM(balanceOf(A),A.ccy),'',fmtPct(retPct(A))+' '+L('rendement','return'),'chart')}${kc(L('Totaal uitbetaald','Total paid out'),fmtM(po,A.ccy),po?'pos':'',`${D.payouts.length} payout(s)`,'download')}${kc('Credits',fmtM(cr,A.ccy),'',L('telt niet mee in saldo','not counted in balance'),'info')}</div></div>
-   <div class="box c6"><div class="boxh"><h3>Payouts</h3><button class="btn btn-g" data-act="payout" style="height:34px">${ic('plus',14)}</button></div>${D.payouts.length?D.payouts.map(p=>`<div class="lrow" data-po="${p.id}" style="cursor:pointer"><span class="li po">${ic('download',17)}</span><span class="lt"><b>Payout</b><small>${fmtDate(p.date)}${p.note?' · '+esc(p.note):''}</small></span><span class="lv mono neg">−${fmtM(p.amount,A.ccy)}</span></div>`).join(''):`<div class="muted" style="padding:10px 4px">${L('Nog geen payouts.','No payouts yet.')}</div>`}</div>
-   <div class="box c6"><div class="boxh"><h3>${L('Stortingen, upgrades & credits','Deposits, upgrades & credits')}</h3><button class="btn btn-g" data-act="adj" style="height:34px">${ic('plus',14)}</button></div>${D.adjMissing?`<div class="muted">${L('De tabel "adjustments" bestaat nog niet in de database.','The "adjustments" table does not exist in the database yet.')}</div>`:D.adjs.length?D.adjs.map(a=>{ const k=ADJ[a.kind]||ADJ.deposit; return `<div class="lrow" data-adj="${a.id}" style="cursor:pointer"><span class="li ${k[1]}">${ic(k[2],17)}</span><span class="lt"><b>${k[0]()}</b><small>${fmtDate(a.date)}${a.note?' · '+esc(a.note):''}</small></span><span class="lv mono">${a.kind==='upgrade'?'→ ':'+'}${fmtM(a.amount,A.ccy)}</span></div>` }).join(''):`<div class="muted" style="padding:10px 4px">${L('Nog niets toegevoegd.','Nothing added yet.')}</div>`}</div>
+  `<div class="jgrid"><div class="c12"><div class="kgrid">${kc(L('Startkapitaal','Starting capital'),fmtM(A.capital,A.ccy,{dp:2}),'',`<a class="link" data-go="settings" data-stab="profile">${L('Wijzigen','Change')}</a>`,'coins')}${kc(L('Kapitaal nu','Capital now'),fmtM(capNow(A),A.ccy,{dp:2}),'',st.length?`${st.length} ${L('wijziging(en)','change(s)')}`:L('geen wijzigingen','no changes'),'wallet')}${kc(L('Saldo','Balance'),S.blur?'••••':fmtM(balanceOf(A),A.ccy),'',fmtPct(retPct(A))+' '+L('rendement','return'),'chart')}${kc(L('Totaal uitbetaald','Total paid out'),fmtM(po,A.ccy),po?'pos':'',`${A.payouts.length} payout(s)`,'download')}${kc('Credits',fmtM(cr,A.ccy),'',L('telt niet mee in saldo','not counted in balance'),'info')}</div></div>
+   <div class="box c6"><div class="boxh"><h3>Payouts</h3><button class="btn btn-g" data-act="payout" style="height:34px">${ic('plus',14)}</button></div>${A.payouts.length?(()=>{ const nr={}; A.payouts.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach((p,i)=>nr[p.id]=i+1); return A.payouts.map(p=>`<div class="lrow" data-po="${p.id}" style="cursor:pointer"><span class="li po">${ic('download',17)}</span><span class="lt"><b>Payout #${nr[p.id]}</b><small>${fmtDate(p.date)}${p.note?' · '+esc(p.note):''}</small></span><span class="lv mono neg">−${fmtM(p.amount,A.ccy)}</span><button class="certbtn" data-cert="${p.id}" title="${L('Certificaat','Certificate')}">${ic('trophy',15)}<span>${L('Certificaat','Certificate')}</span></button></div>`).join('') })():`<div class="muted" style="padding:10px 4px">${L('Nog geen payouts.','No payouts yet.')}</div>`}</div>
+   <div class="box c6"><div class="boxh"><h3>${L('Stortingen, upgrades & credits','Deposits, upgrades & credits')}</h3><button class="btn btn-g" data-act="adj" style="height:34px">${ic('plus',14)}</button></div>${D.adjMissing?`<div class="muted">${L('De tabel "adjustments" bestaat nog niet in de database.','The "adjustments" table does not exist in the database yet.')}</div>`:A.adjs.length?A.adjs.map(a=>{ const k=ADJ[a.kind]||ADJ.deposit; return `<div class="lrow" data-adj="${a.id}" style="cursor:pointer"><span class="li ${k[1]}">${ic(k[2],17)}</span><span class="lt"><b>${k[0]()}</b><small>${fmtDate(a.date)}${a.note?' · '+esc(a.note):''}</small></span><span class="lv mono">${a.kind==='upgrade'?'→ ':'+'}${fmtM(a.amount,A.ccy)}</span></div>` }).join(''):`<div class="muted" style="padding:10px 4px">${L('Nog niets toegevoegd.','Nothing added yet.')}</div>`}</div>
+   ${levelsBox()}
   </div>` }
 function openMoney(kind,item){ const isPo=kind==='payout', d=item?new Date(item.date):new Date(), p2=n=>String(n).padStart(2,'0');
   const body=`${isPo?'':`<div class="field"><label>${L('Soort','Type')}</label><select class="inp" id="mK">${Object.entries(ADJ).map(([k,v])=>`<option value="${k}" ${item&&item.kind===k?'selected':''}>${v[0]()}</option>`).join('')}</select><small class="muted" id="mH" style="line-height:1.45"></small></div>`}
@@ -8100,7 +8151,10 @@ function openMoney(kind,item){ const isPo=kind==='payout', d=item?new Date(item.
     if(isNaN(amount)||amount<=0||!dOnly){ toast(L('Bijna klaar','Almost there'),L('Vul een geldig bedrag en datum in.','Enter a valid amount and date.'),'bad'); return }
     const row={amount,date:new Date(dOnly+'T12:00:00').toISOString(),note}; if(!isPo) row.kind=q('#mK').value;
     const r=item?await sb.from(tbl).update(row).eq('id',item.id).eq('user_id',ME.id):await sb.from(tbl).insert({...row,user_id:ME.id,account_id:acct().liveId||null});
-    if(r.error){ toast(L('Opslaan mislukt','Save failed'),r.error.message,'bad'); return } isPo?await fetchPayouts():await fetchAdjs(); p.close(); render(); toast(L('Opgeslagen','Saved'),'', 'ok',1600) };
+    if(r.error){ toast(L('Opslaan mislukt','Save failed'),r.error.message,'bad'); return } const lv0=isPo&&!item?levelState():null; isPo?await fetchPayouts():await fetchAdjs(); p.close(); render(); toast(L('Opgeslagen','Saved'),'', 'ok',1600);
+    if(lv0){ const lv1=levelState(), nw=LEVELS.filter(l=>l.amt&&lv1.hit[l.id]&&!lv0.hit[l.id]).pop(), last=lv1.ps.filter(x=>x.key===(acct().liveId?'live:'+acct().liveId:'live')).sort((a,b)=>new Date(b.date)-new Date(a.date)||b.nr-a.nr)[0];
+      if(nw) setTimeout(()=>{ toast(L('Nieuw level ontgrendeld! 🏆','New level unlocked! 🏆'),`${L(nw.nl,nw.en)} · ${lvName(nw)}`,'ok',8000); openCert(()=>levelCertOpts(nw),true) },350);
+      else if(last) setTimeout(()=>certForPayout(last.id,true),350) } };
   if(q('[data-del]')) q('[data-del]').onclick=async()=>{ if(!(await askConfirm(L('Dit item verwijderen?','Delete this item?')))) return; const r=await sb.from(tbl).delete().eq('id',item.id).eq('user_id',ME.id); if(r.error){ toast(L('Verwijderen mislukt','Delete failed'),r.error.message,'bad'); return } isPo?await fetchPayouts():await fetchAdjs(); p.close(); render() } }
 
 /* ---------- Discipline ---------- */
@@ -8149,6 +8203,288 @@ function pgMt5(){ const A=acct(); if(A.kind!=='live'){ S.acct='live'; return pgM
    </div>
   </div>` }
 
+IC.share=IC.share||'<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>';
+/* ================= v12.3: funded-coach, meldingen, payout-certificaten & levels ================= */
+D.fcfg={};
+async function fetchFcfg(){ try{ const {data,error}=await sb.from('bt_items').select('id,data').eq('user_id',ME.id).eq('kind','jfunded'); D.fcfg={}; if(!error) (data||[]).forEach(r=>{ D.fcfg[r.id]=r.data||{} }) }catch(e){ D.fcfg={} } }
+async function saveFcfg(key,cfg){ if(cfg) D.fcfg[key]=cfg; else delete D.fcfg[key];
+  const r=cfg?await sb.from('bt_items').upsert({user_id:ME.id,kind:'jfunded',id:key,data:cfg,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}):await sb.from('bt_items').delete().eq('user_id',ME.id).eq('kind','jfunded').eq('id',key);
+  if(r.error) throw r.error }
+const fKey=A=>A.liveId||'live';
+const fCfg=A=>A&&A.kind==='live'?D.fcfg[fKey(A)]||null:null;
+const isFunded=A=>{ const c=fCfg(A); return !!(c&&c.type==='funded') };
+function firmList(){ try{ return allFirms() }catch(e){ return [] } }
+function withAcct(key,fn){ const s0=S.acct; S.acct=key; try{ return fn(acct()) }finally{ S.acct=s0 } }
+const liveKeys=()=>['live',...D.live.map(l=>'live:'+l.id)];
+
+/* regels uit firm + programma + fase */
+function rulesFrom(firmId,progId,phaseIdx){ const f=firmList().find(x=>x.id===firmId); const p=f&&f.programs.find(x=>x.id===progId); if(!p) return null;
+  const ph=p.phases[phaseIdx]||p.phases[p.phases.length-1], fund=!(ph.target>0), fr=(fund&&p.funded)||{};
+  return { target:fund?0:+ph.target||0, daily:+(fr.daily??ph.daily??p.daily)||0, maxloss:+(fr.maxloss??ph.maxloss??p.maxloss)||0, ddType:fr.ddType||ph.ddType||p.ddType||'static',
+    consistency:+(fr.consistency??p.consistency)||0, mindays:fund?0:+(ph.mindays??p.mindays)||0, split:+p.split||80, funded:fund } }
+
+/* ---------- evaluatie van een funded rekening ---------- */
+function fundedEval(A,cfg){ cfg=cfg||fCfg(A)||{}; const size=+cfg.size||A.capital||0, funded=cfg.phase==='funded';
+  const pays=A.payouts.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)), lastPay=pays.length?new Date(pays[pays.length-1].date).getTime():0;
+  const since=Math.max(lastPay,cfg.since?new Date(cfg.since).getTime():0);
+  const tr=A.trades.filter(t=>new Date(t.date).getTime()>since), profit=tr.reduce((s,t)=>s+t.pnl,0), days={};
+  tr.forEach(t=>{ const k=dKey(t.date); days[k]=(days[k]||0)+t.pnl });
+  const dv=Object.values(days), bestDay=dv.length?Math.max(0,...dv):0, today=days[dKey(new Date())]||0, nDays=dv.length;
+  const bal=size+(balanceOf(A)-capNow(A)), tAmt=!funded&&cfg.target?size*cfg.target/100:0;
+  const dLim=cfg.daily?size*cfg.daily/100:0, dRoom=dLim?dLim+Math.min(0,today):null;
+  const mlAmt=cfg.maxloss?size*cfg.maxloss/100:0; let floor=null;
+  if(mlAmt){ if(cfg.ddType==='trailing'||cfg.ddType==='eod'){ let run=size, peak=size; const byDay={};
+      A.trades.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(t=>{ run+=t.pnl; if(cfg.ddType==='trailing') peak=Math.max(peak,run); else byDay[dKey(t.date)]=run });
+      if(cfg.ddType==='eod') Object.keys(byDay).filter(k=>k<dKey(new Date())).forEach(k=>peak=Math.max(peak,byDay[k]));
+      floor=Math.min(size,peak-mlAmt) } else floor=size-mlAmt }
+  const ddRoom=floor!=null?bal-floor:null;
+  const c=+cfg.consistency||0, consPct=profit>0?bestDay/profit*100:0, consOk=!c||profit<=0||consPct<=c+1e-9, consNeed=c&&!consOk?bestDay/(c/100)-profit:0;
+  const last=A.trades.length?Math.max(...A.trades.map(t=>new Date(t.date).getTime())):null, idle=last?Math.floor((Date.now()-last)/86400000):null;
+  const minD=+cfg.mindays||0, payMin=+cfg.payMin||0, split=+cfg.split||80;
+  const breached=(dRoom!=null&&dRoom<=0)||(ddRoom!=null&&ddRoom<=0);
+  const passed=!funded&&tAmt>0&&profit>=tAmt&&nDays>=minD&&consOk&&!breached;
+  const payReady=funded&&profit>0&&consOk&&nDays>=minD&&profit>=payMin&&!breached;
+  return {size,funded,profit,bal,tAmt,dLim,dRoom,today,mlAmt,floor,ddRoom,c,consPct,consOk,consNeed,bestDay,nDays,minD,idle,last,payMin,split,payReady,passed,breached,share:Math.max(0,profit)*split/100,tr,pays}
+}
+
+/* coach-tips (worden ook meldingen) */
+function coachTips(A,cfg,E){ cfg=cfg||fCfg(A); E=E||fundedEval(A,cfg); const out=[], M=v=>fmtM(v,A.ccy), nm=A.name, n=cfg.notif||{};
+  const add=(k,sev,title,msg,notify)=>out.push({k,sev,title,msg,notify});
+  if(E.breached) add('breach','bad',L('Limiet geraakt','Limit hit'),E.dRoom!=null&&E.dRoom<=0?L(`Je daglimiet op ${nm} is bereikt. Stop vandaag met traden.`,`Your daily limit on ${nm} is reached. Stop trading today.`):L(`Je max drawdown op ${nm} is geraakt. Check je account bij de firm.`,`Your max drawdown on ${nm} was hit. Check your account with the firm.`),n.risk!==false);
+  else if(E.dRoom!=null&&E.dLim&&E.dRoom<E.dLim*.35) add('daily','warn',L('Daglimiet dichtbij','Daily limit close'),L(`Nog maar ${M(E.dRoom)} ruimte tot je daglimiet op ${nm}. Neem rust.`,`Only ${M(E.dRoom)} left before your daily limit on ${nm}. Take a break.`),n.risk!==false);
+  if(!E.breached&&E.ddRoom!=null&&E.mlAmt&&E.ddRoom<E.mlAmt*.35) add('dd','warn',L('Drawdown dichtbij','Drawdown close'),L(`Nog ${M(E.ddRoom)} tot je max drawdown op ${nm}. Verklein je risico.`,`${M(E.ddRoom)} left before max drawdown on ${nm}. Size down.`),n.risk!==false);
+  if(!E.consOk) add('cons','warn',L('Consistency-regel','Consistency rule'),L(`Je beste dag is ${Math.round(E.consPct)}% van je winst (max ${E.c}%). Maak nog ${M(E.consNeed)} winst verspreid over andere dagen — niet in één keer.`,`Your best day is ${Math.round(E.consPct)}% of your profit (max ${E.c}%). Make ${M(E.consNeed)} more, spread over other days — not in one go.`),n.cons!==false);
+  else if(E.c&&E.profit>0&&E.consPct>E.c*.85) add('cons2','info',L('Let op je consistency','Watch your consistency'),L(`Je beste dag is ${Math.round(E.consPct)}% van je winst — dicht bij de grens van ${E.c}%. Houd vandaag dezelfde size aan.`,`Your best day is ${Math.round(E.consPct)}% of your profit — close to the ${E.c}% limit. Keep the same size today.`),false);
+  if(E.c&&E.c<100&&E.consOk&&E.profit>0){ const mx=Math.max(0,(E.c/100*E.profit-Math.max(0,E.today))/(1-E.c/100)); out.push({k:'consmax',sev:'info',title:L('Max winst vandaag','Max profit today'),msg:L(`Om binnen ${E.c}% consistency te blijven kun je vandaag tot ongeveer ${M(mx)} extra winst maken. Daarboven: stoppen.`,`To stay within ${E.c}% consistency you can make about ${M(mx)} extra profit today. Above that: stop.`)}) }
+  if(!E.funded&&E.tAmt){ if(E.passed) add('passed','ok',L('Winstdoel gehaald! 🎉','Profit target hit! 🎉'),L(`${nm} heeft het winstdoel van ${M(E.tAmt)} gehaald. Check of je fase klaar is en zet de rekening hierna op Funded.`,`${nm} hit the ${M(E.tAmt)} profit target. Check your phase is complete and switch the account to Funded.`),n.target!==false);
+    else if(E.profit>0&&E.profit>=E.tAmt*.75) add('near','ok',L('Bijna bij je doel','Almost at your target'),L(`Nog ${M(E.tAmt-E.profit)} tot je winstdoel op ${nm}. Rustig blijven, geen extra risico.`,`${M(E.tAmt-E.profit)} to your profit target on ${nm}. Stay calm, no extra risk.`),n.target!==false);
+    else if(E.profit>=E.tAmt&&E.nDays<E.minD) add('mindays','info',L('Nog handelsdagen nodig','More trading days needed'),L(`Doel gehaald, maar je hebt ${E.nDays}/${E.minD} handelsdagen. Doe kleine trades op extra dagen.`,`Target hit, but you have ${E.nDays}/${E.minD} trading days. Take small trades on extra days.`),n.target!==false) }
+  if(E.funded){ if(E.payReady) add('payout','ok',L('Klaar voor payout 💸','Ready for a payout 💸'),L(`${nm}: ${M(E.profit)} winst, jouw deel ≈ ${M(E.share)}. Vraag je payout aan bij de firm en log hem hier.`,`${nm}: ${M(E.profit)} profit, your share ≈ ${M(E.share)}. Request your payout with the firm and log it here.`),n.target!==false);
+    else if(E.payMin&&E.profit>0&&E.profit<E.payMin) add('paynear','info',L('Op weg naar je payout','On the way to your payout'),L(`Nog ${M(E.payMin-E.profit)} tot de minimale payout van ${M(E.payMin)}.`,`${M(E.payMin-E.profit)} to the minimum payout of ${M(E.payMin)}.`),false) }
+  if(E.minD&&E.nDays<E.minD&&!(E.profit>=E.tAmt&&E.tAmt)) out.push({k:'days',sev:'info',title:L('Handelsdagen','Trading days'),msg:L(`${E.nDays} van ${E.minD} minimale handelsdagen gedaan.`,`${E.nDays} of ${E.minD} minimum trading days done.`)});
+  const inact=+cfg.inactive||30; if(E.idle!=null&&E.idle>=Math.max(3,inact-7)) add('idle','warn',L('Inactiviteit','Inactivity'),L(`Al ${E.idle} dagen geen trade op ${nm}. Veel firms sluiten je account na ${inact} dagen zonder trade.`,`No trade on ${nm} for ${E.idle} days. Many firms close your account after ${inact} days without a trade.`),n.remind!==false);
+  return out }
+
+/* ---------- coach-kaart op het overzicht ---------- */
+function fmeter(lab,val,sub,pct,col){ return `<div class="fm"><div class="fml">${lab}</div><div class="fmv mono">${val}</div><div class="fmb"><i style="width:${Math.max(0,Math.min(100,pct||0))}%;background:${col}"></i></div><div class="fms">${sub}</div></div>` }
+function coachCard(A){ const cfg=fCfg(A); if(A.kind!=='live') return '';
+  if(!cfg||cfg.type!=='funded'){ if(lsGet('twfj_fhint_'+fKey(A))==='0') return '';
+    return `<div class="box fhint c12"><span class="fhi">${ic('trophy',18)}</span><div style="flex:1;min-width:0"><b>${L('Is dit een funded- of challenge-rekening?','Is this a funded or challenge account?')}</b><small>${L('Zet de funded-coach aan: winstdoel, consistency, daglimiet, drawdown en meldingen zoals “vergeet niet te traden”.','Turn on the funded coach: profit target, consistency, daily limit, drawdown and reminders like “don’t forget to trade”.')}</small></div><button class="btn btn-p" data-act="fset">${L('Instellen','Set up')}</button><button class="ib" data-act="fhide" title="${L('Verbergen','Hide')}">${ic('x',16)}</button></div>` }
+  const E=fundedEval(A,cfg), M=v=>S.blur?'••••':fmtM(v,A.ccy), f=firmList().find(x=>x.id===cfg.firm), tips=coachTips(A,cfg,E);
+  const col=(p,good)=>good?'var(--pos)':p>=.85?'var(--neg)':p>=.6?'var(--amber)':'var(--accent)';
+  const m=[];
+  if(E.funded) m.push(fmeter(L('Payout-cyclus','Payout cycle'),M(E.profit),E.payReady?`<span class="pos">${L('Klaar voor payout','Ready for payout')}</span> · ${L('jouw deel','your share')} ${M(E.share)}`:E.payMin?`${L('min.','min.')} ${M(E.payMin)} · ${L('jouw deel','your share')} ${M(E.share)}`:`${L('jouw deel','your share')} ${M(E.share)} (${E.split}%)`,E.payMin?E.profit/E.payMin*100:(E.profit>0?100:0),E.payReady?'var(--pos)':'var(--accent)'));
+  else if(E.tAmt) m.push(fmeter(L('Winstdoel','Profit target'),`${M(E.profit)} <em>/ ${M(E.tAmt)}</em>`,E.profit>=E.tAmt?`<span class="pos">${L('Gehaald!','Hit!')}</span>`:`${L('nog','to go')} ${M(E.tAmt-E.profit)} · ${Math.max(0,Math.round(E.profit/E.tAmt*100))}%`,E.profit/E.tAmt*100,E.profit>=E.tAmt?'var(--pos)':'var(--accent)'));
+  if(E.c) m.push(fmeter(`Consistency (max ${E.c}%)`,E.profit>0?Math.round(E.consPct)+'%':'—',E.consOk?(E.profit>0?L(`beste dag ${M(E.bestDay)}`,`best day ${M(E.bestDay)}`):L('nog geen winst','no profit yet')):`<span class="neg">${L('nog','need')} ${M(E.consNeed)} ${L('winst nodig','more profit')}</span>`,E.profit>0?E.consPct/E.c*100:0,E.consOk?(E.consPct>E.c*.85?'var(--amber)':'var(--pos)'):'var(--neg)'));
+  if(E.dLim) m.push(fmeter(L('Daglimiet','Daily limit'),M(Math.max(0,E.dRoom)),`${L('vandaag','today')} ${fmtM(E.today,A.ccy,{sign:1})} · ${L('limiet','limit')} ${M(E.dLim)}`,(E.dLim-E.dRoom)/E.dLim*100,col((E.dLim-E.dRoom)/E.dLim)));
+  if(E.mlAmt) m.push(fmeter(L('Max drawdown','Max drawdown'),M(Math.max(0,E.ddRoom)),`${L('ruimte','room')} · ${L('grens','floor')} ${M(E.floor)}${cfg.ddType&&cfg.ddType!=='static'?' · trailing':''}`,(E.mlAmt-E.ddRoom)/E.mlAmt*100,col((E.mlAmt-E.ddRoom)/E.mlAmt)));
+  if(E.minD) m.push(fmeter(L('Handelsdagen','Trading days'),`${E.nDays} <em>/ ${E.minD}</em>`,E.nDays>=E.minD?`<span class="pos">${L('voldaan','met')}</span>`:L(`nog ${E.minD-E.nDays} dag(en)`,`${E.minD-E.nDays} day(s) to go`),E.nDays/E.minD*100,E.nDays>=E.minD?'var(--pos)':'var(--accent)'));
+  const phase=E.funded?'Funded':(cfg.phaseName||'Challenge');
+  return `<div class="box fcoach c12"><div class="fch">${f&&window.firmLogo?firmLogo(f,34):`<span class="fhi">${ic('trophy',18)}</span>`}<div style="flex:1;min-width:0"><b>${L('Funded-coach','Funded coach')} · ${esc(f?f.name:(cfg.firmName||A.name))}</b><small>${[cfg.progName,E.size?fmtM(E.size,A.ccy,{dp:0}):'',phase].filter(Boolean).map(esc).join(' · ')}</small></div><span class="chip ${E.breached?'neg':E.payReady||E.passed?'pos':'acc'}">${E.breached?L('Limiet geraakt','Limit hit'):E.payReady?L('Payout klaar','Payout ready'):E.passed?L('Doel gehaald','Target hit'):phase}</span><button class="ib" data-act="fset" title="${L('Instellingen','Settings')}">${ic('gear',16)}</button></div>
+    <div class="fmg">${m.join('')}</div>
+    ${tips.length?`<div class="ftips">${tips.slice(0,4).map(t=>`<div class="ftip ${t.sev}"><i></i><div><b>${esc(t.title)}</b><span>${esc(t.msg)}</span></div></div>`).join('')}</div>`:`<div class="ftips"><div class="ftip ok"><i></i><div><b>${L('Alles binnen de regels','All within the rules')}</b><span>${L('Blijf je plan volgen. Je krijgt een melding als iets aandacht nodig heeft.','Keep following your plan. You get a notification when something needs attention.')}</span></div></div></div>`}
+  </div>` }
+
+/* ---------- instellingen funded-rekening ---------- */
+function openFunded(A){ A=A||acct(); const key=fKey(A), cur=D.fcfg[key]||{}, firms=firmList();
+  const st={type:cur.type||'funded',firm:cur.firm||'',prog:cur.prog||'',phaseIdx:cur.phaseIdx??0,size:cur.size||A.capital||100000,...cur};
+  const p=panel(L('Funded-coach','Funded coach')+' · '+A.name,'<div id="fcB"></div>',`${cur.type?`<button class="btn btn-g" data-off>${L('Uitzetten','Turn off')}</button>`:''}<button class="btn btn-g" data-x2>${L('Annuleren','Cancel')}</button><button class="btn btn-p" data-ok>${L('Opslaan','Save')}</button>`,'sm fpanel');
+  const q=s=>p.querySelector(s);
+  const fld=(id,lab,val,suf,ph)=>`<div class="field"><label>${lab}</label><div class="sufw"><input class="inp" id="${id}" inputmode="decimal" value="${val??''}" placeholder="${ph||''}">${suf?`<span>${suf}</span>`:''}</div></div>`;
+  const draw=()=>{ const f=firms.find(x=>x.id===st.firm), pr=f&&(f.programs.find(x=>x.id===st.prog)||f.programs[0]); if(pr) st.prog=pr.id; const n=st.notif||{};
+    q('#fcB').innerHTML=`<p class="muted" style="margin:0 0 14px;line-height:1.5">${L('De coach houdt je regels bij op basis van je trades en stuurt je meldingen: vergeet niet te traden, consistency, winstdoel, payout en limieten.','The coach tracks your rules from your trades and sends you notifications: don’t forget to trade, consistency, profit target, payout and limits.')}</p>
+     <div class="two"><div class="field"><label>Prop firm</label><select class="inp" id="fcF"><option value="">${L('Anders / eigen regels','Other / custom rules')}</option>${firms.map(x=>`<option value="${x.id}" ${x.id===st.firm?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+     ${f?`<div class="field"><label>${L('Programma','Program')}</label><select class="inp" id="fcP">${f.programs.map(x=>`<option value="${x.id}" ${pr&&x.id===pr.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`:`<div class="field"><label>${L('Naam firm','Firm name')}</label><input class="inp" id="fcFn" value="${esc(st.firmName||'')}" placeholder="bijv. FTMO"></div>`}</div>
+     <div class="two"><div class="field"><label>${L('Fase','Phase')}</label><select class="inp" id="fcPh">${(pr?pr.phases:[{name:'Challenge',target:8},{name:'Funded',target:0}]).map((x,i)=>`<option value="${i}" ${+st.phaseIdx===i?'selected':''}>${esc(x.name)}${x.target?` (${x.target}%)`:''}</option>`).join('')}</select></div>
+     ${fld('fcS',L('Accountgrootte','Account size'),st.size,esc(A.cur||''))}</div>
+     <div class="fcsec">${L('Regels','Rules')} <small>${L('automatisch ingevuld, pas aan als jouw firm anders is','filled in automatically, adjust if your firm differs')}</small></div>
+     <div class="three">${fld('fcT',L('Winstdoel','Profit target'),st.target||'','%','0 = funded')}${fld('fcD',L('Dagverlies','Daily loss'),st.daily||'','%')}${fld('fcM',L('Max drawdown','Max drawdown'),st.maxloss||'','%')}</div>
+     <div class="three"><div class="field"><label>Drawdown</label><select class="inp" id="fcDT">${[['static',L('Statisch','Static')],['trailing','Trailing'],['eod','End-of-day']].map(([k,v])=>`<option value="${k}" ${st.ddType===k?'selected':''}>${v}</option>`).join('')}</select></div>${fld('fcC','Consistency',st.consistency||'','%',L('0 = geen','0 = none'))}${fld('fcMD',L('Min. handelsdagen','Min. trading days'),st.mindays||'','')}</div>
+     <div class="three">${fld('fcSp',L('Winstdeling','Profit split'),st.split||80,'%')}${fld('fcPm',L('Min. payout','Min. payout'),st.payMin||'',esc(A.cur||''))}${fld('fcIn',L('Inactief na','Inactive after'),st.inactive||30,L('dagen','days'))}</div>
+     <div class="fcsec">${L('Meldingen','Notifications')}</div>
+     ${[['remind',L('Herinnering om te traden','Reminder to trade'),L('Op handelsdagen als je nog niet hebt getrade, en bij inactiviteit.','On trading days when you have not traded yet, and on inactivity.')],['cons','Consistency',L('Als je beste dag te groot wordt t.o.v. je totale winst.','When your best day gets too big versus your total profit.')],['target',L('Winstdoel & payout','Profit target & payout'),L('Bijna bij je doel, doel gehaald, klaar voor payout.','Close to target, target hit, ready for payout.')],['risk',L('Daglimiet & drawdown','Daily limit & drawdown'),L('Als je dicht bij een limiet komt.','When you get close to a limit.')]].map(([k,a,b])=>`<div class="srow"><div class="stx"><b>${a}</b><small>${b}</small></div><span class="sw ${n[k]!==false?'on':''}" data-nt="${k}"></span></div>`).join('')}
+     <div class="two" style="margin-top:8px"><div class="field"><label>${L('Herinnering om','Reminder at')}</label><input class="inp" type="time" id="fcRt" value="${esc(n.time||'15:00')}"></div><div class="field"><label>&nbsp;</label><button class="btn btn-g" id="fcPerm" style="width:100%">${ic('bell',16)} ${notifState()}</button></div></div>`;
+    const sel=q('#fcF'); sel.onchange=()=>{ read(); st.firm=sel.value; st.prog=''; st.phaseIdx=0; fill(); draw() };
+    const sp=q('#fcP'); if(sp) sp.onchange=()=>{ read(); st.prog=sp.value; st.phaseIdx=0; fill(); draw() };
+    q('#fcPh').onchange=()=>{ read(); st.phaseIdx=+q('#fcPh').value; fill(); draw() };
+    const fs=q('#fcS'); if(fs&&f){ const so=(pr.sizes||[]).map(x=>x.size); fs.setAttribute('list','fcSl'); if(!q('#fcSl')){ const dl=document.createElement('datalist'); dl.id='fcSl'; dl.innerHTML=so.map(v=>`<option value="${v}">`).join(''); p.root.appendChild(dl) } }
+    p.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+    q('#fcPerm').onclick=async()=>{ await askNotif(true); q('#fcPerm').innerHTML=ic('bell',16)+' '+notifState() } };
+  const num=id=>{ const v=parseFloat(String((q('#'+id)||{}).value||'').replace(',','.')); return isNaN(v)?0:v };
+  const read=()=>{ if(!q('#fcT')) return; Object.assign(st,{size:num('fcS'),target:num('fcT'),daily:num('fcD'),maxloss:num('fcM'),ddType:q('#fcDT').value,consistency:num('fcC'),mindays:num('fcMD'),split:num('fcSp')||80,payMin:num('fcPm'),inactive:num('fcIn')||30});
+    if(q('#fcFn')) st.firmName=q('#fcFn').value.trim(); const nt={}; p.querySelectorAll('[data-nt]').forEach(b=>nt[b.dataset.nt]=b.classList.contains('on')); nt.time=q('#fcRt').value||'15:00'; st.notif=nt };
+  const fill=()=>{ const f=firms.find(x=>x.id===st.firm), pr=f&&(f.programs.find(x=>x.id===st.prog)||f.programs[0]); if(!pr) return; st.prog=pr.id; const r=rulesFrom(f.id,pr.id,+st.phaseIdx); if(!r) return;
+    Object.assign(st,{target:r.target,daily:r.daily,maxloss:r.maxloss,ddType:r.ddType,consistency:r.consistency,mindays:r.mindays,split:r.split}); const sz=(pr.sizes||[]).map(x=>x.size); if(sz.length&&!sz.includes(+st.size)) st.size=sz.reduce((a,b)=>Math.abs(b-A.capital)<Math.abs(a-A.capital)?b:a) };
+  if(!cur.type&&!st.firm){ const nm=(A.name||'').toLowerCase(), g=firms.find(x=>nm.includes(x.name.toLowerCase().split(' ')[0])); if(g){ st.firm=g.id; fill() } }
+  draw();
+  q('[data-x2]').onclick=()=>p.close();
+  if(q('[data-off]')) q('[data-off]').onclick=async()=>{ try{ await saveFcfg(key,null) }catch(e){ toast(L('Opslaan mislukt','Save failed'),e.message,'bad'); return } p.close(); render() };
+  q('[data-ok]').onclick=async()=>{ read(); const f=firms.find(x=>x.id===st.firm), pr=f&&f.programs.find(x=>x.id===st.prog), ph=pr?pr.phases[+st.phaseIdx]:null;
+    const cfg={...st,type:'funded',phase:(ph?!(ph.target>0):!(st.target>0))?'funded':'challenge',phaseName:ph?ph.name:(st.target>0?'Challenge':'Funded'),firmName:f?f.name:(st.firmName||''),progName:pr?pr.name:'',updated:new Date().toISOString()};
+    if(cfg.phase==='funded') cfg.target=0;
+    if(cur.phase&&cur.phase!==cfg.phase) cfg.since=new Date().toISOString();
+    try{ await saveFcfg(key,cfg) }catch(e){ toast(L('Opslaan mislukt','Save failed'),e.message,'bad'); return }
+    p.close(); render(); toast(L('Funded-coach staat aan','Funded coach is on'),A.name,'ok',2200); if(notifPerm()==='default') setTimeout(()=>askNotif(false),600); setTimeout(runCoach,1200) } }
+
+/* ---------- meldingen ---------- */
+const notifPerm=()=>{ try{ return 'Notification' in window?Notification.permission:'unsupported' }catch(e){ return 'unsupported' } };
+function notifState(){ const p=notifPerm(); return p==='granted'?L('Meldingen staan aan','Notifications on'):p==='denied'?L('Geblokkeerd in je browser','Blocked in your browser'):p==='unsupported'?(/iPhone|iPad/.test(navigator.userAgent)&&!isStandalone()?L('Zet TWF op je beginscherm','Add TWF to your home screen'):L('Niet ondersteund','Not supported')):L('Meldingen toestaan','Allow notifications') }
+async function askNotif(explicit){ const p=notifPerm();
+  if(p==='unsupported'){ if(explicit) toast(L('Meldingen','Notifications'),/iPhone|iPad/.test(navigator.userAgent)?L('Op iPhone/iPad werken meldingen als je TWF via Deel → Zet op beginscherm installeert en vanaf daar opent.','On iPhone/iPad notifications work when you install TWF via Share → Add to Home Screen and open it from there.'):L('Deze browser ondersteunt geen meldingen.','This browser does not support notifications.'),'info',8000); return false }
+  if(p==='denied'){ if(explicit) toast(L('Meldingen geblokkeerd','Notifications blocked'),L('Sta meldingen voor TWF toe in je browser- of systeeminstellingen.','Allow notifications for TWF in your browser or system settings.'),'bad',7000); return false }
+  if(p==='granted'){ if(explicit) sysNotify(L('Meldingen staan aan ✓','Notifications are on ✓'),L('Zo ziet een melding van de funded-coach eruit.','This is what a funded coach notification looks like.'),'test'); return true }
+  try{ const r=await Notification.requestPermission(); if(r==='granted'){ sysNotify(L('Meldingen staan aan ✓','Notifications are on ✓'),L('De funded-coach houdt je regels in de gaten.','The funded coach keeps an eye on your rules.'),'test'); return true } }catch(e){} return false }
+async function sysNotify(title,body,tag){ if(notifPerm()!=='granted') return false; const o={body,tag:'twf-'+(tag||'x'),icon:'icon-192.png',badge:'icon-192.png',data:{url:location.href.split('#')[0]}};
+  try{ const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(); if(reg&&reg.showNotification){ await reg.showNotification(title,o); return true } }catch(e){}
+  try{ new Notification(title,o); return true }catch(e){ return false } }
+function remindDue(cfg){ const n=cfg.notif||{}; if(n.remind===false) return false; const d=new Date(), wd=d.getDay(); if(wd===0||wd===6) return false; const [h,mi]=(n.time||'15:00').split(':').map(Number); return d.getHours()*60+d.getMinutes()>=h*60+(mi||0) }
+let _coachT=null;
+function runCoach(){ if(!ME) return; const today=dKey(new Date()); let seen={}; try{ seen=JSON.parse(lsGet('twfj_seen')||'{}') }catch(e){} Object.keys(seen).forEach(k=>{ if(!k.endsWith(today)) delete seen[k] });
+  const fire=(id,sev,title,msg)=>{ const k=id+'|'+today; if(seen[k]) return; seen[k]=1; sysNotify(title,msg,id).then(ok=>{ if(!ok||document.visibilityState==='visible') toast(title,msg,sev==='bad'?'bad':sev==='ok'?'ok':'info',9000) }) };
+  liveKeys().forEach(key=>withAcct(key,A=>{ const cfg=fCfg(A); if(!cfg||cfg.type!=='funded') return; const E=fundedEval(A,cfg);
+    if(remindDue(cfg)&&!A.trades.some(t=>dKey(t.date)===today)&&!E.breached){ const left=E.minD&&E.nDays<E.minD?L(` Je hebt ${E.nDays}/${E.minD} handelsdagen.`,` You have ${E.nDays}/${E.minD} trading days.`):E.c&&E.profit>0?L(' Een kleine, rustige trade helpt ook je consistency.',' A small, calm trade also helps your consistency.'):'';
+      fire(key+':remind','info',L('Vergeet niet te traden 📈','Don’t forget to trade 📈'),L(`Nog geen trade vandaag op ${A.name}.`,`No trade yet today on ${A.name}.`)+left) }
+    coachTips(A,cfg,E).filter(t=>t.notify).forEach(t=>fire(key+':'+t.k,t.sev,t.title,t.msg)) }));
+  lsSet('twfj_seen',JSON.stringify(seen)) }
+function startCoach(){ if(_coachT) return; _coachT=setInterval(runCoach,10*60000); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') setTimeout(runCoach,1500) }); setTimeout(runCoach,4000) }
+
+/* ---------- payout-levels ---------- */
+const LEVELS=[
+  {amt:0,   id:'first', nl:'Eerste payout',en:'First payout',tier:'Rookie',  c:['#3a6df0','#9cc0ff','#1d3f9e']},
+  {amt:1000,id:'1k',    nl:'1K club',      en:'1K club',     tier:'Brons',   tierEn:'Bronze',c:['#8c5a2b','#f0b57a','#5e3a17']},
+  {amt:5000,id:'5k',    nl:'5K club',      en:'5K club',     tier:'Zilver',  tierEn:'Silver',c:['#7d8794','#f4f7fb','#56606c']},
+  {amt:10000,id:'10k',  nl:'10K club',     en:'10K club',    tier:'Goud',    tierEn:'Gold',c:['#a87a1f','#ffe48f','#7a5512']},
+  {amt:15000,id:'15k',  nl:'15K club',     en:'15K club',    tier:'Platina', tierEn:'Platinum',c:['#8aa3bf','#eef5ff','#5d7896']},
+  {amt:25000,id:'25k',  nl:'25K club',     en:'25K club',    tier:'Saffier', tierEn:'Sapphire',c:['#1d4ed8','#8fbaff','#172f7a']},
+  {amt:50000,id:'50k',  nl:'50K club',     en:'50K club',    tier:'Smaragd', tierEn:'Emerald',c:['#047857','#7ff0c3','#064e3b']},
+  {amt:100000,id:'100k',nl:'100K club',    en:'100K club',   tier:'Robijn',  tierEn:'Ruby',c:['#9f1239','#ff8fab','#6b0f2a']},
+  {amt:250000,id:'250k',nl:'250K club',    en:'250K club',   tier:'Diamant', tierEn:'Diamond',c:['#38bdf8','#ffffff','#0e7490']},
+  {amt:500000,id:'500k',nl:'500K club',    en:'500K club',   tier:'Obsidiaan',tierEn:'Obsidian',c:['#4c1d95','#d8b4fe','#1e0b3d']},
+  {amt:1000000,id:'1m', nl:'Millionaire',  en:'Millionaire', tier:'Legende', tierEn:'Legend',c:['#b8860b','#fff4c2','#6d28d9']}];
+function allPayouts(){ const out=[]; liveKeys().forEach(key=>withAcct(key,A=>{ const cfg=fCfg(A); A.payouts.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach((p,i)=>out.push({...p,key,acctName:A.name,ccy:A.ccy,cur:A.cur,nr:i+1,cfg,A:{name:A.name,login:A.login,server:A.server,capital:A.capital,ccy:A.ccy}})) }));
+  out.sort((a,b)=>new Date(a.date)-new Date(b.date)); out.forEach((p,i)=>p.total=i+1); return out }
+function mainCcy(ps){ const c={}; ps.forEach(p=>c[p.ccy]=(c[p.ccy]||0)+p.amount); return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||curCcy() }
+function levelState(){ const ps=allPayouts(), ccy=mainCcy(ps); let run=0; const hit={};
+  ps.forEach(p=>{ run+=p.amount; LEVELS.forEach(l=>{ if(!hit[l.id]&&(l.amt===0?true:run>=l.amt)) hit[l.id]={date:p.date,n:p.total} }) });
+  const cur=[...LEVELS].reverse().find(l=>hit[l.id]), next=LEVELS.find(l=>!hit[l.id]); return {ps,ccy,total:run,hit,cur,next} }
+const lvName=l=>L(l.tier,l.tierEn||l.tier);
+function levelsBox(){ const st=levelState(), M=v=>fmtM(v,st.ccy,{dp:0});
+  const prog=st.next?(st.next.amt?Math.min(100,st.total/st.next.amt*100):0):100;
+  return `<div class="box c12 lvbox"><div class="boxh"><h3>${ic('trophy',17)} ${L('Payout-levels','Payout levels')}</h3><span class="muted" style="font-size:13px">${L('Totaal uitbetaald','Total paid out')} <b class="mono" style="color:var(--ink)">${M(st.total)}</b> · ${st.ps.length} payout(s)</span></div>
+    ${st.next?`<div class="lvnext"><div><small>${L('Volgend level','Next level')}</small><b>${esc(L(st.next.nl,st.next.en))} · ${esc(lvName(st.next))}</b></div><div class="lvbar"><i style="width:${prog}%;background:linear-gradient(90deg,${st.next.c[0]},${st.next.c[1]})"></i></div><span class="mono">${st.next.amt?`${M(Math.max(0,st.next.amt-st.total))} ${L('te gaan','to go')}`:L('Log je eerste payout','Log your first payout')}</span></div>`:`<div class="lvnext"><b>${L('Alle levels vrijgespeeld. Legende. 👑','All levels unlocked. Legend. 👑')}</b></div>`}
+    <div class="lvgrid">${LEVELS.map(l=>{ const h=st.hit[l.id]; return `<button class="lv ${h?'on':'lock'}" data-lv="${l.id}" style="--c0:${l.c[0]};--c1:${l.c[1]};--c2:${l.c[2]}"><span class="lvm">${h?`<b>${l.amt?(l.amt>=1e6?'1M':l.amt/1000+'K'):'1'}</b>`:ic('lock',18)}</span><b>${esc(L(l.nl,l.en))}</b><small>${h?esc(lvName(l))+' · '+fmtDate(h.date,{day:'numeric',month:'short',year:'2-digit'}):l.amt?M(l.amt):L('1e payout','1st payout')}</small></button>` }).join('')}</div></div>` }
+
+/* ---------- certificaat tekenen (canvas, A4 liggend) ---------- */
+let _certFonts=null;
+function certFonts(){ if(_certFonts) return _certFonts;
+  if(!document.getElementById('certFontCss')){ const l=document.createElement('link'); l.id='certFontCss'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Great+Vibes&display=swap'; document.head.appendChild(l) }
+  _certFonts=Promise.race([Promise.all(['700 40px Cinzel','500 40px Cinzel','800 40px Cinzel','700 40px "Playfair Display"','italic 400 40px "Playfair Display"','40px "Great Vibes"'].map(f=>document.fonts.load(f).catch(()=>{}))),sleep(3500)]); return _certFonts }
+function grad(ctx,x0,y0,x1,y1,c){ const g=ctx.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,c[2]); g.addColorStop(.28,c[0]); g.addColorStop(.5,c[1]); g.addColorStop(.72,c[0]); g.addColorStop(1,c[2]); return g }
+function spaced(ctx,txt,x,y,sp){ const ch=[...txt], w=ch.reduce((s,c)=>s+ctx.measureText(c).width,0)+sp*(ch.length-1); let cx=x-w/2; const al=ctx.textAlign; ctx.textAlign='left'; ch.forEach(c=>{ ctx.fillText(c,cx,y); cx+=ctx.measureText(c).width+sp }); ctx.textAlign=al; return w }
+function fitFont(ctx,txt,font,size,maxW){ let s=size; ctx.font=font.replace('#',s); while(ctx.measureText(txt).width>maxW&&s>10){ s-=2; ctx.font=font.replace('#',s) } return s }
+async function drawCert(o){ await certFonts(); const W=2970,H=2100,u=2, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); const C=o.c||['#a87a1f','#ffe48f','#7a5512'];
+  // achtergrond
+  let g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#04060c'); g.addColorStop(.5,'#0a1020'); g.addColorStop(1,'#04060c'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W/2,H*.44,40,W/2,H*.44,W*.55); g.addColorStop(0,C[0]+'40'); g.addColorStop(.5,C[2]+'14'); g.addColorStop(1,'#0000'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  // guilloche-rozet achter het bedrag
+  x.save(); x.translate(W/2,H*.5); x.globalAlpha=.09; x.strokeStyle=C[1]; x.lineWidth=1.2;
+  for(let k=0;k<3;k++){ const R=[620,520,420][k], r=[78,64,52][k], n=[36,30,24][k]; x.beginPath(); for(let t=0;t<=Math.PI*2*1.0001;t+=Math.PI/720){ const rr=R+r*Math.sin(n*t); x.lineTo(rr*Math.cos(t),rr*Math.sin(t)*.62) } x.stroke() }
+  for(let k=0;k<48;k++){ x.beginPath(); x.ellipse(0,0,700,260,k*Math.PI/48,0,Math.PI*2); x.stroke() } x.restore();
+  // golflijnen onder en boven
+  x.save(); x.globalAlpha=.07; x.strokeStyle=C[1]; x.lineWidth=1; for(let k=0;k<14;k++){ x.beginPath(); for(let X=80;X<=W-80;X+=6){ x.lineTo(X,H-170+k*7+Math.sin(X/70+k*.5)*14) } x.stroke(); x.beginPath(); for(let X=80;X<=W-80;X+=6){ x.lineTo(X,150+k*7+Math.sin(X/70-k*.5)*14) } x.stroke() } x.restore();
+  // lijst
+  const fr=(ins,lw,a)=>{ x.save(); x.globalAlpha=a; x.strokeStyle=grad(x,0,0,W,H,C); x.lineWidth=lw; x.strokeRect(ins,ins,W-ins*2,H-ins*2); x.restore() };
+  fr(44,10,1); fr(70,2.5,.8); fr(84,1,.45);
+  const corner=(cx,cy,sx,sy)=>{ x.save(); x.translate(cx,cy); x.scale(sx,sy); x.strokeStyle=grad(x,0,0,200,200,C); x.fillStyle=grad(x,0,0,200,200,C); x.lineWidth=4;
+    x.beginPath(); x.moveTo(0,170); x.lineTo(0,0); x.lineTo(170,0); x.stroke(); x.lineWidth=2; x.beginPath(); x.moveTo(24,120); x.lineTo(24,24); x.lineTo(120,24); x.stroke();
+    x.beginPath(); x.moveTo(24,0); x.lineTo(40,24); x.lineTo(24,48); x.lineTo(8,24); x.closePath(); x.translate(0,0); x.restore();
+    x.save(); x.translate(cx,cy); x.scale(sx,sy); x.fillStyle=grad(x,0,0,80,80,C); x.beginPath(); x.moveTo(44,30); x.lineTo(58,44); x.lineTo(44,58); x.lineTo(30,44); x.closePath(); x.fill(); x.restore() };
+  corner(70,70,1,1); corner(W-70,70,-1,1); corner(70,H-70,1,-1); corner(W-70,H-70,-1,-1);
+  // logo + merk
+  try{ const svg=markSvg(C[1],C[0]).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" '); const im=new Image(); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); await im.decode(); x.drawImage(im,170,150,150,150) }catch(e){}
+  x.fillStyle=grad(x,330,170,560,280,C); x.font='800 84px Cinzel, Georgia, serif'; x.textBaseline='alphabetic'; x.textAlign='left'; x.fillText('TWF',335,255);
+  x.fillStyle='#9aa6bd'; x.font='500 26px Cinzel, Georgia, serif'; { const bs=o.brandSub||'TRADING JOURNAL'; spaced(x,bs,335+(x.measureText(bs).width+6*(bs.length-1))/2,292,6) }
+  x.textAlign='right'; x.fillStyle='#8792a8'; x.font='500 26px Cinzel, Georgia, serif'; x.fillText(o.idLabel||'Nº',W-180,212); x.fillStyle='#e8ecf4'; x.font='700 34px Cinzel, Georgia, serif'; x.fillText(o.certId,W-180,256); x.fillStyle='#8792a8'; x.font='500 24px Cinzel, Georgia, serif'; x.fillText(o.dateLong,W-180,292);
+  // titel
+  x.textAlign='center'; x.fillStyle=grad(x,W/2-700,0,W/2+700,0,C); x.font='700 112px Cinzel, Georgia, serif'; spaced(x,o.title,W/2,470,22);
+  x.fillStyle=grad(x,W/2-500,0,W/2+500,0,C); x.font='500 40px Cinzel, Georgia, serif'; spaced(x,o.subtitle,W/2,545,14);
+  // ornament-lijn
+  const orn=(y,w)=>{ x.save(); x.strokeStyle=grad(x,W/2-w,0,W/2+w,0,C); x.lineWidth=2; x.beginPath(); x.moveTo(W/2-w,y); x.lineTo(W/2-34,y); x.moveTo(W/2+34,y); x.lineTo(W/2+w,y); x.stroke(); x.fillStyle=C[1]; x.beginPath(); x.moveTo(W/2,y-14); x.lineTo(W/2+16,y); x.lineTo(W/2,y+14); x.lineTo(W/2-16,y); x.closePath(); x.fill(); x.restore() };
+  orn(600,420);
+  x.fillStyle='#aab3c5'; x.font='italic 400 46px "Playfair Display", Georgia, serif'; x.fillText(o.lead,W/2,690);
+  fitFont(x,o.name,'700 #px "Playfair Display", Georgia, serif',150,W-700); x.fillStyle='#f6f7fb'; x.shadowColor='rgba(0,0,0,.5)'; x.shadowBlur=20; x.fillText(o.name,W/2,850); x.shadowBlur=0;
+  x.save(); x.strokeStyle=C[0]; x.globalAlpha=.5; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-620,895); x.lineTo(W/2+620,895); x.stroke(); x.restore();
+  x.fillStyle='#aab3c5'; x.font='italic 400 44px "Playfair Display", Georgia, serif'; x.fillText(o.mid,W/2,975);
+  // bedrag
+  const asz=fitFont(x,o.amount,'800 #px Cinzel, Georgia, serif',230,W-900); x.save(); x.shadowColor=C[1]+'aa'; x.shadowBlur=60; x.fillStyle=grad(x,W/2-700,1010,W/2+700,1220,C); x.fillText(o.amount,W/2,1210); x.restore();
+  x.save(); x.lineWidth=2; x.strokeStyle='rgba(255,255,255,.18)'; x.font=`800 ${asz}px Cinzel, Georgia, serif`; x.strokeText(o.amount,W/2,1210); x.restore();
+  if(o.after){ x.fillStyle='#c9d1e0'; x.font='500 38px Cinzel, Georgia, serif'; spaced(x,o.after,W/2,1290,8) }
+  // details
+  const cols=o.details.filter(Boolean), cw=Math.min(520,(W-700)/cols.length), y0=1420, sx=W/2-cw*cols.length/2;
+  x.save(); x.strokeStyle=C[0]; x.globalAlpha=.4; x.lineWidth=1.5; x.beginPath(); x.moveTo(sx,y0-70); x.lineTo(sx+cw*cols.length,y0-70); x.moveTo(sx,y0+70); x.lineTo(sx+cw*cols.length,y0+70); x.stroke();
+  for(let i=1;i<cols.length;i++){ x.beginPath(); x.moveTo(sx+cw*i,y0-48); x.lineTo(sx+cw*i,y0+48); x.stroke() } x.restore();
+  cols.forEach(([k,v],i)=>{ const cx=sx+cw*i+cw/2; x.fillStyle=C[1]; x.globalAlpha=.85; x.font='500 24px Cinzel, Georgia, serif'; spaced(x,k.toUpperCase(),cx,y0-18,5); x.globalAlpha=1; x.fillStyle='#f1f3f8'; fitFont(x,v,'700 #px "Playfair Display", Georgia, serif',42,cw-30); x.fillText(v,cx,y0+36) });
+  // handtekening
+  x.textAlign='center'; x.fillStyle=grad(x,250,1640,850,1760,C); x.font='96px "Great Vibes", "Brush Script MT", cursive'; x.fillText(o.sign||'TWF Journal',560,1760);
+  x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=2; x.beginPath(); x.moveTo(330,1790); x.lineTo(790,1790); x.stroke();
+  x.fillStyle='#8792a8'; x.font='500 24px Cinzel, Georgia, serif'; spaced(x,o.signLabel,560,1835,5);
+  // rechtsonder
+  x.textAlign='center'; x.fillStyle='#8792a8'; x.font='500 24px Cinzel, Georgia, serif'; spaced(x,o.rightLabel,W-560,1720,5); x.fillStyle=grad(x,W-800,1740,W-320,1800,C); fitFont(x,o.rightValue,'700 #px Cinzel, Georgia, serif',60,460); x.fillText(o.rightValue,W-560,1792);
+  x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=2; x.beginPath(); x.moveTo(W-790,1815); x.lineTo(W-330,1815); x.stroke(); x.fillStyle='#8792a8'; x.font='500 22px Cinzel, Georgia, serif'; spaced(x,o.rightSub||'',W-560,1855,4);
+  // zegel
+  const sxC=W/2, syC=1720, R=190; x.save(); x.translate(sxC,syC);
+  x.fillStyle=grad(x,-R,0,R,0,C); for(const [dx,ang] of [[-1,-.35],[1,.35]]){ x.save(); x.rotate(ang); x.beginPath(); x.moveTo(dx*40,40); x.lineTo(dx*110,R+150); x.lineTo(dx*70,R+120); x.lineTo(dx*30,R+170); x.lineTo(dx*-10,60); x.closePath(); x.globalAlpha=.9; x.fill(); x.restore() }
+  x.beginPath(); for(let i=0;i<=72;i++){ const a=i/72*Math.PI*2, rr=i%2?R-10:R+8; x.lineTo(rr*Math.cos(a),rr*Math.sin(a)) } x.closePath(); x.shadowColor='rgba(0,0,0,.6)'; x.shadowBlur=40; x.fillStyle=grad(x,-R,-R,R,R,C); x.fill(); x.shadowBlur=0;
+  x.beginPath(); x.arc(0,0,R-30,0,Math.PI*2); x.fillStyle='#0b1020'; x.fill(); x.lineWidth=4; x.strokeStyle=grad(x,-R,-R,R,R,C); x.stroke();
+  x.beginPath(); x.arc(0,0,R-46,0,Math.PI*2); x.lineWidth=1.5; x.stroke();
+  // ringtekst
+  x.fillStyle=C[1]; x.font='700 22px Cinzel, Georgia, serif'; const rt=o.sealRing, step=(Math.PI*2)/rt.length; [...rt].forEach((c,i)=>{ x.save(); x.rotate(i*step-Math.PI/2+step/2); x.translate(0,-(R-60)); x.textAlign='center'; x.fillText(c,0,0); x.restore() });
+  x.textAlign='center'; x.fillStyle=grad(x,-80,-60,80,60,C); fitFont(x,o.sealBig,'800 #px Cinzel, Georgia, serif',o.sealBig.length>3?78:96,190); x.fillText(o.sealBig,0,26); x.fillStyle='#c9d1e0'; x.font='700 22px Cinzel, Georgia, serif'; spaced(x,o.sealSmall,0,64,4);
+  x.restore();
+  // voetnoot
+  x.textAlign='left'; x.fillStyle='#5d6880'; x.font='italic 400 22px "Playfair Display", Georgia, serif'; x.fillText(o.foot,150,H-120);
+  return cv }
+const ordNl=n=>n+'e', ordEn=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+function certId(prefix,s){ let h=2166136261; String(s).split('').forEach(c=>{ h^=c.charCodeAt(0); h=Math.imul(h,16777619) }); return prefix+'-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(0,7) }
+const longDate=d=>new Date(d).toLocaleDateString(locale(),{day:'numeric',month:'long',year:'numeric'});
+function certName(){ return lsGet('twfj_certname')||(window.TWF&&TWF.userName&&TWF.userName())||SETTINGS.name||'Trader' }
+function payoutCertOpts(p){ const cfg=p.cfg||{}, lv=levelState(), A=p.A, M=v=>fmtM(v,p.ccy);
+  const firm=cfg.firmName||A.server||'', size=+cfg.size||A.capital, lvl=[...LEVELS].reverse().find(l=>lv.hit[l.id]&&new Date(lv.hit[l.id].date)<=new Date(p.date))||LEVELS[0];
+  return { c:['#a87a1f','#ffe48f','#7a5512'], title:L('CERTIFICAAT','CERTIFICATE'), subtitle:L('VAN UITBETALING','OF PAYOUT'), lead:L('Dit certificaat wordt met trots uitgereikt aan','This certificate is proudly presented to'), name:certName(),
+    mid:L(`voor het ontvangen van de ${ordNl(p.nr)} payout op ${A.name}`,`for receiving the ${ordEn(p.nr)} payout on ${A.name}`), amount:M(p.amount), after:cfg.split?L(`WINSTDELING ${cfg.split}%`,`PROFIT SPLIT ${cfg.split}%`):'',
+    details:[[L('Rekening','Account'),A.name],firm?[cfg.firmName?'Prop firm':'Broker',firm]:null,size?[L('Accountgrootte','Account size'),fmtM(size,p.ccy,{dp:0})]:null,A.login?[L('Accountnummer','Account no.'),String(A.login)]:null,[L('Datum','Date'),longDate(p.date)]],
+    certId:certId('PO',p.id+'|'+p.amount+'|'+p.date), dateLong:longDate(p.date), signLabel:L('UITGEGEVEN DOOR TWF','ISSUED BY TWF'), rightLabel:L('TOTAAL UITBETAALD','TOTAL PAID OUT'),
+    rightValue:fmtM(lv.ps.filter(x=>new Date(x.date)<=new Date(p.date)).reduce((s,x)=>s+x.amount,0),lv.ccy), rightSub:L(`${ordNl(p.total).toUpperCase()} PAYOUT IN TOTAAL · ${lvName(lvl).toUpperCase()}`,`${ordEn(p.total).toUpperCase()} PAYOUT OVERALL · ${lvName(lvl).toUpperCase()}`),
+    sealRing:' TWF · PAYOUT · CERTIFIED TRADER · PAYOUT ·', sealBig:'#'+p.nr, sealSmall:'PAYOUT', foot:L('Gebaseerd op de payout die je in je TWF Journal hebt vastgelegd.','Based on the payout you recorded in your TWF Journal.'), file:`TWF-payout-${p.nr}-${dKey(p.date)}` } }
+function levelCertOpts(l){ const st=levelState(), h=st.hit[l.id], M=v=>fmtM(v,st.ccy,{dp:0}); const upto=st.ps.filter(p=>p.total<=h.n), accs=new Set(upto.map(p=>p.key));
+  return { c:l.c, title:L('CERTIFICAAT','CERTIFICATE'), subtitle:L('PAYOUT MILESTONE','PAYOUT MILESTONE'), lead:L('Dit certificaat wordt met trots uitgereikt aan','This certificate is proudly presented to'), name:certName(),
+    mid:l.amt?L('voor het bereiken van een totaal aan payouts van','for reaching a total in payouts of'):L('voor het ontvangen van de allereerste payout','for receiving the very first payout'), amount:l.amt?M(l.amt):fmtM(upto[0]?upto[0].amount:0,upto[0]?upto[0].ccy:st.ccy), after:(L(l.nl,l.en)+' · '+lvName(l)).toUpperCase(),
+    details:[[L('Level','Level'),lvName(l)],[L('Payouts','Payouts'),String(upto.length)],[L('Rekeningen','Accounts'),String(accs.size)],[L('Eerste payout','First payout'),upto[0]?longDate(upto[0].date):'—'],[L('Behaald op','Achieved on'),longDate(h.date)]],
+    certId:certId('LV',l.id+'|'+h.date), dateLong:longDate(h.date), signLabel:L('UITGEGEVEN DOOR TWF','ISSUED BY TWF'), rightLabel:L('TOTAAL UITBETAALD','TOTAL PAID OUT'), rightValue:M(st.total), rightSub:L(`${st.ps.length} PAYOUTS`,`${st.ps.length} PAYOUTS`),
+    sealRing:' TWF · MILESTONE · '+lvName(l).toUpperCase()+' · MILESTONE ·', sealBig:l.amt?(l.amt>=1e6?'1M':l.amt/1000+'K'):'1ST', sealSmall:lvName(l).toUpperCase(), foot:L('Gebaseerd op de payouts die je in je TWF Journal hebt vastgelegd.','Based on the payouts you recorded in your TWF Journal.'), file:`TWF-level-${l.id}` } }
+async function openCert(mkOpts,celebrate){ let o=mkOpts();
+  const p=panel(celebrate?L('Gefeliciteerd! 🎉','Congratulations! 🎉'):L('Certificaat','Certificate'),`<div class="certwrap"><div class="certload">${L('Certificaat maken…','Creating certificate…')}</div><img id="certImg" alt=""></div>
+    <div class="field" style="margin-top:12px"><label>${L('Naam op certificaat','Name on certificate')}</label><input class="inp" id="certNm" value="${esc(o.name)}"></div>`,
+    `<button class="btn btn-g" data-print>${ic('file',16)} ${L('Printen / PDF','Print / PDF')}</button>${navigator.share?`<button class="btn btn-g" data-share>${ic('share',16)} ${L('Delen','Share')}</button>`:''}<button class="btn btn-p" data-dl>${ic('download',16)} ${L('Download','Download')}</button>`,'sm certpanel');
+  const q=s=>p.querySelector(s); let cv=null, url='';
+  const paint=async()=>{ cv=await drawCert(o); const b=await new Promise(r=>cv.toBlob(r,'image/png')); if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(b); q('#certImg').src=url; q('#certImg').classList.add('on'); const ld=q('.certload'); if(ld) ld.remove() };
+  await paint(); if(celebrate) confetti();
+  let t=null; q('#certNm').oninput=()=>{ clearTimeout(t); t=setTimeout(async()=>{ lsSet('twfj_certname',q('#certNm').value.trim()); o=mkOpts(); await paint() },350) };
+  q('[data-dl]').onclick=()=>{ const a=document.createElement('a'); a.href=url; a.download=o.file+'.png'; a.click(); haptic('ok') };
+  q('[data-print]').onclick=()=>printCert(cv.toDataURL('image/jpeg',.95));
+  const sh=q('[data-share]'); if(sh) sh.onclick=async()=>{ try{ const b=await new Promise(r=>cv.toBlob(r,'image/png')), f=new File([b],o.file+'.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],title:o.title}); else await navigator.share({title:'TWF',text:o.mid+' '+o.amount}) }catch(e){} } }
+function printCert(src){ const fr=document.createElement('iframe'); fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(fr);
+  const d=fr.contentWindow.document; d.open(); d.write(`<!doctype html><html><head><title>TWF certificaat</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;background:#000}img{width:100vw;height:100vh;object-fit:contain;display:block}</style></head><body><img src="${src}"></body></html>`); d.close();
+  const im=d.querySelector('img'), go=()=>{ try{ fr.contentWindow.focus(); fr.contentWindow.print() }catch(e){ const w=window.open(''); if(w){ w.document.write(`<img src="${src}" style="width:100%">`); w.print() } } setTimeout(()=>fr.remove(),60000) };
+  if(im.complete) setTimeout(go,100); else im.onload=go }
+function confetti(){ const c=document.createElement('canvas'); c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99999'; document.body.appendChild(c); const x=c.getContext('2d'), dpr=Math.min(2,devicePixelRatio||1); c.width=innerWidth*dpr; c.height=innerHeight*dpr; x.scale(dpr,dpr);
+  const cols=['#ffe48f','#d4a531','#fff','#4c74ff','#22c38e'], ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6+3,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  const t0=performance.now(); (function f(t){ x.clearRect(0,0,innerWidth,innerHeight); ps.forEach(p=>{ p.vy+=.32; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.s; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore() }); if(t-t0<3200) requestAnimationFrame(f); else c.remove() })(t0) }
+function certForPayout(id,celebrate){ const p=allPayouts().find(x=>String(x.id)===String(id)); if(!p) return; openCert(()=>payoutCertOpts(allPayouts().find(x=>String(x.id)===String(id))||p),celebrate) }
+function certForLevel(id){ const st=levelState(), l=LEVELS.find(x=>x.id===id); if(!l) return;
+  if(!st.hit[l.id]){ haptic('err'); toast(L('Nog vergrendeld','Still locked')+' 🔒',l.amt?L(`Nog ${fmtM(l.amt-st.total,st.ccy,{dp:0})} aan payouts tot ${L(l.nl,l.en)} (${lvName(l)}).`,`${fmtM(l.amt-st.total,st.ccy,{dp:0})} more in payouts to ${l.en} (${lvName(l)}).`):L('Log je eerste payout om dit te ontgrendelen.','Log your first payout to unlock this.'),'info',5000); return }
+  openCert(()=>levelCertOpts(l)) }
+
 /* ---------- binding ---------- */
 function bindPage(m){
   m.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{ e.preventDefault(); if(b.dataset.stab) S.setTab=b.dataset.stab; go(b.dataset.go) });
@@ -8173,6 +8509,9 @@ function bindPage(m){
   on('add',()=>openEditor()); on('openbt',()=>openBacktest());
   on('blur',()=>{ S.blur=!S.blur; lsSet('twfj_blur',S.blur?'1':'0'); render() });
   on('payout',()=>openMoney('payout')); on('adj',()=>openMoney('adj'));
+  on('fset',()=>openFunded()); on('fhide',()=>{ lsSet('twfj_fhint_'+fKey(acct()),'0'); render() });
+  m.querySelectorAll('[data-cert]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); certForPayout(b.dataset.cert) });
+  m.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>certForLevel(b.dataset.lv));
   on('mt5test',async e=>{ const b=e.currentTarget; b.disabled=true; await fetchTrades(); await fetchSettings(); b.disabled=false; const st=mt5Status(); render(); toast(st.k==='none'?L('Nog geen MT5-trades','No MT5 trades yet'):st.title,st.k==='none'?L('Sluit een trade in MT5 en probeer het opnieuw.','Close a trade in MT5 and try again.'):st.sub,st.k==='live'?'ok':st.k==='none'?'info':'bad') });
   on('keyshow',()=>{ const k=m.querySelector('#apiK'); k.type=k.type==='password'?'text':'password' });
   on('keycopy',()=>copyText(acct().apiKey));
@@ -8352,7 +8691,7 @@ function importNotion(){ const inp=document.createElement('input'); inp.type='fi
   inp.click() }
 
 /* ================= API voor TWF (Home, + knop) ================= */
-async function jLoad(){ if(!DB.sb||!DB.uid){ ME=null; return false } sb=DB.sb; ME={id:DB.uid}; await loadAll(); await repairDiary(); return true }
+async function jLoad(){ if(!DB.sb||!DB.uid){ ME=null; return false } sb=DB.sb; ME={id:DB.uid}; await loadAll(); await repairDiary(); startCoach(); return true }
 function summary(){ if(!ME) return null; computeBt(); const s0=S.acct; S.acct='live'; const A=acct(); S.acct=s0;
   const today=dKey(new Date()), mo=today.slice(0,7), tr=A.trades;
   const tday=tr.filter(t=>dKey(t.date)===today), tmo=tr.filter(t=>dKey(t.date).slice(0,7)===mo), m=stats(tr,A);
@@ -8360,7 +8699,7 @@ function summary(){ if(!ME) return null; computeBt(); const s0=S.acct; S.acct='l
   return { name:A.name, uname:SETTINGS.name, ccy:A.ccy, balance:balanceOf(A), ret:retPct(A), today:tday.reduce((s,t)=>s+t.pnl,0), todayN:tday.length, month:tmo.reduce((s,t)=>s+t.pnl,0), monthN:tmo.length,
     planPct:m.planPct, n:m.n, wr:m.wr, pf:m.pf, planDots:tr.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,20).reverse().map(t=>t.hadPlan), accts:['live',...D.live.map(la=>'live:'+la.id)].map(k=>{ const s1=S.acct; S.acct=k; const B=acct(); S.acct=s1; const td=B.trades.filter(t=>dKey(t.date)===dKey(new Date())).reduce((a,t)=>a+t.pnl,0); return {key:k,name:B.name,sub:B.sub,bal:balanceOf(B),today:td,n:B.trades.length,f:(v,o)=>fmtM(v,B.ccy,o)} }), avgR:m.avgR, best:m.best, worst:m.worst, wins:m.wins, losses:m.losses, days:m.days, greenDays:m.greenDays, mdd:m.mdd, fine:SETTINGS.boeteEnabled?tr.filter(t=>!t.hadPlan).length*(SETTINGS.boeteBedrag||0):0, goal:SETTINGS.goedDoel, streak:planStreak(tr),
     last:tr.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,4), diary:diaryList().find(d=>!isEmptyEntry(d))||null, spark:pts, mt5:mt5Status(), liveCount:D.live.length+1, fmt:(v,o)=>fmtM(v,A.ccy,o), quote:quote(), greet:greet() } }
-window.TWFJ={ load:jLoad, render, summary, ready:()=>!!ME, liveTrades:()=>{ const s0=S.acct, out=[]; try{ ['live',...D.live.map(l=>'live:'+l.id)].forEach(k=>{ S.acct=k; const A=acct(); A.trades.forEach(t=>out.push({...t,acct:D.live.length?A.name:'',ccy:A.ccy})) }) }finally{ S.acct=s0 } return out }, allTrades:()=>{ const s0=S.acct; S.acct='live'; const A=acct(); S.acct=s0; return A.trades.map(t=>({id:t.id,date:t.date,pair:t.pair,dir:t.dir,pnl:+t.pnl||0,rr:t.rr!=null?+t.rr:null,setup:t.setup||'',plan:!!t.hadPlan,entry:t.entry,exit:t.exitPrice,lots:t.lots})) }, recentTrades:n=>{ const s0=S.acct; S.acct='live'; const A=acct(); S.acct=s0; return A.trades.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,n).map(t=>({date:t.date,pair:t.pair,dir:t.dir,pnl:+(+t.pnl).toFixed(2),rr:t.rr,setup:t.setup||'',plan:!!t.hadPlan,note:(t.note||'').slice(0,200)})) }, setAcct:k=>{ S.acct=k; lsSet('twfj_acct',k) }, setPage:p=>{ S.page=p; lsSet('twfj_page',p) }, page:()=>S.page,
+window.TWFJ={ funded:()=>liveKeys().map(k=>withAcct(k,A=>({key:k,name:A.name,cfg:fCfg(A),E:isFunded(A)?fundedEval(A):null}))).filter(x=>x.cfg&&x.cfg.type==='funded'), load:jLoad, render, summary, ready:()=>!!ME, liveTrades:()=>{ const s0=S.acct, out=[]; try{ ['live',...D.live.map(l=>'live:'+l.id)].forEach(k=>{ S.acct=k; const A=acct(); A.trades.forEach(t=>out.push({...t,acct:D.live.length?A.name:'',ccy:A.ccy})) }) }finally{ S.acct=s0 } return out }, allTrades:()=>{ const s0=S.acct; S.acct='live'; const A=acct(); S.acct=s0; return A.trades.map(t=>({id:t.id,date:t.date,pair:t.pair,dir:t.dir,pnl:+t.pnl||0,rr:t.rr!=null?+t.rr:null,setup:t.setup||'',plan:!!t.hadPlan,entry:t.entry,exit:t.exitPrice,lots:t.lots})) }, recentTrades:n=>{ const s0=S.acct; S.acct='live'; const A=acct(); S.acct=s0; return A.trades.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,n).map(t=>({date:t.date,pair:t.pair,dir:t.dir,pnl:+(+t.pnl).toFixed(2),rr:t.rr,setup:t.setup||'',plan:!!t.hadPlan,note:(t.note||'').slice(0,200)})) }, setAcct:k=>{ S.acct=k; lsSet('twfj_acct',k) }, setPage:p=>{ S.page=p; lsSet('twfj_page',p) }, page:()=>S.page,
   addTrade:()=>{ if(acct().kind!=='live'){ S.acct='live'; lsSet('twfj_acct','live') } openEditor() }, addDiary:()=>editDiary(), addMoney:k=>{ if(acct().kind!=='live'){ S.acct='live' } openMoney(k) }, addLive:()=>newLive(),
   openTrade:id=>{ S.acct='live'; openTrade(id) }, openDiary:id=>openDiary(DB.get('diary',id)), importNotion };
 
