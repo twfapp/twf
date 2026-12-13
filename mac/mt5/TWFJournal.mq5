@@ -230,11 +230,25 @@ int OnInit()
    Print("TWF Journal v2 gestart (alleen lezen) voor account ", AccountInfoInteger(ACCOUNT_LOGIN), ".");
    RememberSlTp();
    RunCatchup();
-   EventSetTimer(60);
+   EventSetTimer(15);
    return(INIT_SUCCEEDED);
 }
 void OnDeinit(const int reason) { EventKillTimer(); }
-void OnTimer() { RememberSlTp(); RunCatchup(); }
+
+// Seintje voor het sync-script op de Mac: "ik ben verbonden en heb alles nagekeken".
+// Pas na twee verbonden rondes, zodat de geschiedenis van de broker zeker binnen is.
+int g_connectedRounds = 0;
+void WriteAlive()
+{
+   if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) <= 0) { g_connectedRounds = 0; return; }
+   g_connectedRounds++;
+   if(g_connectedRounds < 2) return;
+   int h = FileOpen("twf_v2_alive.txt", FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
+   if(h == INVALID_HANDLE) return;
+   FileWriteString(h, IntegerToString((long)TimeLocal()));
+   FileClose(h);
+}
+void OnTimer() { RememberSlTp(); RunCatchup(); WriteAlive(); }
 void OnTradeTransaction(const MqlTradeTransaction& trans, const MqlTradeRequest& request, const MqlTradeResult& result)
 {
    if(trans.type == TRADE_TRANSACTION_DEAL_ADD) { RememberSlTp(); RunCatchup(); }
