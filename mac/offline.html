@@ -17,12 +17,21 @@
 </style>
 </head>
 <body>
-<div class="box">
+<div class="box" id="box">
   <div class="ico">📡</div>
   <h1>Geen internetverbinding</h1>
   <p>TWF heeft internet nodig om je data en login te laden. Controleer je wifi of kabel.</p>
   <button onclick="window.twfApp && window.twfApp.retry()">Opnieuw proberen</button>
   <small>TWF probeert het ook vanzelf opnieuw zodra er weer internet is.</small>
 </div>
+<script>
+  if (new URLSearchParams(location.search).get('lang') === 'en') {
+    document.documentElement.lang = 'en';
+    document.querySelector('h1').textContent = 'No internet connection';
+    document.querySelector('p').textContent = 'TWF needs internet to load your data and login. Check your Wi-Fi or cable.';
+    document.querySelector('button').textContent = 'Try again';
+    document.querySelector('small').textContent = 'TWF also tries again by itself as soon as the internet is back.';
+  }
+</script>
 </body>
 </html>

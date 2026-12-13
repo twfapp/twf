@@ -39,7 +39,7 @@ let main = null, retryTimer = null;
 function loadSite() { if (main && !main.isDestroyed()) main.loadURL(SITE); }
 function showOffline() {
   if (!main || main.isDestroyed()) return;
-  main.loadFile(OFFLINE);
+  main.loadFile(OFFLINE, { query: { lang: state.lang === 'en' ? 'en' : 'nl' } });
   // vanzelf opnieuw proberen zodra er weer internet is
   clearInterval(retryTimer);
   retryTimer = setInterval(() => {
@@ -99,6 +99,11 @@ function createMain() {
   loadSite();
 }
 ipcMain.on('twf:retry', loadSite);
+ipcMain.on('twf:lang', (e, l) => {
+  l = l === 'en' ? 'en' : 'nl';
+  if (BrowserWindow.fromWebContents(e.sender) !== main || state.lang === l) return;
+  state.lang = l; saveState(); menu();
+});
 ipcMain.on('twf:bg', (e, c) => {
   if (!/^#[0-9a-f]{6}$/.test(c)) return;
   const w = BrowserWindow.fromWebContents(e.sender); if (w && !w.isDestroyed()) w.setBackgroundColor(c);
@@ -117,22 +122,23 @@ function permissions() {
 
 // ---------------------------------------------------------------- menu
 function menu() {
+  const en = state.lang === 'en', T = (nl, eng) => (en ? eng : nl);
   const reload = (hard) => () => { const w = BrowserWindow.getFocusedWindow() || main; if (!w) return; if (!isOwn(w.webContents.getURL())) return loadSite(); hard ? w.webContents.reloadIgnoringCache() : w.webContents.reload(); };
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'TWF', submenu: [
-      { role: 'about', label: 'Over TWF' }, { type: 'separator' },
-      { label: 'Open in browser', click: () => shell.openExternal(SITE) }, { type: 'separator' },
-      { role: 'hide', label: 'Verberg TWF' }, { role: 'hideOthers', label: 'Verberg andere' }, { type: 'separator' },
-      { role: 'quit', label: 'Stop TWF' }] },
-    { label: 'Wijzig', submenu: [{ role: 'undo', label: 'Ongedaan maken' }, { role: 'redo', label: 'Opnieuw' }, { type: 'separator' },
-      { role: 'cut', label: 'Knippen' }, { role: 'copy', label: 'Kopiëren' }, { role: 'paste', label: 'Plakken' }, { role: 'selectAll', label: 'Alles selecteren' }] },
-    { label: 'Weergave', submenu: [
-      { label: 'Herladen', accelerator: 'Cmd+R', click: reload(false) },
-      { label: 'Helemaal herladen', accelerator: 'Shift+Cmd+R', click: reload(true) }, { type: 'separator' },
-      { role: 'resetZoom', label: 'Normale grootte' }, { role: 'zoomIn', label: 'Groter' }, { role: 'zoomOut', label: 'Kleiner' }, { type: 'separator' },
-      { role: 'togglefullscreen', label: 'Volledig scherm' },
-      { role: 'toggleDevTools', label: 'Ontwikkelaarsgereedschap' }] },
-    { label: 'Venster', submenu: [{ role: 'minimize', label: 'Minimaliseer' }, { role: 'zoom', label: 'Zoom' }, { role: 'close', label: 'Venster sluiten' }] },
+      { role: 'about', label: T('Over TWF', 'About TWF') }, { type: 'separator' },
+      { label: T('Open in browser', 'Open in browser'), click: () => shell.openExternal(SITE) }, { type: 'separator' },
+      { role: 'hide', label: T('Verberg TWF', 'Hide TWF') }, { role: 'hideOthers', label: T('Verberg andere', 'Hide others') }, { type: 'separator' },
+      { role: 'quit', label: T('Stop TWF', 'Quit TWF') }] },
+    { label: T('Wijzig', 'Edit'), submenu: [{ role: 'undo', label: T('Ongedaan maken', 'Undo') }, { role: 'redo', label: T('Opnieuw', 'Redo') }, { type: 'separator' },
+      { role: 'cut', label: T('Knippen', 'Cut') }, { role: 'copy', label: T('Kopiëren', 'Copy') }, { role: 'paste', label: T('Plakken', 'Paste') }, { role: 'selectAll', label: T('Alles selecteren', 'Select all') }] },
+    { label: T('Weergave', 'View'), submenu: [
+      { label: T('Herladen', 'Reload'), accelerator: 'Cmd+R', click: reload(false) },
+      { label: T('Helemaal herladen', 'Force reload'), accelerator: 'Shift+Cmd+R', click: reload(true) }, { type: 'separator' },
+      { role: 'resetZoom', label: T('Normale grootte', 'Actual size') }, { role: 'zoomIn', label: T('Groter', 'Zoom in') }, { role: 'zoomOut', label: T('Kleiner', 'Zoom out') }, { type: 'separator' },
+      { role: 'togglefullscreen', label: T('Volledig scherm', 'Full screen') },
+      { role: 'toggleDevTools', label: T('Ontwikkelaarsgereedschap', 'Developer tools') }] },
+    { label: T('Venster', 'Window'), submenu: [{ role: 'minimize', label: T('Minimaliseer', 'Minimize') }, { role: 'zoom', label: 'Zoom' }, { role: 'close', label: T('Venster sluiten', 'Close window') }] },
   ]));
 }
 
@@ -141,6 +147,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 app.on('second-instance', bringFront);
 app.whenReady().then(() => {
   app.setName('TWF');
+  state = readState();
   menu(); permissions();
   createMain();
 });

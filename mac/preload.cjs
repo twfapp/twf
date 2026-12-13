@@ -21,10 +21,13 @@ if (location.origin === 'https://twfapp.github.io') {
     return '#' + m.slice(0, 3).map((x) => Math.round(+x).toString(16).padStart(2, '0')).join(''); };
   let last = '';
   const send = () => { try { const c = hex(getComputedStyle(document.body).backgroundColor); if (c && c !== last) { last = c; ipcRenderer.send('twf:bg', c); } } catch (_) {} };
+  // taal van TWF (NL/EN) doorgeven, zodat menu en offline-scherm dezelfde taal gebruiken
+  let lastLang = '';
+  const sendLang = () => { try { const l = localStorage.getItem('twfbt_lang') === 'en' ? 'en' : 'nl'; if (l !== lastLang) { lastLang = l; ipcRenderer.send('twf:lang', l); } } catch (_) {} };
   window.addEventListener('DOMContentLoaded', () => {
-    send();
-    const mo = new MutationObserver(() => setTimeout(send, 50));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+    send(); sendLang();
+    const mo = new MutationObserver(() => setTimeout(() => { send(); sendLang(); }, 50));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'lang'] });
     mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
   });
 }
