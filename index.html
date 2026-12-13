@@ -872,6 +872,17 @@ button,a,.btn,.ib{touch-action:manipulation}
 #ipLock .ipfid{margin-top:22px;width:100%;max-width:320px;min-height:56px;border-radius:16px;background:#3a6df0;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
 #ipLock .ipalt{color:rgba(255,255,255,.65);font-size:15px;font-weight:600;padding:12px}
 #ipLock .iperr{color:#ff8a8a;font-size:14px;min-height:20px}
+#ipLock.ipw{gap:14px;transition:opacity .25s}
+#ipLock.ipw.out{opacity:0}
+#ipLock.ipw .lgtile{animation:ipPop .55s cubic-bezier(.2,1.4,.3,1) both;box-shadow:0 0 0 0 rgba(58,109,240,.6);position:relative}
+#ipLock.ipw .lgtile::after{content:'';position:absolute;inset:-10px;border-radius:30px;border:2px solid rgba(90,140,255,.55);animation:ipRing .9s ease-out .15s both}
+#ipLock.ipw h1{animation:ipUp .45s ease-out .18s both}
+#ipLock .ipbar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;animation:ipUp .4s ease-out .25s both}
+#ipLock .ipbar i{display:block;height:100%;width:40%;border-radius:3px;background:#5a8cff;animation:ipLoad .8s ease-in-out infinite}
+@keyframes ipPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes ipRing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes ipUp{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ipLoad{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 @media (max-width:900px){
   body.in-app:not(.in-sx) .tabbar{display:grid}
   .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
@@ -2166,7 +2177,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5.5', BUILD: '2026-12-13'
+  VERSION: 'v12.5.6', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2613,7 +2624,7 @@ const SupaBackend={
     if(this.sb) return;
     if(!window.supabase) await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=res;s.onerror=()=>rej(new Error('Supabase kon niet laden'));document.head.appendChild(s)});
     this.sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:false}});
-    try{ this.sb.auth.onAuthStateChange((ev,sess)=>{ if(sess&&sess.refresh_token&&sess.user) PK.update(sess.user.id,sess.refresh_token) }) }catch(e){}
+    try{ this.sb.auth.onAuthStateChange((ev,sess)=>{ if(sess&&sess.refresh_token&&sess.user){ PK.update(sess.user.id,sess.refresh_token); try{ IP.update(sess.user.id,sess.refresh_token) }catch(e){} } }) }catch(e){}
   },
   async secret(){ try{ const {data}=await this.sb.auth.getSession(); return data&&data.session?data.session.refresh_token:null }catch(e){ return null } },
   async resume(rt){ await this.init(); const {data,error}=await this.sb.auth.refreshSession({refresh_token:rt}); if(error||!data||!data.session) throw new Error('expired'); this.uid=data.session.user.id; await this.load(); return {id:this.uid} },
@@ -2654,6 +2665,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5.6':{nl:['iPhone: je blijft ingelogd, met een kort welkomstscherm bij openen','iPhone: één keer per maand je wachtwoord, geen passkey meer'],en:['iPhone: you stay signed in, with a short welcome screen on open','iPhone: once a month your password, no more passkey']},
   'v12.5.5':{nl:['Certificaat op de iPhone: knoppen passen weer, Printen / PDF heeft een icoon'],en:['Certificate on iPhone: buttons fit again, Print / PDF has an icon']},
   'v12.5.4':{nl:['Face ID gaat direct naar jouw eigen sleutel op dit apparaat'],en:['Face ID goes straight to your own key on this device']},
   'v12.5.3':{nl:['iPhone: Face ID start meteen bij het openen van TWF'],en:['iPhone: Face ID starts right away when you open TWF']},
@@ -2802,29 +2814,23 @@ const isStandalone=()=>{ try{ return !!(navigator.standalone||matchMedia('(displ
 /* v12.5.2: alleen iPhone. Elke 30 dagen inloggen met je wachtwoord, daartussen alleen Face ID. */
 const IP={ is:()=>/iPhone|iPod/.test(navigator.userAgent), DAYS:30,
   pwAt(){ return +(lsGet('twf_ip_pw')||0) }, due(){ return Date.now()-this.pwAt()>this.DAYS*86400000 },
-  left(){ return Math.max(0,Math.ceil((this.pwAt()+this.DAYS*86400000-Date.now())/86400000)) } };
-const FID_IC='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg>';
-function ipScreen(mode){ const L=(nl,en)=>LANG==='en'?en:nl; let el=$('#ipLock'); if(el) el.remove(); el=document.createElement('div'); el.id='ipLock';
-  const r=PK.rec(), nm=(r&&r.name)||profile().name||'';
-  el.innerHTML=mode==='setup'
-   ?`<span class="lgtile" data-lgtile></span><h1>${L('Face ID aanzetten?','Turn on Face ID?')}</h1><p>${L('Dan open je TWF voortaan met alleen Face ID. Eén keer per maand vragen we je wachtwoord, om zeker te weten dat jij het nog bent.','Then you open TWF with just Face ID. Once a month we ask for your password, to make sure it is still you.')}</p><button class="ipfid" data-ipgo>${FID_IC} ${L('Face ID aanzetten','Turn on Face ID')}</button><div class="iperr" data-iperr></div><button class="ipalt" data-ipalt>${L('Niet nu','Not now')}</button>`
-   :`<span class="lgtile" data-lgtile></span><h1>${nm?L('Welkom terug, ','Welcome back, ')+esc(nm.split(' ')[0]):'TWF'}</h1><p>${L('Ontgrendel met Face ID.','Unlock with Face ID.')}<br><small>${L(`Over ${IP.left()} dag(en) vragen we weer je wachtwoord.`,`In ${IP.left()} day(s) we will ask for your password again.`)}</small></p><button class="ipfid" data-ipgo>${FID_IC} ${L('Open met Face ID','Open with Face ID')}</button><div class="iperr" data-iperr></div><button class="ipalt" data-ipalt>${L('Inloggen met wachtwoord','Sign in with password')}</button>`;
-  document.body.appendChild(el); try{ el.querySelector('.lgtile').innerHTML=TWF_MARK }catch(e){}
-  const er=el.querySelector('[data-iperr]'), go=el.querySelector('[data-ipgo]');
-  el.querySelector('[data-ipalt]').onclick=()=>{ if(mode==='setup') lsSet('twf_ip_nofid','1'); el.remove() };
-  go.onclick=async(auto)=>{ go.disabled=true; er.textContent='';
-    try{ if(mode==='setup'){ await PK.enroll(); lsSet('twfbt_pkno','1'); el.remove(); toast(L('Face ID staat aan ✓','Face ID is on ✓'),L('Volgende keer open je TWF met alleen Face ID.','Next time you open TWF with just Face ID.'),'ok') }
-      else { await PK.login(); el.remove(); enterApp(true) } }
-    catch(e){ if(e&&(e.name==='NotAllowedError'||e.message==='cancel')){ if(auto!==true) er.textContent=L('Geannuleerd. Probeer het nog eens.','Cancelled. Please try again.') }
-      else if(e&&(e.message==='expired'||e.message==='nokey')){ PK.remove(); el.remove(); pkLoginUI(); $('#lgErr').textContent=L('Je sessie is verlopen. Log één keer in met je wachtwoord.','Your session expired. Sign in once with your password.') }
-      else er.textContent=(e&&e.message)||'Face ID error' }
-    finally{ go.disabled=false } };
-  /* meteen Face ID vragen bij het openen; lukt dat niet (iOS wil soms eerst een tik), dan blijft de knop staan */
-  if(mode==='unlock') setTimeout(()=>{ if(document.body.contains(el)) go.onclick(true) },350) }
-function ipBoot(){ if(!IP.is()||DB.name!=='supabase') return; const r=PK.rec(), L=(nl,en)=>LANG==='en'?en:nl;
-  if(r&&!IP.due()) ipScreen('unlock');
-  else if(r&&IP.due()) $('#lgErr').textContent=L('Maandelijkse controle: log in met je wachtwoord. Daarna werkt Face ID weer 30 dagen.','Monthly check: sign in with your password. Face ID then works again for 30 days.') }
-function pkLoginUI(){ const b=$('#lgPk'), o=$('#lgPkOr'); if(!b) return; const on=PK.supported()&&!(IP.is()&&IP.due()); b.classList.toggle('hide',!on); o.classList.toggle('hide',!on);
+  rec(){ try{ return JSON.parse(lsGet('twf_ip_s')||'null') }catch(e){ return null } },
+  clear(){ try{ localStorage.removeItem('twf_ip_s') }catch(e){} },
+  async keep(uidv,secret,name){ if(!this.is()||!secret) return; try{ const sl=await PK.seal(secret); lsSet('twf_ip_s',JSON.stringify({uid:uidv,name:name||'',...sl,upd:Date.now()})) }catch(e){} },
+  async update(uidv,secret){ const r=this.rec(); if(!r||r.uid!==uidv||!secret) return; this.keep(uidv,secret,r.name) } };
+/* v12.5.6: alleen iPhone. Je blijft ingelogd (sessie versleuteld op je iPhone); elke 30 dagen je wachtwoord.
+   Bij openen een kort welkomstscherm met animatie, zonder knop. */
+function ipWelcome(name){ const L=(nl,en)=>LANG==='en'?en:nl; let el=$('#ipLock'); if(el) el.remove(); el=document.createElement('div'); el.id='ipLock'; el.className='ipw';
+  el.innerHTML=`<span class="lgtile" data-lgtile></span><h1>${name?L('Welkom terug, ','Welcome back, ')+esc(String(name).split(' ')[0]):'TWF'}</h1><div class="ipbar"><i></i></div>`;
+  document.body.appendChild(el); try{ el.querySelector('.lgtile').innerHTML=TWF_MARK }catch(e){} return el }
+function ipHide(el){ if(!el) return; el.classList.add('out'); setTimeout(()=>el.remove(),260) }
+async function ipBoot(){ if(!IP.is()||DB.name!=='supabase') return; const r=IP.rec(), L=(nl,en)=>LANG==='en'?en:nl;
+  if(!r) return;
+  if(IP.due()){ IP.clear(); $('#lgErr').textContent=L('Maandelijkse controle: log in met je wachtwoord. Daarna blijf je weer 30 dagen ingelogd.','Monthly check: sign in with your password. You then stay signed in for another 30 days.'); return }
+  const el=ipWelcome(r.name), t0=Date.now();
+  try{ const sec=await PK.open(r); await DB.resume(sec); const wait=Math.max(0,700-(Date.now()-t0)); setTimeout(()=>{ enterApp(true); ipHide(el) },wait) }
+  catch(e){ IP.clear(); ipHide(el); $('#lgErr').textContent=L('Je sessie is verlopen. Log één keer in met je wachtwoord.','Your session expired. Sign in once with your password.') } }
+function pkLoginUI(){ const b=$('#lgPk'), o=$('#lgPkOr'); if(!b) return; const on=PK.supported()&&!IP.is(); b.classList.toggle('hide',!on); o.classList.toggle('hide',!on);
   const r=PK.rec(), L=(nl,en)=>LANG==='en'?en:nl; $('#lgPkT').innerHTML=r?`${L('Inloggen met passkey','Sign in with passkey')} <small>· ${esc(r.name||'')}</small>`:L('Inloggen met passkey','Sign in with passkey') }
 async function doPkLogin(){ const L=(nl,en)=>LANG==='en'?en:nl, er=$('#lgErr'); er.textContent='';
   if(!PK.rec()){ er.textContent=isStandalone()?L('In de beginscherm-app staat je passkey nog niet aan (de app bewaart zijn eigen gegevens). Log hier één keer in met je wachtwoord, dan vragen we meteen of je Face ID wilt gebruiken.','The home-screen app keeps its own data, so the passkey is not on yet here. Sign in once with your password and we will offer Face ID right away.'):L('Nog geen passkey op dit apparaat. Log één keer in met je wachtwoord en zet hem aan via Instellingen → Account.','No passkey on this device yet. Sign in once with your password and turn it on in Settings → Account.'); return }
@@ -2904,7 +2910,7 @@ async function doLogin(){
     if(!profile().name){ const jn=DB.journalName?await DB.journalName():null; const nm=n.includes('@')?n.split('@')[0]:n; const disp=jn||nm.split(/[\s._-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
       await DB.put('profile',{id:'me',name:disp,tier:'institute',created:new Date().toISOString()}); }
     if(!DB.list('accounts').length) await DB.put('accounts',{id:uid(),name:'Demo 100K',balance:100000,currency:'USD',leverage:100,mc:100,so:50,created:new Date().toISOString()});
-    enterApp(); if(IP.is()&&DB.name==='supabase'&&PK.supported()&&(!PK.rec()||PK.rec().uid!==DB.uid)&&!lsGet('twf_ip_nofid')) setTimeout(()=>ipScreen('setup'),700)}catch(e){$('#lgErr').textContent=e.message}finally{$('#lgBtn').disabled=false}
+    enterApp(); if(IP.is()&&DB.name==='supabase'){ DB.secret().then(sec=>IP.keep(DB.uid,sec,profile().name||n)) }}catch(e){$('#lgErr').textContent=e.message}finally{$('#lgBtn').disabled=false}
 }
 async function doRegister(){
   const u=$('#rgUser').value.trim(),n=$('#rgLogin').value.trim(),p=$('#rgPass').value; $('#rgErr').textContent='';
@@ -2925,7 +2931,7 @@ function enterApp(resumed){
   if(!resumed) toast(t('toast.welcome')+', '+(profile().name||''),'', 'ok',2500);
   updatedToast(); startUpdateWatch(); markUpdate(); if(!resumed) pkOffer(); setTimeout(()=>instOffer(),9000);
 }
-async function logout(){const r=PK.rec(), keep=!!(r&&r.uid&&r.uid===DB.uid&&DB.name==='supabase'); await DB.signOut(keep);document.body.classList.remove('in-app');closeSheet(); pkLoginUI();$('#app').classList.add('hide');$('#fab').classList.add('hide');$('#session').classList.add('hide');$('#login').classList.remove('hide');showReg(false);document.querySelectorAll('.ov').forEach(o=>o.remove())}
+async function logout(){ try{ IP.clear() }catch(e){} const r=PK.rec(), keep=!!(r&&r.uid&&r.uid===DB.uid&&DB.name==='supabase'); await DB.signOut(keep);document.body.classList.remove('in-app');closeSheet(); pkLoginUI();$('#app').classList.add('hide');$('#fab').classList.add('hide');$('#session').classList.add('hide');$('#login').classList.remove('hide');showReg(false);document.querySelectorAll('.ov').forEach(o=>o.remove())}
 
 /* =========================================================
    RENDER
