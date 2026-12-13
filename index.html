@@ -2164,7 +2164,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5.3', BUILD: '2026-12-13'
+  VERSION: 'v12.5.4', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2652,6 +2652,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5.4':{nl:['Face ID gaat direct naar jouw eigen sleutel op dit apparaat'],en:['Face ID goes straight to your own key on this device']},
   'v12.5.3':{nl:['iPhone: Face ID start meteen bij het openen van TWF'],en:['iPhone: Face ID starts right away when you open TWF']},
   'v12.5.2':{nl:['iPhone: open TWF met alleen Face ID, één keer per maand met je wachtwoord','iPhone: tabbalk lager, bovenbalk hoger en het Meer-menu schermvullend','Instellingen: Meldingen staat nu naast Account'],en:['iPhone: open TWF with just Face ID, once a month with your password','iPhone: tab bar lower, top bar higher and the More menu full screen','Settings: Notifications now sits next to Account']},
   'v12.5.1':{nl:['MT5-koppeling: laatste sync klopt nu ook als er geen nieuwe trades waren','Meldingen komen op de Mac binnen een minuut binnen'],en:['MT5 connection: last sync is now correct even without new trades','Notifications arrive on the Mac within a minute']},
@@ -2790,7 +2791,7 @@ const PK={
     const sec=await DB.secret(); if(!sec) throw new Error(L('Geen actieve sessie, log opnieuw in.','No active session, sign in again.'));
     const sl=await this.seal(sec); this.save({id:b64u.enc(cred.rawId),uid:DB.uid,name:p.name||login,login,be:DB.name,created:Date.now(),...sl}); return true },
   async login(){ const r=this.rec(); if(!r) throw new Error('none');
-    const as=await navigator.credentials.get({publicKey:{ challenge:crypto.getRandomValues(new Uint8Array(32)), rpId:location.hostname, userVerification:'required', timeout:60000 }});
+    const as=await navigator.credentials.get({publicKey:{ challenge:crypto.getRandomValues(new Uint8Array(32)), rpId:location.hostname, userVerification:'required', timeout:60000, ...(r.id?{allowCredentials:[{type:'public-key',id:b64u.dec(r.id),transports:['internal']}]}:{}) }});
     if(!as) throw new Error('cancel'); const sec=await this.open(r); await DB.resume(sec); return true },
   remove(){ try{localStorage.removeItem('twfbt_pk')}catch(e){} }
 };
