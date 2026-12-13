@@ -1246,7 +1246,8 @@ body.theme-light .tvsheet .plist button{background:rgba(0,0,0,.035);border-color
 :where(.jpage,.jx) .acctlist button .ar{margin-left:auto;text-align:right;font-weight:800;font-size:14px}
 .acctpop.jx{position:fixed;z-index:70;width:360px;max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow);padding:12px}
 /* v12.4: Certificaten-pagina */
-.certseg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin:0 0 16px}
+.certbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:0 0 16px}
+.certseg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
 .certlv{position:relative}
 .lv.on .lvm b.sm{font-size:12.5px}
 .certlv .certed{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--ink3);opacity:0;transition:opacity .15s}
@@ -2143,7 +2144,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.4', BUILD: '2026-12-13'
+  VERSION: 'v12.4.1', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2631,6 +2632,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.4.1':{nl:['Certificaten: nieuw tabblad Alles, sorteren op nieuwste of oudste','Aparte payout-levels voor Live en Funded (Funded begint bij Eval gehaald)','Handtekening op het certificaat, certificaatnummer onderaan'],en:['Certificates: new All tab, sort by newest or oldest','Separate payout levels for Live and Funded (Funded starts at Eval passed)','Signature on the certificate, certificate number at the bottom']},
   'v12.4':{nl:['Nieuw: Certificaten in het menu, met Live en Funded','Eval gehaald? Voeg hem toe, koppel hem aan je TWF-rekening en krijg een certificaat','Markten-pagina weer schermvullend'],en:['New: Certificates in the menu, with Live and Funded','Passed an evaluation? Add it, link it to your TWF account and get a certificate','Markets page is full width again']},
   'v12.3.3':{nl:['Certificaten vernieuwd: altijd in het Engels, in de valuta van je handelsrekening, met groot bedrag en medaille','Eerste level heet nu 1st Payout · Funded','Home: de saldo-curve is er weer, ook als je even niet getradet hebt','Rekening-kiezer compacter'],en:['Certificates refreshed: always in English, in your trading account currency, with a big amount and a medal','First level is now 1st Payout · Funded','Home: the balance curve is back, even if you have not traded for a while','Account picker more compact']},
   'v12.3.2':{nl:['Nieuwe namen voor de payout-levels: Staal, 1K Payout, 5K Payout … Miljonair','Mac-app (TWF.app): certificaten openen in een eigen venster'],en:['New names for the payout levels: Steel, 1K Payout, 5K Payout … Millionaire','Mac app (TWF.app): certificates open in their own window']},
@@ -8167,7 +8169,7 @@ function pgCapital(){ const A=acct();
   `<div class="jgrid"><div class="c12"><div class="kgrid">${kc(L('Startkapitaal','Starting capital'),fmtM(A.capital,A.ccy,{dp:2}),'',`<a class="link" data-go="settings" data-stab="profile">${L('Wijzigen','Change')}</a>`,'coins')}${kc(L('Kapitaal nu','Capital now'),fmtM(capNow(A),A.ccy,{dp:2}),'',st.length?`${st.length} ${L('wijziging(en)','change(s)')}`:L('geen wijzigingen','no changes'),'wallet')}${kc(L('Saldo','Balance'),S.blur?'••••':fmtM(balanceOf(A),A.ccy),'',fmtPct(retPct(A))+' '+L('rendement','return'),'chart')}${kc(L('Totaal uitbetaald','Total paid out'),fmtM(po,A.ccy),po?'pos':'',`${A.payouts.length} payout(s)`,'download')}${kc('Credits',fmtM(cr,A.ccy),'',L('telt niet mee in saldo','not counted in balance'),'info')}</div></div>
    <div class="box c6"><div class="boxh"><h3>Payouts</h3><button class="btn btn-g" data-act="payout" style="height:34px">${ic('plus',14)}</button></div>${A.payouts.length?(()=>{ const nr={}; A.payouts.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach((p,i)=>nr[p.id]=i+1); return A.payouts.map(p=>`<div class="lrow" data-po="${p.id}" style="cursor:pointer"><span class="li po">${ic('download',17)}</span><span class="lt"><b>Payout #${nr[p.id]}</b><small>${fmtDate(p.date)}${p.note?' · '+esc(p.note):''}</small></span><span class="lv mono neg">−${fmtM(p.amount,A.ccy)}</span><button class="certbtn" data-cert="${p.id}" title="${L('Certificaat','Certificate')}">${ic('trophy',15)}<span>${L('Certificaat','Certificate')}</span></button></div>`).join('') })():`<div class="muted" style="padding:10px 4px">${L('Nog geen payouts.','No payouts yet.')}</div>`}</div>
    <div class="box c6"><div class="boxh"><h3>${L('Stortingen, upgrades & credits','Deposits, upgrades & credits')}</h3><button class="btn btn-g" data-act="adj" style="height:34px">${ic('plus',14)}</button></div>${D.adjMissing?`<div class="muted">${L('De tabel "adjustments" bestaat nog niet in de database.','The "adjustments" table does not exist in the database yet.')}</div>`:A.adjs.length?A.adjs.map(a=>{ const k=ADJ[a.kind]||ADJ.deposit; return `<div class="lrow" data-adj="${a.id}" style="cursor:pointer"><span class="li ${k[1]}">${ic(k[2],17)}</span><span class="lt"><b>${k[0]()}</b><small>${fmtDate(a.date)}${a.note?' · '+esc(a.note):''}</small></span><span class="lv mono">${a.kind==='upgrade'?'→ ':'+'}${fmtM(a.amount,A.ccy)}</span></div>` }).join(''):`<div class="muted" style="padding:10px 4px">${L('Nog niets toegevoegd.','Nothing added yet.')}</div>`}</div>
-   ${levelsBox()}
+   ${levelsBox(capKind())}
   </div>` }
 function openMoney(kind,item){ const isPo=kind==='payout', d=item?new Date(item.date):new Date(), p2=n=>String(n).padStart(2,'0');
   const body=`${isPo?'':`<div class="field"><label>${L('Soort','Type')}</label><select class="inp" id="mK">${Object.entries(ADJ).map(([k,v])=>`<option value="${k}" ${item&&item.kind===k?'selected':''}>${v[0]()}</option>`).join('')}</select><small class="muted" id="mH" style="line-height:1.45"></small></div>`}
@@ -8183,9 +8185,9 @@ function openMoney(kind,item){ const isPo=kind==='payout', d=item?new Date(item.
     if(isNaN(amount)||amount<=0||!dOnly){ toast(L('Bijna klaar','Almost there'),L('Vul een geldig bedrag en datum in.','Enter a valid amount and date.'),'bad'); return }
     const row={amount,date:new Date(dOnly+'T12:00:00').toISOString(),note}; if(!isPo) row.kind=q('#mK').value;
     const r=item?await sb.from(tbl).update(row).eq('id',item.id).eq('user_id',ME.id):await sb.from(tbl).insert({...row,user_id:ME.id,account_id:acct().liveId||null});
-    if(r.error){ toast(L('Opslaan mislukt','Save failed'),r.error.message,'bad'); return } const lv0=isPo&&!item?levelState():null; isPo?await fetchPayouts():await fetchAdjs(); p.close(); render(); toast(L('Opgeslagen','Saved'),'', 'ok',1600);
-    if(lv0){ const lv1=levelState(), nw=LEVELS.filter(l=>l.amt&&lv1.hit[l.id]&&!lv0.hit[l.id]).pop(), last=lv1.ps.filter(x=>x.key===(acct().liveId?'live:'+acct().liveId:'live')).sort((a,b)=>new Date(b.date)-new Date(a.date)||b.nr-a.nr)[0];
-      if(nw) setTimeout(()=>{ toast(L('Nieuw level ontgrendeld! 🏆','New level unlocked! 🏆'),`${L(nw.nl,nw.en)} · ${lvName(nw)}`,'ok',8000); openCert(()=>levelCertOpts(nw),true) },350);
+    if(r.error){ toast(L('Opslaan mislukt','Save failed'),r.error.message,'bad'); return } const K0=capKind(), lv0=isPo&&!item?levelState(K0):null; isPo?await fetchPayouts():await fetchAdjs(); p.close(); render(); toast(L('Opgeslagen','Saved'),'', 'ok',1600);
+    if(lv0){ const lv1=levelState(K0), nw=lv1.LV.filter(l=>l.amt>0&&lv1.hit[l.id]&&!lv0.hit[l.id]).pop(), last=lv1.ps.filter(x=>x.key===(acct().liveId?'live:'+acct().liveId:'live')).sort((a,b)=>new Date(b.date)-new Date(a.date)||b.nr-a.nr)[0];
+      if(nw) setTimeout(()=>{ toast(L('Nieuw level ontgrendeld! 🏆','New level unlocked! 🏆'),`${L(nw.nl,nw.en)} · ${lvName(nw)}`,'ok',8000); openCert(()=>levelCertOpts(nw,K0),true) },350);
       else if(last) setTimeout(()=>certForPayout(last.id,true),350) } };
   if(q('[data-del]')) q('[data-del]').onclick=async()=>{ if(!(await askConfirm(L('Dit item verwijderen?','Delete this item?')))) return; const r=await sb.from(tbl).delete().eq('id',item.id).eq('user_id',ME.id); if(r.error){ toast(L('Verwijderen mislukt','Delete failed'),r.error.message,'bad'); return } isPo?await fetchPayouts():await fetchAdjs(); p.close(); render() } }
 
@@ -8401,15 +8403,24 @@ const LEVELS=[
 function allPayouts(){ const out=[]; liveKeys().forEach(key=>withAcct(key,A=>{ const cfg=fCfg(A); A.payouts.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach((p,i)=>out.push({...p,key,acctName:A.name,ccy:A.ccy,cur:A.cur,nr:i+1,cfg,A:{name:A.name,login:A.login,server:A.server,capital:A.capital,ccy:A.ccy}})) }));
   out.sort((a,b)=>new Date(a.date)-new Date(b.date)); out.forEach((p,i)=>p.total=i+1); return out }
 function mainCcy(ps){ const c={}; ps.forEach(p=>c[p.ccy]=(c[p.ccy]||0)+p.amount); return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||curCcy() }
-function levelState(){ const ps=allPayouts(), ccy=mainCcy(ps); let run=0; const hit={};
-  ps.forEach(p=>{ run+=p.amount; LEVELS.forEach(l=>{ if(!hit[l.id]&&(l.amt===0?true:run>=l.amt)) hit[l.id]={date:p.date,n:p.total} }) });
-  const cur=[...LEVELS].reverse().find(l=>hit[l.id]), next=LEVELS.find(l=>!hit[l.id]); return {ps,ccy,total:run,hit,cur,next} }
+/* v12.4.1: levels per soort. Live: 1st payout + bedragen. Funded: eval gehaald + 1st payout + bedragen. Zonder soort: alles samen. */
+const payKind=p=>p.cfg&&p.cfg.type==='funded'?'funded':'live';
+function lvList(kind){ if(kind==='funded') return [{amt:-1,id:'eval',nl:'Eval gehaald',en:'Eval Passed',tier:'Funded',tierEn:'Funded',c:['#10b981','#a7f3d0','#065f46']},...LEVELS];
+  if(kind==='live') return LEVELS.map(l=>l.id==='first'?{...l,tier:'Live',tierEn:'Live'}:l); return LEVELS }
+function levelState(kind){ kind=kind||undefined; const LV=lvList(kind), ps=allPayouts().filter(p=>!kind||payKind(p)===kind), ccy=mainCcy(ps); let run=0; const hit={};
+  if(kind==='funded'){ const ev=(D.evals||[]).filter(e=>(e.phase||'funded')==='funded').sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0]; if(ev) hit.eval={date:ev.date,n:0,ev:ev.id} }
+  ps.forEach((p,i)=>{ run+=p.amount; LV.forEach(l=>{ if(l.amt>=0&&!hit[l.id]&&(l.amt===0||run>=l.amt)) hit[l.id]={date:p.date,n:i+1} }) });
+  const cur=[...LV].reverse().find(l=>hit[l.id]), next=LV.find(l=>!hit[l.id]); return {ps,ccy,total:run,hit,cur,next,LV,kind} }
+const lvMedal=l=>l.id==='eval'?'PASS':l.amt?(l.amt>=1e6?'1M':l.amt/1000+'K'):'1ST';
+const capKind=()=>{ const A=acct(); return A&&A.kind==='live'?(isFunded(A)?'funded':'live'):undefined };
 const lvName=l=>L(l.tier,l.tierEn||l.tier);
-function levelsBox(){ const st=levelState(), M=v=>fmtM(v,st.ccy,{dp:0});
-  const prog=st.next?(st.next.amt?Math.min(100,st.total/st.next.amt*100):0):100;
-  return `<div class="box c12 lvbox"><div class="boxh"><h3>${ic('trophy',17)} ${L('Payout-levels','Payout levels')}</h3><span class="muted" style="font-size:13px">${L('Totaal uitbetaald','Total paid out')} <b class="mono" style="color:var(--ink)">${M(st.total)}</b> · ${st.ps.length} payout(s)</span></div>
-    ${st.next?`<div class="lvnext"><div><small>${L('Volgend level','Next level')}</small><b>${esc(L(st.next.nl,st.next.en))} · ${esc(lvName(st.next))}</b></div><div class="lvbar"><i style="width:${prog}%;background:linear-gradient(90deg,${st.next.c[0]},${st.next.c[1]})"></i></div><span class="mono">${st.next.amt?`${M(Math.max(0,st.next.amt-st.total))} ${L('te gaan','to go')}`:L('Log je eerste payout','Log your first payout')}</span></div>`:`<div class="lvnext"><b>${L('Alle levels vrijgespeeld. Legende. 👑','All levels unlocked. Legend. 👑')}</b></div>`}
-    <div class="lvgrid">${LEVELS.map(l=>{ const h=st.hit[l.id]; return `<button class="lv ${h?'on':'lock'}" data-lv="${l.id}" style="--c0:${l.c[0]};--c1:${l.c[1]};--c2:${l.c[2]}"><span class="lvm">${h?`<b>${l.amt?(l.amt>=1e6?'1M':l.amt/1000+'K'):'1'}</b>`:ic('lock',18)}</span><b>${esc(L(l.nl,l.en))}</b><small>${h?esc(lvName(l))+' · '+fmtDate(h.date,{day:'numeric',month:'short',year:'2-digit'}):l.amt?M(l.amt):L('1e payout','1st payout')}</small></button>` }).join('')}</div></div>` }
+function levelsBox(kind){ const st=levelState(kind), M=v=>fmtM(v,st.ccy,{dp:0}), k=st.kind||'';
+  const prog=st.next?(st.next.amt>0?Math.min(100,st.total/st.next.amt*100):0):100;
+  const ttl=k==='funded'?L('Funded payout-levels','Funded payout levels'):k==='live'?L('Live payout-levels','Live payout levels'):L('Payout-levels','Payout levels');
+  const todo=l=>l.id==='eval'?L('Voeg je gehaalde eval toe','Add your passed evaluation'):l.amt?`${M(Math.max(0,l.amt-st.total))} ${L('te gaan','to go')}`:L('Log je eerste payout','Log your first payout');
+  return `<div class="box c12 lvbox"><div class="boxh"><h3>${ic('trophy',17)} ${ttl}</h3><span class="muted" style="font-size:13px">${L('Totaal uitbetaald','Total paid out')} <b class="mono" style="color:var(--ink)">${M(st.total)}</b> · ${st.ps.length} payout(s)</span></div>
+    ${st.next?`<div class="lvnext"><div><small>${L('Volgend level','Next level')}</small><b>${esc(L(st.next.nl,st.next.en))} · ${esc(lvName(st.next))}</b></div><div class="lvbar"><i style="width:${prog}%;background:linear-gradient(90deg,${st.next.c[0]},${st.next.c[1]})"></i></div><span class="mono">${todo(st.next)}</span></div>`:`<div class="lvnext"><b>${L('Alle levels vrijgespeeld. Legende. 👑','All levels unlocked. Legend. 👑')}</b></div>`}
+    <div class="lvgrid">${st.LV.map(l=>{ const h=st.hit[l.id], md=lvMedal(l); return `<button class="lv ${h?'on':'lock'}" data-lv="${k}|${l.id}" style="--c0:${l.c[0]};--c1:${l.c[1]};--c2:${l.c[2]}"><span class="lvm">${h?`<b class="${md.length>3?'sm':''}">${md}</b>`:ic('lock',18)}</span><b>${esc(L(l.nl,l.en))}</b><small>${h?esc(lvName(l))+' · '+fmtDate(h.date,{day:'numeric',month:'short',year:'2-digit'}):l.id==='eval'?L('Eval gehaald','Eval passed'):l.amt?M(l.amt):L('1e payout','1st payout')}</small></button>` }).join('')}</div></div>` }
 
 /* ---------- certificaat tekenen (canvas 2400×1500) — strak, TWF-stijl ---------- */
 let _certFonts=null;
@@ -8420,7 +8431,9 @@ const JK=(w,s)=>`${w} ${s}px "Plus Jakarta Sans", -apple-system, "Segoe UI", Rob
 function spaced(ctx,txt,x,y,sp,align){ const ch=[...txt], w=ch.reduce((s,c)=>s+ctx.measureText(c).width,0)+sp*(ch.length-1); let cx=align==='right'?x-w:align==='center'?x-w/2:x; const al=ctx.textAlign; ctx.textAlign='left'; ch.forEach(c=>{ ctx.fillText(c,cx,y); cx+=ctx.measureText(c).width+sp }); ctx.textAlign=al; return w }
 function fitFont(ctx,txt,mk,size,maxW){ let s=size; ctx.font=mk(s); while(ctx.measureText(txt).width>maxW&&s>12){ s-=2; ctx.font=mk(s) } return s }
 function rrect(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath() }
-async function drawCert(o){ await certFonts(); const W=2400,H=1500,P=150, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); const C=o.c;
+let CERT_SIGN='sign.png', _certSign=null;
+function certSign(){ if(!_certSign) _certSign=new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=CERT_SIGN; setTimeout(()=>r(null),4000) }); return _certSign }
+async function drawCert(o){ await certFonts(); const SG=await certSign(); const W=2400,H=1500,P=150, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); const C=o.c;
   /* v12.3.3: altijd Engels, groot bedrag, schuine strepen, medaille rechts, geen smalle letter meer */
   const lg=(x0,y0,x1,y1,st)=>{ const g=x.createLinearGradient(x0,y0,x1,y1); st.forEach(([o2,c])=>g.addColorStop(o2,c)); return g };
   // achtergrond + gloed
@@ -8438,7 +8451,12 @@ async function drawCert(o){ await certFonts(); const W=2400,H=1500,P=150, cv=doc
   x.save(); rrect(x,P,118,104,104,26); x.fillStyle=lg(P,118,P+104,222,[[0,'#5b82ff'],[1,'#2c4fd8']]); x.shadowColor='rgba(76,116,255,.55)'; x.shadowBlur=40; x.fill(); x.restore();
   try{ const svg=markSvg('#ffffff','#ffffff').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" '); const im=new Image(); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); await im.decode(); x.drawImage(im,P+14,132,76,76) }catch(e){}
   x.textBaseline='alphabetic'; x.textAlign='left'; x.fillStyle='#fff'; x.font=JK(800,58); x.fillText('TWF',P+132,180); x.fillStyle='#7d879c'; x.font=JK(600,24); spaced(x,'TRADING JOURNAL',P+134,214,5);
-  x.textAlign='right'; x.fillStyle='#e9edf5'; x.font=JK(700,30); x.fillText(o.dateLong,W-P,170); x.fillStyle='#6f7a90'; x.font=JK(600,22); spaced(x,o.certId,W-P,208,3,'right');
+  if(SG){ // handtekening rechtsboven (licht ingekleurd), lijn en functie eronder
+    const sw=Math.min(380,SG.width*110/SG.height), sh=sw*SG.height/SG.width, sx=W-P-sw-20, sy=226-sh-6, t=document.createElement('canvas'); t.width=Math.round(sw*2); t.height=Math.round(sh*2);
+    const tg=t.getContext('2d'); tg.drawImage(SG,0,0,t.width,t.height); tg.globalCompositeOperation='source-in'; tg.fillStyle='#eef2fa'; tg.fillRect(0,0,t.width,t.height);
+    x.save(); x.shadowColor=C[0]+'55'; x.shadowBlur=10; x.drawImage(t,sx,sy,sw,sh); x.restore();
+    x.textAlign='right'; x.fillStyle='#6f7a90'; x.font=JK(700,19); spaced(x,'FOUNDER · TWF',W-P,268,4,'right') }
+  else { x.textAlign='right'; x.fillStyle='#e9edf5'; x.font=JK(700,30); x.fillText(o.dateLong,W-P,170) }
   // titel (TWF-letter, niet uitgerekt)
   x.save(); x.textAlign='left'; try{ x.letterSpacing='-4px' }catch(e){} fitFont(x,o.title,s=>JK(800,s),200,W-P*2-120); x.fillStyle=lg(0,330,0,500,[[0,'#ffffff'],[1,C[1]]]); x.fillText(o.title,P-6,490); x.restore();
   x.textAlign='left'; x.fillStyle=C[1]; x.font=JK(700,30); spaced(x,o.sub,P,560,7);
@@ -8459,7 +8477,8 @@ async function drawCert(o){ await certFonts(); const W=2400,H=1500,P=150, cv=doc
   // velden onderaan
   const F=o.fields||[], fy=1330, fw=(W-P*2-60*(F.length-1))/Math.max(1,F.length);
   F.forEach(([k,v],i)=>{ const X=P+i*(fw+60); x.textAlign='left'; x.fillStyle='#f1f4fa'; fitFont(x,v,s=>JK(700,s),34,fw); x.fillText(v,X,fy); x.fillStyle='rgba(255,255,255,.16)'; x.fillRect(X,fy+24,fw,2); x.fillStyle='#6f7a90'; x.font=JK(700,19); spaced(x,k,X,fy+62,3) });
-  x.textAlign='center'; x.fillStyle='#4b5568'; x.font=JK(500,19); x.fillText(o.foot,W/2,H-66);
+  x.textAlign='left'; x.fillStyle='#4b5568'; x.font=JK(500,19); x.fillText(o.foot,P,H-66);
+  x.fillStyle='#5d6779'; x.font=JK(600,19); spaced(x,'CERTIFICATE '+o.certId,W-P,H-66,3,'right');
   return cv }
 const ordNl=n=>n+'e', ordEn=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 function certId(prefix,s){ let h=2166136261; String(s).split('').forEach(c=>{ h^=c.charCodeAt(0); h=Math.imul(h,16777619) }); return 'Nº '+prefix+'-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(0,7) }
@@ -8474,11 +8493,11 @@ function payoutCertOpts(p){ const cfg=p.cfg||{}, A=p.A, ccy=p.ccy||A.ccy, firm=c
     nameLabel:'Presented to', name:certName(), amtLabel:'Payout amount', amount:certMoney(p.amount,ccy),
     fields:[['DATE',certDate(p.date)],['ACCOUNT',A.name],size?['ACCOUNT SIZE',certMoney(size,ccy,0)]:null,cfg.split?['PROFIT SPLIT',cfg.split+'%']:(firm&&firm!==A.name)?['FIRM',firm]:null].filter(Boolean),
     certId:certId('PO',p.id+'|'+p.amount+'|'+p.date), dateLong:certDate(p.date), foot:'Issued by TWF based on the payout recorded in your TWF Journal.', file:`TWF-${ord}-Payout-Certificate-${dKey(p.date)}` } }
-function levelCertOpts(l){ const st=levelState(), h=st.hit[l.id]; const upto=st.ps.filter(p=>p.total<=h.n), accs=new Set(upto.map(p=>p.key)), ccy=(upto[0]&&upto[0].ccy)||st.ccy, short=l.amt?(l.amt>=1e6?'1M':l.amt/1000+'K'):'1ST', tier=l.tierEn||l.tier;
-  return { c:l.c, medal:short, title:l.en.toUpperCase(), sub:`PAYOUT LEVEL · ${tier.toUpperCase()}`,
+function levelCertOpts(l,kind){ const st=levelState(kind), h=st.hit[l.id]; const upto=st.ps.slice(0,h.n), accs=new Set(upto.map(p=>p.key)), ccy=(upto[0]&&upto[0].ccy)||st.ccy, short=lvMedal(l), tier=l.tierEn||l.tier, K=st.kind==='funded'?'FUNDED ':st.kind==='live'?'LIVE ':'';
+  return { c:l.c, medal:short, title:l.en.toUpperCase(), sub:`${K}PAYOUT LEVEL · ${tier.toUpperCase()}`,
     nameLabel:'Presented to', name:certName(), amtLabel:l.amt?'Total paid out':'First payout', amount:l.amt?certMoney(l.amt,ccy,0):certMoney(upto[0]?upto[0].amount:0,ccy),
     fields:[['ACHIEVED ON',certDate(h.date)],['LEVEL',tier],['PAYOUTS',String(upto.length)],['ACCOUNTS',String(accs.size)]],
-    certId:certId('LV',l.id+'|'+h.date), dateLong:certDate(h.date), foot:'Issued by TWF based on the payouts recorded in your TWF Journal.', file:`TWF-${l.en.replace(/\s+/g,'-')}-Certificate` } }
+    certId:certId('LV',(st.kind||'')+l.id+'|'+h.date), dateLong:certDate(h.date), foot:'Issued by TWF based on the payouts recorded in your TWF Journal.', file:`TWF-${K?K.trim()[0]+K.trim().slice(1).toLowerCase()+'-':''}${l.en.replace(/\s+/g,'-')}-Certificate` } }
 async function openCert(mkOpts,celebrate){ let o=mkOpts();
   const cTitle=celebrate?L('Gefeliciteerd! 🎉','Congratulations! 🎉'):L('Certificaat','Certificate'), cBody=`<div class="certwrap"><div class="certload">${L('Certificaat maken…','Creating certificate…')}</div><img id="certImg" alt=""></div>
     <div class="field" style="margin-top:12px"><label>${L('Naam op certificaat','Name on certificate')}</label><input class="inp" id="certNm" value="${esc(o.name)}"></div>`, cFoot=`<button class="btn btn-g" data-print>${ic('file',16)} ${L('Printen / PDF','Print / PDF')}</button>${navigator.share?`<button class="btn btn-g" data-share>${ic('share',16)} ${L('Delen','Share')}</button>`:''}<button class="btn btn-p" data-dl>${ic('download',16)} ${L('Download','Download')}</button>`;
@@ -8498,9 +8517,10 @@ function confetti(){ const c=document.createElement('canvas'); c.style.cssText='
   const cols=['#ffe48f','#d4a531','#fff','#4c74ff','#22c38e'], ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6+3,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
   const t0=performance.now(); (function f(t){ x.clearRect(0,0,innerWidth,innerHeight); ps.forEach(p=>{ p.vy+=.32; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.s; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore() }); if(t-t0<3200) requestAnimationFrame(f); else c.remove() })(t0) }
 function certForPayout(id,celebrate){ const p=allPayouts().find(x=>String(x.id)===String(id)); if(!p) return; openCert(()=>payoutCertOpts(allPayouts().find(x=>String(x.id)===String(id))||p),celebrate) }
-function certForLevel(id){ const st=levelState(), l=LEVELS.find(x=>x.id===id); if(!l) return;
-  if(!st.hit[l.id]){ haptic('err'); toast(L('Nog vergrendeld','Still locked')+' 🔒',l.amt?L(`Nog ${fmtM(l.amt-st.total,st.ccy,{dp:0})} aan payouts tot ${L(l.nl,l.en)} (${lvName(l)}).`,`${fmtM(l.amt-st.total,st.ccy,{dp:0})} more in payouts to ${l.en} (${lvName(l)}).`):L('Log je eerste payout om dit te ontgrendelen.','Log your first payout to unlock this.'),'info',5000); return }
-  openCert(()=>levelCertOpts(l)) }
+function certForLevel(spec){ const pr=String(spec).split('|'), id=pr.length>1?pr[1]:pr[0], kind=pr.length>1&&pr[0]?pr[0]:undefined, st=levelState(kind), l=st.LV.find(x=>x.id===id); if(!l) return;
+  if(!st.hit[l.id]){ haptic('err'); toast(L('Nog vergrendeld','Still locked')+' 🔒',l.id==='eval'?L('Voeg eerst je gehaalde eval toe bij Certificaten → Funded.','Add your passed evaluation first in Certificates → Funded.'):l.amt?L(`Nog ${fmtM(l.amt-st.total,st.ccy,{dp:0})} aan payouts tot ${L(l.nl,l.en)} (${lvName(l)}).`,`${fmtM(l.amt-st.total,st.ccy,{dp:0})} more in payouts to ${l.en} (${lvName(l)}).`):L('Log je eerste payout om dit te ontgrendelen.','Log your first payout to unlock this.'),'info',5000); return }
+  if(l.id==='eval') return certForEval(st.hit.eval.ev);
+  openCert(()=>levelCertOpts(l,kind)) }
 
 /* ---------- v12.4: Certificaten-pagina (Live / Funded) ---------- */
 const EVC=['#10b981','#a7f3d0','#065f46'];
@@ -8528,19 +8548,23 @@ function openEvalForm(id){ const e=(D.evals||[]).find(x=>x.id===id)||{}, accs=li
     try{ await saveEval(rec); p.close(); toast(L('Eval opgeslagen','Evaluation saved'),firm,'ok'); render(); if(!id) setTimeout(()=>certForEval(rec.id,true),300) }
     catch(err){ toast(L('Opslaan mislukt','Saving failed'),String((err&&err.message)||err),'err') } };
   const dl=q('[data-evdel]'); if(dl) dl.onclick=async()=>{ if(!await askConfirm(L('Deze eval verwijderen?','Delete this evaluation?'),L('Verwijderen','Delete'))) return; try{ await delEval(id); p.close(); render() }catch(err){ toast(L('Verwijderen mislukt','Delete failed'),String((err&&err.message)||err),'err') } } }
-function pgCerts(){ const tab=S.certTab==='funded'?'funded':'live', isF=p=>!!(p.cfg&&p.cfg.type==='funded'), list=allPayouts().filter(p=>tab==='funded'?isF(p):!isF(p)).reverse(),
-    ev=(D.evals||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))), dt=d=>{ const x=new Date(d); return isNaN(x)?String(d||''):x.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'2-digit'}) };
-  const tile=(attr,c,med,title,sub,extra)=>`<button class="lv on certlv" ${attr} style="--c0:${c[0]};--c1:${c[1]};--c2:${c[2]}"><span class="lvm"><b class="${med.length>2?'sm':''}">${esc(med)}</b></span><b>${esc(title)}</b><small>${esc(sub)}</small>${extra||''}</button>`;
-  const pt=p=>tile(`data-cert="${esc(String(p.id))}"`,TWF_BLUE,ordEn(p.nr).toUpperCase(),`${ordEn(p.nr)} Payout`,`${p.acctName} · ${fmtM(p.amount,p.ccy)} · ${dt(p.date)}`);
-  const et=e=>tile(`data-ecert="${esc(e.id)}"`,EVC,evStage(e)[0],evStage(e)[2],`${e.firm} · ${fmtM(e.size,e.ccy,{dp:0})} · ${dt(e.date)}`,`<span class="certed" data-evedit="${esc(e.id)}" title="${L('Bewerken','Edit')}">${ic('edit',14)}</span>`);
+function pgCerts(){ const tab=['live','funded'].includes(S.certTab)?S.certTab:'all', srt=S.certSort==='old'?'old':'new', ts=d=>{ const t=new Date(d).getTime(); return isNaN(t)?0:t },
+    dt=d=>{ const x=new Date(d); return isNaN(x)?String(d||''):x.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'2-digit'}) }, KN={live:'Live',funded:'Funded'};
+  const tile=(attr,c,med,title,sub,extra)=>`<button class="lv on certlv" ${attr} style="--c0:${c[0]};--c1:${c[1]};--c2:${c[2]}"><span class="lvm"><b class="${med.length>3?'sm':''}">${esc(med)}</b></span><b>${esc(title)}</b><small>${esc(sub)}</small>${extra||''}</button>`;
+  const items=[], tag=k=>tab==='all'?KN[k]+' · ':'';
+  allPayouts().forEach(p=>{ const k=payKind(p); if(tab!=='all'&&tab!==k) return; items.push({t:ts(p.date),o:2,h:tile(`data-cert="${esc(String(p.id))}"`,TWF_BLUE,ordEn(p.nr).toUpperCase(),`${ordEn(p.nr)} Payout`,`${tag(k)}${p.acctName} · ${fmtM(p.amount,p.ccy)} · ${dt(p.date)}`)}) });
+  if(tab!=='live') (D.evals||[]).forEach(e=>items.push({t:ts(e.date),o:1,h:tile(`data-ecert="${esc(e.id)}"`,EVC,evStage(e)[0],evStage(e)[2],`${e.firm} · ${fmtM(e.size,e.ccy,{dp:0})} · ${dt(e.date)}`,`<span class="certed" data-evedit="${esc(e.id)}" title="${L('Bewerken','Edit')}">${ic('edit',14)}</span>`)}));
+  if(tab==='all') ['live','funded'].forEach(k=>{ const st=levelState(k); st.LV.forEach(l=>{ const h=st.hit[l.id]; if(!h||l.id==='eval') return; items.push({t:ts(h.date),o:3,h:tile(`data-lv="${k}|${l.id}"`,l.c,lvMedal(l),L(l.nl,l.en),`${KN[k]} · ${lvName(l)} · ${dt(h.date)}`)}) }) });
+  items.sort((a,b)=>srt==='new'?(b.t-a.t||b.o-a.o):(a.t-b.t||a.o-b.o));
   const empty=t=>`<div class="muted" style="padding:6px 4px;line-height:1.5">${t}</div>`;
+  const ttl=tab==='all'?L('Alle certificaten','All certificates'):tab==='funded'?L('Funded certificaten','Funded certificates'):L('Live certificaten','Live certificates');
+  const none=tab==='all'?L('Nog geen certificaten. Log een payout bij Kapitaal of voeg een gehaalde eval toe.','No certificates yet. Log a payout in Capital or add a passed evaluation.'):tab==='funded'?L('Nog niets. Challenge gehaald? Klik op “Eval gehaald”, vul de prop firm in en koppel hem aan je TWF-rekening. Payouts van funded-rekeningen komen hier ook.','Nothing yet. Passed a challenge? Click “Evaluation passed”, enter the prop firm and link it to your TWF account. Payouts from funded accounts show up here too.'):L('Nog geen live payouts. Voeg een payout toe bij Kapitaal.','No live payouts yet. Add a payout in Capital.');
   return head(L('Certificaten','Certificates'),L('Al je certificaten op één plek. Klik erop om te bekijken, downloaden of printen.','All your certificates in one place. Click one to view, download or print it.'),
-      tab==='funded'?`<button class="btn btn-p" data-evadd>${ic('plus',16)} ${L('Eval gehaald','Evaluation passed')}</button>`:'')+
-    `<div class="seg certseg"><button data-ctab="live" class="${tab==='live'?'on':''}">Live</button><button data-ctab="funded" class="${tab==='funded'?'on':''}">Funded</button></div>
-    <div class="jgrid">`+
-    (tab==='funded'?`<div class="box c12"><div class="boxh"><h3>${ic('trophy',17)} ${L('Evals gehaald','Evaluations passed')}</h3></div>${ev.length?`<div class="lvgrid">${ev.map(et).join('')}</div>`:empty(L('Nog geen evals. Challenge gehaald? Klik op “Eval gehaald”, vul de prop firm in en koppel hem aan je TWF-rekening.','No evaluations yet. Passed a challenge? Click “Evaluation passed”, enter the prop firm and link it to your TWF account.'))}</div>`:'')+
-    `<div class="box c12"><div class="boxh"><h3>${ic('coins',17)} ${tab==='funded'?L('Funded payouts','Funded payouts'):L('Live payouts','Live payouts')}</h3></div>${list.length?`<div class="lvgrid">${list.map(pt).join('')}</div>`:empty(tab==='funded'?L('Nog geen payouts van funded-rekeningen. Zet een rekening op funded via de funded-coach bij Kapitaal.','No payouts from funded accounts yet. Mark an account as funded with the funded coach in Capital.'):L('Nog geen live payouts. Voeg een payout toe bij Kapitaal.','No live payouts yet. Add a payout in Capital.'))}</div>`+
-    levelsBox()+`</div>` }
+      tab!=='live'?`<button class="btn btn-p" data-evadd>${ic('plus',16)} ${L('Eval gehaald','Evaluation passed')}</button>`:'')+
+    `<div class="certbar"><div class="seg certseg">${[['all',L('Alles','All')],['live','Live'],['funded','Funded']].map(([v,l])=>`<button data-ctab="${v}" class="${tab===v?'on':''}">${l}</button>`).join('')}</div>
+     <div class="seg certseg">${[['new',L('Nieuwste eerst','Newest first')],['old',L('Oudste eerst','Oldest first')]].map(([v,l])=>`<button data-csort="${v}" class="${srt===v?'on':''}">${l}</button>`).join('')}</div></div>
+    <div class="jgrid"><div class="box c12"><div class="boxh"><h3>${ic('trophy',17)} ${ttl}</h3><span class="muted" style="font-size:13px">${items.length}</span></div>${items.length?`<div class="lvgrid">${items.map(i=>i.h).join('')}</div>`:empty(none)}</div>`+
+    (tab==='all'?'':levelsBox(tab))+`</div>` }
 
 /* ---------- binding ---------- */
 function bindPage(m){
@@ -8573,6 +8597,7 @@ function bindPage(m){
   m.querySelectorAll('[data-evedit]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openEvalForm(b.dataset.evedit) });
   m.querySelectorAll('[data-evadd]').forEach(b=>b.onclick=()=>openEvalForm());
   m.querySelectorAll('[data-ctab]').forEach(b=>b.onclick=()=>{ S.certTab=b.dataset.ctab; render() });
+  m.querySelectorAll('[data-csort]').forEach(b=>b.onclick=()=>{ S.certSort=b.dataset.csort; render() });
   on('mt5test',async e=>{ const b=e.currentTarget; b.disabled=true; await fetchTrades(); await fetchSettings(); b.disabled=false; const st=mt5Status(); render(); toast(st.k==='none'?L('Nog geen MT5-trades','No MT5 trades yet'):st.title,st.k==='none'?L('Sluit een trade in MT5 en probeer het opnieuw.','Close a trade in MT5 and try again.'):st.sub,st.k==='live'?'ok':st.k==='none'?'info':'bad') });
   on('keyshow',()=>{ const k=m.querySelector('#apiK'); k.type=k.type==='password'?'text':'password' });
   on('keycopy',()=>copyText(acct().apiKey));
