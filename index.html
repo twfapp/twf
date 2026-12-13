@@ -2164,7 +2164,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5.2', BUILD: '2026-12-13'
+  VERSION: 'v12.5.3', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2652,6 +2652,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5.3':{nl:['iPhone: Face ID start meteen bij het openen van TWF'],en:['iPhone: Face ID starts right away when you open TWF']},
   'v12.5.2':{nl:['iPhone: open TWF met alleen Face ID, één keer per maand met je wachtwoord','iPhone: tabbalk lager, bovenbalk hoger en het Meer-menu schermvullend','Instellingen: Meldingen staat nu naast Account'],en:['iPhone: open TWF with just Face ID, once a month with your password','iPhone: tab bar lower, top bar higher and the More menu full screen','Settings: Notifications now sits next to Account']},
   'v12.5.1':{nl:['MT5-koppeling: laatste sync klopt nu ook als er geen nieuwe trades waren','Meldingen komen op de Mac binnen een minuut binnen'],en:['MT5 connection: last sync is now correct even without new trades','Notifications arrive on the Mac within a minute']},
   'v12.5':{nl:['Nieuw: Instellingen → Meldingen. Payout klaar, journal-herinnering, nieuwe trade, dagverlies, weekoverzicht, mijlpalen en funded-coach','Meldingen komen ook als TWF dicht is: op de Mac via de sync-taak, op je iPhone via push (TWF op beginscherm)'],en:['New: Settings → Notifications. Payout ready, journal reminder, new trade, daily loss, weekly summary, milestones and funded coach','Notifications arrive even when TWF is closed: on the Mac via the sync task, on your iPhone via push (TWF on home screen)']},
@@ -2807,13 +2808,15 @@ function ipScreen(mode){ const L=(nl,en)=>LANG==='en'?en:nl; let el=$('#ipLock')
   document.body.appendChild(el); try{ el.querySelector('.lgtile').innerHTML=TWF_MARK }catch(e){}
   const er=el.querySelector('[data-iperr]'), go=el.querySelector('[data-ipgo]');
   el.querySelector('[data-ipalt]').onclick=()=>{ if(mode==='setup') lsSet('twf_ip_nofid','1'); el.remove() };
-  go.onclick=async()=>{ go.disabled=true; er.textContent='';
+  go.onclick=async(auto)=>{ go.disabled=true; er.textContent='';
     try{ if(mode==='setup'){ await PK.enroll(); lsSet('twfbt_pkno','1'); el.remove(); toast(L('Face ID staat aan ✓','Face ID is on ✓'),L('Volgende keer open je TWF met alleen Face ID.','Next time you open TWF with just Face ID.'),'ok') }
       else { await PK.login(); el.remove(); enterApp(true) } }
-    catch(e){ if(e&&(e.name==='NotAllowedError'||e.message==='cancel')) er.textContent=L('Geannuleerd. Probeer het nog eens.','Cancelled. Please try again.');
+    catch(e){ if(e&&(e.name==='NotAllowedError'||e.message==='cancel')){ if(auto!==true) er.textContent=L('Geannuleerd. Probeer het nog eens.','Cancelled. Please try again.') }
       else if(e&&(e.message==='expired'||e.message==='nokey')){ PK.remove(); el.remove(); pkLoginUI(); $('#lgErr').textContent=L('Je sessie is verlopen. Log één keer in met je wachtwoord.','Your session expired. Sign in once with your password.') }
       else er.textContent=(e&&e.message)||'Face ID error' }
-    finally{ go.disabled=false } } }
+    finally{ go.disabled=false } };
+  /* meteen Face ID vragen bij het openen; lukt dat niet (iOS wil soms eerst een tik), dan blijft de knop staan */
+  if(mode==='unlock') setTimeout(()=>{ if(document.body.contains(el)) go.onclick(true) },350) }
 function ipBoot(){ if(!IP.is()||DB.name!=='supabase') return; const r=PK.rec(), L=(nl,en)=>LANG==='en'?en:nl;
   if(r&&!IP.due()) ipScreen('unlock');
   else if(r&&IP.due()) $('#lgErr').textContent=L('Maandelijkse controle: log in met je wachtwoord. Daarna werkt Face ID weer 30 dagen.','Monthly check: sign in with your password. Face ID then works again for 30 days.') }
