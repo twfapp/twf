@@ -1966,7 +1966,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 .lv>b{font-size:13px} .lv small{font-size:11.5px;color:var(--ink3)}
 .lv.lock{opacity:.62} .lv.lock .lvm{border:1.5px dashed var(--line2);background:transparent}
 .modal.sm.certpanel{max-width:1000px}.modal.sm.fpanel{max-width:660px}.certpanel .mcont{padding-top:6px}
-.certwrap{position:relative;border-radius:14px;overflow:hidden;background:#05070d;aspect-ratio:1.414;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.certwrap{position:relative;border-radius:14px;overflow:hidden;background:#06080e;aspect-ratio:1.6;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .certwrap img{width:100%;height:100%;display:block;opacity:0;transition:opacity .35s} .certwrap img.on{opacity:1}
 .certload{position:absolute;inset:0;display:grid;place-items:center;color:#c9a54a;font-weight:600}
 </style>
@@ -2115,7 +2115,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.3', BUILD: '2026-12-13'
+  VERSION: 'v12.3.1', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2603,6 +2603,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.3.1':{nl:['Payout-certificaten opnieuw ontworpen: strak en modern in TWF-stijl — grote titel, je naam, je bedrag, en een kaart met je payout-historie'],en:['Payout certificates redesigned: clean and modern in TWF style — big title, your name, your amount, and a card with your payout history']},
   'v12.3':{nl:['Nieuw: funded-coach in de Journal — winstdoel, consistency, daglimiet, drawdown en handelsdagen live bijgehouden per funded- of challenge-rekening','Meldingen: “vergeet niet te traden”, consistency-waarschuwing, bijna bij je doel, klaar voor payout en limieten','Payout-certificaten: een strak certificaat voor elke payout met je naam, bedrag, rekening en welke payout het is — downloaden, printen of delen','Payout-levels van 1K tot 1M: vergrendeld tot je ze haalt, elk met een eigen certificaat'],en:['New: funded coach in the Journal — profit target, consistency, daily limit, drawdown and trading days tracked live per funded or challenge account','Notifications: “don’t forget to trade”, consistency warning, close to target, ready for payout and limits','Payout certificates: a sleek certificate for every payout with your name, amount, account and payout number — download, print or share','Payout levels from 1K to 1M: locked until you reach them, each with its own certificate']},
   'v12.2.6':{nl:['Nieuwe Admin-pagina (alleen voor de beheerder): AI-sleutel, firm-regels, AI-meldingen, gemelde prop-regels, data-aanvragen, nieuwskalender en markten op één plek'],en:['New Admin page (admin only): AI key, firm rules, AI reports, reported prop rules, data requests, news calendar and markets in one place']},
   'v12.2.5':{nl:['Tekst bij lijnen weer standaard in het midden van de lijn (lijn netjes onderbroken, ook bij Add text)','Opslaan van templates en presets: bestaande namen verschijnen terwijl je typt; kies er één en bevestig om die bij te werken'],en:['Text on lines back in the middle of the line by default (line neatly interrupted, also for Add text)','Saving templates and presets: existing names appear as you type; pick one and confirm to update it']},
@@ -8374,94 +8375,74 @@ function levelsBox(){ const st=levelState(), M=v=>fmtM(v,st.ccy,{dp:0});
     ${st.next?`<div class="lvnext"><div><small>${L('Volgend level','Next level')}</small><b>${esc(L(st.next.nl,st.next.en))} · ${esc(lvName(st.next))}</b></div><div class="lvbar"><i style="width:${prog}%;background:linear-gradient(90deg,${st.next.c[0]},${st.next.c[1]})"></i></div><span class="mono">${st.next.amt?`${M(Math.max(0,st.next.amt-st.total))} ${L('te gaan','to go')}`:L('Log je eerste payout','Log your first payout')}</span></div>`:`<div class="lvnext"><b>${L('Alle levels vrijgespeeld. Legende. 👑','All levels unlocked. Legend. 👑')}</b></div>`}
     <div class="lvgrid">${LEVELS.map(l=>{ const h=st.hit[l.id]; return `<button class="lv ${h?'on':'lock'}" data-lv="${l.id}" style="--c0:${l.c[0]};--c1:${l.c[1]};--c2:${l.c[2]}"><span class="lvm">${h?`<b>${l.amt?(l.amt>=1e6?'1M':l.amt/1000+'K'):'1'}</b>`:ic('lock',18)}</span><b>${esc(L(l.nl,l.en))}</b><small>${h?esc(lvName(l))+' · '+fmtDate(h.date,{day:'numeric',month:'short',year:'2-digit'}):l.amt?M(l.amt):L('1e payout','1st payout')}</small></button>` }).join('')}</div></div>` }
 
-/* ---------- certificaat tekenen (canvas, A4 liggend) ---------- */
+/* ---------- certificaat tekenen (canvas 2400×1500) — strak, TWF-stijl ---------- */
 let _certFonts=null;
 function certFonts(){ if(_certFonts) return _certFonts;
-  if(!document.getElementById('certFontCss')){ const l=document.createElement('link'); l.id='certFontCss'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Great+Vibes&display=swap'; document.head.appendChild(l) }
-  _certFonts=Promise.race([Promise.all(['700 40px Cinzel','500 40px Cinzel','800 40px Cinzel','700 40px "Playfair Display"','italic 400 40px "Playfair Display"','40px "Great Vibes"'].map(f=>document.fonts.load(f).catch(()=>{}))),sleep(3500)]); return _certFonts }
-function grad(ctx,x0,y0,x1,y1,c){ const g=ctx.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,c[2]); g.addColorStop(.28,c[0]); g.addColorStop(.5,c[1]); g.addColorStop(.72,c[0]); g.addColorStop(1,c[2]); return g }
-function spaced(ctx,txt,x,y,sp){ const ch=[...txt], w=ch.reduce((s,c)=>s+ctx.measureText(c).width,0)+sp*(ch.length-1); let cx=x-w/2; const al=ctx.textAlign; ctx.textAlign='left'; ch.forEach(c=>{ ctx.fillText(c,cx,y); cx+=ctx.measureText(c).width+sp }); ctx.textAlign=al; return w }
-function fitFont(ctx,txt,font,size,maxW){ let s=size; ctx.font=font.replace('#',s); while(ctx.measureText(txt).width>maxW&&s>10){ s-=2; ctx.font=font.replace('#',s) } return s }
-async function drawCert(o){ await certFonts(); const W=2970,H=2100,u=2, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); const C=o.c||['#a87a1f','#ffe48f','#7a5512'];
-  // achtergrond
-  let g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#04060c'); g.addColorStop(.5,'#0a1020'); g.addColorStop(1,'#04060c'); x.fillStyle=g; x.fillRect(0,0,W,H);
-  g=x.createRadialGradient(W/2,H*.44,40,W/2,H*.44,W*.55); g.addColorStop(0,C[0]+'40'); g.addColorStop(.5,C[2]+'14'); g.addColorStop(1,'#0000'); x.fillStyle=g; x.fillRect(0,0,W,H);
-  // guilloche-rozet achter het bedrag
-  x.save(); x.translate(W/2,H*.5); x.globalAlpha=.09; x.strokeStyle=C[1]; x.lineWidth=1.2;
-  for(let k=0;k<3;k++){ const R=[620,520,420][k], r=[78,64,52][k], n=[36,30,24][k]; x.beginPath(); for(let t=0;t<=Math.PI*2*1.0001;t+=Math.PI/720){ const rr=R+r*Math.sin(n*t); x.lineTo(rr*Math.cos(t),rr*Math.sin(t)*.62) } x.stroke() }
-  for(let k=0;k<48;k++){ x.beginPath(); x.ellipse(0,0,700,260,k*Math.PI/48,0,Math.PI*2); x.stroke() } x.restore();
-  // golflijnen onder en boven
-  x.save(); x.globalAlpha=.07; x.strokeStyle=C[1]; x.lineWidth=1; for(let k=0;k<14;k++){ x.beginPath(); for(let X=80;X<=W-80;X+=6){ x.lineTo(X,H-170+k*7+Math.sin(X/70+k*.5)*14) } x.stroke(); x.beginPath(); for(let X=80;X<=W-80;X+=6){ x.lineTo(X,150+k*7+Math.sin(X/70-k*.5)*14) } x.stroke() } x.restore();
-  // lijst
-  const fr=(ins,lw,a)=>{ x.save(); x.globalAlpha=a; x.strokeStyle=grad(x,0,0,W,H,C); x.lineWidth=lw; x.strokeRect(ins,ins,W-ins*2,H-ins*2); x.restore() };
-  fr(44,10,1); fr(70,2.5,.8); fr(84,1,.45);
-  const corner=(cx,cy,sx,sy)=>{ x.save(); x.translate(cx,cy); x.scale(sx,sy); x.strokeStyle=grad(x,0,0,200,200,C); x.fillStyle=grad(x,0,0,200,200,C); x.lineWidth=4;
-    x.beginPath(); x.moveTo(0,170); x.lineTo(0,0); x.lineTo(170,0); x.stroke(); x.lineWidth=2; x.beginPath(); x.moveTo(24,120); x.lineTo(24,24); x.lineTo(120,24); x.stroke();
-    x.beginPath(); x.moveTo(24,0); x.lineTo(40,24); x.lineTo(24,48); x.lineTo(8,24); x.closePath(); x.translate(0,0); x.restore();
-    x.save(); x.translate(cx,cy); x.scale(sx,sy); x.fillStyle=grad(x,0,0,80,80,C); x.beginPath(); x.moveTo(44,30); x.lineTo(58,44); x.lineTo(44,58); x.lineTo(30,44); x.closePath(); x.fill(); x.restore() };
-  corner(70,70,1,1); corner(W-70,70,-1,1); corner(70,H-70,1,-1); corner(W-70,H-70,-1,-1);
-  // logo + merk
-  try{ const svg=markSvg(C[1],C[0]).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" '); const im=new Image(); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); await im.decode(); x.drawImage(im,170,150,150,150) }catch(e){}
-  x.fillStyle=grad(x,330,170,560,280,C); x.font='800 84px Cinzel, Georgia, serif'; x.textBaseline='alphabetic'; x.textAlign='left'; x.fillText('TWF',335,255);
-  x.fillStyle='#9aa6bd'; x.font='500 26px Cinzel, Georgia, serif'; { const bs=o.brandSub||'TRADING JOURNAL'; spaced(x,bs,335+(x.measureText(bs).width+6*(bs.length-1))/2,292,6) }
-  x.textAlign='right'; x.fillStyle='#8792a8'; x.font='500 26px Cinzel, Georgia, serif'; x.fillText(o.idLabel||'Nº',W-180,212); x.fillStyle='#e8ecf4'; x.font='700 34px Cinzel, Georgia, serif'; x.fillText(o.certId,W-180,256); x.fillStyle='#8792a8'; x.font='500 24px Cinzel, Georgia, serif'; x.fillText(o.dateLong,W-180,292);
+  if(!document.getElementById('certFontCss')){ const l=document.createElement('link'); l.id='certFontCss'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap'; document.head.appendChild(l) }
+  _certFonts=Promise.race([Promise.all(['700 40px Oswald','500 40px "Plus Jakarta Sans"','600 40px "Plus Jakarta Sans"','700 40px "Plus Jakarta Sans"','800 40px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f).catch(()=>{}))),sleep(3500)]); return _certFonts }
+const JK=(w,s)=>`${w} ${s}px "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, sans-serif`;
+function spaced(ctx,txt,x,y,sp,align){ const ch=[...txt], w=ch.reduce((s,c)=>s+ctx.measureText(c).width,0)+sp*(ch.length-1); let cx=align==='right'?x-w:align==='center'?x-w/2:x; const al=ctx.textAlign; ctx.textAlign='left'; ch.forEach(c=>{ ctx.fillText(c,cx,y); cx+=ctx.measureText(c).width+sp }); ctx.textAlign=al; return w }
+function fitFont(ctx,txt,mk,size,maxW){ let s=size; ctx.font=mk(s); while(ctx.measureText(txt).width>maxW&&s>12){ s-=2; ctx.font=mk(s) } return s }
+function rrect(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath() }
+async function drawCert(o){ await certFonts(); const W=2400,H=1500,P=150, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); const C=o.c;
+  const lg=(x0,y0,x1,y1,st)=>{ const g=x.createLinearGradient(x0,y0,x1,y1); st.forEach(([o2,c])=>g.addColorStop(o2,c)); return g };
+  // achtergrond + gloed
+  x.fillStyle='#06080e'; x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(260,140,0,260,140,1100); g.addColorStop(0,C[0]+'38'); g.addColorStop(1,'#0000'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W-200,H,0,W-200,H,900); g.addColorStop(0,C[2]+'30'); g.addColorStop(1,'#0000'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  // fijne diagonale textuur rechtsboven
+  x.save(); x.beginPath(); x.rect(W*.45,0,W*.55,H*.42); x.clip(); x.strokeStyle='rgba(255,255,255,.035)'; x.lineWidth=2; for(let i=-H;i<W;i+=18){ x.beginPath(); x.moveTo(i,0); x.lineTo(i+H*.6,H*.42); x.stroke() } x.restore();
+  // schuine accentbalk (zoals een lint door het certificaat)
+  x.save(); x.beginPath(); x.moveTo(820,612); x.lineTo(W,520); x.lineTo(W,560); x.lineTo(820,652); x.closePath(); x.fillStyle=lg(820,0,W,0,[[0,C[0]+'00'],[.35,C[0]+'cc'],[1,C[1]]]); x.fill();
+  x.beginPath(); x.moveTo(1180,660); x.lineTo(W,597); x.lineTo(W,606); x.lineTo(1180,669); x.closePath(); x.fillStyle=lg(1180,0,W,0,[[0,C[1]+'00'],[1,C[1]+'99']]); x.fill(); x.restore();
+  // logo
+  x.save(); rrect(x,P,118,104,104,26); x.fillStyle=lg(P,118,P+104,222,[[0,'#5b82ff'],[1,'#2c4fd8']]); x.shadowColor='rgba(76,116,255,.55)'; x.shadowBlur=40; x.fill(); x.restore();
+  try{ const svg=markSvg('#ffffff','#ffffff').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" '); const im=new Image(); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); await im.decode(); x.drawImage(im,P+14,132,76,76) }catch(e){}
+  x.textBaseline='alphabetic'; x.textAlign='left'; x.fillStyle='#fff'; x.font=JK(800,58); x.fillText('TWF',P+132,180); x.fillStyle='#7d879c'; x.font=JK(600,24); spaced(x,'TRADING JOURNAL',P+134,214,5);
+  x.textAlign='right'; x.fillStyle='#e9edf5'; x.font=JK(700,30); x.fillText(o.dateLong,W-P,170); x.fillStyle='#6f7a90'; x.font=JK(600,22); spaced(x,o.certId,W-P,208,3,'right');
   // titel
-  x.textAlign='center'; x.fillStyle=grad(x,W/2-700,0,W/2+700,0,C); x.font='700 112px Cinzel, Georgia, serif'; spaced(x,o.title,W/2,470,22);
-  x.fillStyle=grad(x,W/2-500,0,W/2+500,0,C); x.font='500 40px Cinzel, Georgia, serif'; spaced(x,o.subtitle,W/2,545,14);
-  // ornament-lijn
-  const orn=(y,w)=>{ x.save(); x.strokeStyle=grad(x,W/2-w,0,W/2+w,0,C); x.lineWidth=2; x.beginPath(); x.moveTo(W/2-w,y); x.lineTo(W/2-34,y); x.moveTo(W/2+34,y); x.lineTo(W/2+w,y); x.stroke(); x.fillStyle=C[1]; x.beginPath(); x.moveTo(W/2,y-14); x.lineTo(W/2+16,y); x.lineTo(W/2,y+14); x.lineTo(W/2-16,y); x.closePath(); x.fill(); x.restore() };
-  orn(600,420);
-  x.fillStyle='#aab3c5'; x.font='italic 400 46px "Playfair Display", Georgia, serif'; x.fillText(o.lead,W/2,690);
-  fitFont(x,o.name,'700 #px "Playfair Display", Georgia, serif',150,W-700); x.fillStyle='#f6f7fb'; x.shadowColor='rgba(0,0,0,.5)'; x.shadowBlur=20; x.fillText(o.name,W/2,850); x.shadowBlur=0;
-  x.save(); x.strokeStyle=C[0]; x.globalAlpha=.5; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-620,895); x.lineTo(W/2+620,895); x.stroke(); x.restore();
-  x.fillStyle='#aab3c5'; x.font='italic 400 44px "Playfair Display", Georgia, serif'; x.fillText(o.mid,W/2,975);
+  x.textAlign='left'; x.fillStyle='#ffffff'; fitFont(x,o.title,s=>`700 ${s}px Oswald, "Arial Narrow", Impact, sans-serif`,230,W-P*2-200); x.fillText(o.title,P-6,500);
+  x.fillStyle=C[1]; x.font=JK(700,30); spaced(x,o.sub,P,560,7);
+  // naam
+  x.fillStyle='#8a94a8'; x.font=JK(600,30); x.fillText(o.nameLabel,P,700);
+  x.fillStyle='#ffffff'; fitFont(x,o.name,s=>JK(700,s),88,1250); x.fillText(o.name,P,790);
   // bedrag
-  const asz=fitFont(x,o.amount,'800 #px Cinzel, Georgia, serif',230,W-900); x.save(); x.shadowColor=C[1]+'aa'; x.shadowBlur=60; x.fillStyle=grad(x,W/2-700,1010,W/2+700,1220,C); x.fillText(o.amount,W/2,1210); x.restore();
-  x.save(); x.lineWidth=2; x.strokeStyle='rgba(255,255,255,.18)'; x.font=`800 ${asz}px Cinzel, Georgia, serif`; x.strokeText(o.amount,W/2,1210); x.restore();
-  if(o.after){ x.fillStyle='#c9d1e0'; x.font='500 38px Cinzel, Georgia, serif'; spaced(x,o.after,W/2,1290,8) }
-  // details
-  const cols=o.details.filter(Boolean), cw=Math.min(520,(W-700)/cols.length), y0=1420, sx=W/2-cw*cols.length/2;
-  x.save(); x.strokeStyle=C[0]; x.globalAlpha=.4; x.lineWidth=1.5; x.beginPath(); x.moveTo(sx,y0-70); x.lineTo(sx+cw*cols.length,y0-70); x.moveTo(sx,y0+70); x.lineTo(sx+cw*cols.length,y0+70); x.stroke();
-  for(let i=1;i<cols.length;i++){ x.beginPath(); x.moveTo(sx+cw*i,y0-48); x.lineTo(sx+cw*i,y0+48); x.stroke() } x.restore();
-  cols.forEach(([k,v],i)=>{ const cx=sx+cw*i+cw/2; x.fillStyle=C[1]; x.globalAlpha=.85; x.font='500 24px Cinzel, Georgia, serif'; spaced(x,k.toUpperCase(),cx,y0-18,5); x.globalAlpha=1; x.fillStyle='#f1f3f8'; fitFont(x,v,'700 #px "Playfair Display", Georgia, serif',42,cw-30); x.fillText(v,cx,y0+36) });
-  // handtekening
-  x.textAlign='center'; x.fillStyle=grad(x,250,1640,850,1760,C); x.font='96px "Great Vibes", "Brush Script MT", cursive'; x.fillText(o.sign||'TWF Journal',560,1760);
-  x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=2; x.beginPath(); x.moveTo(330,1790); x.lineTo(790,1790); x.stroke();
-  x.fillStyle='#8792a8'; x.font='500 24px Cinzel, Georgia, serif'; spaced(x,o.signLabel,560,1835,5);
-  // rechtsonder
-  x.textAlign='center'; x.fillStyle='#8792a8'; x.font='500 24px Cinzel, Georgia, serif'; spaced(x,o.rightLabel,W-560,1720,5); x.fillStyle=grad(x,W-800,1740,W-320,1800,C); fitFont(x,o.rightValue,'700 #px Cinzel, Georgia, serif',60,460); x.fillText(o.rightValue,W-560,1792);
-  x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=2; x.beginPath(); x.moveTo(W-790,1815); x.lineTo(W-330,1815); x.stroke(); x.fillStyle='#8792a8'; x.font='500 22px Cinzel, Georgia, serif'; spaced(x,o.rightSub||'',W-560,1855,4);
-  // zegel
-  const sxC=W/2, syC=1720, R=190; x.save(); x.translate(sxC,syC);
-  x.fillStyle=grad(x,-R,0,R,0,C); for(const [dx,ang] of [[-1,-.35],[1,.35]]){ x.save(); x.rotate(ang); x.beginPath(); x.moveTo(dx*40,40); x.lineTo(dx*110,R+150); x.lineTo(dx*70,R+120); x.lineTo(dx*30,R+170); x.lineTo(dx*-10,60); x.closePath(); x.globalAlpha=.9; x.fill(); x.restore() }
-  x.beginPath(); for(let i=0;i<=72;i++){ const a=i/72*Math.PI*2, rr=i%2?R-10:R+8; x.lineTo(rr*Math.cos(a),rr*Math.sin(a)) } x.closePath(); x.shadowColor='rgba(0,0,0,.6)'; x.shadowBlur=40; x.fillStyle=grad(x,-R,-R,R,R,C); x.fill(); x.shadowBlur=0;
-  x.beginPath(); x.arc(0,0,R-30,0,Math.PI*2); x.fillStyle='#0b1020'; x.fill(); x.lineWidth=4; x.strokeStyle=grad(x,-R,-R,R,R,C); x.stroke();
-  x.beginPath(); x.arc(0,0,R-46,0,Math.PI*2); x.lineWidth=1.5; x.stroke();
-  // ringtekst
-  x.fillStyle=C[1]; x.font='700 22px Cinzel, Georgia, serif'; const rt=o.sealRing, step=(Math.PI*2)/rt.length; [...rt].forEach((c,i)=>{ x.save(); x.rotate(i*step-Math.PI/2+step/2); x.translate(0,-(R-60)); x.textAlign='center'; x.fillText(c,0,0); x.restore() });
-  x.textAlign='center'; x.fillStyle=grad(x,-80,-60,80,60,C); fitFont(x,o.sealBig,'800 #px Cinzel, Georgia, serif',o.sealBig.length>3?78:96,190); x.fillText(o.sealBig,0,26); x.fillStyle='#c9d1e0'; x.font='700 22px Cinzel, Georgia, serif'; spaced(x,o.sealSmall,0,64,4);
-  x.restore();
-  // voetnoot
-  x.textAlign='left'; x.fillStyle='#5d6880'; x.font='italic 400 22px "Playfair Display", Georgia, serif'; x.fillText(o.foot,150,H-120);
+  x.fillStyle='#8a94a8'; x.font=JK(600,30); x.fillText(o.amtLabel,P,900);
+  const as=fitFont(x,o.amount,s=>JK(800,s),200,1250); x.save(); x.shadowColor=C[0]+'88'; x.shadowBlur=70; x.fillStyle=lg(P,900,P+1100,1080,[[0,'#ffffff'],[.55,C[1]],[1,C[0]]]); x.fillText(o.amount,P-6,1080); x.restore();
+  // kaart rechts
+  const cx=1500, cy=700, cw=W-P-cx, ch=500; x.save(); rrect(x,cx,cy,cw,ch,40); x.fillStyle=lg(cx,cy,cx,cy+ch,[[0,'rgba(255,255,255,.065)'],[1,'rgba(255,255,255,.02)']]); x.fill(); x.strokeStyle='rgba(255,255,255,.10)'; x.lineWidth=2; x.stroke(); x.restore();
+  x.save(); x.globalAlpha=.9; x.fillStyle=lg(cx+cw*.25,0,cx+cw*.75,0,[[0,C[1]+'00'],[.5,C[1]],[1,C[1]+'00']]); x.fillRect(cx+cw*.2,cy-1,cw*.6,3); x.restore();
+  x.textAlign='left'; x.fillStyle='#8a94a8'; x.font=JK(700,22); spaced(x,o.card.label,cx+50,cy+72,4); x.textAlign='right'; x.fillStyle=C[1]; spaced(x,o.card.tag||'',cx+cw-50,cy+72,4,'right'); x.textAlign='left';
+  o.card.stats.forEach(([k,v],i)=>{ const sx=cx+50+i*300; x.fillStyle='#6f7a90'; x.font=JK(700,19); spaced(x,k,sx,cy+128,3); x.fillStyle='#fff'; fitFont(x,v,s=>JK(800,s),46,280); x.fillText(v,sx,cy+182) });
+  if(o.card.medal){ const mx=cx+cw-105, my=cy+128, R=60; x.save(); x.beginPath(); x.arc(mx,my,R,0,Math.PI*2); x.fillStyle=lg(mx-R,my-R,mx+R,my+R,[[0,C[2]],[.35,C[0]],[.5,C[1]],[.65,C[0]],[1,C[2]]]); x.shadowColor=C[0]+'99'; x.shadowBlur=40; x.fill(); x.restore();
+    x.beginPath(); x.arc(mx,my,R-9,0,Math.PI*2); x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=3; x.stroke(); x.textAlign='center'; x.fillStyle='#0b0f1a'; fitFont(x,o.card.medal,s=>JK(800,s),44,110); x.fillText(o.card.medal,mx,my+15); x.textAlign='left' }
+  const bars=o.card.bars, bx=cx+50, bw=cw-100, by=cy+ch-110, bh=140, n=Math.max(1,bars.length), gap=Math.min(26,bw/n*.3), w1=Math.min(84,(bw-gap*(n-1))/n), mxv=Math.max(...bars,1);
+  bars.forEach((v,i)=>{ const h=Math.max(16,v/mxv*bh), X=bx+i*(w1+gap); x.save(); rrect(x,X,by-h,w1,h,Math.min(12,w1/2)); x.fillStyle=i===o.card.hi?lg(0,by-h,0,by,[[0,'#ffffff'],[1,C[1]]]):i<=o.card.hi&&o.card.fillUpTo?C[0]+'88':'rgba(255,255,255,.12)'; if(i===o.card.hi){ x.shadowColor=C[1]; x.shadowBlur=30 } x.fill(); x.restore();
+    if(n<=16){ x.textAlign='center'; x.fillStyle=i===o.card.hi?'#fff':'#5f6a80'; x.font=JK(700,18); x.fillText(String(i+1),X+w1/2,by+32) } });
+  x.textAlign='left'; x.fillStyle='#dfe4ee'; x.font=JK(600,24); x.fillText(o.card.caption,cx+50,cy+ch-26);
+  // velden onderaan
+  const fy=1330, fw=(W-P*2-60*(o.fields.length-1))/o.fields.length;
+  o.fields.forEach(([k,v],i)=>{ const X=P+i*(fw+60); x.textAlign='left'; x.fillStyle='#f1f4fa'; fitFont(x,v,s=>JK(700,s),34,fw); x.fillText(v,X,fy); x.fillStyle='rgba(255,255,255,.16)'; x.fillRect(X,fy+24,fw,2); x.fillStyle='#6f7a90'; x.font=JK(700,19); spaced(x,k,X,fy+62,3) });
+  x.textAlign='center'; x.fillStyle='#4b5568'; x.font=JK(500,19); x.fillText(o.foot,W/2,H-34);
   return cv }
 const ordNl=n=>n+'e', ordEn=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
-function certId(prefix,s){ let h=2166136261; String(s).split('').forEach(c=>{ h^=c.charCodeAt(0); h=Math.imul(h,16777619) }); return prefix+'-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(0,7) }
+function certId(prefix,s){ let h=2166136261; String(s).split('').forEach(c=>{ h^=c.charCodeAt(0); h=Math.imul(h,16777619) }); return 'Nº '+prefix+'-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(0,7) }
 const longDate=d=>new Date(d).toLocaleDateString(locale(),{day:'numeric',month:'long',year:'numeric'});
-function certName(){ return lsGet('twfj_certname')||(window.TWF&&TWF.userName&&TWF.userName())||SETTINGS.name||'Trader' }
+function certName(){ return lsGet('twfj_certname')||SETTINGS.name||'Trader' }
+const TWF_BLUE=['#4c74ff','#9db6ff','#2440b8'];
 function payoutCertOpts(p){ const cfg=p.cfg||{}, lv=levelState(), A=p.A, M=v=>fmtM(v,p.ccy);
-  const firm=cfg.firmName||A.server||'', size=+cfg.size||A.capital, lvl=[...LEVELS].reverse().find(l=>lv.hit[l.id]&&new Date(lv.hit[l.id].date)<=new Date(p.date))||LEVELS[0];
-  return { c:['#a87a1f','#ffe48f','#7a5512'], title:L('CERTIFICAAT','CERTIFICATE'), subtitle:L('VAN UITBETALING','OF PAYOUT'), lead:L('Dit certificaat wordt met trots uitgereikt aan','This certificate is proudly presented to'), name:certName(),
-    mid:L(`voor het ontvangen van de ${ordNl(p.nr)} payout op ${A.name}`,`for receiving the ${ordEn(p.nr)} payout on ${A.name}`), amount:M(p.amount), after:cfg.split?L(`WINSTDELING ${cfg.split}%`,`PROFIT SPLIT ${cfg.split}%`):'',
-    details:[[L('Rekening','Account'),A.name],firm?[cfg.firmName?'Prop firm':'Broker',firm]:null,size?[L('Accountgrootte','Account size'),fmtM(size,p.ccy,{dp:0})]:null,A.login?[L('Accountnummer','Account no.'),String(A.login)]:null,[L('Datum','Date'),longDate(p.date)]],
-    certId:certId('PO',p.id+'|'+p.amount+'|'+p.date), dateLong:longDate(p.date), signLabel:L('UITGEGEVEN DOOR TWF','ISSUED BY TWF'), rightLabel:L('TOTAAL UITBETAALD','TOTAL PAID OUT'),
-    rightValue:fmtM(lv.ps.filter(x=>new Date(x.date)<=new Date(p.date)).reduce((s,x)=>s+x.amount,0),lv.ccy), rightSub:L(`${ordNl(p.total).toUpperCase()} PAYOUT IN TOTAAL · ${lvName(lvl).toUpperCase()}`,`${ordEn(p.total).toUpperCase()} PAYOUT OVERALL · ${lvName(lvl).toUpperCase()}`),
-    sealRing:' TWF · PAYOUT · CERTIFIED TRADER · PAYOUT ·', sealBig:'#'+p.nr, sealSmall:'PAYOUT', foot:L('Gebaseerd op de payout die je in je TWF Journal hebt vastgelegd.','Based on the payout you recorded in your TWF Journal.'), file:`TWF-payout-${p.nr}-${dKey(p.date)}` } }
-function levelCertOpts(l){ const st=levelState(), h=st.hit[l.id], M=v=>fmtM(v,st.ccy,{dp:0}); const upto=st.ps.filter(p=>p.total<=h.n), accs=new Set(upto.map(p=>p.key));
-  return { c:l.c, title:L('CERTIFICAAT','CERTIFICATE'), subtitle:L('PAYOUT MILESTONE','PAYOUT MILESTONE'), lead:L('Dit certificaat wordt met trots uitgereikt aan','This certificate is proudly presented to'), name:certName(),
-    mid:l.amt?L('voor het bereiken van een totaal aan payouts van','for reaching a total in payouts of'):L('voor het ontvangen van de allereerste payout','for receiving the very first payout'), amount:l.amt?M(l.amt):fmtM(upto[0]?upto[0].amount:0,upto[0]?upto[0].ccy:st.ccy), after:(L(l.nl,l.en)+' · '+lvName(l)).toUpperCase(),
-    details:[[L('Level','Level'),lvName(l)],[L('Payouts','Payouts'),String(upto.length)],[L('Rekeningen','Accounts'),String(accs.size)],[L('Eerste payout','First payout'),upto[0]?longDate(upto[0].date):'—'],[L('Behaald op','Achieved on'),longDate(h.date)]],
-    certId:certId('LV',l.id+'|'+h.date), dateLong:longDate(h.date), signLabel:L('UITGEGEVEN DOOR TWF','ISSUED BY TWF'), rightLabel:L('TOTAAL UITBETAALD','TOTAL PAID OUT'), rightValue:M(st.total), rightSub:L(`${st.ps.length} PAYOUTS`,`${st.ps.length} PAYOUTS`),
-    sealRing:' TWF · MILESTONE · '+lvName(l).toUpperCase()+' · MILESTONE ·', sealBig:l.amt?(l.amt>=1e6?'1M':l.amt/1000+'K'):'1ST', sealSmall:lvName(l).toUpperCase(), foot:L('Gebaseerd op de payouts die je in je TWF Journal hebt vastgelegd.','Based on the payouts you recorded in your TWF Journal.'), file:`TWF-level-${l.id}` } }
+  const firm=cfg.firmName||A.server||'', size=+cfg.size||A.capital, mine=lv.ps.filter(x=>x.key===p.key), upto=lv.ps.filter(x=>new Date(x.date)<=new Date(p.date));
+  return { c:TWF_BLUE, title:L('PAYOUT','PAYOUT'), sub:L(`CERTIFICAAT · ${ordNl(p.nr).toUpperCase()} PAYOUT`,`CERTIFICATE · ${ordEn(p.nr).toUpperCase()} PAYOUT`),
+    nameLabel:L('Toegekend aan','Presented to'), name:certName(), amtLabel:L('Jouw payout','Your payout'), amount:M(p.amount),
+    card:{label:A.name.toUpperCase(), tag:firm&&firm!==A.name?firm.toUpperCase():'', stats:[[L('PAYOUTS','PAYOUTS'),String(mine.length)],[L('TOTAAL UITBETAALD','TOTAL PAID OUT'),fmtM(mine.reduce((s,x)=>s+x.amount,0),p.ccy)]], bars:mine.map(x=>x.amount), hi:p.nr-1, caption:L(`${ordNl(p.nr)} payout van deze rekening · ${ordNl(p.total)} in totaal`,`${ordEn(p.nr)} payout of this account · ${ordEn(p.total)} overall`)},
+    fields:[[L('DATUM','DATE'),longDate(p.date)],[L('REKENING','ACCOUNT'),A.name],size?[L('ACCOUNTGROOTTE','ACCOUNT SIZE'),fmtM(size,p.ccy,{dp:0})]:null,cfg.split?[L('WINSTDELING','PROFIT SPLIT'),cfg.split+'%']:A.login?[L('ACCOUNTNUMMER','ACCOUNT NO.'),String(A.login)]:null].filter(Boolean),
+    certId:certId('PO',p.id+'|'+p.amount+'|'+p.date), dateLong:longDate(p.date), foot:L('Uitgegeven door TWF op basis van de payout in je TWF Journal.','Issued by TWF based on the payout in your TWF Journal.'), file:`TWF-payout-${p.nr}-${dKey(p.date)}` } }
+function levelCertOpts(l){ const st=levelState(), h=st.hit[l.id], M=v=>fmtM(v,st.ccy,{dp:0}); const upto=st.ps.filter(p=>p.total<=h.n), accs=new Set(upto.map(p=>p.key)), short=l.amt?(l.amt>=1e6?'1M':l.amt/1000+'K'):'1ST';
+  return { c:l.c, title:l.amt?(L(l.nl,l.en)).toUpperCase():L('EERSTE PAYOUT','FIRST PAYOUT'), sub:L(`PAYOUT-LEVEL · ${lvName(l).toUpperCase()}`,`PAYOUT LEVEL · ${lvName(l).toUpperCase()}`),
+    nameLabel:L('Toegekend aan','Presented to'), name:certName(), amtLabel:l.amt?L('Totaal aan payouts','Total in payouts'):L('Eerste payout','First payout'), amount:l.amt?M(l.amt):fmtM(upto[0]?upto[0].amount:0,upto[0]?upto[0].ccy:st.ccy),
+    card:{label:L('PAYOUT-LEVEL','PAYOUT LEVEL'), medal:short, stats:[[L('PAYOUTS','PAYOUTS'),String(upto.length)],[L('REKENINGEN','ACCOUNTS'),String(accs.size)]], bars:st.ps.slice(0,Math.max(upto.length,Math.min(st.ps.length,12))).map(p=>p.amount), hi:upto.length-1, fillUpTo:true, caption:L(`${lvName(l)} behaald met payout ${upto.length}`,`${lvName(l)} reached with payout ${upto.length}`)},
+    fields:[[L('BEHAALD OP','ACHIEVED ON'),longDate(h.date)],[L('LEVEL','LEVEL'),lvName(l)],[L('EERSTE PAYOUT','FIRST PAYOUT'),upto[0]?longDate(upto[0].date):'—'],[L('TOTAAL NU','TOTAL NOW'),M(st.total)]],
+    certId:certId('LV',l.id+'|'+h.date), dateLong:longDate(h.date), foot:L('Uitgegeven door TWF op basis van de payouts in je TWF Journal.','Issued by TWF based on the payouts in your TWF Journal.'), file:`TWF-level-${l.id}` } }
 async function openCert(mkOpts,celebrate){ let o=mkOpts();
   const p=panel(celebrate?L('Gefeliciteerd! 🎉','Congratulations! 🎉'):L('Certificaat','Certificate'),`<div class="certwrap"><div class="certload">${L('Certificaat maken…','Creating certificate…')}</div><img id="certImg" alt=""></div>
     <div class="field" style="margin-top:12px"><label>${L('Naam op certificaat','Name on certificate')}</label><input class="inp" id="certNm" value="${esc(o.name)}"></div>`,
@@ -8472,7 +8453,7 @@ async function openCert(mkOpts,celebrate){ let o=mkOpts();
   let t=null; q('#certNm').oninput=()=>{ clearTimeout(t); t=setTimeout(async()=>{ lsSet('twfj_certname',q('#certNm').value.trim()); o=mkOpts(); await paint() },350) };
   q('[data-dl]').onclick=()=>{ const a=document.createElement('a'); a.href=url; a.download=o.file+'.png'; a.click(); haptic('ok') };
   q('[data-print]').onclick=()=>printCert(cv.toDataURL('image/jpeg',.95));
-  const sh=q('[data-share]'); if(sh) sh.onclick=async()=>{ try{ const b=await new Promise(r=>cv.toBlob(r,'image/png')), f=new File([b],o.file+'.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],title:o.title}); else await navigator.share({title:'TWF',text:o.mid+' '+o.amount}) }catch(e){} } }
+  const sh=q('[data-share]'); if(sh) sh.onclick=async()=>{ try{ const b=await new Promise(r=>cv.toBlob(r,'image/png')), f=new File([b],o.file+'.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],title:o.title}); else await navigator.share({title:'TWF',text:o.amtLabel+': '+o.amount}) }catch(e){} } }
 function printCert(src){ const fr=document.createElement('iframe'); fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(fr);
   const d=fr.contentWindow.document; d.open(); d.write(`<!doctype html><html><head><title>TWF certificaat</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;background:#000}img{width:100vw;height:100vh;object-fit:contain;display:block}</style></head><body><img src="${src}"></body></html>`); d.close();
   const im=d.querySelector('img'), go=()=>{ try{ fr.contentWindow.focus(); fr.contentWindow.print() }catch(e){ const w=window.open(''); if(w){ w.document.write(`<img src="${src}" style="width:100%">`); w.print() } } setTimeout(()=>fr.remove(),60000) };
