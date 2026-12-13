@@ -2144,7 +2144,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.4.3', BUILD: '2026-12-13'
+  VERSION: 'v12.4.4', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2632,6 +2632,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.4.4':{nl:['MT5-trades: instap, uitstap, TP, SL, risico en geplande R:R per trade','Zie per trade of hij via TP, SL of handmatig is gesloten'],en:['MT5 trades: entry, exit, TP, SL, risk and planned R:R per trade','See per trade whether it closed via TP, SL or manually']},
   'v12.4.3':{nl:['Certificaat: keurmerk VERIFIED BY TWF rechtsboven in plaats van handtekening','Extra blauw lint linksonder'],en:['Certificate: VERIFIED BY TWF badge top right instead of a signature','Extra blue ribbon bottom left']},
   'v12.4.2':{nl:['Payout-certificaat: vanaf de 2e payout staat het bedrag groot','Nieuwe handtekening op het certificaat'],en:['Payout certificate: from the 2nd payout on, the amount is the headline','New signature on the certificate']},
   'v12.4.1':{nl:['Certificaten: nieuw tabblad Alles, sorteren op nieuwste of oudste','Aparte payout-levels voor Live en Funded (Funded begint bij Eval gehaald)','Handtekening op het certificaat, certificaatnummer onderaan'],en:['Certificates: new All tab, sort by newest or oldest','Separate payout levels for Live and Funded (Funded starts at Eval passed)','Signature on the certificate, certificate number at the bottom']},
@@ -7807,7 +7808,7 @@ async function fetchSettings(){ const {data,error}=await sb.from('settings').sel
     boeteEnabled:!!data.boete_enabled, boeteBedrag:Number(data.boete_bedrag)||0, goedDoel:data.goed_doel||'', apiKey:data.api_key||'', lockEnabled:data.lock_enabled!==false, lockPin:data.lock_pin||'0000' } }
 async function fetchTrades(){ const {data,error}=await sb.from('trades').select('*').eq('user_id',ME.id).order('date',{ascending:true}); if(error){ console.error(error); D.trades=[]; return }
   D.trades=(data||[]).map(r=>({ id:r.id, pair:r.pair||'', dir:/short|sell/i.test(r.dir||'')?'short':'long', pnl:Number(r.pnl)||0, rr:r.rr!=null&&r.rr!==''?Number(r.rr):null, date:r.date,
-    setup:r.setup||'', note:r.note||'', hadPlan:!!r.had_plan, syncedAt:r.created_at||r.date, photos:photoList(r.photo_url), mt5:(r.setup||'')==='MT5 auto-sync', lots:r.lots!=null?Number(r.lots):null, entry:r.entry!=null?Number(r.entry):null, exitPrice:r.exit_price!=null?Number(r.exit_price):null, sl:r.sl!=null?Number(r.sl):null, tp:r.tp!=null?Number(r.tp):null, openTime:r.open_time||null, account:r.account_id||null })) }
+    setup:r.setup||'', note:r.note||'', hadPlan:!!r.had_plan, syncedAt:r.created_at||r.date, photos:photoList(r.photo_url), mt5:(r.setup||'')==='MT5 auto-sync', lots:r.lots!=null?Number(r.lots):null, entry:r.entry!=null?Number(r.entry):null, exitPrice:r.exit_price!=null?Number(r.exit_price):null, sl:r.sl!=null?Number(r.sl):null, tp:r.tp!=null?Number(r.tp):null, openTime:r.open_time||null, account:r.account_id||null, closeReason:(r.raw&&r.raw.close_reason)||null, risk:r.raw&&r.raw.risk!=null&&+r.raw.risk>0?+r.raw.risk:null, plannedRR:r.raw&&r.raw.planned_rr!=null&&+r.raw.planned_rr>0?+r.raw.planned_rr:null })) }
 async function fetchPayouts(){ const {data,error}=await sb.from('payouts').select('*').eq('user_id',ME.id).order('date',{ascending:false}); D.payouts=error?[]:(data||[]).map(r=>({id:r.id,amount:Number(r.amount)||0,date:r.date,note:r.note||'',account:r.account_id||null})) }
 async function fetchAdjs(){ const {data,error}=await sb.from('adjustments').select('*').eq('user_id',ME.id).order('date',{ascending:false}); if(error){ D.adjs=[]; D.adjMissing=true; return } D.adjMissing=false; D.adjs=(data||[]).map(r=>({id:r.id,kind:r.kind,amount:Number(r.amount)||0,date:r.date,note:r.note||'',account:r.account_id||null})) }
 async function fetchLive(){ try{ const {data,error}=await sb.from('live_accounts').select('*').eq('user_id',ME.id).order('created_at',{ascending:true}); D.live=error?[]:(data||[]); D.liveMissing=!!error }catch(e){ D.live=[]; D.liveMissing=true } }
@@ -8020,6 +8021,8 @@ function openTrade(id){ const t=findTrade(id); if(!t) return; const A=acct();
   const meta=[[L('Datum','Date'),fmtDate(t.date)+' '+fmtTime(t.date)],[L('Richting','Direction'),t.dir==='long'?'Long':'Short'],['R:R',t.rr!=null?t.rr.toFixed(2)+'R':'—'],
     [L('Plan','Plan'),t.hadPlan?L('Gevolgd ✓','Followed ✓'):L('Geen plan','No plan')],[t.bt?L('Reden','Reason'):'Setup',esc(t.bt?(t.reason||'—'):(t.mt5?'MT5 auto-sync':t.setup||'—'))],[L('Bron','Source'),t.bt?'Backtest':t.mt5?'MT5':L('Handmatig','Manual')]];
   if(t.lots!=null) meta.push(['Lots',fmtN(t.lots,2)]); if(t.entry!=null) meta.push(['Entry',fmtN(t.entry,2)]); if(t.exitPrice!=null) meta.push(['Exit',fmtN(t.exitPrice,2)]); if(t.sl!=null) meta.push(['SL',fmtN(t.sl,2)]); if(t.tp!=null) meta.push(['TP',fmtN(t.tp,2)]); if(t.openTime&&!t.layers) meta.push([L('Geopend','Opened'),fmtDate(t.openTime)+' '+fmtTime(t.openTime)]);
+  if(t.risk!=null) meta.push([L('Risico','Risk'),fmtM(t.risk,A.ccy)]); if(t.plannedRR!=null) meta.push([L('Geplande R:R','Planned R:R'),t.plannedRR.toFixed(2)+'R']);
+  if(t.closeReason){ const CR={tp:['Take profit','Take profit'],sl:['Stop loss','Stop loss'],stopout:['Stop-out','Stop-out'],manual:['Handmatig','Manual'],expert:['Door EA','By EA']}[t.closeReason]; if(CR) meta.push([L('Gesloten via','Closed by'),L(CR[0],CR[1])]) }
   const body=`<div class="tdet"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="dpill ${t.dir}" style="font-size:12px">${dirArrow(t.dir==='long',13)}${t.dir==='long'?'LONG':'SHORT'}</span><b style="font-size:18px">${esc(t.pair)}</b></div>
     <div class="big mono ${t.pnl>=0?'pos':'neg'}">${fmtM(t.pnl,A.ccy,{sign:1})}</div>
     <div class="mgrid">${meta.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
