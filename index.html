@@ -850,7 +850,26 @@ body.theme-light .calm{background:#fff;box-shadow:0 22px 60px rgba(20,30,60,.2)}
 /* ---------- v8.3: mobiel — tabbalk onderin, Meer-paneel, geen auto-zoom op iOS ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,a,.btn,.ib{touch-action:manipulation}
+/* v12.5.2: alleen iPhone (niet iPad/Mac): tabbalk lager, bovenbalk hoger */
+@media (max-width:900px){
+  html.iphone.iphone .tabbar{padding-bottom:max(4px,calc(env(safe-area-inset-bottom) - 18px))!important}
+  html.iphone.iphone .tabbar button{min-height:50px}
+  html.iphone.iphone #main{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+  html.iphone.iphone .fab,html.iphone.iphone body.in-app:not(.in-sx) #toasts{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+  html.iphone.iphone .topbar{padding-top:max(0px,calc(env(safe-area-inset-top) - 12px))!important}
+  html.iphone.iphone .msh{top:0;bottom:0;max-height:none!important;height:100%;border-radius:0;border-top:0;padding-top:calc(env(safe-area-inset-top) + 4px);overflow-y:auto}
+  html.iphone.iphone .msh-grip{visibility:hidden}
+  html.iphone.iphone .msh-x{display:grid}
+  html.iphone.iphone #app{grid-template-rows:calc(52px + max(0px,calc(env(safe-area-inset-top) - 12px))) minmax(0,1fr)!important}
+}
 .tabbar,.msheet{display:none}
+.msh-x{display:none;place-items:center;position:absolute;top:calc(env(safe-area-inset-top) + 6px);right:14px;width:38px;height:38px;border-radius:50%;background:var(--panel2);color:var(--ink);z-index:2}
+#ipLock{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(40px + env(safe-area-inset-top)) 28px calc(40px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 0%,#14213d 0%,#06080c 60%);color:#fff;text-align:center}
+#ipLock .lgtile{width:84px;height:84px;border-radius:22px}
+#ipLock h1{font-size:26px;margin:6px 0 0}#ipLock p{margin:0;color:rgba(255,255,255,.6);font-size:15px;line-height:1.45}
+#ipLock .ipfid{margin-top:22px;width:100%;max-width:320px;min-height:56px;border-radius:16px;background:#3a6df0;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+#ipLock .ipalt{color:rgba(255,255,255,.65);font-size:15px;font-weight:600;padding:12px}
+#ipLock .iperr{color:#ff8a8a;font-size:14px;min-height:20px}
 @media (max-width:900px){
   body.in-app:not(.in-sx) .tabbar{display:grid}
   .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
@@ -2102,6 +2121,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 </nav>
 <div class="msheet hide" id="msheet"><div class="msh-bg" data-msx></div><div class="msh">
   <div class="msh-grip"></div>
+  <button class="msh-x" id="mshX" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="msh-prof" id="mshProf"></div>
   <div class="msh-list">
     <div class="msh-grp">Backtest</div>
@@ -2144,7 +2164,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5.1', BUILD: '2026-12-13'
+  VERSION: 'v12.5.2', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2632,6 +2652,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5.2':{nl:['iPhone: open TWF met alleen Face ID, één keer per maand met je wachtwoord','iPhone: tabbalk lager, bovenbalk hoger en het Meer-menu schermvullend','Instellingen: Meldingen staat nu naast Account'],en:['iPhone: open TWF with just Face ID, once a month with your password','iPhone: tab bar lower, top bar higher and the More menu full screen','Settings: Notifications now sits next to Account']},
   'v12.5.1':{nl:['MT5-koppeling: laatste sync klopt nu ook als er geen nieuwe trades waren','Meldingen komen op de Mac binnen een minuut binnen'],en:['MT5 connection: last sync is now correct even without new trades','Notifications arrive on the Mac within a minute']},
   'v12.5':{nl:['Nieuw: Instellingen → Meldingen. Payout klaar, journal-herinnering, nieuwe trade, dagverlies, weekoverzicht, mijlpalen en funded-coach','Meldingen komen ook als TWF dicht is: op de Mac via de sync-taak, op je iPhone via push (TWF op beginscherm)'],en:['New: Settings → Notifications. Payout ready, journal reminder, new trade, daily loss, weekly summary, milestones and funded coach','Notifications arrive even when TWF is closed: on the Mac via the sync task, on your iPhone via push (TWF on home screen)']},
   'v12.4.5':{nl:['R:R voor MT5-trades zonder stop loss: geschat uit hoe ver de prijs tegen je in ging'],en:['R:R for MT5 trades without a stop loss: estimated from how far price moved against you']},
@@ -2773,7 +2794,30 @@ const PK={
   remove(){ try{localStorage.removeItem('twfbt_pk')}catch(e){} }
 };
 const isStandalone=()=>{ try{ return !!(navigator.standalone||matchMedia('(display-mode: standalone)').matches) }catch(e){ return false } };
-function pkLoginUI(){ const b=$('#lgPk'), o=$('#lgPkOr'); if(!b) return; const on=PK.supported(); b.classList.toggle('hide',!on); o.classList.toggle('hide',!on);
+/* v12.5.2: alleen iPhone. Elke 30 dagen inloggen met je wachtwoord, daartussen alleen Face ID. */
+const IP={ is:()=>/iPhone|iPod/.test(navigator.userAgent), DAYS:30,
+  pwAt(){ return +(lsGet('twf_ip_pw')||0) }, due(){ return Date.now()-this.pwAt()>this.DAYS*86400000 },
+  left(){ return Math.max(0,Math.ceil((this.pwAt()+this.DAYS*86400000-Date.now())/86400000)) } };
+const FID_IC='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg>';
+function ipScreen(mode){ const L=(nl,en)=>LANG==='en'?en:nl; let el=$('#ipLock'); if(el) el.remove(); el=document.createElement('div'); el.id='ipLock';
+  const r=PK.rec(), nm=(r&&r.name)||profile().name||'';
+  el.innerHTML=mode==='setup'
+   ?`<span class="lgtile" data-lgtile></span><h1>${L('Face ID aanzetten?','Turn on Face ID?')}</h1><p>${L('Dan open je TWF voortaan met alleen Face ID. Eén keer per maand vragen we je wachtwoord, om zeker te weten dat jij het nog bent.','Then you open TWF with just Face ID. Once a month we ask for your password, to make sure it is still you.')}</p><button class="ipfid" data-ipgo>${FID_IC} ${L('Face ID aanzetten','Turn on Face ID')}</button><div class="iperr" data-iperr></div><button class="ipalt" data-ipalt>${L('Niet nu','Not now')}</button>`
+   :`<span class="lgtile" data-lgtile></span><h1>${nm?L('Welkom terug, ','Welcome back, ')+esc(nm.split(' ')[0]):'TWF'}</h1><p>${L('Ontgrendel met Face ID.','Unlock with Face ID.')}<br><small>${L(`Over ${IP.left()} dag(en) vragen we weer je wachtwoord.`,`In ${IP.left()} day(s) we will ask for your password again.`)}</small></p><button class="ipfid" data-ipgo>${FID_IC} ${L('Open met Face ID','Open with Face ID')}</button><div class="iperr" data-iperr></div><button class="ipalt" data-ipalt>${L('Inloggen met wachtwoord','Sign in with password')}</button>`;
+  document.body.appendChild(el); try{ el.querySelector('.lgtile').innerHTML=TWF_MARK }catch(e){}
+  const er=el.querySelector('[data-iperr]'), go=el.querySelector('[data-ipgo]');
+  el.querySelector('[data-ipalt]').onclick=()=>{ if(mode==='setup') lsSet('twf_ip_nofid','1'); el.remove() };
+  go.onclick=async()=>{ go.disabled=true; er.textContent='';
+    try{ if(mode==='setup'){ await PK.enroll(); lsSet('twfbt_pkno','1'); el.remove(); toast(L('Face ID staat aan ✓','Face ID is on ✓'),L('Volgende keer open je TWF met alleen Face ID.','Next time you open TWF with just Face ID.'),'ok') }
+      else { await PK.login(); el.remove(); enterApp(true) } }
+    catch(e){ if(e&&(e.name==='NotAllowedError'||e.message==='cancel')) er.textContent=L('Geannuleerd. Probeer het nog eens.','Cancelled. Please try again.');
+      else if(e&&(e.message==='expired'||e.message==='nokey')){ PK.remove(); el.remove(); pkLoginUI(); $('#lgErr').textContent=L('Je sessie is verlopen. Log één keer in met je wachtwoord.','Your session expired. Sign in once with your password.') }
+      else er.textContent=(e&&e.message)||'Face ID error' }
+    finally{ go.disabled=false } } }
+function ipBoot(){ if(!IP.is()||DB.name!=='supabase') return; const r=PK.rec(), L=(nl,en)=>LANG==='en'?en:nl;
+  if(r&&!IP.due()) ipScreen('unlock');
+  else if(r&&IP.due()) $('#lgErr').textContent=L('Maandelijkse controle: log in met je wachtwoord. Daarna werkt Face ID weer 30 dagen.','Monthly check: sign in with your password. Face ID then works again for 30 days.') }
+function pkLoginUI(){ const b=$('#lgPk'), o=$('#lgPkOr'); if(!b) return; const on=PK.supported()&&!(IP.is()&&IP.due()); b.classList.toggle('hide',!on); o.classList.toggle('hide',!on);
   const r=PK.rec(), L=(nl,en)=>LANG==='en'?en:nl; $('#lgPkT').innerHTML=r?`${L('Inloggen met passkey','Sign in with passkey')} <small>· ${esc(r.name||'')}</small>`:L('Inloggen met passkey','Sign in with passkey') }
 async function doPkLogin(){ const L=(nl,en)=>LANG==='en'?en:nl, er=$('#lgErr'); er.textContent='';
   if(!PK.rec()){ er.textContent=isStandalone()?L('In de beginscherm-app staat je passkey nog niet aan (de app bewaart zijn eigen gegevens). Log hier één keer in met je wachtwoord, dan vragen we meteen of je Face ID wilt gebruiken.','The home-screen app keeps its own data, so the passkey is not on yet here. Sign in once with your password and we will offer Face ID right away.'):L('Nog geen passkey op dit apparaat. Log één keer in met je wachtwoord en zet hem aan via Instellingen → Account.','No passkey on this device yet. Sign in once with your password and turn it on in Settings → Account.'); return }
@@ -2783,7 +2827,7 @@ async function doPkLogin(){ const L=(nl,en)=>LANG==='en'?en:nl, er=$('#lgErr'); 
     else if(e&&e.message==='expired'){ er.textContent=L('Je passkey-sessie is verlopen. Log één keer in met je wachtwoord; de passkey werkt daarna weer.','Your passkey session expired. Sign in once with your password; the passkey works again after that.'); PK.remove(); pkLoginUI() }
     else er.textContent=(e&&e.message)||'Passkey error' }
   finally{ b.disabled=false } }
-function pkOffer(){ if(!PK.supported()||PK.rec()||(lsGet('twfbt_pkno')&&!isStandalone())) return; const L=(nl,en)=>LANG==='en'?en:nl;
+function pkOffer(){ if(IP.is()||!PK.supported()||PK.rec()||(lsGet('twfbt_pkno')&&!isStandalone())) return; const L=(nl,en)=>LANG==='en'?en:nl;
   if(sessionStorage.getItem('twfbt_pkasked')) return;
   setTimeout(()=>{ if(SX||document.querySelector('.ov')) return; try{sessionStorage.setItem('twfbt_pkasked','1')}catch(e){} toast(L('Sneller inloggen?','Sign in faster?'),L('Zet een passkey aan en log voortaan in met Touch ID of Face ID.','Turn on a passkey and sign in with Touch ID or Face ID.'),'info',12000,{label:L('Passkey instellen','Set up passkey'),fn:()=>{ lsSet('twfbt_pkno','1'); S.setTab='account'; go('settings') }}) },1800) }
 
@@ -2849,11 +2893,11 @@ async function doLogin(){
   const n=$('#lgName').value.trim(),p=$('#lgPass').value; $('#lgErr').textContent='';
   if(!n||!p){$('#lgErr').textContent=t('err.fill');return}
   $('#lgBtn').disabled=true;
-  try{await DB.signIn(n,p); lsSet('twfbt_lastlogin',n);
+  try{await DB.signIn(n,p); lsSet('twfbt_lastlogin',n); lsSet('twf_ip_pw',String(Date.now()));
     if(!profile().name){ const jn=DB.journalName?await DB.journalName():null; const nm=n.includes('@')?n.split('@')[0]:n; const disp=jn||nm.split(/[\s._-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
       await DB.put('profile',{id:'me',name:disp,tier:'institute',created:new Date().toISOString()}); }
     if(!DB.list('accounts').length) await DB.put('accounts',{id:uid(),name:'Demo 100K',balance:100000,currency:'USD',leverage:100,mc:100,so:50,created:new Date().toISOString()});
-    enterApp()}catch(e){$('#lgErr').textContent=e.message}finally{$('#lgBtn').disabled=false}
+    enterApp(); if(IP.is()&&DB.name==='supabase'&&PK.supported()&&(!PK.rec()||PK.rec().uid!==DB.uid)&&!lsGet('twf_ip_nofid')) setTimeout(()=>ipScreen('setup'),700)}catch(e){$('#lgErr').textContent=e.message}finally{$('#lgBtn').disabled=false}
 }
 async function doRegister(){
   const u=$('#rgUser').value.trim(),n=$('#rgLogin').value.trim(),p=$('#rgPass').value; $('#rgErr').textContent='';
@@ -4270,6 +4314,8 @@ function openCal(inp,b){
 new MutationObserver(ms=>{ for(const mu of ms) for(const n of mu.addedNodes){ if(n.nodeType!==1) continue; if(n.tagName==='INPUT') enhanceDate(n); else if(n.querySelectorAll) n.querySelectorAll('input[type=date]').forEach(enhanceDate) } }).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('input[type=date]').forEach(enhanceDate));
 
+/* v12.5.2: iPhone-klasse (niet iPad, niet Mac) voor eigen iPhone-indeling */
+try{ if(/iPhone|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('iphone') }catch(e){}
 /* ----- v12.5: meldingen (server stuurt ze, ook als TWF dicht is) ----- */
 const NF_URL='https://pntyqppxwibvpxqcchoo.supabase.co/functions/v1/notify';
 const NF_DEF={on:true,payout:{on:true,amt:1000},journal:{on:true,time:'21:00'},trade:{on:true},daily:{on:true},week:{on:true},milestone:{on:true},coach:{on:true}};
@@ -4325,7 +4371,7 @@ async function nfInit(m){ const box=m.querySelector('#nfBox'); if(!box) return; 
   draw() }
 
 /* ----- Settings ----- */
-const SETTABS=[['profile','user','Profiel','Profile'],['account','lock','Account','Account'],['look','sun','Weergave','Appearance'],['chart','chart','Chart','Chart'],['replay','play','Replay & handelen','Replay & trading'],['data','db','Data & opslag','Data & storage'],['links','link','Koppelingen','Connections'],['notif','bell','Meldingen','Notifications'],['ai','spark','TWF AI','TWF AI'],['about','info','Over TWF','About TWF']];
+const SETTABS=[['profile','user','Profiel','Profile'],['account','lock','Account','Account'],['notif','bell','Meldingen','Notifications'],['look','sun','Weergave','Appearance'],['chart','chart','Chart','Chart'],['replay','play','Replay & handelen','Replay & trading'],['data','db','Data & opslag','Data & storage'],['links','link','Koppelingen','Connections'],['ai','spark','TWF AI','TWF AI'],['about','info','Over TWF','About TWF']];
 function pageSettings(){
   const p=profile(), pf=p.prefs||{}, ts=trSet(), L=(nl,en)=>LANG==='en'?en:nl, tz=p.chartTz||'UTC', tab=S.setTab||'profile';
   const TOG=(id,on,title,sub)=>`<div class="srow"><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div><span class="sw ${on?'on':''}" data-pt="${id}"></span></div>`;
@@ -7779,13 +7825,13 @@ function init(){
   $('#btnFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
   $('#fab').onclick=()=>{ AI.open?aiClose():aiOpen() };
   document.querySelectorAll('#app [data-go],#tabbar [data-go],#msheet [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go,b.dataset.jp));
-  $('#tbMore').onclick=openSheet; $('#tbPlus').onclick=()=>{ try{haptic&&haptic()}catch(e){} plusSheet() }; $('#msheet').querySelector('[data-msx]').onclick=closeSheet;
+  $('#tbMore').onclick=openSheet; $('#tbPlus').onclick=()=>{ try{haptic&&haptic()}catch(e){} plusSheet() }; $('#msheet').querySelector('[data-msx]').onclick=closeSheet; $('#mshX').onclick=closeSheet;
   $('#mshTheme').onclick=()=>{ setTheme(curTheme()==='dark'?'light':'dark'); openSheet(); render() };
   $('#mshLang').onclick=()=>{ setLang(LANG==='en'?'nl':'en'); openSheet() };
   $('#mshBell').onclick=()=>{ closeSheet(); setTimeout(toggleNotif,60) };
   { let y0=null; const m=$('#msheet .msh'); m.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true}); m.addEventListener('touchend',e=>{ if(y0!=null&&e.changedTouches[0].clientY-y0>60) closeSheet(); y0=null },{passive:true}) }
   setTimeout(()=>$('#lgName').focus(),50);
-  if(sessionStorage.getItem('twfbt_resume')||sessionStorage.getItem('twf_upd')) tryResume(); else if(location.search.includes('v=')) try{ history.replaceState(null,'',location.pathname) }catch(e){}
+  if(sessionStorage.getItem('twfbt_resume')||sessionStorage.getItem('twf_upd')) tryResume(); else { if(location.search.includes('v=')) try{ history.replaceState(null,'',location.pathname) }catch(e){} try{ ipBoot() }catch(e){} }
   setTimeout(()=>{ if(document.documentElement.classList.contains('updating')&&!sessionStorage.getItem('twf_upd')&&!window._updBusy) hideUpdScreen() },15000);
 }
 init();
