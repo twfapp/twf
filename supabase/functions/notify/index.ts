@@ -1,7 +1,7 @@
 // Supabase Edge Function: notify
 // TWF-meldingen. Draait elke 15 minuten (pg_cron) en kijkt per gebruiker wat er te melden is:
 // nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekoverzicht, mijlpaal, funded-coach.
-// iPhone/browsers krijgen een pushmelding (Web Push); de Mac haalt ze op via de sync-taak (action 'mac').
+// iPhone/browsers krijgen een pushmelding (Web Push); de TWF Mac-app haalt ze op zolang hij openstaat (action 'pull').
 // Instellingen staan in bt_items (kind 'jnotif', id 'prefs'), apparaten in bt_items (kind 'jpush').
 // De pushsleutels maakt deze functie zelf aan en bewaart ze in notif_keys (alleen voor de server leesbaar).
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -214,6 +214,12 @@ Deno.serve(async (req) => {
       const en = body.lang === "en";
       await deliver(uid, "test:" + Date.now(), en ? "TWF notifications are on ✓" : "TWF-meldingen staan aan ✓", en ? "This is what a TWF notification looks like." : "Zo ziet een melding van TWF eruit.", false);
       return json({ ok: true });
+    }
+    // TWF Mac-app (open): haalt nieuwe meldingen op, alleen recente worden getoond
+    if (body.action === "pull") {
+      const { data: rows } = await admin.from("notif_log").select("id,title,body").eq("user_id", uid).eq("mac_seen", false).gte("created_at", new Date(Date.now() - 3 * 3600000).toISOString()).order("id");
+      await admin.from("notif_log").update({ mac_seen: true }).eq("user_id", uid).eq("mac_seen", false);
+      return json({ items: (rows || []).filter((r: Any) => r.title).slice(-5) });
     }
     if (body.action === "run") {
       const { data } = await admin.from("bt_items").select("data").eq("user_id", uid).eq("kind", "jnotif").eq("id", "prefs").maybeSingle();

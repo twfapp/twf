@@ -2177,7 +2177,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5.6', BUILD: '2026-12-13'
+  VERSION: 'v12.5.7', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2665,6 +2665,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5.7':{nl:['Mac: meldingen verschijnen in de TWF-app zelf zolang die openstaat','Nieuw TWF-meldingsgeluid: een zacht, helder klokje'],en:['Mac: notifications appear in the TWF app itself while it is open','New TWF notification sound: a soft, clear chime']},
   'v12.5.6':{nl:['iPhone: je blijft ingelogd, met een kort welkomstscherm bij openen','iPhone: één keer per maand je wachtwoord, geen passkey meer'],en:['iPhone: you stay signed in, with a short welcome screen on open','iPhone: once a month your password, no more passkey']},
   'v12.5.5':{nl:['Certificaat op de iPhone: knoppen passen weer, Printen / PDF heeft een icoon'],en:['Certificate on iPhone: buttons fit again, Print / PDF has an icon']},
   'v12.5.4':{nl:['Face ID gaat direct naar jouw eigen sleutel op dit apparaat'],en:['Face ID goes straight to your own key on this device']},
@@ -4337,6 +4338,21 @@ const nfIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platfor
 async function nfLoad(){ const {data}=await DB.sb.from('bt_items').select('data').eq('user_id',DB.uid).eq('kind','jnotif').eq('id','prefs').maybeSingle(); const p=data&&data.data; if(p) try{ localStorage.setItem('twf_nf_server',p.on===false?'0':'1') }catch(e){} return p?{...NF_DEF,...p}:null }
 async function nfSave(p){ p.tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Europe/Amsterdam'; p.lang=LANG; const r=await DB.sb.from('bt_items').upsert({user_id:DB.uid,kind:'jnotif',id:'prefs',data:p,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(r.error) throw r.error; try{ localStorage.setItem('twf_nf_server',p.on===false?'0':'1') }catch(e){} }
 async function nfCall(body){ const s=(await DB.sb.auth.getSession()).data.session; const r=await fetch(NF_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(s?s.access_token:'')},body:JSON.stringify(body)}); return r.ok }
+/* v12.5.7: eigen TWF-geluid (zacht, helder klokje in twee tonen) */
+let nfAC=null;
+function nfChime(){ try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; nfAC=nfAC||new AC(); const c=nfAC; if(c.state==='suspended') c.resume();
+  const out=c.createGain(); out.gain.value=.22; out.connect(c.destination); const t0=c.currentTime+.02;
+  [[1318.5,0],[1975.5,.13]].forEach(([f,d])=>{ [[1,1],[2.76,.18],[5.4,.06]].forEach(([m,a])=>{ const o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t0+d); g.gain.linearRampToValueAtTime(a,t0+d+.008); g.gain.exponentialRampToValueAtTime(.0008,t0+d+(m===1?1.1:.35)); o.connect(g); g.connect(out); o.start(t0+d); o.stop(t0+d+1.2) }) });
+}catch(e){} }
+/* v12.5.7: in de TWF Mac-app meldingen ophalen en tonen zolang de app openstaat */
+let nfPullBusy=false;
+async function nfPull(){ if(nfPullBusy||!window.twfApp||!DB.sb||!DB.uid) return; try{ if(localStorage.getItem('twf_nf_server')!=='1') return }catch(e){ return }
+  nfPullBusy=true; try{ const s=(await DB.sb.auth.getSession()).data.session; if(!s) return;
+    const r=await fetch(NF_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s.access_token},body:JSON.stringify({action:'pull'})}); if(!r.ok) return;
+    const j=await r.json(); (j.items||[]).forEach((it,i)=>setTimeout(()=>{ nfChime(); let shown=false; try{ if('Notification' in window&&Notification.permission==='granted'){ new Notification(it.title,{body:it.body||'',silent:true,icon:'icon-192.png'}); shown=true } }catch(e){} if(!shown||document.hasFocus()) toast(it.title,it.body||'','info',6000) },i*1800));
+  }catch(e){} finally{ nfPullBusy=false } }
+if(window.twfApp){ setInterval(nfPull,15000); setTimeout(nfPull,4000); try{ if('Notification' in window&&Notification.permission==='default') Notification.requestPermission() }catch(e){} }
 function nfHash(s){ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return (h>>>0).toString(36) }
 async function nfSubscribe(){ const L=(nl,en)=>LANG==='en'?en:nl;
   if(nfIOS()&&!isStandalone()) return L('Zet TWF eerst op je beginscherm: tik in Safari op Deel → Zet op beginscherm, en open TWF vanaf daar.','First add TWF to your home screen: in Safari tap Share → Add to Home Screen, and open TWF from there.');
@@ -4356,7 +4372,7 @@ async function nfInit(m){ const box=m.querySelector('#nfBox'); if(!box) return; 
   const R=(k,title,sub,extra)=>`<div class="srow"><div class="stx"><b>${title}</b><small>${sub}</small></div>${extra||''}${SW(k,P[k]&&P[k].on!==false)}</div>`;
   const draw=()=>{ box.innerHTML=`
     <div class="box">${first?`<p class="mut" style="margin:0 0 12px">${L('Meldingen staan nog uit. Zet ze aan en kies hieronder wat je wilt krijgen.','Notifications are off. Turn them on and choose what you want below.')}</p>`:''}
-      <div class="srow"><div class="stx"><b>${L('Meldingen','Notifications')}</b><small>${L('Ook als TWF dicht is. Op de Mac via de sync-taak, op je iPhone via push.','Even when TWF is closed. On the Mac via the sync task, on your iPhone via push.')}</small></div>${SW('on',!first&&P.on!==false)}</div></div>
+      <div class="srow"><div class="stx"><b>${L('Meldingen','Notifications')}</b><small>${L('Op je iPhone via push, ook als TWF dicht is. Op de Mac in de TWF-app zolang die openstaat.','On your iPhone via push, even when TWF is closed. On the Mac in the TWF app while it is open.')}</small></div>${SW('on',!first&&P.on!==false)}</div></div>
     <div class="box" style="${first||P.on===false?'opacity:.45;pointer-events:none':''}"><h3>${L('Wat wil je krijgen?','What do you want to get?')}</h3>
       ${R('payout',L('Payout klaar 💸','Payout ready 💸'),L('Als je winst sinds je laatste payout (na winstdeling) dit bedrag haalt.','When your profit since your last payout (after profit split) reaches this amount.'),`<input class="inp" id="nfAmt" type="number" min="0" step="100" value="${+P.payout.amt||1000}" style="width:110px;margin-right:10px">`)}
       ${R('journal',L('Journal-herinnering ✍️','Journal reminder ✍️'),L('Op handelsdagen, als je trades van vandaag nog geen notitie of setup hebben.','On trading days, when today’s trades still have no note or setup.'),`<input class="inp" id="nfJt" type="time" value="${esc(P.journal.time||'21:00')}" style="width:110px;margin-right:10px">`)}
@@ -4367,7 +4383,7 @@ async function nfInit(m){ const box=m.querySelector('#nfBox'); if(!box) return; 
       ${R('coach',L('Funded-coach','Funded coach'),L('Vergeet niet te traden, consistency, winstdoel en inactiviteit. Per rekening in te stellen bij de funded-coach.','Don’t forget to trade, consistency, profit target and inactivity. Set per account in the funded coach.'))}
     </div>
     <div class="box"><h3>${L('Apparaten','Devices')}</h3>
-      <div class="srow"><div class="stx"><b>Mac</b><small>${mac?L('Gekoppeld: meldingen komen binnen via de sync-taak, ook als TWF dicht is.','Linked: notifications arrive via the sync task, even when TWF is closed.'):L('Nog niet gekoppeld.','Not linked yet.')}</small></div><span class="chk ${mac?'ok':'na'}"><i></i>${mac?L('Aan','On'):L('Uit','Off')}</span></div>
+      <div class="srow"><div class="stx"><b>${L('Mac (TWF-app)','Mac (TWF app)')}</b><small>${L('Meldingen met het TWF-geluid zolang de TWF-app openstaat.','Notifications with the TWF sound while the TWF app is open.')}</small></div><button class="btn btn-g" id="nfSnd">${ic('bell',14)} ${L('Geluid','Sound')}</button></div>
       ${nfElectron()?'':`<div class="srow"><div class="stx"><b>${nfIOS()?'iPhone / iPad':L('Dit apparaat','This device')}</b><small>${here?L('Pushmeldingen staan aan op dit apparaat.','Push notifications are on for this device.'):nfIOS()&&!isStandalone()?L('Open TWF vanaf je beginscherm (Safari: Deel → Zet op beginscherm) om meldingen aan te zetten.','Open TWF from your home screen (Safari: Share → Add to Home Screen) to turn on notifications.'):L('Tik op Aanzetten om meldingen op dit apparaat te krijgen.','Tap Turn on to get notifications on this device.')}</small></div><button class="btn ${here?'btn-g':'btn-p'}" id="nfDev">${here?L('Opnieuw koppelen','Re-link'):L('Aanzetten','Turn on')}</button></div>`}
       ${webN?`<div class="srow"><div class="stx"><b>${L('Gekoppelde telefoons/browsers','Linked phones/browsers')}</b><small>${webN} ${L('apparaat/apparaten','device(s)')}</small></div></div>`:''}
       <div style="margin-top:10px"><button class="btn btn-g" id="nfTest" ${first||P.on===false?'disabled':''}>${ic('bell',14)} ${L('Stuur testmelding','Send test notification')}</button></div></div>`;
@@ -4380,7 +4396,8 @@ async function nfInit(m){ const box=m.querySelector('#nfBox'); if(!box) return; 
     const a=box.querySelector('#nfAmt'); if(a) a.onchange=()=>{ P.payout.amt=Math.max(0,+a.value||0); save(L('Opgeslagen','Saved')) };
     const jt=box.querySelector('#nfJt'); if(jt) jt.onchange=()=>{ P.journal.time=jt.value||'21:00'; save(L('Opgeslagen','Saved')) };
     const dv=box.querySelector('#nfDev'); if(dv) dv.onclick=async()=>{ dv.disabled=true; try{ const err=await nfSubscribe(); if(err) toast(L('Meldingen','Notifications'),err,'bad',8000); else { toast(L('Meldingen staan aan op dit apparaat ✓','Notifications on for this device ✓'),'','ok'); await nfCall({action:'test',lang:LANG}); nfInit(m); return } }catch(e){ toast(L('Koppelen mislukt','Linking failed'),e.message,'bad') } dv.disabled=false };
-    const ts=box.querySelector('#nfTest'); if(ts) ts.onclick=async()=>{ ts.disabled=true; const ok=await nfCall({action:'test',lang:LANG}).catch(()=>false); toast(ok?L('Testmelding verstuurd','Test notification sent'):L('Versturen mislukt','Sending failed'),ok?(mac?L('Op de Mac komt hij binnen bij de volgende sync (binnen 15 min).','On the Mac it arrives at the next sync (within 15 min).'):''):'',ok?'ok':'bad',6000); ts.disabled=false } };
+    const ts=box.querySelector('#nfTest'); if(ts) ts.onclick=async()=>{ ts.disabled=true; const ok=await nfCall({action:'test',lang:LANG}).catch(()=>false); toast(ok?L('Testmelding verstuurd','Test notification sent'):L('Versturen mislukt','Sending failed'),ok?(window.twfApp?L('Komt binnen een paar seconden binnen.','Arrives within a few seconds.'):''):'',ok?'ok':'bad',6000); ts.disabled=false; if(window.twfApp) setTimeout(nfPull,2500) };
+    const sn=box.querySelector('#nfSnd'); if(sn) sn.onclick=()=>nfChime() };
   draw() }
 
 /* ----- Settings ----- */
