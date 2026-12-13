@@ -197,6 +197,16 @@ Deno.serve(async (req) => {
       return json({ items: (rows || []).filter((r: Any) => r.title) });
     }
 
+    // Mac: sync-taak meldt dat hij net gesynct heeft (ook als er geen nieuwe trades waren)
+    if (body.action === "synced") {
+      const tok = String(body.token || ""); if (tok.length < 20) return json({ error: "geen code" }, 400);
+      const { data: dev } = await admin.from("bt_items").select("user_id").eq("kind", "jpush").eq("id", "mac").eq("data->>token", tok).maybeSingle();
+      if (!dev) return json({ error: "onbekend apparaat" }, 401);
+      const mt5 = ["ok", "open", "weekend", "nolink"].includes(body.mt5) ? body.mt5 : "ok";
+      await admin.from("bt_items").upsert({ user_id: dev.user_id, kind: "jsync", id: "mac", data: { at: new Date().toISOString(), mt5, sent: +body.sent || 0, failed: +body.failed || 0 }, updated_at: new Date().toISOString() }, { onConflict: "user_id,kind,id" });
+      return json({ ok: true });
+    }
+
     // vanuit de app (ingelogd): testmelding of nu meteen controleren
     const uid = await userFromJwt(req);
     if (!uid) return json({ error: "niet ingelogd" }, 401);

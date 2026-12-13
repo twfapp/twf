@@ -2144,7 +2144,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5', BUILD: '2026-12-13'
+  VERSION: 'v12.5.1', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2632,6 +2632,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5.1':{nl:['MT5-koppeling: laatste sync klopt nu ook als er geen nieuwe trades waren','Meldingen komen op de Mac binnen een minuut binnen'],en:['MT5 connection: last sync is now correct even without new trades','Notifications arrive on the Mac within a minute']},
   'v12.5':{nl:['Nieuw: Instellingen → Meldingen. Payout klaar, journal-herinnering, nieuwe trade, dagverlies, weekoverzicht, mijlpalen en funded-coach','Meldingen komen ook als TWF dicht is: op de Mac via de sync-taak, op je iPhone via push (TWF op beginscherm)'],en:['New: Settings → Notifications. Payout ready, journal reminder, new trade, daily loss, weekly summary, milestones and funded coach','Notifications arrive even when TWF is closed: on the Mac via the sync task, on your iPhone via push (TWF on home screen)']},
   'v12.4.5':{nl:['R:R voor MT5-trades zonder stop loss: geschat uit hoe ver de prijs tegen je in ging'],en:['R:R for MT5 trades without a stop loss: estimated from how far price moved against you']},
   'v12.4.4':{nl:['MT5-trades: instap, uitstap, TP, SL, risico en geplande R:R per trade','Zie per trade of hij via TP, SL of handmatig is gesloten'],en:['MT5 trades: entry, exit, TP, SL, risk and planned R:R per trade','See per trade whether it closed via TP, SL or manually']},
@@ -7871,7 +7872,8 @@ async function fetchPayouts(){ const {data,error}=await sb.from('payouts').selec
 async function fetchAdjs(){ const {data,error}=await sb.from('adjustments').select('*').eq('user_id',ME.id).order('date',{ascending:false}); if(error){ D.adjs=[]; D.adjMissing=true; return } D.adjMissing=false; D.adjs=(data||[]).map(r=>({id:r.id,kind:r.kind,amount:Number(r.amount)||0,date:r.date,note:r.note||'',account:r.account_id||null})) }
 async function fetchLive(){ try{ const {data,error}=await sb.from('live_accounts').select('*').eq('user_id',ME.id).order('created_at',{ascending:true}); D.live=error?[]:(data||[]); D.liveMissing=!!error }catch(e){ D.live=[]; D.liveMissing=true } }
 /* backtest: rechtstreeks uit de Backtest-database (bt_items), anders oude bt_trades */
-async function loadAll(){ await fetchSettings(); await Promise.all([fetchTrades(),fetchPayouts(),fetchAdjs(),fetchBt(),fetchGroups(),fetchLive(),fetchFcfg(),fetchEvals()]) }
+async function fetchSync(){ try{ const {data}=await sb.from('bt_items').select('data').eq('user_id',ME.id).eq('kind','jsync').eq('id','mac').maybeSingle(); D.sync=data&&data.data||null }catch(e){ D.sync=null } }
+async function loadAll(){ await fetchSettings(); await Promise.all([fetchSync(),fetchTrades(),fetchPayouts(),fetchAdjs(),fetchBt(),fetchGroups(),fetchLive(),fetchFcfg(),fetchEvals()]) }
 
 /* ---------------- rekening-context ---------------- */
 function curCcy(){ const A=acct(); return A.ccy }
@@ -8273,9 +8275,14 @@ function pgDiscipline(){ const A=acct(), tr=A.trades, m=stats(tr,A), noPlan=tr.f
   </div>` }
 
 /* ---------- MT5 ---------- */
-function mt5Status(){ const A0=acct(); const mt=(A0.raw||[]).filter(t=>t.mt5); if(!mt.length) return {k:'none',title:L('Nog niet gekoppeld','Not connected yet'),sub:L('Volg de stappen hieronder om MT5 te koppelen.','Follow the steps below to connect MT5.'),n:0};
-  const last=mt.reduce((a,b)=>new Date(a.syncedAt)>new Date(b.syncedAt)?a:b), dt=new Date(last.syncedAt), h=(Date.now()-dt)/3600000;
-  return {k:h<24?'live':'stale',title:h<24?L('Verbonden','Connected'):L('Niet recent gesynchroniseerd','Not synced recently'),sub:L('Laatste sync: ','Last sync: ')+relTime(dt),n:mt.length,last:dt} }
+function mt5Status(){ const A0=acct(); const mt=(A0.raw||[]).filter(t=>t.mt5), sy=D.sync&&D.sync.at&&(A0.id==='live'||mt.length)?D.sync:null;
+  if(!mt.length&&!sy) return {k:'none',title:L('Nog niet gekoppeld','Not connected yet'),sub:L('Volg de stappen hieronder om MT5 te koppelen.','Follow the steps below to connect MT5.'),n:0};
+  const lastT=mt.length?new Date(mt.reduce((a,b)=>new Date(a.syncedAt)>new Date(b.syncedAt)?a:b).syncedAt):null, lastS=sy?new Date(sy.at):null;
+  const dt=lastS&&(!lastT||lastS>lastT)?lastS:lastT, h=(Date.now()-dt)/3600000;
+  /* Mac-sync meldt zich elke ronde, ook zonder nieuwe trades */
+  const note=sy&&lastS>=dt?(sy.mt5==='weekend'?L(' · weekend: MT5 dicht',' · weekend: MT5 closed'):sy.mt5==='nolink'?L(' · MT5 gaf geen antwoord',' · MT5 did not respond'):sy.sent?L(` · ${sy.sent} trade(s) binnen`,` · ${sy.sent} trade(s) in`):L(' · geen nieuwe trades',' · no new trades')):'';
+  const fresh=h<6||(sy&&sy.mt5==='weekend'&&h<24), warn=sy&&lastS>=dt&&sy.mt5==='nolink';
+  return {k:fresh&&!warn?'live':'stale',title:warn?L('MT5 niet bereikt','MT5 not reached'):fresh?L('Verbonden','Connected'):L('Niet recent gesynchroniseerd','Not synced recently'),sub:L('Laatste sync: ','Last sync: ')+relTime(dt)+note,n:mt.length,last:dt} }
 function pgMt5(){ const A=acct(); if(A.kind!=='live'){ S.acct='live'; return pgMt5() } const st=mt5Status(), key=A.apiKey;
   const mock=(title,rows)=>`<div class="mock"><div class="mt"><i></i><i></i><i></i><span style="margin-left:6px">${title}</span></div><div class="mb">${rows}</div></div>`;
   return head(L('MT5-koppeling','MT5 connection')+` <span class="chip" style="vertical-align:middle">${esc(A.name)}</span>`,L('Je live trades komen automatisch binnen via de TWF Journal EA. Backtest-trades gaan niet via MT5, die komen rechtstreeks uit Backtest.','Your live trades come in automatically via the TWF Journal EA. Backtest trades do not use MT5, they come straight from Backtest.'),`<button class="btn btn-g" data-act="addlive">${ic('plus',16)} ${L('Live-rekening','Live account')}</button>`)+
