@@ -2144,7 +2144,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.4.5', BUILD: '2026-12-13'
+  VERSION: 'v12.5', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2632,6 +2632,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5':{nl:['Nieuw: Instellingen → Meldingen. Payout klaar, journal-herinnering, nieuwe trade, dagverlies, weekoverzicht, mijlpalen en funded-coach','Meldingen komen ook als TWF dicht is: op de Mac via de sync-taak, op je iPhone via push (TWF op beginscherm)'],en:['New: Settings → Notifications. Payout ready, journal reminder, new trade, daily loss, weekly summary, milestones and funded coach','Notifications arrive even when TWF is closed: on the Mac via the sync task, on your iPhone via push (TWF on home screen)']},
   'v12.4.5':{nl:['R:R voor MT5-trades zonder stop loss: geschat uit hoe ver de prijs tegen je in ging'],en:['R:R for MT5 trades without a stop loss: estimated from how far price moved against you']},
   'v12.4.4':{nl:['MT5-trades: instap, uitstap, TP, SL, risico en geplande R:R per trade','Zie per trade of hij via TP, SL of handmatig is gesloten'],en:['MT5 trades: entry, exit, TP, SL, risk and planned R:R per trade','See per trade whether it closed via TP, SL or manually']},
   'v12.4.3':{nl:['Certificaat: keurmerk VERIFIED BY TWF rechtsboven in plaats van handtekening','Extra blauw lint linksonder'],en:['Certificate: VERIFIED BY TWF badge top right instead of a signature','Extra blue ribbon bottom left']},
@@ -4268,14 +4269,68 @@ function openCal(inp,b){
 new MutationObserver(ms=>{ for(const mu of ms) for(const n of mu.addedNodes){ if(n.nodeType!==1) continue; if(n.tagName==='INPUT') enhanceDate(n); else if(n.querySelectorAll) n.querySelectorAll('input[type=date]').forEach(enhanceDate) } }).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('input[type=date]').forEach(enhanceDate));
 
+/* ----- v12.5: meldingen (server stuurt ze, ook als TWF dicht is) ----- */
+const NF_URL='https://pntyqppxwibvpxqcchoo.supabase.co/functions/v1/notify';
+const NF_DEF={on:true,payout:{on:true,amt:1000},journal:{on:true,time:'21:00'},trade:{on:true},daily:{on:true},week:{on:true},milestone:{on:true},coach:{on:true}};
+const nfElectron=()=>/Electron/i.test(navigator.userAgent);
+const nfIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function nfLoad(){ const {data}=await DB.sb.from('bt_items').select('data').eq('user_id',DB.uid).eq('kind','jnotif').eq('id','prefs').maybeSingle(); const p=data&&data.data; if(p) try{ localStorage.setItem('twf_nf_server',p.on===false?'0':'1') }catch(e){} return p?{...NF_DEF,...p}:null }
+async function nfSave(p){ p.tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Europe/Amsterdam'; p.lang=LANG; const r=await DB.sb.from('bt_items').upsert({user_id:DB.uid,kind:'jnotif',id:'prefs',data:p,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(r.error) throw r.error; try{ localStorage.setItem('twf_nf_server',p.on===false?'0':'1') }catch(e){} }
+async function nfCall(body){ const s=(await DB.sb.auth.getSession()).data.session; const r=await fetch(NF_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(s?s.access_token:'')},body:JSON.stringify(body)}); return r.ok }
+function nfHash(s){ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return (h>>>0).toString(36) }
+async function nfSubscribe(){ const L=(nl,en)=>LANG==='en'?en:nl;
+  if(nfIOS()&&!isStandalone()) return L('Zet TWF eerst op je beginscherm: tik in Safari op Deel → Zet op beginscherm, en open TWF vanaf daar.','First add TWF to your home screen: in Safari tap Share → Add to Home Screen, and open TWF from there.');
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)) return L('Dit apparaat of deze browser ondersteunt geen pushmeldingen.','This device or browser does not support push notifications.');
+  const perm=await Notification.requestPermission(); if(perm!=='granted') return L('Meldingen zijn niet toegestaan. Zet ze aan in de instellingen van je apparaat.','Notifications are not allowed. Turn them on in your device settings.');
+  const reg=await navigator.serviceWorker.ready, pub=(await (await fetch(NF_URL+'?action=pubkey')).json()).pub;
+  const u8=Uint8Array.from(atob((pub+'='.repeat((4-pub.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  let sub=await reg.pushManager.getSubscription(); if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8});
+  const j=sub.toJSON(); const r=await DB.sb.from('bt_items').upsert({user_id:DB.uid,kind:'jpush',id:'w'+nfHash(j.endpoint),data:{kind:'web',sub:j,dev:nfIOS()?'iPhone/iPad':navigator.platform||'web',at:new Date().toISOString()},updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(r.error) throw r.error;
+  try{ localStorage.setItem('twf_nf_dev','1') }catch(e){} return '' }
+async function nfInit(m){ const box=m.querySelector('#nfBox'); if(!box) return; const L=(nl,en)=>LANG==='en'?en:nl;
+  if(!DB.sb){ box.innerHTML=`<div class="box"><p class="mut">${L('Log in om meldingen te gebruiken.','Sign in to use notifications.')}</p></div>`; return }
+  let P=await nfLoad(); const first=!P; P=P||JSON.parse(JSON.stringify(NF_DEF));
+  const {data:devs}=await DB.sb.from('bt_items').select('id,data').eq('user_id',DB.uid).eq('kind','jpush');
+  const mac=(devs||[]).some(d=>d.id==='mac'), webN=(devs||[]).filter(d=>d.data&&d.data.kind==='web').length, here=(()=>{ try{ return localStorage.getItem('twf_nf_dev')==='1'&&'Notification' in window&&Notification.permission==='granted' }catch(e){ return false } })();
+  const SW=(k,on)=>`<span class="sw ${on?'on':''}" data-nf="${k}"></span>`;
+  const R=(k,title,sub,extra)=>`<div class="srow"><div class="stx"><b>${title}</b><small>${sub}</small></div>${extra||''}${SW(k,P[k]&&P[k].on!==false)}</div>`;
+  const draw=()=>{ box.innerHTML=`
+    <div class="box">${first?`<p class="mut" style="margin:0 0 12px">${L('Meldingen staan nog uit. Zet ze aan en kies hieronder wat je wilt krijgen.','Notifications are off. Turn them on and choose what you want below.')}</p>`:''}
+      <div class="srow"><div class="stx"><b>${L('Meldingen','Notifications')}</b><small>${L('Ook als TWF dicht is. Op de Mac via de sync-taak, op je iPhone via push.','Even when TWF is closed. On the Mac via the sync task, on your iPhone via push.')}</small></div>${SW('on',!first&&P.on!==false)}</div></div>
+    <div class="box" style="${first||P.on===false?'opacity:.45;pointer-events:none':''}"><h3>${L('Wat wil je krijgen?','What do you want to get?')}</h3>
+      ${R('payout',L('Payout klaar 💸','Payout ready 💸'),L('Als je winst sinds je laatste payout (na winstdeling) dit bedrag haalt.','When your profit since your last payout (after profit split) reaches this amount.'),`<input class="inp" id="nfAmt" type="number" min="0" step="100" value="${+P.payout.amt||1000}" style="width:110px;margin-right:10px">`)}
+      ${R('journal',L('Journal-herinnering ✍️','Journal reminder ✍️'),L('Op handelsdagen, als je trades van vandaag nog geen notitie of setup hebben.','On trading days, when today’s trades still have no note or setup.'),`<input class="inp" id="nfJt" type="time" value="${esc(P.journal.time||'21:00')}" style="width:110px;margin-right:10px">`)}
+      ${R('trade',L('Nieuwe trade binnen','New trade synced'),L('Na elke MT5-sync: paar, richting, resultaat en R:R.','After each MT5 sync: pair, direction, result and R:R.'))}
+      ${R('daily',L('Dagverlies-waarschuwing ⚠️','Daily loss warning ⚠️'),L('Als je dicht bij je daglimiet komt (funded-rekeningen).','When you get close to your daily limit (funded accounts).'))}
+      ${R('week',L('Weekoverzicht 📊','Weekly summary 📊'),L('Vrijdagavond: winst, winrate en gemiddelde R van je week.','Friday evening: profit, win rate and average R of your week.'))}
+      ${R('milestone',L('Mijlpaal of certificaat 🏆','Milestone or certificate 🏆'),L('Als je een nieuwe payout-mijlpaal haalt.','When you reach a new payout milestone.'))}
+      ${R('coach',L('Funded-coach','Funded coach'),L('Vergeet niet te traden, consistency, winstdoel en inactiviteit. Per rekening in te stellen bij de funded-coach.','Don’t forget to trade, consistency, profit target and inactivity. Set per account in the funded coach.'))}
+    </div>
+    <div class="box"><h3>${L('Apparaten','Devices')}</h3>
+      <div class="srow"><div class="stx"><b>Mac</b><small>${mac?L('Gekoppeld: meldingen komen binnen via de sync-taak, ook als TWF dicht is.','Linked: notifications arrive via the sync task, even when TWF is closed.'):L('Nog niet gekoppeld.','Not linked yet.')}</small></div><span class="chk ${mac?'ok':'na'}"><i></i>${mac?L('Aan','On'):L('Uit','Off')}</span></div>
+      ${nfElectron()?'':`<div class="srow"><div class="stx"><b>${nfIOS()?'iPhone / iPad':L('Dit apparaat','This device')}</b><small>${here?L('Pushmeldingen staan aan op dit apparaat.','Push notifications are on for this device.'):nfIOS()&&!isStandalone()?L('Open TWF vanaf je beginscherm (Safari: Deel → Zet op beginscherm) om meldingen aan te zetten.','Open TWF from your home screen (Safari: Share → Add to Home Screen) to turn on notifications.'):L('Tik op Aanzetten om meldingen op dit apparaat te krijgen.','Tap Turn on to get notifications on this device.')}</small></div><button class="btn ${here?'btn-g':'btn-p'}" id="nfDev">${here?L('Opnieuw koppelen','Re-link'):L('Aanzetten','Turn on')}</button></div>`}
+      ${webN?`<div class="srow"><div class="stx"><b>${L('Gekoppelde telefoons/browsers','Linked phones/browsers')}</b><small>${webN} ${L('apparaat/apparaten','device(s)')}</small></div></div>`:''}
+      <div style="margin-top:10px"><button class="btn btn-g" id="nfTest" ${first||P.on===false?'disabled':''}>${ic('bell',14)} ${L('Stuur testmelding','Send test notification')}</button></div></div>`;
+    bind() };
+  const save=async(msg)=>{ try{ await nfSave(P); if(msg) toast(msg,'','ok',1600) }catch(e){ toast(L('Opslaan mislukt','Save failed'),e.message,'bad') } };
+  const bind=()=>{
+    box.querySelectorAll('[data-nf]').forEach(b=>b.onclick=async()=>{ const k=b.dataset.nf, on=!b.classList.contains('on');
+      if(k==='on'){ P.on=on; await save(on?L('Meldingen aan','Notifications on'):L('Meldingen uit','Notifications off')); if(on&&first){ P=await nfLoad()||P; nfInit(m); nfCall({action:'run'}); return } draw(); return }
+      P[k]={...(P[k]||{}),on}; b.classList.toggle('on',on); await save(L('Opgeslagen','Saved')) });
+    const a=box.querySelector('#nfAmt'); if(a) a.onchange=()=>{ P.payout.amt=Math.max(0,+a.value||0); save(L('Opgeslagen','Saved')) };
+    const jt=box.querySelector('#nfJt'); if(jt) jt.onchange=()=>{ P.journal.time=jt.value||'21:00'; save(L('Opgeslagen','Saved')) };
+    const dv=box.querySelector('#nfDev'); if(dv) dv.onclick=async()=>{ dv.disabled=true; try{ const err=await nfSubscribe(); if(err) toast(L('Meldingen','Notifications'),err,'bad',8000); else { toast(L('Meldingen staan aan op dit apparaat ✓','Notifications on for this device ✓'),'','ok'); await nfCall({action:'test',lang:LANG}); nfInit(m); return } }catch(e){ toast(L('Koppelen mislukt','Linking failed'),e.message,'bad') } dv.disabled=false };
+    const ts=box.querySelector('#nfTest'); if(ts) ts.onclick=async()=>{ ts.disabled=true; const ok=await nfCall({action:'test',lang:LANG}).catch(()=>false); toast(ok?L('Testmelding verstuurd','Test notification sent'):L('Versturen mislukt','Sending failed'),ok?(mac?L('Op de Mac komt hij binnen bij de volgende sync (binnen 15 min).','On the Mac it arrives at the next sync (within 15 min).'):''):'',ok?'ok':'bad',6000); ts.disabled=false } };
+  draw() }
+
 /* ----- Settings ----- */
-const SETTABS=[['profile','user','Profiel','Profile'],['account','lock','Account','Account'],['look','sun','Weergave','Appearance'],['chart','chart','Chart','Chart'],['replay','play','Replay & handelen','Replay & trading'],['data','db','Data & opslag','Data & storage'],['links','link','Koppelingen','Connections'],['ai','spark','TWF AI','TWF AI'],['about','info','Over TWF','About TWF']];
+const SETTABS=[['profile','user','Profiel','Profile'],['account','lock','Account','Account'],['look','sun','Weergave','Appearance'],['chart','chart','Chart','Chart'],['replay','play','Replay & handelen','Replay & trading'],['data','db','Data & opslag','Data & storage'],['links','link','Koppelingen','Connections'],['notif','bell','Meldingen','Notifications'],['ai','spark','TWF AI','TWF AI'],['about','info','Over TWF','About TWF']];
 function pageSettings(){
   const p=profile(), pf=p.prefs||{}, ts=trSet(), L=(nl,en)=>LANG==='en'?en:nl, tz=p.chartTz||'UTC', tab=S.setTab||'profile';
   const TOG=(id,on,title,sub)=>`<div class="srow"><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div><span class="sw ${on?'on':''}" data-pt="${id}"></span></div>`;
   const SELR=(id,title,sub,opts,val)=>`<div class="srow"><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div><select class="inp ssel" data-ps="${id}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
   const ROW=(title,sub,right)=>`<div class="srow"><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div>${right||''}</div>`;
-  const SIC={spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',chart:'<path d="M8 4v16M16 4v16"/><rect x="5.5" y="8" width="5" height="8" rx="1"/><rect x="13.5" y="6" width="5" height="9" rx="1"/>',play:'<path d="M7 5l12 7-12 7z"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'};
+  const SIC={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',chart:'<path d="M8 4v16M16 4v16"/><rect x="5.5" y="8" width="5" height="8" rx="1"/><rect x="13.5" y="6" width="5" height="9" rx="1"/>',play:'<path d="M7 5l12 7-12 7z"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'};
   let body='';
   if(tab==='profile') body=`<h2>${L('Profiel','Profile')}</h2><div class="box sprof">
      <div class="pav ${p.photo?'ph':''}" id="pAv" style="${p.photo?`background-image:url(${p.photo})`:''}">${p.photo?'':esc((p.name||'?').trim().charAt(0).toUpperCase())}<button class="pcam" id="pPhoto" title="${L('Foto wijzigen','Change photo')}">${ic('camera',16)}</button></div>
@@ -4343,6 +4398,7 @@ function pageSettings(){
      <div class="box"><h3>${L('Marktdata per markt','Market data per market')}</h3><div id="dMk"></div></div>`;
   else if(tab==='links') body=`<h2>${L('Koppelingen','Connections')}</h2><div class="box" id="lnk"><div class="mut">…</div></div>
      <div class="box"><h3>Journal</h3>${ROW(L('Naar je Journal','Go to your Journal'),L('Je backtest-sessies staan in de Journal als eigen rekening in de rekening-kiezer.','Your backtest sessions appear in the Journal as their own account in the account picker.'),`<button class="btn btn-g" data-gs="journal">${ic('book',15)} Journal</button>`)}</div>`;
+  else if(tab==='notif') body=`<h2>${L('Meldingen','Notifications')}</h2><div id="nfBox"><div class="box"><p class="mut">${L('Laden…','Loading…')}</p></div></div>`;
   else if(tab==='ai') body=aiSettingsHtml(ROW);
   else body=`<h2>${L('Over TWF','About TWF')}</h2>
      ${updBoxHtml()}
@@ -4363,6 +4419,7 @@ function pageSettings(){
 }
 async function settingsLive(m){
   const L=(nl,en)=>LANG==='en'?en:nl, tab=S.setTab||'profile', ok=(b,txt)=>`<span class="chk ${b?'ok':b===null?'na':'bad'}"><i></i>${txt}</span>`;
+  if(tab==='notif') nfInit(m).catch(e=>console.error(e));
   if(tab==='profile'){ const ss=DB.list('sessions'), tr=ss.flatMap(s=>s.trades||[]), w=tr.filter(x=>x.pnl>0).length, net=tr.reduce((a,x)=>a+trIn(x,primCcy()),0);
     const el=m.querySelector('#sStats'); if(el) el.innerHTML=[[L('Sessies','Sessions'),ss.length],['Trades',tr.length],[L('Winratio','Win rate'),tr.length?Math.round(w/tr.length*100)+'%':'—'],[L('Netto','Net'),money2(net)],[L('Strategieën','Strategies'),DB.list('strategies').length],[L('Rekeningen','Accounts'),DB.list('accounts').length]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('') }
   if(tab==='account'){ let email='local', role=L('Lokaal','Local');
@@ -8385,7 +8442,7 @@ async function sysNotify(title,body,tag){ if(notifPerm()!=='granted') return fal
 function remindDue(cfg){ const n=cfg.notif||{}; if(n.remind===false) return false; const d=new Date(), wd=d.getDay(); if(wd===0||wd===6) return false; const [h,mi]=(n.time||'15:00').split(':').map(Number); return d.getHours()*60+d.getMinutes()>=h*60+(mi||0) }
 let _coachT=null;
 function runCoach(){ if(!ME) return; const today=dKey(new Date()); let seen={}; try{ seen=JSON.parse(lsGet('twfj_seen')||'{}') }catch(e){} Object.keys(seen).forEach(k=>{ if(!k.endsWith(today)) delete seen[k] });
-  const fire=(id,sev,title,msg)=>{ const k=id+'|'+today; if(seen[k]) return; seen[k]=1; sysNotify(title,msg,id).then(ok=>{ if(!ok||document.visibilityState==='visible') toast(title,msg,sev==='bad'?'bad':sev==='ok'?'ok':'info',9000) }) };
+  const fire=(id,sev,title,msg)=>{ const k=id+'|'+today; if(seen[k]) return; seen[k]=1; if(lsGet('twf_nf_server')==='1'){ if(document.visibilityState==='visible') toast(title,msg,sev==='bad'?'bad':sev==='ok'?'ok':'info',9000); return } sysNotify(title,msg,id).then(ok=>{ if(!ok||document.visibilityState==='visible') toast(title,msg,sev==='bad'?'bad':sev==='ok'?'ok':'info',9000) }) };
   liveKeys().forEach(key=>withAcct(key,A=>{ const cfg=fCfg(A); if(!cfg||cfg.type!=='funded') return; const E=fundedEval(A,cfg);
     if(remindDue(cfg)&&!A.trades.some(t=>dKey(t.date)===today)&&!E.breached){ const left=E.minD&&E.nDays<E.minD?L(` Je hebt ${E.nDays}/${E.minD} handelsdagen.`,` You have ${E.nDays}/${E.minD} trading days.`):E.c&&E.profit>0?L(' Een kleine, rustige trade helpt ook je consistency.',' A small, calm trade also helps your consistency.'):'';
       fire(key+':remind','info',L('Vergeet niet te traden 📈','Don’t forget to trade 📈'),L(`Nog geen trade vandaag op ${A.name}.`,`No trade yet today on ${A.name}.`)+left) }

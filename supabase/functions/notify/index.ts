@@ -1,0 +1,217 @@
+// Supabase Edge Function: notify
+// TWF-meldingen. Draait elke 15 minuten (pg_cron) en kijkt per gebruiker wat er te melden is:
+// nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekoverzicht, mijlpaal, funded-coach.
+// iPhone/browsers krijgen een pushmelding (Web Push); de Mac haalt ze op via de sync-taak (action 'mac').
+// Instellingen staan in bt_items (kind 'jnotif', id 'prefs'), apparaten in bt_items (kind 'jpush').
+// De pushsleutels maakt deze functie zelf aan en bewaart ze in notif_keys (alleen voor de server leesbaar).
+import { createClient } from "npm:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
+
+const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron" };
+const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+type Any = Record<string, any>;
+let KEYS: Any | null = null;
+async function keys() {
+  if (KEYS) return KEYS;
+  let { data } = await admin.from("notif_keys").select("*").eq("id", 1).maybeSingle();
+  if (!data) {
+    const k = webpush.generateVAPIDKeys();
+    await admin.from("notif_keys").insert({ id: 1, pub: k.publicKey, priv: k.privateKey, cron: crypto.randomUUID() + crypto.randomUUID() });
+    ({ data } = await admin.from("notif_keys").select("*").eq("id", 1).maybeSingle());
+  }
+  KEYS = data;
+  webpush.setVapidDetails("https://twfapp.github.io/twf/", data!.pub, data!.priv);
+  return data!;
+}
+
+// ---------- tijd in de tijdzone van de gebruiker ----------
+const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+function local(d: Date, tz: string) {
+  const p: Any = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", weekday: "short", hourCycle: "h23" }).formatToParts(d).map((x) => [x.type, x.value]));
+  return { day: `${p.year}-${p.month}-${p.day}`, wd: WD.indexOf(p.weekday), min: (+p.hour) * 60 + (+p.minute) };
+}
+const hm = (s: string, def: string) => { const [h, m] = String(s || def).split(":").map(Number); return (h || 0) * 60 + (m || 0); };
+function isoWeek(day: string) {
+  const d = new Date(day + "T12:00:00Z"); const wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd + 3);
+  const y = d.getUTCFullYear(), first = new Date(Date.UTC(y, 0, 4)); const w = 1 + Math.round(((d.getTime() - first.getTime()) / 86400000 - 3 + ((first.getUTCDay() + 6) % 7)) / 7);
+  return `${y}-W${String(w).padStart(2, "0")}`;
+}
+const money = (v: number, sym: string, sign = false) => (sign && v > 0 ? "+" : v < 0 ? "−" : "") + sym + new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(v));
+
+// ---------- versturen ----------
+async function deliver(uid: string, key: string, title: string, body: string, silent: boolean) {
+  const { error } = await admin.from("notif_log").insert({ user_id: uid, key, title, body, sent: !silent, mac_seen: silent });
+  if (error) return false; // al eerder gemeld (unieke sleutel)
+  if (silent) return true;
+  await keys();
+  const { data: subs } = await admin.from("bt_items").select("id,data").eq("user_id", uid).eq("kind", "jpush");
+  for (const s of subs || []) {
+    const sub = s.data || {};
+    if (sub.kind !== "web" || !sub.sub) continue;
+    try { await webpush.sendNotification(sub.sub, JSON.stringify({ title, body, tag: key.split(":")[0] }), { TTL: 86400 }); }
+    catch (e: any) { if (e && (e.statusCode === 404 || e.statusCode === 410)) await admin.from("bt_items").delete().eq("user_id", uid).eq("kind", "jpush").eq("id", s.id); }
+  }
+  return true;
+}
+
+const LEVELS: [number, string, string][] = [[1000, "1k", "1K"], [5000, "5k", "5K"], [10000, "10k", "10K"], [15000, "15k", "15K"], [25000, "25k", "25K"], [50000, "50k", "50K"], [100000, "100k", "100K"], [250000, "250k", "250K"], [500000, "500k", "500K"], [1000000, "1m", "1 miljoen"]];
+
+// ---------- alle controles voor één gebruiker ----------
+async function runUser(uid: string, P: Any) {
+  const tz = P.tz || "Europe/Amsterdam", en = P.lang === "en", T = (nl: string, e: string) => (en ? e : nl);
+  const { data: init } = await admin.from("notif_log").select("id").eq("user_id", uid).eq("key", "init").maybeSingle();
+  const silent = !init; // eerste keer: alles wat al zo is stil vastleggen, alleen nieuwe dingen melden
+  const send = (key: string, title: string, body: string) => deliver(uid, key, title, body, silent);
+
+  const [{ data: st }, { data: las }, { data: trades }, { data: pays }, { data: fc }] = await Promise.all([
+    admin.from("settings").select("currency,capital").eq("user_id", uid).maybeSingle(),
+    admin.from("live_accounts").select("id,name,currency,capital").eq("user_id", uid),
+    admin.from("trades").select("id,pair,dir,pnl,rr,date,note,setup,had_plan,account_id,created_at,raw").eq("user_id", uid).order("date", { ascending: true }),
+    admin.from("payouts").select("id,amount,date,account_id").eq("user_id", uid).order("date", { ascending: true }),
+    admin.from("bt_items").select("id,data").eq("user_id", uid).eq("kind", "jfunded"),
+  ]);
+  const fcfg: Any = {}; (fc || []).forEach((r: Any) => (fcfg[r.id] = r.data || {}));
+  const accts = [{ key: "live", id: null as string | null, name: "Live", sym: st?.currency || "€", capital: +(st?.capital || 0) },
+    ...(las || []).map((a: Any) => ({ key: a.id, id: a.id, name: a.name || "Live", sym: a.currency || "€", capital: +(a.capital || 0) }))];
+  const multi = accts.length > 1;
+  const now = new Date(), L = local(now, tz), weekday = L.wd >= 1 && L.wd <= 5;
+  const TR = (trades || []).map((t: Any) => ({ ...t, pnl: +t.pnl || 0, day: local(new Date(t.date), tz).day }));
+
+  // 1. nieuwe trade binnen
+  if (P.trade?.on !== false) {
+    const since = Date.now() - 3 * 3600000;
+    for (const t of TR) {
+      if (new Date(t.created_at).getTime() < since) continue;
+      const a = accts.find((x) => x.id === (t.account_id || null)) || accts[0];
+      const rr = t.rr != null ? ` · ${t.raw?.rr_source === "mae" ? "≈" : ""}${(+t.rr).toFixed(2)}R` : "";
+      await send("trade:" + t.id, T("Nieuwe trade binnen", "New trade synced"), `${t.pair} ${t.dir} ${money(t.pnl, a.sym, true)}${rr}${multi ? " · " + a.name : ""}`);
+    }
+  }
+
+  // 2. journal-herinnering (handelsdagen, vanaf de gekozen tijd)
+  if (P.journal?.on !== false && weekday && L.min >= hm(P.journal?.time, "21:00")) {
+    const open = TR.filter((t: Any) => t.day === L.day && !(t.note || "").trim() && (!t.setup || t.setup === "MT5 auto-sync") && !t.had_plan);
+    if (open.length) await send("journal:" + L.day, T("Vergeet niet te journallen ✍️", "Don't forget to journal ✍️"), T(`${open.length} trade${open.length > 1 ? "s" : ""} van vandaag ${open.length > 1 ? "hebben" : "heeft"} nog geen notitie of setup.`, `${open.length} trade${open.length > 1 ? "s" : ""} from today still need${open.length > 1 ? "" : "s"} a note or setup.`));
+  }
+
+  for (const a of accts) {
+    const cfg = fcfg[a.id || "live"] || null, funded = cfg && cfg.type === "funded";
+    const aT = TR.filter((t: Any) => (t.account_id || null) === a.id);
+    const aP = (pays || []).filter((p: Any) => (p.account_id || null) === a.id);
+    const lastPay = aP.length ? aP[aP.length - 1] : null;
+    const since = Math.max(lastPay ? new Date(lastPay.date).getTime() : 0, funded && cfg.since ? new Date(cfg.since).getTime() : 0);
+    const cyc = aT.filter((t: Any) => new Date(t.date).getTime() > since), profit = cyc.reduce((s: number, t: Any) => s + t.pnl, 0);
+    const nm = multi ? " " + T("op", "on") + " " + a.name : "";
+
+    // 3. payout klaar (jouw deel na winstdeling haalt het gekozen bedrag)
+    if (P.payout?.on !== false) {
+      const amt = +(P.payout?.amt || 1000), split = funded ? (+cfg.split || 80) : 100, share = profit * split / 100;
+      if (amt > 0 && share >= amt) await send(`payout:${a.key}:${lastPay ? lastPay.id : "0"}:${amt}`, T("Klaar voor een payout 💸", "Ready for a payout 💸"), T(`Je hebt ${money(profit, a.sym)} winst${nm} sinds je laatste payout${split < 100 ? `, jouw deel ≈ ${money(share, a.sym)}` : ""}. Genoeg voor je ${money(amt, a.sym)}-payout.`, `You made ${money(profit, a.sym)} profit${nm} since your last payout${split < 100 ? `, your share ≈ ${money(share, a.sym)}` : ""}. Enough for your ${money(amt, a.sym)} payout.`));
+    }
+
+    if (!funded) continue;
+    const size = +cfg.size || a.capital || 0, days: Any = {};
+    cyc.forEach((t: Any) => (days[t.day] = (days[t.day] || 0) + t.pnl));
+    const today = days[L.day] || 0, dv = Object.values(days) as number[], bestDay = dv.length ? Math.max(0, ...dv) : 0;
+    const dLim = cfg.daily ? size * cfg.daily / 100 : 0, dRoom = dLim ? dLim + Math.min(0, today) : null;
+    const breached = dRoom != null && dRoom <= 0, n = cfg.notif || {};
+
+    // 4. dagverlies
+    if (P.daily?.on !== false && dLim && n.risk !== false) {
+      if (breached) await send(`breach:${a.key}:${L.day}`, T("Daglimiet bereikt ⛔", "Daily limit hit ⛔"), T(`Je daglimiet${nm} is bereikt. Stop vandaag met traden.`, `Your daily limit${nm} is reached. Stop trading today.`));
+      else if (dRoom! < dLim * 0.35) await send(`daily:${a.key}:${L.day}`, T("Daglimiet dichtbij ⚠️", "Daily limit close ⚠️"), T(`Nog maar ${money(dRoom!, a.sym)} ruimte tot je daglimiet${nm}. Neem rust.`, `Only ${money(dRoom!, a.sym)} left before your daily limit${nm}. Take a break.`));
+    }
+
+    // 7. funded-coach
+    if (P.coach?.on !== false) {
+      if (n.remind !== false && weekday && L.min >= hm(n.time, "15:00") && !aT.some((t: Any) => t.day === L.day) && !breached)
+        await send(`remind:${a.key}:${L.day}`, T("Vergeet niet te traden 📈", "Don't forget to trade 📈"), T(`Nog geen trade vandaag${nm}.`, `No trade yet today${nm}.`));
+      const c = +cfg.consistency || 0, consPct = profit > 0 ? bestDay / profit * 100 : 0;
+      if (n.cons !== false && c && profit > 0 && consPct > c + 1e-9)
+        await send(`cons:${a.key}:${L.day}`, T("Consistency-regel", "Consistency rule"), T(`Je beste dag is ${Math.round(consPct)}% van je winst (max ${c}%). Verspreid je winst over meer dagen.`, `Your best day is ${Math.round(consPct)}% of your profit (max ${c}%). Spread your profit over more days.`));
+      const tAmt = cfg.phase !== "funded" && cfg.target ? size * cfg.target / 100 : 0;
+      if (n.target !== false && tAmt) {
+        if (profit >= tAmt) await send(`target:${a.key}:${cfg.since || "0"}`, T("Winstdoel gehaald! 🎉", "Profit target hit! 🎉"), T(`Je hebt het winstdoel van ${money(tAmt, a.sym)} gehaald${nm}.`, `You hit the ${money(tAmt, a.sym)} profit target${nm}.`));
+        else if (profit >= tAmt * 0.75) await send(`near:${a.key}:${cfg.since || "0"}`, T("Bijna bij je winstdoel", "Almost at your target"), T(`Nog ${money(tAmt - profit, a.sym)} tot je winstdoel${nm}. Rustig blijven.`, `${money(tAmt - profit, a.sym)} to your profit target${nm}. Stay calm.`));
+      }
+      const last = aT.length ? aT[aT.length - 1] : null, idle = last ? Math.floor((Date.now() - new Date(last.date).getTime()) / 86400000) : null, inact = +cfg.inactive || 30;
+      if (n.remind !== false && idle != null && idle >= Math.max(3, inact - 7))
+        await send(`idle:${a.key}:${last.id}`, T("Inactiviteit", "Inactivity"), T(`Al ${idle} dagen geen trade${nm}. Veel firms sluiten je account na ${inact} dagen zonder trade.`, `No trade${nm} for ${idle} days. Many firms close your account after ${inact} days without a trade.`));
+    }
+  }
+
+  // 5. weekoverzicht (vrijdag vanaf 21:00, of in het weekend als je Mac vrijdag dicht was)
+  if (P.week?.on !== false && ((L.wd === 5 && L.min >= 21 * 60) || L.wd === 6 || L.wd === 0)) {
+    const wk = isoWeek(L.day), wT = TR.filter((t: Any) => isoWeek(t.day) === wk);
+    if (wT.length) {
+      const pnl = wT.reduce((s: number, t: Any) => s + t.pnl, 0), wins = wT.filter((t: Any) => t.pnl > 0).length, rrs = wT.filter((t: Any) => t.rr != null).map((t: Any) => +t.rr);
+      const avg = rrs.length ? ` · ${T("gem.", "avg")} ${(rrs.reduce((s: number, x: number) => s + x, 0) / rrs.length).toFixed(2)}R` : "";
+      await send("week:" + wk, T("Je week in TWF 📊", "Your week in TWF 📊"), T(`${wT.length} trades · ${money(pnl, accts[0].sym, true)} · winrate ${Math.round(wins / wT.length * 100)}%${avg}`, `${wT.length} trades · ${money(pnl, accts[0].sym, true)} · win rate ${Math.round(wins / wT.length * 100)}%${avg}`));
+    }
+  }
+
+  // 6. mijlpalen (totaal uitbetaald)
+  if (P.milestone?.on !== false && (pays || []).length) {
+    const total = (pays || []).reduce((s: number, p: Any) => s + (+p.amount || 0), 0), sym = accts[0].sym;
+    await send("lvl:first", T("Mijlpaal: 1st Payout 🏆", "Milestone: 1st Payout 🏆"), T("Je eerste payout staat erin. Je certificaat staat klaar in TWF.", "Your first payout is in. Your certificate is ready in TWF."));
+    for (const [amt, id, lab] of LEVELS) if (total >= amt) await send("lvl:" + id, T(`Mijlpaal: ${lab} uitbetaald 🏆`, `Milestone: ${lab} paid out 🏆`), T(`In totaal ${money(total, sym)} uitbetaald. Je certificaat staat klaar in TWF.`, `${money(total, sym)} paid out in total. Your certificate is ready in TWF.`));
+  }
+
+  if (silent) await admin.from("notif_log").insert({ user_id: uid, key: "init", sent: false, mac_seen: true });
+}
+
+async function runAll() {
+  const { data } = await admin.from("bt_items").select("user_id,data").eq("kind", "jnotif").eq("id", "prefs");
+  let n = 0;
+  for (const r of data || []) { if (r.data?.on === false) continue; try { await runUser(r.user_id, r.data || {}); n++; } catch (e) { console.error("notify", r.user_id, e); } }
+  return n;
+}
+
+async function userFromJwt(req: Request) {
+  const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!jwt) return null;
+  const { data } = await admin.auth.getUser(jwt);
+  return data?.user?.id || null;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  try {
+    const url = new URL(req.url);
+    if (url.searchParams.get("action") === "pubkey") return json({ pub: (await keys()).pub });
+    const body: Any = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+
+    // elke 15 minuten vanuit pg_cron
+    const cronHdr = req.headers.get("x-cron");
+    if (cronHdr) { if (cronHdr !== (await keys()).cron) return json({ error: "nee" }, 401); return json({ ok: true, users: await runAll() }); }
+
+    // Mac: sync-taak haalt nieuwe meldingen op met zijn apparaatcode
+    if (body.action === "mac") {
+      const tok = String(body.token || ""); if (tok.length < 20) return json({ error: "geen code" }, 400);
+      const { data: dev } = await admin.from("bt_items").select("user_id").eq("kind", "jpush").eq("id", "mac").eq("data->>token", tok).maybeSingle();
+      if (!dev) return json({ error: "onbekend apparaat" }, 401);
+      const { data: rows } = await admin.from("notif_log").select("id,title,body").eq("user_id", dev.user_id).eq("mac_seen", false).gte("created_at", new Date(Date.now() - 86400000).toISOString()).order("id");
+      await admin.from("notif_log").update({ mac_seen: true }).eq("user_id", dev.user_id).eq("mac_seen", false);
+      return json({ items: (rows || []).filter((r: Any) => r.title) });
+    }
+
+    // vanuit de app (ingelogd): testmelding of nu meteen controleren
+    const uid = await userFromJwt(req);
+    if (!uid) return json({ error: "niet ingelogd" }, 401);
+    if (body.action === "test") {
+      const en = body.lang === "en";
+      await deliver(uid, "test:" + Date.now(), en ? "TWF notifications are on ✓" : "TWF-meldingen staan aan ✓", en ? "This is what a TWF notification looks like." : "Zo ziet een melding van TWF eruit.", false);
+      return json({ ok: true });
+    }
+    if (body.action === "run") {
+      const { data } = await admin.from("bt_items").select("data").eq("user_id", uid).eq("kind", "jnotif").eq("id", "prefs").maybeSingle();
+      if (data?.data) await runUser(uid, data.data);
+      return json({ ok: true });
+    }
+    return json({ error: "onbekende actie" }, 400);
+  } catch (e) {
+    return json({ error: "fout", details: e instanceof Error ? e.message : String(e) }, 500);
+  }
+});
