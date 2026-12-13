@@ -44,7 +44,7 @@ string GetApiKeyForCurrentAccount()
 }
 
 //--- "tot waar ben ik al", per account. v2 heeft een eigen bestand, zodat de eerste start alles opnieuw stuurt.
-string SyncFile() { return "twf_v2_sync_" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)) + ".txt"; }
+string SyncFile() { return "twf_v3_sync_" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)) + ".txt"; }
 datetime ReadLastSync()
 {
    if(!FileIsExist(SyncFile())) return 0;
@@ -109,6 +109,8 @@ string IsoTime(datetime t)
 }
 string Esc(string s) { StringReplace(s, "\\", "\\\\"); StringReplace(s, "\"", "\\\""); return s; }
 
+bool g_needRetry = false; int g_rateTries = 0;
+
 //--- één gesloten deal (DEAL_ENTRY_OUT) omzetten naar een JSON-regel met alle details
 string BuildTradeJson(string apiKey, ulong outDeal)
 {
@@ -164,6 +166,41 @@ string BuildTradeJson(string apiKey, ulong outDeal)
       if(risk > 0) rmult = pnl / risk;
    }
 
+   // Geen (bruikbare) SL? Dan het risico schatten: hoe ver ging de prijs tussen openen en sluiten
+   // maximaal tegen je in (minuutkoersen). R = winst / dat bedrag.
+   bool estimated = false; double worst = 0;
+   if(risk <= 0 && entry > 0 && otime > 0 && ctime >= otime)
+   {
+      MqlRates r[];
+      int got = CopyRates(sym, PERIOD_M1, otime - (otime % 60), ctime, r);
+      if(got <= 0)
+      {
+         // minuutkoersen nog niet binnen: later opnieuw proberen (na 8 rondes zonder schatting doorgaan)
+         if(g_rateTries < 8) { g_needRetry = true; return ""; }
+      }
+      else
+      {
+         double point = SymbolInfoDouble(sym, SYMBOL_POINT);
+         bool isLong = (dir == "long");
+         worst = isLong ? r[0].low : r[0].high + r[0].spread * point;
+         for(int b = 0; b < got; b++)
+         {
+            if(isLong) worst = MathMin(worst, r[b].low);
+            else       worst = MathMax(worst, r[b].high + r[b].spread * point);
+         }
+         if(isLong) worst = MathMin(worst, exitPx); else worst = MathMax(worst, exitPx);
+         double adverse = isLong ? entry - worst : worst - entry;
+         double minDist = MathMax(2.0 * SymbolInfoInteger(sym, SYMBOL_SPREAD) * point, 10.0 * point);
+         if(adverse < minDist) { adverse = minDist; worst = isLong ? entry - adverse : entry + adverse; }
+         ENUM_ORDER_TYPE ot2 = isLong ? ORDER_TYPE_BUY : ORDER_TYPE_SELL;
+         double atWorst = 0;
+         if(OrderCalcProfit(ot2, sym, lots, entry, worst, atWorst) && MathAbs(atWorst) > 0)
+         {
+            risk = MathAbs(atWorst); rmult = pnl / risk; estimated = true;
+         }
+      }
+   }
+
    string why = "manual";
    if(reason == DEAL_REASON_TP) why = "tp";
    else if(reason == DEAL_REASON_SL) why = "sl";
@@ -179,9 +216,10 @@ string BuildTradeJson(string apiKey, ulong outDeal)
    if(lots > 0) j += ",\"lots\":" + DoubleToString(lots, 2);
    if(otime > 0) j += ",\"open_time\":\"" + IsoTime(otime) + "\"";
    if(risk > 0) j += ",\"risk\":" + DoubleToString(risk, 2) + ",\"rr\":" + DoubleToString(rmult, 2);
+   if(estimated) j += ",\"rr_source\":\"mae\",\"worst\":" + DoubleToString(worst, digits);
    if(planned > 0) j += ",\"planned_rr\":" + DoubleToString(planned, 2);
    if(slClose > 0) j += ",\"sl_close\":" + DoubleToString(slClose, digits);
-   j += ",\"close_reason\":\"" + why + "\",\"position\":" + StringFormat("%I64u", pos) + ",\"ea\":\"v2\"}";
+   j += ",\"close_reason\":\"" + why + "\",\"position\":" + StringFormat("%I64u", pos) + ",\"ea\":\"v3\"}";
    return j;
 }
 
@@ -216,18 +254,21 @@ void RunCatchup()
    }
 
    datetime newest = from; int written = 0;
+   g_needRetry = false;
    for(int k = 0; k < n; k++)
    {
       string j = BuildTradeJson(apiKey, tickets[k]);
+      if(g_needRetry) break; // wachten op koersen; de rest volgt bij de volgende ronde
       if(j != "" && AppendOutbox(j)) { written++; if(times[k] > newest) newest = times[k]; }
    }
+   if(g_needRetry) g_rateTries++; else g_rateTries = 0;
    if(newest > from) WriteLastSync(newest);
-   if(written > 0) Print("TWF Journal v2: ", written, " trade(s) klaargezet voor TWF (account ", AccountInfoInteger(ACCOUNT_LOGIN), ").");
+   if(written > 0) Print("TWF Journal v3: ", written, " trade(s) klaargezet voor TWF (account ", AccountInfoInteger(ACCOUNT_LOGIN), ").");
 }
 
 int OnInit()
 {
-   Print("TWF Journal v2 gestart (alleen lezen) voor account ", AccountInfoInteger(ACCOUNT_LOGIN), ".");
+   Print("TWF Journal v3 gestart (alleen lezen) voor account ", AccountInfoInteger(ACCOUNT_LOGIN), ".");
    RememberSlTp();
    RunCatchup();
    EventSetTimer(15);
@@ -241,6 +282,7 @@ int g_connectedRounds = 0;
 void WriteAlive()
 {
    if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) <= 0) { g_connectedRounds = 0; return; }
+   if(g_needRetry) return; // nog bezig met koersen ophalen
    g_connectedRounds++;
    if(g_connectedRounds < 2) return;
    int h = FileOpen("twf_v2_alive.txt", FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
