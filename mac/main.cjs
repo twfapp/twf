@@ -1,0 +1,105 @@
+// TWF – echte Mac-app (Electron, net als ShowCue en RigView).
+// Het venster laadt de live site https://twfapp.github.io/twf/: updates komen dus vanzelf, login en data gaan via Supabase.
+// Er is geen eigen server: de app hoeft niets te starten of te stoppen.
+// Links naar andere sites openen in je gewone browser. Geen internet = nette melding met "Opnieuw proberen".
+const { app, BrowserWindow, Menu, shell, session, ipcMain } = require('electron');
+const path = require('path');
+
+const SITE = 'https://twfapp.github.io/twf/';
+const OFFLINE = path.join(__dirname, 'offline.html');
+
+// eigen pagina's: alles onder https://twfapp.github.io/twf/ (plus lege printvensters)
+const isOwn = (url) => {
+  try { const u = new URL(url); return u.origin === 'https://twfapp.github.io' && (u.pathname === '/twf' || u.pathname.startsWith('/twf/')); }
+  catch (_) { return false; }
+};
+const isBlank = (url) => !url || url === 'about:blank';
+const isExternal = (url) => /^(https?:|mailto:|tel:)/i.test(url || '');
+
+const webPrefs = () => ({ preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true });
+
+function guard(win) {
+  const wc = win.webContents;
+  // eigen vensters (bv. printen van een certificaat) mogen in de app; links naar andere sites gaan naar de browser
+  wc.setWindowOpenHandler(({ url }) => {
+    if (isOwn(url) || isBlank(url)) return { action: 'allow', overrideBrowserWindowOptions: { width: 1000, height: 800, backgroundColor: '#0b0d11', webPreferences: webPrefs() } };
+    if (isExternal(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  wc.on('will-navigate', (e, url) => {
+    if (isOwn(url) || url.startsWith('file:')) return;
+    e.preventDefault(); if (isExternal(url)) shell.openExternal(url);
+  });
+  wc.on('did-create-window', (w) => guard(w));
+}
+
+// ---------------------------------------------------------------- hoofdvenster
+let main = null, retryTimer = null;
+function loadSite() { if (main && !main.isDestroyed()) main.loadURL(SITE); }
+function showOffline() {
+  if (!main || main.isDestroyed()) return;
+  main.loadFile(OFFLINE);
+  // vanzelf opnieuw proberen zodra er weer internet is
+  clearInterval(retryTimer);
+  retryTimer = setInterval(() => {
+    const { net } = require('electron');
+    if (net.isOnline()) { clearInterval(retryTimer); loadSite(); }
+  }, 5000);
+}
+function createMain() {
+  main = new BrowserWindow({ width: 1400, height: 900, minWidth: 800, minHeight: 560, backgroundColor: '#0b0d11', title: 'TWF', show: false, webPreferences: webPrefs() });
+  guard(main);
+  main.once('ready-to-show', () => { main.show(); main.focus(); });
+  main.webContents.on('did-fail-load', (_e, code, _desc, url, isMain) => {
+    if (!isMain || code === -3 /* afgebroken, bv. door een nieuwe navigatie */ || !isOwn(url)) return;
+    showOffline();
+  });
+  main.webContents.on('did-finish-load', () => { if (isOwn(main.webContents.getURL())) clearInterval(retryTimer); });
+  main.on('page-title-updated', (e) => { e.preventDefault(); main.setTitle('TWF'); });
+  main.on('closed', () => { main = null; clearInterval(retryTimer); });
+  loadSite();
+}
+ipcMain.on('twf:retry', loadSite);
+const bringFront = () => { if (main && !main.isDestroyed()) { if (main.isMinimized()) main.restore(); main.show(); main.focus(); } else createMain(); };
+
+// ---------------------------------------------------------------- toestemmingen (meldingen, klembord, volledig scherm)
+function permissions() {
+  // toestemming geldt per site (origin = https://twfapp.github.io, zonder /twf/)
+  const ok = new Set(['notifications', 'clipboard-read', 'clipboard-sanitized-write', 'fullscreen', 'wakeLock']);
+  const ownSite = (url) => { try { return new URL(url).origin === 'https://twfapp.github.io'; } catch (_) { return false; } };
+  session.defaultSession.setPermissionRequestHandler((wc, perm, cb, details) => cb(ok.has(perm) && ownSite(details.requestingUrl || wc.getURL())));
+  session.defaultSession.setPermissionCheckHandler((wc, perm, origin) => ok.has(perm) && ownSite(origin || (wc && wc.getURL()) || ''));
+}
+
+// ---------------------------------------------------------------- menu
+function menu() {
+  const reload = (hard) => () => { const w = BrowserWindow.getFocusedWindow() || main; if (!w) return; if (!isOwn(w.webContents.getURL())) return loadSite(); hard ? w.webContents.reloadIgnoringCache() : w.webContents.reload(); };
+  Menu.setApplicationMenu(Menu.buildFromTemplate([
+    { label: 'TWF', submenu: [
+      { role: 'about', label: 'Over TWF' }, { type: 'separator' },
+      { label: 'Open in browser', click: () => shell.openExternal(SITE) }, { type: 'separator' },
+      { role: 'hide', label: 'Verberg TWF' }, { role: 'hideOthers', label: 'Verberg andere' }, { type: 'separator' },
+      { role: 'quit', label: 'Stop TWF' }] },
+    { label: 'Wijzig', submenu: [{ role: 'undo', label: 'Ongedaan maken' }, { role: 'redo', label: 'Opnieuw' }, { type: 'separator' },
+      { role: 'cut', label: 'Knippen' }, { role: 'copy', label: 'Kopiëren' }, { role: 'paste', label: 'Plakken' }, { role: 'selectAll', label: 'Alles selecteren' }] },
+    { label: 'Weergave', submenu: [
+      { label: 'Herladen', accelerator: 'Cmd+R', click: reload(false) },
+      { label: 'Helemaal herladen', accelerator: 'Shift+Cmd+R', click: reload(true) }, { type: 'separator' },
+      { role: 'resetZoom', label: 'Normale grootte' }, { role: 'zoomIn', label: 'Groter' }, { role: 'zoomOut', label: 'Kleiner' }, { type: 'separator' },
+      { role: 'togglefullscreen', label: 'Volledig scherm' },
+      { role: 'toggleDevTools', label: 'Ontwikkelaarsgereedschap' }] },
+    { label: 'Venster', submenu: [{ role: 'minimize', label: 'Minimaliseer' }, { role: 'zoom', label: 'Zoom' }, { role: 'close', label: 'Venster sluiten' }] },
+  ]));
+}
+
+// ---------------------------------------------------------------- start / stop
+if (!app.requestSingleInstanceLock()) app.quit();
+app.on('second-instance', bringFront);
+app.whenReady().then(() => {
+  app.setName('TWF');
+  menu(); permissions();
+  createMain();
+});
+// venster dicht = app blijft in het Dock (Mac-gewoonte); klik op het icoon = venster terug
+app.on('window-all-closed', () => {});
+app.on('activate', bringFront);

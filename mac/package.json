@@ -1,0 +1,12 @@
+{
+  "name": "twf",
+  "productName": "TWF",
+  "version": "1.0.0",
+  "description": "TWF – Mac-app (venster op de live site https://twfapp.github.io/twf/)",
+  "main": "main.cjs",
+  "author": "Floris Hulsebos",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "38.8.6"
+  }
+}

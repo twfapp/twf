@@ -1,0 +1,27 @@
+# TWF
+
+Statische web-app: `index.html` + `sw.js` (service worker) + `manifest.webmanifest` + iconen. Live op https://twfapp.github.io/twf/.
+Data en login via Supabase (online). Geen eigen server.
+
+## Mac-app (TWF.app)
+
+- `TWF.app` = echte Mac-app (Electron 38.8.6, net als ShowCue en RigView; sinds 13-12-2026). Alleen voor de eigen Mac (Intel, x64),
+  gratis: geen App Store, geen Apple Developer-account.
+- Het venster laadt de live site https://twfapp.github.io/twf/. Updates van de site komen dus vanzelf: na een wijziging aan
+  `index.html` hoeft de app NIET opnieuw gebouwd te worden. Alleen bij wijzigingen in `mac/` opnieuw bouwen.
+- Bron: `mac/` (main.cjs, preload.cjs, offline.html, package.json, extend-info.plist).
+  - Links naar andere sites openen in de gewone browser; vensters/printen van de eigen site blijven in de app.
+  - Geen internet = `mac/offline.html` met knop "Opnieuw proberen" (probeert ook elke 5 s vanzelf).
+  - Meldingen, klembord en volledig scherm zijn toegestaan voor https://twfapp.github.io.
+  - `window.twfApp.isApp` = true in de app (preload).
+- Bouwen + installeren: `scripts/maak-app.sh` (in Terminal: `~/Documents/twf-app/scripts/maak-app.sh`).
+  - Offline: packager uit `~/Documents/rigview/node_modules`, node uit `~/Documents/ShowCue/runtime/node`, Electron-zip uit de cache.
+  - Icoon `scripts/TWF.icns` wordt (eenmalig) gemaakt uit `icon-512.png`. Nieuw icoon? Verwijder TWF.icns en bouw opnieuw.
+  - Ondertekend met vast eigen certificaat `certs/twf-sign.p12` (niet in git, wachtwoord "twf", maakt het script zelf aan)
+    via een tijdelijke sleutelhanger; de sleutelhanger-zoeklijst wordt daarna teruggezet. Daardoor onthoudt macOS de
+    toestemmingen ook na opnieuw bouwen. NOOIT ad-hoc (`codesign -s -`) ondertekenen. Certificaat kwijt = nieuwe wordt gemaakt,
+    dan vraagt macOS toestemmingen één keer opnieuw.
+  - Stopt een draaiende TWF, zet de oude app in `backups/` (max 2 bewaard, niet in git) en de nieuwe in `/Applications/TWF.app`.
+- `*.app`, `backups/` en `certs/` staan in `.gitignore`.
+- Bekend: Touch ID-passkeys werken niet in de Mac-app (Electron krijgt van macOS geen passkey-toegang zonder betaald
+  Apple-account). Inloggen met e-mail + wachtwoord werkt wel. Passkeys blijven werken in Safari/Chrome.

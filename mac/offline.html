@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>TWF</title>
+<style>
+  html,body{height:100%;margin:0;background:#0b0d11;color:#e6e8ee;font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+  body{display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none}
+  .box{text-align:center;max-width:420px;padding:32px}
+  .ico{font-size:44px;margin-bottom:12px}
+  h1{font-size:22px;margin:0 0 8px}
+  p{color:#9aa1ae;line-height:1.5;margin:0 0 22px}
+  button{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;cursor:pointer}
+  button:hover{background:#4a7fff}
+  small{display:block;margin-top:16px;color:#6b7280}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="ico">📡</div>
+  <h1>Geen internetverbinding</h1>
+  <p>TWF heeft internet nodig om je data en login te laden. Controleer je wifi of kabel.</p>
+  <button onclick="window.twfApp && window.twfApp.retry()">Opnieuw proberen</button>
+  <small>TWF probeert het ook vanzelf opnieuw zodra er weer internet is.</small>
+</div>
+</body>
+</html>

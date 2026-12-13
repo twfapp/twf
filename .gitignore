@@ -1,0 +1,5 @@
+# Mac-app: gebouwde app, back-ups en het eigen ondertekencertificaat NIET in git
+*.app
+backups/
+certs/
+.DS_Store
