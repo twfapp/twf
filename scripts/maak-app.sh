@@ -14,13 +14,16 @@ ARCH="$(uname -m)"; [ "$ARCH" = "x86_64" ] && ARCH=x64
 [ -f "$PACKAGER" ] || { echo "Bouwprogramma niet gevonden: $PACKAGER"; exit 1; }
 TMP="$(mktemp -d)"
 
-# icoon (scripts/TWF.icns) maken uit icon-512.png als hij er nog niet is
+# icoon (scripts/TWF.icns) maken uit icon-512.png als hij er nog niet is:
+# afgeronde Mac-vorm met marge (scripts/maak-icoon.swift), daarna alle formaten
 ICNS=scripts/TWF.icns
 if [ ! -f "$ICNS" ]; then
+  BIG="$TMP/icoon-1024.png"
+  swift scripts/maak-icoon.swift icon-512.png "$BIG"
   SET="$TMP/TWF.iconset"; mkdir -p "$SET"
   for s in 16 32 128 256 512; do
-    sips -z $s $s icon-512.png --out "$SET/icon_${s}x${s}.png" >/dev/null
-    d=$((s*2)); [ $d -le 512 ] && sips -z $d $d icon-512.png --out "$SET/icon_${s}x${s}@2x.png" >/dev/null
+    sips -z $s $s "$BIG" --out "$SET/icon_${s}x${s}.png" >/dev/null
+    d=$((s*2)); sips -z $d $d "$BIG" --out "$SET/icon_${s}x${s}@2x.png" >/dev/null
   done
   iconutil -c icns "$SET" -o "$ICNS"
 fi

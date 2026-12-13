@@ -5,3 +5,26 @@ contextBridge.exposeInMainWorld('twfApp', {
   isApp: true, version: process.versions.electron,
   retry: () => ipcRenderer.send('twf:retry'),
 });
+
+if (location.origin === 'https://twfapp.github.io') {
+  // Schaal: de site schaalt zich standaard automatisch naar de venstergrootte. In de app gaf dat een te klein beeld
+  // en haperen bij groter/kleiner maken. Eenmalig vast 100% (eigen keuze via TWF-instellingen blijft daarna gelden).
+  try {
+    if (!localStorage.getItem('twfmac_uiz_init')) {
+      if (!localStorage.getItem('twf_uiscale') || localStorage.getItem('twf_uiscale') === 'auto') localStorage.setItem('twf_uiscale', '1');
+      localStorage.setItem('twfmac_uiz_init', '1');
+    }
+  } catch (_) {}
+
+  // Venster-achtergrond = achtergrond van de site (licht/donker thema), dan geen gekleurde randen bij groter/kleiner maken.
+  const hex = (c) => { const m = String(c).match(/\d+(\.\d+)?/g); if (!m || m.length < 3 || (m[3] !== undefined && +m[3] === 0)) return null;
+    return '#' + m.slice(0, 3).map((x) => Math.round(+x).toString(16).padStart(2, '0')).join(''); };
+  let last = '';
+  const send = () => { try { const c = hex(getComputedStyle(document.body).backgroundColor); if (c && c !== last) { last = c; ipcRenderer.send('twf:bg', c); } } catch (_) {} };
+  window.addEventListener('DOMContentLoaded', () => {
+    send();
+    const mo = new MutationObserver(() => setTimeout(send, 50));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+  });
+}

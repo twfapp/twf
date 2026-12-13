@@ -8351,17 +8351,17 @@ function startCoach(){ if(_coachT) return; _coachT=setInterval(runCoach,10*60000
 
 /* ---------- payout-levels ---------- */
 const LEVELS=[
-  {amt:0,   id:'first', nl:'Eerste payout',en:'First payout',tier:'Rookie',  c:['#3a6df0','#9cc0ff','#1d3f9e']},
-  {amt:1000,id:'1k',    nl:'1K club',      en:'1K club',     tier:'Brons',   tierEn:'Bronze',c:['#8c5a2b','#f0b57a','#5e3a17']},
-  {amt:5000,id:'5k',    nl:'5K club',      en:'5K club',     tier:'Zilver',  tierEn:'Silver',c:['#7d8794','#f4f7fb','#56606c']},
-  {amt:10000,id:'10k',  nl:'10K club',     en:'10K club',    tier:'Goud',    tierEn:'Gold',c:['#a87a1f','#ffe48f','#7a5512']},
-  {amt:15000,id:'15k',  nl:'15K club',     en:'15K club',    tier:'Platina', tierEn:'Platinum',c:['#8aa3bf','#eef5ff','#5d7896']},
-  {amt:25000,id:'25k',  nl:'25K club',     en:'25K club',    tier:'Saffier', tierEn:'Sapphire',c:['#1d4ed8','#8fbaff','#172f7a']},
-  {amt:50000,id:'50k',  nl:'50K club',     en:'50K club',    tier:'Smaragd', tierEn:'Emerald',c:['#047857','#7ff0c3','#064e3b']},
-  {amt:100000,id:'100k',nl:'100K club',    en:'100K club',   tier:'Robijn',  tierEn:'Ruby',c:['#9f1239','#ff8fab','#6b0f2a']},
-  {amt:250000,id:'250k',nl:'250K club',    en:'250K club',   tier:'Diamant', tierEn:'Diamond',c:['#38bdf8','#ffffff','#0e7490']},
-  {amt:500000,id:'500k',nl:'500K club',    en:'500K club',   tier:'Obsidiaan',tierEn:'Obsidian',c:['#4c1d95','#d8b4fe','#1e0b3d']},
-  {amt:1000000,id:'1m', nl:'Millionaire',  en:'Millionaire', tier:'Legende', tierEn:'Legend',c:['#b8860b','#fff4c2','#6d28d9']}];
+  {amt:0,   id:'first', nl:'Eerste payout',en:'First payout',tier:'Debuut', tierEn:'Debut',c:['#3a6df0','#9cc0ff','#1d3f9e']},
+  {amt:1000,id:'1k',    nl:'1K Payout',      en:'1K Payout',     tier:'Brons',   tierEn:'Bronze',c:['#8c5a2b','#f0b57a','#5e3a17']},
+  {amt:5000,id:'5k',    nl:'5K Payout',      en:'5K Payout',     tier:'Zilver',  tierEn:'Silver',c:['#7d8794','#f4f7fb','#56606c']},
+  {amt:10000,id:'10k',  nl:'10K Payout',     en:'10K Payout',    tier:'Goud',    tierEn:'Gold',c:['#a87a1f','#ffe48f','#7a5512']},
+  {amt:15000,id:'15k',  nl:'15K Payout',     en:'15K Payout',    tier:'Platina', tierEn:'Platinum',c:['#8aa3bf','#eef5ff','#5d7896']},
+  {amt:25000,id:'25k',  nl:'25K Payout',     en:'25K Payout',    tier:'Saffier', tierEn:'Sapphire',c:['#1d4ed8','#8fbaff','#172f7a']},
+  {amt:50000,id:'50k',  nl:'50K Payout',     en:'50K Payout',    tier:'Smaragd', tierEn:'Emerald',c:['#047857','#7ff0c3','#064e3b']},
+  {amt:100000,id:'100k',nl:'100K Payout',    en:'100K Payout',   tier:'Robijn',  tierEn:'Ruby',c:['#9f1239','#ff8fab','#6b0f2a']},
+  {amt:250000,id:'250k',nl:'250K Payout',    en:'250K Payout',   tier:'Diamant', tierEn:'Diamond',c:['#38bdf8','#ffffff','#0e7490']},
+  {amt:500000,id:'500k',nl:'500K Payout',    en:'500K Payout',   tier:'Obsidiaan',tierEn:'Obsidian',c:['#4c1d95','#d8b4fe','#1e0b3d']},
+  {amt:1000000,id:'1m', nl:'Miljonair',    en:'Millionaire', tier:'Legende', tierEn:'Legend',c:['#b8860b','#fff4c2','#6d28d9']}];
 function allPayouts(){ const out=[]; liveKeys().forEach(key=>withAcct(key,A=>{ const cfg=fCfg(A); A.payouts.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach((p,i)=>out.push({...p,key,acctName:A.name,ccy:A.ccy,cur:A.cur,nr:i+1,cfg,A:{name:A.name,login:A.login,server:A.server,capital:A.capital,ccy:A.ccy}})) }));
   out.sort((a,b)=>new Date(a.date)-new Date(b.date)); out.forEach((p,i)=>p.total=i+1); return out }
 function mainCcy(ps){ const c={}; ps.forEach(p=>c[p.ccy]=(c[p.ccy]||0)+p.amount); return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||curCcy() }

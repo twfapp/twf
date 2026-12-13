@@ -2,8 +2,9 @@
 // Het venster laadt de live site https://twfapp.github.io/twf/: updates komen dus vanzelf, login en data gaan via Supabase.
 // Er is geen eigen server: de app hoeft niets te starten of te stoppen.
 // Links naar andere sites openen in je gewone browser. Geen internet = nette melding met "Opnieuw proberen".
-const { app, BrowserWindow, Menu, shell, session, ipcMain } = require('electron');
+const { app, BrowserWindow, Menu, shell, session, ipcMain, screen } = require('electron');
 const path = require('path');
+const fs = require('fs');
 
 const SITE = 'https://twfapp.github.io/twf/';
 const OFFLINE = path.join(__dirname, 'offline.html');
@@ -46,10 +47,48 @@ function showOffline() {
     if (net.isOnline()) { clearInterval(retryTimer); loadSite(); }
   }, 5000);
 }
+// venster onthouden: grootte, plek, zoom (Cmd+/Cmd-) en achtergrondkleur
+const STATE = () => path.join(app.getPath('userData'), 'venster.json');
+const readState = () => { try { return JSON.parse(fs.readFileSync(STATE(), 'utf8')); } catch (_) { return {}; } };
+let state = {}, saveTimer = null;
+function saveState() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    if (!main || main.isDestroyed()) return;
+    if (!main.isMinimized() && !main.isFullScreen()) state.bounds = main.getNormalBounds();
+    state.maximized = main.isMaximized(); state.zoom = main.webContents.getZoomFactor();
+    try { fs.writeFileSync(STATE(), JSON.stringify(state)); } catch (_) {}
+  }, 400);
+}
+function startBounds() {
+  const wa = screen.getPrimaryDisplay().workArea;
+  const b = state.bounds;
+  // opgeslagen plek alleen gebruiken als hij nog op een scherm valt
+  if (b && screen.getAllDisplays().some((d) => { const a = d.workArea; return b.x < a.x + a.width - 100 && b.x + b.width > a.x + 100 && b.y >= a.y - 20 && b.y < a.y + a.height - 100; })) return b;
+  return { x: wa.x, y: wa.y, width: wa.width, height: wa.height }; // eerste keer: groot (hele scherm, geen volledig-scherm-modus)
+}
 function createMain() {
-  main = new BrowserWindow({ width: 1400, height: 900, minWidth: 800, minHeight: 560, backgroundColor: '#0b0d11', title: 'TWF', show: false, webPreferences: webPrefs() });
+  state = readState();
+  main = new BrowserWindow({ ...startBounds(), minWidth: 800, minHeight: 560, backgroundColor: state.bg || '#06080c', title: 'TWF', show: false, webPreferences: webPrefs() });
+  if (state.maximized) main.maximize();
   guard(main);
   main.once('ready-to-show', () => { main.show(); main.focus(); });
+  // de site zet de hoogte via een eigen variabele (--vvh, bedoeld voor iPhone) die bij groter/kleiner maken achterloopt: in de app gewoon 100% van het venster
+  main.webContents.on('dom-ready', () => {
+    if (!isOwn(main.webContents.getURL())) return;
+    main.webContents.insertCSS('#app,#login,#session,#updScr{height:100vh!important}', { cssOrigin: 'user' }).catch(() => {});
+    if (state.zoom && state.zoom !== 1) main.webContents.setZoomFactor(state.zoom);
+  });
+  main.webContents.on('zoom-changed', saveState);
+  for (const ev of ['resize', 'move', 'maximize', 'unmaximize']) main.on(ev, saveState);
+  main.on('close', () => { // meteen opslaan (ook zoom via het menu)
+    clearTimeout(saveTimer);
+    try {
+      if (!main.isMinimized() && !main.isFullScreen()) state.bounds = main.getNormalBounds();
+      state.maximized = main.isMaximized(); state.zoom = main.webContents.getZoomFactor();
+      fs.writeFileSync(STATE(), JSON.stringify(state));
+    } catch (_) {}
+  });
   main.webContents.on('did-fail-load', (_e, code, _desc, url, isMain) => {
     if (!isMain || code === -3 /* afgebroken, bv. door een nieuwe navigatie */ || !isOwn(url)) return;
     showOffline();
@@ -60,6 +99,11 @@ function createMain() {
   loadSite();
 }
 ipcMain.on('twf:retry', loadSite);
+ipcMain.on('twf:bg', (e, c) => {
+  if (!/^#[0-9a-f]{6}$/.test(c)) return;
+  const w = BrowserWindow.fromWebContents(e.sender); if (w && !w.isDestroyed()) w.setBackgroundColor(c);
+  if (w === main && state.bg !== c) { state.bg = c; saveState(); }
+});
 const bringFront = () => { if (main && !main.isDestroyed()) { if (main.isMinimized()) main.restore(); main.show(); main.focus(); } else createMain(); };
 
 // ---------------------------------------------------------------- toestemmingen (meldingen, klembord, volledig scherm)
