@@ -2177,7 +2177,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5.8', BUILD: '2026-12-13'
+  VERSION: 'v12.5.9', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2665,6 +2665,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5.9':{nl:['iPhone: je blijft weer ingelogd met het welkomstscherm, ook na een update'],en:['iPhone: you stay signed in again with the welcome screen, also after an update']},
   'v12.5.8':{nl:['Meldingen: TWF staat bovenaan, de melding zelf eronder'],en:['Notifications: TWF on top, the message below']},
   'v12.5.7':{nl:['Mac: meldingen verschijnen in de TWF-app zelf zolang die openstaat','Nieuw TWF-meldingsgeluid: een zacht, helder klokje'],en:['Mac: notifications appear in the TWF app itself while it is open','New TWF notification sound: a soft, clear chime']},
   'v12.5.6':{nl:['iPhone: je blijft ingelogd, met een kort welkomstscherm bij openen','iPhone: één keer per maand je wachtwoord, geen passkey meer'],en:['iPhone: you stay signed in, with a short welcome screen on open','iPhone: once a month your password, no more passkey']},
@@ -2771,7 +2772,7 @@ async function tryResume(){
   let u=null; try{ u=JSON.parse(sessionStorage.getItem('twf_upd')||'null') }catch(e){} sessionStorage.removeItem('twf_upd');
   if(u&&Date.now()-u.at<5*60*1000){ showUpdScreen(u.from,u.to||CFG.VERSION,true); updSteps(3,.92);
     if(u.to&&verCmp(CFG.VERSION,u.to)<0){ // nog de oude versie geladen (cache) → één keer hard opnieuw
-      if(!u.retry){ try{ sessionStorage.setItem('twf_upd',JSON.stringify({...u,retry:1,at:Date.now()})); const rr=sessionStorage.getItem('twfbt_resume_bak'); if(rr) sessionStorage.setItem('twfbt_resume',rr) }catch(e){} await updClearCaches(true); updReload(); return false }
+      if(!u.retry){ try{ sessionStorage.setItem('twf_upd',JSON.stringify({...u,retry:1,at:Date.now()})); const rr=sessionStorage.getItem('twfbt_resume_bak'); if(rr) sessionStorage.setItem('twfbt_resume',rr) }catch(e){} await updClearCaches(true); updReload(); return 'reload' }
       setTimeout(()=>updStuck(u.to),400) } }
   const done=ok=>{ if(u){ updSteps(4,1); setTimeout(hideUpdScreen,ok?350:150) } return ok };
   if(!r||!r.sec||Date.now()-r.at>5*60*1000) return done(false);
@@ -2818,8 +2819,13 @@ const IP={ is:()=>/iPhone|iPod/.test(navigator.userAgent), DAYS:30,
   pwAt(){ return +(lsGet('twf_ip_pw')||0) }, due(){ return Date.now()-this.pwAt()>this.DAYS*86400000 },
   rec(){ try{ return JSON.parse(lsGet('twf_ip_s')||'null') }catch(e){ return null } },
   clear(){ try{ localStorage.removeItem('twf_ip_s') }catch(e){} },
-  async keep(uidv,secret,name){ if(!this.is()||!secret) return; try{ const sl=await PK.seal(secret); lsSet('twf_ip_s',JSON.stringify({uid:uidv,name:name||'',...sl,upd:Date.now()})) }catch(e){} },
-  async update(uidv,secret){ const r=this.rec(); if(!r||r.uid!==uidv||!secret) return; this.keep(uidv,secret,r.name) } };
+  async keep(uidv,secret,name){ if(!this.is()||!secret) return; let sl=null; try{ sl=await PK.seal(secret) }catch(e){}
+    /* v12.5.9: lukt versleutelen niet (iOS), dan bewaren zoals Supabase dat standaard doet */
+    lsSet('twf_ip_s',JSON.stringify({uid:uidv,name:name||'',...(sl||{rt:secret}),upd:Date.now()})) },
+  async secret(r){ return r.rt?r.rt:await PK.open(r) },
+  async update(uidv,secret){ if(!this.is()||!secret) return; const r=this.rec();
+    if(!r){ if(lsGet('twf_ip_pw')&&!this.due()){ let n=''; try{ n=profile().name||'' }catch(e){} this.keep(uidv,secret,n) } return } /* zelfherstel: ingelogd maar nog niet bewaard */
+    if(r.uid!==uidv) return; this.keep(uidv,secret,r.name) } };
 /* v12.5.6: alleen iPhone. Je blijft ingelogd (sessie versleuteld op je iPhone); elke 30 dagen je wachtwoord.
    Bij openen een kort welkomstscherm met animatie, zonder knop. */
 function ipWelcome(name){ const L=(nl,en)=>LANG==='en'?en:nl; let el=$('#ipLock'); if(el) el.remove(); el=document.createElement('div'); el.id='ipLock'; el.className='ipw';
@@ -2830,7 +2836,7 @@ async function ipBoot(){ if(!IP.is()||DB.name!=='supabase') return; const r=IP.r
   if(!r) return;
   if(IP.due()){ IP.clear(); $('#lgErr').textContent=L('Maandelijkse controle: log in met je wachtwoord. Daarna blijf je weer 30 dagen ingelogd.','Monthly check: sign in with your password. You then stay signed in for another 30 days.'); return }
   const el=ipWelcome(r.name), t0=Date.now();
-  try{ const sec=await PK.open(r); await DB.resume(sec); const wait=Math.max(0,700-(Date.now()-t0)); setTimeout(()=>{ enterApp(true); ipHide(el) },wait) }
+  try{ const sec=await IP.secret(r); await DB.resume(sec); const wait=Math.max(0,700-(Date.now()-t0)); setTimeout(()=>{ enterApp(true); ipHide(el) },wait) }
   catch(e){ IP.clear(); ipHide(el); $('#lgErr').textContent=L('Je sessie is verlopen. Log één keer in met je wachtwoord.','Your session expired. Sign in once with your password.') } }
 function pkLoginUI(){ const b=$('#lgPk'), o=$('#lgPkOr'); if(!b) return; const on=PK.supported()&&!IP.is(); b.classList.toggle('hide',!on); o.classList.toggle('hide',!on);
   const r=PK.rec(), L=(nl,en)=>LANG==='en'?en:nl; $('#lgPkT').innerHTML=r?`${L('Inloggen met passkey','Sign in with passkey')} <small>· ${esc(r.name||'')}</small>`:L('Inloggen met passkey','Sign in with passkey') }
@@ -7862,7 +7868,7 @@ function init(){
   $('#mshBell').onclick=()=>{ closeSheet(); setTimeout(toggleNotif,60) };
   { let y0=null; const m=$('#msheet .msh'); m.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true}); m.addEventListener('touchend',e=>{ if(y0!=null&&e.changedTouches[0].clientY-y0>60) closeSheet(); y0=null },{passive:true}) }
   setTimeout(()=>$('#lgName').focus(),50);
-  if(sessionStorage.getItem('twfbt_resume')||sessionStorage.getItem('twf_upd')) tryResume(); else { if(location.search.includes('v=')) try{ history.replaceState(null,'',location.pathname) }catch(e){} try{ ipBoot() }catch(e){} }
+  if(sessionStorage.getItem('twfbt_resume')||sessionStorage.getItem('twf_upd')) tryResume().then(ok=>{ if(ok===false) try{ ipBoot() }catch(e){} }); else { if(location.search.includes('v=')) try{ history.replaceState(null,'',location.pathname) }catch(e){} try{ ipBoot() }catch(e){} }
   setTimeout(()=>{ if(document.documentElement.classList.contains('updating')&&!sessionStorage.getItem('twf_upd')&&!window._updBusy) hideUpdScreen() },15000);
 }
 init();
