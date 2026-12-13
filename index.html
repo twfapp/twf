@@ -2115,7 +2115,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.3.1', BUILD: '2026-12-13'
+  VERSION: 'v12.3.2', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2603,6 +2603,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.3.2':{nl:['Nieuwe namen voor de payout-levels: Staal, 1K Payout, 5K Payout … Miljonair','Mac-app (TWF.app): certificaten openen in een eigen venster'],en:['New names for the payout levels: Steel, 1K Payout, 5K Payout … Millionaire','Mac app (TWF.app): certificates open in their own window']},
   'v12.3.1':{nl:['Payout-certificaten opnieuw ontworpen: strak en modern in TWF-stijl — grote titel, je naam, je bedrag, en een kaart met je payout-historie'],en:['Payout certificates redesigned: clean and modern in TWF style — big title, your name, your amount, and a card with your payout history']},
   'v12.3':{nl:['Nieuw: funded-coach in de Journal — winstdoel, consistency, daglimiet, drawdown en handelsdagen live bijgehouden per funded- of challenge-rekening','Meldingen: “vergeet niet te traden”, consistency-waarschuwing, bijna bij je doel, klaar voor payout en limieten','Payout-certificaten: een strak certificaat voor elke payout met je naam, bedrag, rekening en welke payout het is — downloaden, printen of delen','Payout-levels van 1K tot 1M: vergrendeld tot je ze haalt, elk met een eigen certificaat'],en:['New: funded coach in the Journal — profit target, consistency, daily limit, drawdown and trading days tracked live per funded or challenge account','Notifications: “don’t forget to trade”, consistency warning, close to target, ready for payout and limits','Payout certificates: a sleek certificate for every payout with your name, amount, account and payout number — download, print or share','Payout levels from 1K to 1M: locked until you reach them, each with its own certificate']},
   'v12.2.6':{nl:['Nieuwe Admin-pagina (alleen voor de beheerder): AI-sleutel, firm-regels, AI-meldingen, gemelde prop-regels, data-aanvragen, nieuwskalender en markten op één plek'],en:['New Admin page (admin only): AI key, firm rules, AI reports, reported prop rules, data requests, news calendar and markets in one place']},
@@ -8351,7 +8352,7 @@ function startCoach(){ if(_coachT) return; _coachT=setInterval(runCoach,10*60000
 
 /* ---------- payout-levels ---------- */
 const LEVELS=[
-  {amt:0,   id:'first', nl:'Eerste payout',en:'First payout',tier:'Debuut', tierEn:'Debut',c:['#3a6df0','#9cc0ff','#1d3f9e']},
+  {amt:0,   id:'first', nl:'Eerste payout',en:'First payout',tier:'Staal',  tierEn:'Steel',c:['#3a6df0','#9cc0ff','#1d3f9e']},
   {amt:1000,id:'1k',    nl:'1K Payout',      en:'1K Payout',     tier:'Brons',   tierEn:'Bronze',c:['#8c5a2b','#f0b57a','#5e3a17']},
   {amt:5000,id:'5k',    nl:'5K Payout',      en:'5K Payout',     tier:'Zilver',  tierEn:'Silver',c:['#7d8794','#f4f7fb','#56606c']},
   {amt:10000,id:'10k',  nl:'10K Payout',     en:'10K Payout',    tier:'Goud',    tierEn:'Gold',c:['#a87a1f','#ffe48f','#7a5512']},
@@ -8444,9 +8445,18 @@ function levelCertOpts(l){ const st=levelState(), h=st.hit[l.id], M=v=>fmtM(v,st
     fields:[[L('BEHAALD OP','ACHIEVED ON'),longDate(h.date)],[L('LEVEL','LEVEL'),lvName(l)],[L('EERSTE PAYOUT','FIRST PAYOUT'),upto[0]?longDate(upto[0].date):'—'],[L('TOTAAL NU','TOTAL NOW'),M(st.total)]],
     certId:certId('LV',l.id+'|'+h.date), dateLong:longDate(h.date), foot:L('Uitgegeven door TWF op basis van de payouts in je TWF Journal.','Issued by TWF based on the payouts in your TWF Journal.'), file:`TWF-level-${l.id}` } }
 async function openCert(mkOpts,celebrate){ let o=mkOpts();
-  const p=panel(celebrate?L('Gefeliciteerd! 🎉','Congratulations! 🎉'):L('Certificaat','Certificate'),`<div class="certwrap"><div class="certload">${L('Certificaat maken…','Creating certificate…')}</div><img id="certImg" alt=""></div>
-    <div class="field" style="margin-top:12px"><label>${L('Naam op certificaat','Name on certificate')}</label><input class="inp" id="certNm" value="${esc(o.name)}"></div>`,
-    `<button class="btn btn-g" data-print>${ic('file',16)} ${L('Printen / PDF','Print / PDF')}</button>${navigator.share?`<button class="btn btn-g" data-share>${ic('share',16)} ${L('Delen','Share')}</button>`:''}<button class="btn btn-p" data-dl>${ic('download',16)} ${L('Download','Download')}</button>`,'sm certpanel');
+  const cTitle=celebrate?L('Gefeliciteerd! 🎉','Congratulations! 🎉'):L('Certificaat','Certificate'), cBody=`<div class="certwrap"><div class="certload">${L('Certificaat maken…','Creating certificate…')}</div><img id="certImg" alt=""></div>
+    <div class="field" style="margin-top:12px"><label>${L('Naam op certificaat','Name on certificate')}</label><input class="inp" id="certNm" value="${esc(o.name)}"></div>`, cFoot=`<button class="btn btn-g" data-print>${ic('file',16)} ${L('Printen / PDF','Print / PDF')}</button>${navigator.share?`<button class="btn btn-g" data-share>${ic('share',16)} ${L('Delen','Share')}</button>`:''}<button class="btn btn-p" data-dl>${ic('download',16)} ${L('Download','Download')}</button>`;
+  // Mac-app (TWF.app): certificaat in een eigen venster i.p.v. een paneel over de app heen
+  const mw=(window.twfApp&&window.twfApp.isApp)?window.open('','twfcert','width=1060,height=880'):null; let p;
+  if(mw){ const d=mw.document; d.open(); d.write('<!doctype html><html><head><meta charset="utf-8"><title>TWF</title></head><body></body></html>'); d.close();
+    d.title='TWF – '+cTitle;
+    document.querySelectorAll('style,link[rel="stylesheet"]').forEach(n=>d.head.appendChild(d.importNode(n,true)));
+    d.documentElement.className=document.documentElement.className; d.documentElement.setAttribute('style',document.documentElement.getAttribute('style')||'');
+    d.body.className=document.body.className; d.body.setAttribute('style',document.body.getAttribute('style')||'');
+    const st=d.createElement('style'); st.textContent='html,body{height:auto!important;min-height:100%;overflow:auto!important}body{margin:0;padding:22px 28px 26px;background:var(--bg);color:var(--ink)}.certwin{max-width:1000px;margin:0 auto}.certwin h3{margin:0 0 16px;font-size:20px}.certwin .mf{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px;padding:0;border:0;background:none}'; d.head.appendChild(st);
+    p=d.createElement('div'); p.className='certwin jx'; p.innerHTML=`<h3>${esc(cTitle)}</h3>${cBody}<div class="mf">${cFoot}</div>`; d.body.appendChild(p); mw.focus();
+  } else p=panel(cTitle,cBody,cFoot,'sm certpanel');
   const q=s=>p.querySelector(s); let cv=null, url='';
   const paint=async()=>{ cv=await drawCert(o); const b=await new Promise(r=>cv.toBlob(r,'image/png')); if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(b); q('#certImg').src=url; q('#certImg').classList.add('on'); const ld=q('.certload'); if(ld) ld.remove() };
   await paint(); if(celebrate) confetti();
