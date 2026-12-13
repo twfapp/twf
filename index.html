@@ -2144,7 +2144,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.4.2', BUILD: '2026-12-13'
+  VERSION: 'v12.4.3', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2632,6 +2632,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.4.3':{nl:['Certificaat: keurmerk VERIFIED BY TWF rechtsboven in plaats van handtekening','Extra blauw lint linksonder'],en:['Certificate: VERIFIED BY TWF badge top right instead of a signature','Extra blue ribbon bottom left']},
   'v12.4.2':{nl:['Payout-certificaat: vanaf de 2e payout staat het bedrag groot','Nieuwe handtekening op het certificaat'],en:['Payout certificate: from the 2nd payout on, the amount is the headline','New signature on the certificate']},
   'v12.4.1':{nl:['Certificaten: nieuw tabblad Alles, sorteren op nieuwste of oudste','Aparte payout-levels voor Live en Funded (Funded begint bij Eval gehaald)','Handtekening op het certificaat, certificaatnummer onderaan'],en:['Certificates: new All tab, sort by newest or oldest','Separate payout levels for Live and Funded (Funded starts at Eval passed)','Signature on the certificate, certificate number at the bottom']},
   'v12.4':{nl:['Nieuw: Certificaten in het menu, met Live en Funded','Eval gehaald? Voeg hem toe, koppel hem aan je TWF-rekening en krijg een certificaat','Markten-pagina weer schermvullend'],en:['New: Certificates in the menu, with Live and Funded','Passed an evaluation? Add it, link it to your TWF account and get a certificate','Markets page is full width again']},
@@ -8432,9 +8433,7 @@ const JK=(w,s)=>`${w} ${s}px "Plus Jakarta Sans", -apple-system, "Segoe UI", Rob
 function spaced(ctx,txt,x,y,sp,align){ const ch=[...txt], w=ch.reduce((s,c)=>s+ctx.measureText(c).width,0)+sp*(ch.length-1); let cx=align==='right'?x-w:align==='center'?x-w/2:x; const al=ctx.textAlign; ctx.textAlign='left'; ch.forEach(c=>{ ctx.fillText(c,cx,y); cx+=ctx.measureText(c).width+sp }); ctx.textAlign=al; return w }
 function fitFont(ctx,txt,mk,size,maxW){ let s=size; ctx.font=mk(s); while(ctx.measureText(txt).width>maxW&&s>12){ s-=2; ctx.font=mk(s) } return s }
 function rrect(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath() }
-let CERT_SIGN='sign.png', _certSign=null;
-function certSign(){ if(!_certSign) _certSign=new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=CERT_SIGN; setTimeout(()=>r(null),4000) }); return _certSign }
-async function drawCert(o){ await certFonts(); const SG=await certSign(); const W=2400,H=1500,P=150, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); const C=o.c;
+async function drawCert(o){ await certFonts(); const W=2400,H=1500,P=150, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); const C=o.c;
   /* v12.3.3: altijd Engels, groot bedrag, schuine strepen, medaille rechts, geen smalle letter meer */
   const lg=(x0,y0,x1,y1,st)=>{ const g=x.createLinearGradient(x0,y0,x1,y1); st.forEach(([o2,c])=>g.addColorStop(o2,c)); return g };
   // achtergrond + gloed
@@ -8446,18 +8445,23 @@ async function drawCert(o){ await certFonts(); const SG=await certSign(); const 
   // schuine strepen (lint door het certificaat)
   x.save(); x.beginPath(); x.moveTo(820,612); x.lineTo(W,520); x.lineTo(W,560); x.lineTo(820,652); x.closePath(); x.fillStyle=lg(820,0,W,0,[[0,C[0]+'00'],[.35,C[0]+'cc'],[1,C[1]]]); x.fill();
   x.beginPath(); x.moveTo(1180,660); x.lineTo(W,597); x.lineTo(W,606); x.lineTo(1180,669); x.closePath(); x.fillStyle=lg(1180,0,W,0,[[0,C[1]+'00'],[1,C[1]+'99']]); x.fill(); x.restore();
+  // v12.4.3: gespiegeld lint linksonder (dik + dun), binnen de lijst
+  x.save(); rrect(x,40,40,W-80,H-80,34); x.clip();
+  x.beginPath(); x.moveTo(0,1212); x.lineTo(1560,1126); x.lineTo(1560,1152); x.lineTo(0,1242); x.closePath(); x.fillStyle=lg(0,0,1560,0,[[0,C[1]],[.45,C[0]+'cc'],[1,C[0]+'00']]); x.fill();
+  x.beginPath(); x.moveTo(0,1257); x.lineTo(1150,1196); x.lineTo(1150,1203); x.lineTo(0,1265); x.closePath(); x.fillStyle=lg(0,0,1150,0,[[0,C[1]+'99'],[1,C[1]+'00']]); x.fill(); x.restore();
   // dunne lijst
   x.save(); rrect(x,40,40,W-80,H-80,34); x.strokeStyle=lg(0,0,W,H,[[0,C[1]+'55'],[.5,'rgba(255,255,255,.06)'],[1,C[0]+'55']]); x.lineWidth=2; x.stroke(); x.restore();
   // logo
   x.save(); rrect(x,P,118,104,104,26); x.fillStyle=lg(P,118,P+104,222,[[0,'#5b82ff'],[1,'#2c4fd8']]); x.shadowColor='rgba(76,116,255,.55)'; x.shadowBlur=40; x.fill(); x.restore();
   try{ const svg=markSvg('#ffffff','#ffffff').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" '); const im=new Image(); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); await im.decode(); x.drawImage(im,P+14,132,76,76) }catch(e){}
   x.textBaseline='alphabetic'; x.textAlign='left'; x.fillStyle='#fff'; x.font=JK(800,58); x.fillText('TWF',P+132,180); x.fillStyle='#7d879c'; x.font=JK(600,24); spaced(x,'TRADING JOURNAL',P+134,214,5);
-  if(SG){ // handtekening rechtsboven (licht ingekleurd), lijn en functie eronder
-    const sw=Math.min(380,SG.width*110/SG.height), sh=sw*SG.height/SG.width, sx=W-P-sw-20, sy=226-sh-6, t=document.createElement('canvas'); t.width=Math.round(sw*2); t.height=Math.round(sh*2);
-    const tg=t.getContext('2d'); tg.drawImage(SG,0,0,t.width,t.height); tg.globalCompositeOperation='source-in'; tg.fillStyle='#eef2fa'; tg.fillRect(0,0,t.width,t.height);
-    x.save(); x.shadowColor=C[0]+'55'; x.shadowBlur=10; x.drawImage(t,sx,sy,sw,sh); x.restore();
-    x.textAlign='right'; x.fillStyle='#6f7a90'; x.font=JK(700,19); spaced(x,'FOUNDER · TWF',W-P,268,4,'right') }
-  else { x.textAlign='right'; x.fillStyle='#e9edf5'; x.font=JK(700,30); x.fillText(o.dateLong,W-P,170) }
+  // v12.4.3: keurmerk rechtsboven ("VERIFIED BY TWF") met de datum eronder, in plaats van een handtekening
+  { x.font=JK(700,21); const vt='VERIFIED BY TWF', tw=[...vt].reduce((s,c)=>s+x.measureText(c).width,0)+4*(vt.length-1), ph=58, pw=tw+ph+34, px=W-P-pw, py=138;
+    x.save(); rrect(x,px,py,pw,ph,ph/2); x.fillStyle=C[0]+'1f'; x.fill(); x.strokeStyle=C[1]+'66'; x.lineWidth=2; x.stroke(); x.restore();
+    const cx0=px+ph/2+2, cy0=py+ph/2; x.save(); x.beginPath(); x.arc(cx0,cy0,17,0,Math.PI*2); x.fillStyle=lg(cx0-17,cy0-17,cx0+17,cy0+17,[[0,C[1]],[1,C[0]]]); x.shadowColor=C[0]+'aa'; x.shadowBlur=14; x.fill(); x.restore();
+    x.save(); x.beginPath(); x.moveTo(cx0-8,cy0+1); x.lineTo(cx0-2,cy0+7); x.lineTo(cx0+9,cy0-6); x.strokeStyle='#0a0e18'; x.lineWidth=4; x.lineCap='round'; x.lineJoin='round'; x.stroke(); x.restore();
+    x.textAlign='left'; x.fillStyle='#e9edf5'; x.font=JK(700,21); spaced(x,vt,cx0+30,cy0+8,4);
+    x.textAlign='right'; x.fillStyle='#8a94a8'; x.font=JK(600,26); x.fillText(o.dateLong,W-P,py+ph+50) }
   // titel (TWF-letter, niet uitgerekt)
   x.save(); x.textAlign='left'; try{ x.letterSpacing='-4px' }catch(e){} fitFont(x,o.title,s=>JK(800,s),200,W-P*2-120); x.fillStyle=lg(0,330,0,500,[[0,'#ffffff'],[1,C[1]]]); x.fillText(o.title,P-6,490); x.restore();
   x.textAlign='left'; x.fillStyle=C[1]; x.font=JK(700,30); spaced(x,o.sub,P,560,7);
