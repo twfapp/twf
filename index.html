@@ -863,6 +863,8 @@ button,a,.btn,.ib{touch-action:manipulation}
   html.iphone.iphone #app{grid-template-rows:calc(52px + max(0px,calc(env(safe-area-inset-top) - 12px))) minmax(0,1fr)!important}
 }
 .tabbar,.msheet{display:none}
+/* v12.5.5: certificaat-knoppen passen op de telefoon: Download groot bovenaan, Printen en Delen eronder */
+@media (max-width:700px){ .certpanel .mf,.certpanel .tvs-foot{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important} .certpanel .mf .btn,.certpanel .tvs-foot .btn{width:100%;min-width:0;flex:none;justify-content:center;white-space:nowrap;display:flex;align-items:center;gap:8px} .certpanel .mf [data-dl],.certpanel .tvs-foot [data-dl]{grid-column:1/-1;order:-1} }
 .msh-x{display:none;place-items:center;position:absolute;top:calc(env(safe-area-inset-top) + 6px);right:14px;width:38px;height:38px;border-radius:50%;background:var(--panel2);color:var(--ink);z-index:2}
 #ipLock{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(40px + env(safe-area-inset-top)) 28px calc(40px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 0%,#14213d 0%,#06080c 60%);color:#fff;text-align:center}
 #ipLock .lgtile{width:84px;height:84px;border-radius:22px}
@@ -2164,7 +2166,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5.4', BUILD: '2026-12-13'
+  VERSION: 'v12.5.5', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2652,6 +2654,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5.5':{nl:['Certificaat op de iPhone: knoppen passen weer, Printen / PDF heeft een icoon'],en:['Certificate on iPhone: buttons fit again, Print / PDF has an icon']},
   'v12.5.4':{nl:['Face ID gaat direct naar jouw eigen sleutel op dit apparaat'],en:['Face ID goes straight to your own key on this device']},
   'v12.5.3':{nl:['iPhone: Face ID start meteen bij het openen van TWF'],en:['iPhone: Face ID starts right away when you open TWF']},
   'v12.5.2':{nl:['iPhone: open TWF met alleen Face ID, één keer per maand met je wachtwoord','iPhone: tabbalk lager, bovenbalk hoger en het Meer-menu schermvullend','Instellingen: Meldingen staat nu naast Account'],en:['iPhone: open TWF with just Face ID, once a month with your password','iPhone: tab bar lower, top bar higher and the More menu full screen','Settings: Notifications now sits next to Account']},
@@ -8626,7 +8629,7 @@ function levelCertOpts(l,kind){ const st=levelState(kind), h=st.hit[l.id]; const
     certId:certId('LV',(st.kind||'')+l.id+'|'+h.date), dateLong:certDate(h.date), foot:'Issued by TWF based on the payouts recorded in your TWF Journal.', file:`TWF-${K?K.trim()[0]+K.trim().slice(1).toLowerCase()+'-':''}${l.en.replace(/\s+/g,'-')}-Certificate` } }
 async function openCert(mkOpts,celebrate){ let o=mkOpts();
   const cTitle=celebrate?L('Gefeliciteerd! 🎉','Congratulations! 🎉'):L('Certificaat','Certificate'), cBody=`<div class="certwrap"><div class="certload">${L('Certificaat maken…','Creating certificate…')}</div><img id="certImg" alt=""></div>
-    <div class="field" style="margin-top:12px"><label>${L('Naam op certificaat','Name on certificate')}</label><input class="inp" id="certNm" value="${esc(o.name)}"></div>`, cFoot=`<button class="btn btn-g" data-print>${ic('file',16)} ${L('Printen / PDF','Print / PDF')}</button>${navigator.share?`<button class="btn btn-g" data-share>${ic('share',16)} ${L('Delen','Share')}</button>`:''}<button class="btn btn-p" data-dl>${ic('download',16)} ${L('Download','Download')}</button>`;
+    <div class="field" style="margin-top:12px"><label>${L('Naam op certificaat','Name on certificate')}</label><input class="inp" id="certNm" value="${esc(o.name)}"></div>`, cFoot=`<button class="btn btn-g" data-print><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg> ${L('Printen / PDF','Print / PDF')}</button>${navigator.share?`<button class="btn btn-g" data-share>${ic('share',16)} ${L('Delen','Share')}</button>`:''}<button class="btn btn-p" data-dl>${ic('download',16)} ${L('Download','Download')}</button>`;
   const p=panel(cTitle,cBody,cFoot,'sm certpanel');
   const q=s=>p.querySelector(s); let cv=null, url='';
   const paint=async()=>{ cv=await drawCert(o); const b=await new Promise(r=>cv.toBlob(r,'image/png')); if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(b); q('#certImg').src=url; q('#certImg').classList.add('on'); const ld=q('.certload'); if(ld) ld.remove() };
