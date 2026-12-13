@@ -2144,7 +2144,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.4.1', BUILD: '2026-12-13'
+  VERSION: 'v12.4.2', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2632,6 +2632,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.4.2':{nl:['Payout-certificaat: vanaf de 2e payout staat het bedrag groot','Nieuwe handtekening op het certificaat'],en:['Payout certificate: from the 2nd payout on, the amount is the headline','New signature on the certificate']},
   'v12.4.1':{nl:['Certificaten: nieuw tabblad Alles, sorteren op nieuwste of oudste','Aparte payout-levels voor Live en Funded (Funded begint bij Eval gehaald)','Handtekening op het certificaat, certificaatnummer onderaan'],en:['Certificates: new All tab, sort by newest or oldest','Separate payout levels for Live and Funded (Funded starts at Eval passed)','Signature on the certificate, certificate number at the bottom']},
   'v12.4':{nl:['Nieuw: Certificaten in het menu, met Live en Funded','Eval gehaald? Voeg hem toe, koppel hem aan je TWF-rekening en krijg een certificaat','Markten-pagina weer schermvullend'],en:['New: Certificates in the menu, with Live and Funded','Passed an evaluation? Add it, link it to your TWF account and get a certificate','Markets page is full width again']},
   'v12.3.3':{nl:['Certificaten vernieuwd: altijd in het Engels, in de valuta van je handelsrekening, met groot bedrag en medaille','Eerste level heet nu 1st Payout · Funded','Home: de saldo-curve is er weer, ook als je even niet getradet hebt','Rekening-kiezer compacter'],en:['Certificates refreshed: always in English, in your trading account currency, with a big amount and a medal','First level is now 1st Payout · Funded','Home: the balance curve is back, even if you have not traded for a while','Account picker more compact']},
@@ -8461,11 +8462,12 @@ async function drawCert(o){ await certFonts(); const SG=await certSign(); const 
   x.save(); x.textAlign='left'; try{ x.letterSpacing='-4px' }catch(e){} fitFont(x,o.title,s=>JK(800,s),200,W-P*2-120); x.fillStyle=lg(0,330,0,500,[[0,'#ffffff'],[1,C[1]]]); x.fillText(o.title,P-6,490); x.restore();
   x.textAlign='left'; x.fillStyle=C[1]; x.font=JK(700,30); spaced(x,o.sub,P,560,7);
   // naam
-  x.fillStyle='#8a94a8'; x.font=JK(600,30); x.fillText(o.nameLabel,P,700);
-  x.fillStyle='#ffffff'; fitFont(x,o.name,s=>JK(700,s),88,1250); x.fillText(o.name,P,790);
+  const ny=o.amount?0:160; // zonder tweede bedrag zakt de naam iets naar het midden
+  x.fillStyle='#8a94a8'; x.font=JK(600,30); x.fillText(o.nameLabel,P,700+ny);
+  x.fillStyle='#ffffff'; fitFont(x,o.name,s=>JK(700,s),88,1250); x.fillText(o.name,P,790+ny);
   // groot bedrag
-  x.fillStyle='#8a94a8'; x.font=JK(600,30); x.fillText(o.amtLabel,P,900);
-  fitFont(x,o.amount,s=>JK(800,s),200,1300); x.save(); x.shadowColor=C[0]+'88'; x.shadowBlur=70; x.fillStyle=lg(P,900,P+1100,1080,[[0,'#ffffff'],[.55,C[1]],[1,C[0]]]); x.fillText(o.amount,P-6,1080); x.restore();
+  if(o.amount){ x.fillStyle='#8a94a8'; x.font=JK(600,30); x.fillText(o.amtLabel,P,900);
+  fitFont(x,o.amount,s=>JK(800,s),200,1300); x.save(); x.shadowColor=C[0]+'88'; x.shadowBlur=70; x.fillStyle=lg(P,900,P+1100,1080,[[0,'#ffffff'],[.55,C[1]],[1,C[0]]]); x.fillText(o.amount,P-6,1080); x.restore(); }
   // medaille rechts
   const mx=1880, my=880, R=165, med=o.medal||'';
   x.save(); x.strokeStyle='rgba(255,255,255,.05)'; x.lineWidth=2; for(let r=R+40;r<R+230;r+=26){ x.beginPath(); x.arc(mx,my,r,0,Math.PI*2); x.stroke() } x.restore();
@@ -8489,8 +8491,10 @@ const certMoney=(v,ccy,dp)=>{ ccy=({'€':'EUR','$':'USD','£':'GBP'})[ccy]||ccy
 const certDate=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 /* v12.3.3: certificaten altijd in het Engels en in de valuta van de handelsrekening */
 function payoutCertOpts(p){ const cfg=p.cfg||{}, A=p.A, ccy=p.ccy||A.ccy, firm=cfg.firmName||A.server||'', size=+cfg.size||A.capital, ord=ordEn(p.nr);
-  return { c:TWF_BLUE, medal:ord.toUpperCase(), title:`${ord.toUpperCase()} PAYOUT`, sub:`${cfg.type==='funded'?'FUNDED PAYOUT':'LIVE PAYOUT'} · ${String((cfg.type==='funded'&&firm)||A.name||'').toUpperCase()}`,
-    nameLabel:'Presented to', name:certName(), amtLabel:'Payout amount', amount:certMoney(p.amount,ccy),
+  const kd=cfg.type==='funded'?'FUNDED PAYOUT':'LIVE PAYOUT', who=String((cfg.type==='funded'&&firm)||A.name||'').toUpperCase(), first=p.nr===1;
+  // v12.4.2: alleen de 1e payout heeft de titel "1ST PAYOUT"; daarna staat het bedrag groot als titel
+  return { c:TWF_BLUE, medal:ord.toUpperCase(), title:first?`${ord.toUpperCase()} PAYOUT`:certMoney(p.amount,ccy), sub:first?`${kd} · ${who}`:`${ord.toUpperCase()} ${kd} · ${who}`,
+    nameLabel:'Presented to', name:certName(), amtLabel:first?'Payout amount':'', amount:first?certMoney(p.amount,ccy):'',
     fields:[['DATE',certDate(p.date)],['ACCOUNT',A.name],size?['ACCOUNT SIZE',certMoney(size,ccy,0)]:null,cfg.split?['PROFIT SPLIT',cfg.split+'%']:(firm&&firm!==A.name)?['FIRM',firm]:null].filter(Boolean),
     certId:certId('PO',p.id+'|'+p.amount+'|'+p.date), dateLong:certDate(p.date), foot:'Issued by TWF based on the payout recorded in your TWF Journal.', file:`TWF-${ord}-Payout-Certificate-${dKey(p.date)}` } }
 function levelCertOpts(l,kind){ const st=levelState(kind), h=st.hit[l.id]; const upto=st.ps.slice(0,h.n), accs=new Set(upto.map(p=>p.key)), ccy=(upto[0]&&upto[0].ccy)||st.ccy, short=lvMedal(l), tier=l.tierEn||l.tier, K=st.kind==='funded'?'FUNDED ':st.kind==='live'?'LIVE ':'';
