@@ -2,7 +2,7 @@
 // Het venster laadt de live site https://twfapp.github.io/twf/: updates komen dus vanzelf, login en data gaan via Supabase.
 // Er is geen eigen server: de app hoeft niets te starten of te stoppen.
 // Links naar andere sites openen in je gewone browser. Geen internet = nette melding met "Opnieuw proberen".
-const { app, BrowserWindow, Menu, shell, session, ipcMain, screen } = require('electron');
+const { app, BrowserWindow, Menu, shell, session, ipcMain, screen, systemPreferences } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -77,6 +77,7 @@ function createMain() {
   main.webContents.on('dom-ready', () => {
     if (!isOwn(main.webContents.getURL())) return;
     main.webContents.insertCSS('#app,#login,#session,#updScr{height:100vh!important}', { cssOrigin: 'user' }).catch(() => {});
+    main.webContents.executeJavaScript(PASSKEY_JS).catch(() => {});
     if (state.zoom && state.zoom !== 1) main.webContents.setZoomFactor(state.zoom);
   });
   main.webContents.on('zoom-changed', saveState);
@@ -99,6 +100,31 @@ function createMain() {
   loadSite();
 }
 ipcMain.on('twf:retry', loadSite);
+
+// ---------------------------------------------------------------- Touch ID i.p.v. passkey
+// macOS geeft passkeys alleen aan apps met een betaald Apple-account. De passkey van TWF is een slot op dit apparaat
+// (de site ontgrendelt er een lokaal opgeslagen login mee), dus in de app doet Touch ID hetzelfde werk.
+ipcMain.handle('twf:touchid', async (e, kind) => {
+  if (!isOwn(e.sender.getURL())) throw new Error('niet toegestaan');
+  if (!systemPreferences.canPromptTouchID()) throw new Error('Touch ID is niet beschikbaar');
+  const en = state.lang === 'en';
+  await systemPreferences.promptTouchID(kind === 'create' ? (en ? 'set up Touch ID login for TWF' : 'Touch ID-login voor TWF instellen') : (en ? 'log in to TWF' : 'inloggen bij TWF'));
+  return true;
+});
+const PASSKEY_JS = `(()=>{ if(window.__twfPk||!window.twfTouch||!navigator.credentials) return; window.__twfPk=1;
+  const c=navigator.credentials, oc=c.create.bind(c), og=c.get.bind(c);
+  const enc=u=>{ const b=new Uint8Array(u); let s=''; b.forEach(x=>s+=String.fromCharCode(x)); return btoa(s).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'') };
+  const dec=t=>Uint8Array.from(atob(String(t).replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0)).buffer;
+  const mk=raw=>({ id:enc(raw), rawId:raw, type:'public-key', authenticatorAttachment:'platform', response:{}, getClientExtensionResults:()=>({}) });
+  const ask=async k=>{ try{ await window.twfTouch.prompt(k) }catch(e){ throw new DOMException('Touch ID: '+((e&&e.message)||'geannuleerd'),'NotAllowedError') } };
+  c.create=async o=>{ if(!o||!o.publicKey) return oc(o); await ask('create'); return mk(crypto.getRandomValues(new Uint8Array(16)).buffer) };
+  c.get=async o=>{ if(!o||!o.publicKey) return og(o); await ask('get'); let id=null; try{ id=(JSON.parse(localStorage.getItem('twfbt_pk')||'null')||{}).id }catch(e){} return mk(id?dec(id):new Uint8Array(16).buffer) };
+  if(window.PublicKeyCredential) window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable=async()=>true;
+  /* bij het opstarten van de app meteen om Touch ID vragen als die is ingesteld (één keer per start) */
+  try{ if(localStorage.getItem('twfbt_pk')&&!sessionStorage.getItem('twfmac_autopk')){ sessionStorage.setItem('twfmac_autopk','1');
+    let n=0; const t=setInterval(()=>{ const lg=document.querySelector('#login'), b=document.querySelector('#lgPk');
+      if(++n>40){ clearInterval(t); return } if(lg&&getComputedStyle(lg).display!=='none'&&b&&!b.disabled&&b.offsetParent){ clearInterval(t); b.click() } },250) } }catch(e){}
+})()`;
 ipcMain.on('twf:lang', (e, l) => {
   l = l === 'en' ? 'en' : 'nl';
   if (BrowserWindow.fromWebContents(e.sender) !== main || state.lang === l) return;

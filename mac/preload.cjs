@@ -6,6 +6,11 @@ contextBridge.exposeInMainWorld('twfApp', {
   retry: () => ipcRenderer.send('twf:retry'),
 });
 
+// Touch ID (alleen op de eigen site): gebruikt door de passkey-vervanging die main.cjs in de pagina zet
+if (location.origin === 'https://twfapp.github.io') {
+  contextBridge.exposeInMainWorld('twfTouch', { prompt: (kind) => ipcRenderer.invoke('twf:touchid', String(kind || 'get')) });
+}
+
 if (location.origin === 'https://twfapp.github.io') {
   // Schaal: de site schaalt zich standaard automatisch naar de venstergrootte. In de app gaf dat een te klein beeld
   // en haperen bij groter/kleiner maken. Eenmalig vast 100% (eigen keuze via TWF-instellingen blijft daarna gelden).
