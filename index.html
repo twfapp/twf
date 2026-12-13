@@ -2177,7 +2177,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5.7', BUILD: '2026-12-13'
+  VERSION: 'v12.5.8', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2665,6 +2665,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.5.8':{nl:['Meldingen: TWF staat bovenaan, de melding zelf eronder'],en:['Notifications: TWF on top, the message below']},
   'v12.5.7':{nl:['Mac: meldingen verschijnen in de TWF-app zelf zolang die openstaat','Nieuw TWF-meldingsgeluid: een zacht, helder klokje'],en:['Mac: notifications appear in the TWF app itself while it is open','New TWF notification sound: a soft, clear chime']},
   'v12.5.6':{nl:['iPhone: je blijft ingelogd, met een kort welkomstscherm bij openen','iPhone: één keer per maand je wachtwoord, geen passkey meer'],en:['iPhone: you stay signed in, with a short welcome screen on open','iPhone: once a month your password, no more passkey']},
   'v12.5.5':{nl:['Certificaat op de iPhone: knoppen passen weer, Printen / PDF heeft een icoon'],en:['Certificate on iPhone: buttons fit again, Print / PDF has an icon']},
@@ -4350,7 +4351,7 @@ let nfPullBusy=false;
 async function nfPull(){ if(nfPullBusy||!window.twfApp||!DB.sb||!DB.uid) return; try{ if(localStorage.getItem('twf_nf_server')!=='1') return }catch(e){ return }
   nfPullBusy=true; try{ const s=(await DB.sb.auth.getSession()).data.session; if(!s) return;
     const r=await fetch(NF_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s.access_token},body:JSON.stringify({action:'pull'})}); if(!r.ok) return;
-    const j=await r.json(); (j.items||[]).forEach((it,i)=>setTimeout(()=>{ nfChime(); let shown=false; try{ if('Notification' in window&&Notification.permission==='granted'){ new Notification(it.title,{body:it.body||'',silent:true,icon:'icon-192.png'}); shown=true } }catch(e){} if(!shown||document.hasFocus()) toast(it.title,it.body||'','info',6000) },i*1800));
+    const j=await r.json(); (j.items||[]).forEach((it,i)=>setTimeout(()=>{ nfChime(); let shown=false; try{ if('Notification' in window&&Notification.permission==='granted'){ new Notification('TWF',{body:[it.title,it.body].filter(Boolean).join(' · '),silent:true,icon:'icon-192.png'}); shown=true } }catch(e){} if(!shown||document.hasFocus()) toast(it.title,it.body||'','info',6000) },i*1800));
   }catch(e){} finally{ nfPullBusy=false } }
 if(window.twfApp){ setInterval(nfPull,15000); setTimeout(nfPull,4000); try{ if('Notification' in window&&Notification.permission==='default') Notification.requestPermission() }catch(e){} }
 function nfHash(s){ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return (h>>>0).toString(36) }
