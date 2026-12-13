@@ -23,5 +23,7 @@ Data en login via Supabase (online). Geen eigen server.
     dan vraagt macOS toestemmingen één keer opnieuw.
   - Stopt een draaiende TWF, zet de oude app in `backups/` (max 2 bewaard, niet in git) en de nieuwe in `/Applications/TWF.app`.
 - `*.app`, `backups/` en `certs/` staan in `.gitignore`.
-- Bekend: Touch ID-passkeys werken niet in de Mac-app (Electron krijgt van macOS geen passkey-toegang zonder betaald
-  Apple-account). Inloggen met e-mail + wachtwoord werkt wel. Passkeys blijven werken in Safari/Chrome.
+- Inloggen met Touch ID: echte passkeys werken niet in Electron zonder betaald Apple-account. Daarom vervangt
+  mac/main.cjs (PASSKEY_JS) navigator.credentials door een Touch ID-vraag (systemPreferences.promptTouchID).
+  De passkey van de site is alleen een lokaal slot rond het opgeslagen Supabase-token, dus dit werkt hetzelfde.
+  Bij het starten klikt de app zelf op "Inloggen met passkey" als die op deze Mac is ingesteld.

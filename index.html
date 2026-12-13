@@ -1245,6 +1245,16 @@ body.theme-light .tvsheet .plist button{background:rgba(0,0,0,.035);border-color
 :where(.jpage,.jx) .acctlist button small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}
 :where(.jpage,.jx) .acctlist button .ar{margin-left:auto;text-align:right;font-weight:800;font-size:14px}
 .acctpop.jx{position:fixed;z-index:70;width:360px;max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow);padding:12px}
+/* v12.4: Certificaten-pagina */
+.certseg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin:0 0 16px}
+.certlv{position:relative}
+.lv.on .lvm b.sm{font-size:12.5px}
+.certlv .certed{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--ink3);opacity:0;transition:opacity .15s}
+.certlv:hover .certed{opacity:1}.certlv .certed:hover{background:var(--panel2);color:var(--ink)}
+@media (hover:none){ .certlv .certed{opacity:1} }
+/* v12.3.4: Markten-pagina schermvullend (de marktkiezer in 'nieuwe sessie' gebruikt ook .mkgrid, met max. hoogte) */
+.pbody>.mkgrid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;max-height:none;overflow:visible;padding:0}
+@media (max-width:700px){ .pbody>.mkgrid{grid-template-columns:minmax(0,1fr);gap:12px} }
 /* v12.3.3: rekening-kiezer compacter */
 .acctpop.jx{width:300px;padding:8px;border-radius:14px}
 .acctpop.jx .acctlist{gap:4px}
@@ -2060,6 +2070,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
       <button data-go="journal" data-jp="stats"><span data-ic="bars"></span><span class="lbl" data-t="nav.j.stats">Statistieken</span></button>
       <button data-go="journal" data-jp="diary"><span data-ic="book"></span><span class="lbl" data-t="nav.j.diary">Dagboek</span></button>
       <button data-go="journal" data-jp="capital"><span data-ic="coins"></span><span class="lbl" data-t="nav.j.capital">Kapitaal</span></button>
+      <button data-go="journal" data-jp="certs"><span data-ic="trophy"></span><span class="lbl" data-t="nav.j.certs">Certificaten</span></button>
       <button data-go="journal" data-jp="discipline"><span data-ic="target"></span><span class="lbl" data-t="nav.j.discipline">Discipline</span></button>
       <button data-go="journal" data-jp="mt5"><span data-ic="plug"></span><span class="lbl" data-t="nav.j.mt5">MT5</span></button>
       <div class="grp">Backtest</div>
@@ -2100,6 +2111,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
     <button data-go="start"><span data-ic="rocket"></span><span data-t="nav.start">Aan de slag</span></button>
     <div class="msh-grp">Journal</div>
     <button data-go="journal" data-jp="capital"><span data-ic="coins"></span><span data-t="nav.j.capital">Kapitaal</span></button>
+    <button data-go="journal" data-jp="certs"><span data-ic="trophy"></span><span data-t="nav.j.certs">Certificaten</span></button>
     <button data-go="journal" data-jp="mt5"><span data-ic="plug"></span><span>MT5</span></button>
     <button data-go="journal" data-jp="settings"><span data-ic="edit"></span><span data-t="nav.j.settings">Journal-instellingen</span></button>
     <div class="msh-grp">TWF</div>
@@ -2131,7 +2143,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.3.3', BUILD: '2026-12-13'
+  VERSION: 'v12.4', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2266,7 +2278,7 @@ const T = {
   'login.welcome':'Welkom terug','login.sub':'Log in op je TWF-account.','login.btn':'Inloggen','login.noacc':'Nog geen account?','login.make':'Account maken',
   'reg.title':'Account maken','reg.sub':'Eén account voor je journal, backtests en dagboek.','reg.btn':'Account maken','reg.have':'Al een account?',
   'f.login':'Inlognaam','f.password':'Wachtwoord','f.username':'Gebruikersnaam (getoond)','f.loginfull':'Inlognaam (volledige naam of e-mail)',
-  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overzicht','nav.j.trades':'Trades','nav.j.calendar':'Kalender','nav.j.stats':'Statistieken','nav.j.diary':'Dagboek','nav.j.capital':'Kapitaal','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal-instellingen',
+  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overzicht','nav.j.trades':'Trades','nav.j.calendar':'Kalender','nav.j.stats':'Statistieken','nav.j.diary':'Dagboek','nav.j.capital':'Kapitaal','nav.j.certs':'Certificaten','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal-instellingen',
   'nav.start':'Aan de slag','nav.testing':'Backtesten','nav.relive':'Trades herbeleven','nav.accounts':'Handelsrekeningen','nav.strategies':'Strategieën','nav.settings':'Accountinstellingen','tag.soon':'Binnenkort',
   'tab.dash':'Overzicht','tab.sessions':'Sessies','tab.trades':'Trades','tab.analytics':'Statistieken',
   'streak':'dagen streak','streak1':'dag streak','hello.morning':'Goedemorgen','hello.afternoon':'Goedemiddag','hello.evening':'Goedenavond','hello.night':'Goedenacht',
@@ -2363,7 +2375,7 @@ const T = {
   'login.welcome':'Welcome back','login.sub':'Sign in to your TWF account.','login.btn':'Log in','login.noacc':'No account yet?','login.make':'Create account',
   'reg.title':'Create account','reg.sub':'One account for your journal, backtests and diary.','reg.btn':'Create account','reg.have':'Already have an account?',
   'f.login':'Login name','f.password':'Password','f.username':'Username (shown)','f.loginfull':'Login name (full name or email)',
-  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overview','nav.j.trades':'Trades','nav.j.calendar':'Calendar','nav.j.stats':'Statistics','nav.j.diary':'Diary','nav.j.capital':'Capital','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal settings',
+  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overview','nav.j.trades':'Trades','nav.j.calendar':'Calendar','nav.j.stats':'Statistics','nav.j.diary':'Diary','nav.j.capital':'Capital','nav.j.certs':'Certificates','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal settings',
   'nav.start':'Get started','nav.testing':'Testing','nav.relive':'Relive trades','nav.accounts':'Trading accounts','nav.strategies':'Strategies','nav.settings':'Account settings','tag.soon':'Soon',
   'tab.dash':'Dashboard','tab.sessions':'Sessions','tab.trades':'Trades','tab.analytics':'Analytics',
   'streak':'day streak','streak1':'day streak','hello.morning':'Good morning','hello.afternoon':'Good afternoon','hello.evening':'Good evening','hello.night':'Good night',
@@ -2619,6 +2631,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.4':{nl:['Nieuw: Certificaten in het menu, met Live en Funded','Eval gehaald? Voeg hem toe, koppel hem aan je TWF-rekening en krijg een certificaat','Markten-pagina weer schermvullend'],en:['New: Certificates in the menu, with Live and Funded','Passed an evaluation? Add it, link it to your TWF account and get a certificate','Markets page is full width again']},
   'v12.3.3':{nl:['Certificaten vernieuwd: altijd in het Engels, in de valuta van je handelsrekening, met groot bedrag en medaille','Eerste level heet nu 1st Payout · Funded','Home: de saldo-curve is er weer, ook als je even niet getradet hebt','Rekening-kiezer compacter'],en:['Certificates refreshed: always in English, in your trading account currency, with a big amount and a medal','First level is now 1st Payout · Funded','Home: the balance curve is back, even if you have not traded for a while','Account picker more compact']},
   'v12.3.2':{nl:['Nieuwe namen voor de payout-levels: Staal, 1K Payout, 5K Payout … Miljonair','Mac-app (TWF.app): certificaten openen in een eigen venster'],en:['New names for the payout levels: Steel, 1K Payout, 5K Payout … Millionaire','Mac app (TWF.app): certificates open in their own window']},
   'v12.3.1':{nl:['Payout-certificaten opnieuw ontworpen: strak en modern in TWF-stijl — grote titel, je naam, je bedrag, en een kaart met je payout-historie'],en:['Payout certificates redesigned: clean and modern in TWF style — big title, your name, your amount, and a card with your payout history']},
@@ -7795,7 +7808,7 @@ async function fetchPayouts(){ const {data,error}=await sb.from('payouts').selec
 async function fetchAdjs(){ const {data,error}=await sb.from('adjustments').select('*').eq('user_id',ME.id).order('date',{ascending:false}); if(error){ D.adjs=[]; D.adjMissing=true; return } D.adjMissing=false; D.adjs=(data||[]).map(r=>({id:r.id,kind:r.kind,amount:Number(r.amount)||0,date:r.date,note:r.note||'',account:r.account_id||null})) }
 async function fetchLive(){ try{ const {data,error}=await sb.from('live_accounts').select('*').eq('user_id',ME.id).order('created_at',{ascending:true}); D.live=error?[]:(data||[]); D.liveMissing=!!error }catch(e){ D.live=[]; D.liveMissing=true } }
 /* backtest: rechtstreeks uit de Backtest-database (bt_items), anders oude bt_trades */
-async function loadAll(){ await fetchSettings(); await Promise.all([fetchTrades(),fetchPayouts(),fetchAdjs(),fetchBt(),fetchGroups(),fetchLive(),fetchFcfg()]) }
+async function loadAll(){ await fetchSettings(); await Promise.all([fetchTrades(),fetchPayouts(),fetchAdjs(),fetchBt(),fetchGroups(),fetchLive(),fetchFcfg(),fetchEvals()]) }
 
 /* ---------------- rekening-context ---------------- */
 function curCcy(){ const A=acct(); return A.ccy }
@@ -8229,6 +8242,11 @@ async function fetchFcfg(){ try{ const {data,error}=await sb.from('bt_items').se
 async function saveFcfg(key,cfg){ if(cfg) D.fcfg[key]=cfg; else delete D.fcfg[key];
   const r=cfg?await sb.from('bt_items').upsert({user_id:ME.id,kind:'jfunded',id:key,data:cfg,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}):await sb.from('bt_items').delete().eq('user_id',ME.id).eq('kind','jfunded').eq('id',key);
   if(r.error) throw r.error }
+/* v12.4: gehaalde evals (prop firm challenges), opgeslagen in bt_items als kind 'jeval' */
+D.evals=[];
+async function fetchEvals(){ try{ const {data,error}=await sb.from('bt_items').select('id,data').eq('user_id',ME.id).eq('kind','jeval'); D.evals=error?[]:(data||[]).map(r=>({...(r.data||{}),id:r.id})) }catch(e){ D.evals=[] } }
+async function saveEval(e){ const {id,...data}=e; const r=await sb.from('bt_items').upsert({user_id:ME.id,kind:'jeval',id,data,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(r.error) throw r.error; D.evals=(D.evals||[]).filter(x=>x.id!==id).concat([e]) }
+async function delEval(id){ const r=await sb.from('bt_items').delete().eq('user_id',ME.id).eq('kind','jeval').eq('id',id); if(r.error) throw r.error; D.evals=(D.evals||[]).filter(x=>x.id!==id) }
 const fKey=A=>A.liveId||'live';
 const fCfg=A=>A&&A.kind==='live'?D.fcfg[fKey(A)]||null:null;
 const isFunded=A=>{ const c=fCfg(A); return !!(c&&c.type==='funded') };
@@ -8448,11 +8466,11 @@ function certId(prefix,s){ let h=2166136261; String(s).split('').forEach(c=>{ h^
 const longDate=d=>new Date(d).toLocaleDateString(locale(),{day:'numeric',month:'long',year:'numeric'});
 function certName(){ return lsGet('twfj_certname')||SETTINGS.name||'Trader' }
 const TWF_BLUE=['#4c74ff','#9db6ff','#2440b8'];
-const certMoney=(v,ccy,dp)=>{ try{ return new Intl.NumberFormat('en-US',{style:'currency',currency:ccy||'EUR',minimumFractionDigits:dp??2,maximumFractionDigits:dp??2}).format(+v||0) }catch(e){ return fmtM(v,ccy,dp!=null?{dp}:undefined) } };
+const certMoney=(v,ccy,dp)=>{ ccy=({'€':'EUR','$':'USD','£':'GBP'})[ccy]||ccy; try{ return new Intl.NumberFormat('en-US',{style:'currency',currency:ccy||'EUR',minimumFractionDigits:dp??2,maximumFractionDigits:dp??2}).format(+v||0) }catch(e){ return fmtM(v,ccy,dp!=null?{dp}:undefined) } };
 const certDate=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 /* v12.3.3: certificaten altijd in het Engels en in de valuta van de handelsrekening */
 function payoutCertOpts(p){ const cfg=p.cfg||{}, A=p.A, ccy=p.ccy||A.ccy, firm=cfg.firmName||A.server||'', size=+cfg.size||A.capital, ord=ordEn(p.nr);
-  return { c:TWF_BLUE, medal:ord.toUpperCase(), title:`${ord.toUpperCase()} PAYOUT`, sub:`PAYOUT CERTIFICATE · ${String(A.name||'').toUpperCase()}`,
+  return { c:TWF_BLUE, medal:ord.toUpperCase(), title:`${ord.toUpperCase()} PAYOUT`, sub:`${cfg.type==='funded'?'FUNDED PAYOUT':'LIVE PAYOUT'} · ${String((cfg.type==='funded'&&firm)||A.name||'').toUpperCase()}`,
     nameLabel:'Presented to', name:certName(), amtLabel:'Payout amount', amount:certMoney(p.amount,ccy),
     fields:[['DATE',certDate(p.date)],['ACCOUNT',A.name],size?['ACCOUNT SIZE',certMoney(size,ccy,0)]:null,cfg.split?['PROFIT SPLIT',cfg.split+'%']:(firm&&firm!==A.name)?['FIRM',firm]:null].filter(Boolean),
     certId:certId('PO',p.id+'|'+p.amount+'|'+p.date), dateLong:certDate(p.date), foot:'Issued by TWF based on the payout recorded in your TWF Journal.', file:`TWF-${ord}-Payout-Certificate-${dKey(p.date)}` } }
@@ -8484,6 +8502,46 @@ function certForLevel(id){ const st=levelState(), l=LEVELS.find(x=>x.id===id); i
   if(!st.hit[l.id]){ haptic('err'); toast(L('Nog vergrendeld','Still locked')+' 🔒',l.amt?L(`Nog ${fmtM(l.amt-st.total,st.ccy,{dp:0})} aan payouts tot ${L(l.nl,l.en)} (${lvName(l)}).`,`${fmtM(l.amt-st.total,st.ccy,{dp:0})} more in payouts to ${l.en} (${lvName(l)}).`):L('Log je eerste payout om dit te ontgrendelen.','Log your first payout to unlock this.'),'info',5000); return }
   openCert(()=>levelCertOpts(l)) }
 
+/* ---------- v12.4: Certificaten-pagina (Live / Funded) ---------- */
+const EVC=['#10b981','#a7f3d0','#065f46'];
+const evStage=e=>e.phase==='p1'?['P1','PHASE 1 PASSED',L('Fase 1 gehaald','Phase 1 passed'),'Phase 1']:e.phase==='p2'?['P2','PHASE 2 PASSED',L('Fase 2 gehaald','Phase 2 passed'),'Phase 2']:['PASS','EVALUATION PASSED',L('Eval gehaald','Evaluation passed'),'Funded'];
+function evalCertOpts(e){ const st=evStage(e), acc=e.acct&&liveKeys().includes(e.acct)?withAcct(e.acct,A=>A.name):'', firm=e.firm||'';
+  return { c:EVC, medal:st[0], title:st[1], sub:`${e.phase==='funded'||!e.phase?'FUNDED TRADER':'PROP FIRM CHALLENGE'} · ${firm.toUpperCase()}`,
+    nameLabel:'Presented to', name:certName(), amtLabel:e.phase==='funded'||!e.phase?'Funded account size':'Account size', amount:certMoney(e.size,e.ccy,0),
+    fields:[['DATE',certDate(e.date)],['PROP FIRM',firm],['STAGE',st[3]],acc?['TWF ACCOUNT',acc]:['ACCOUNT SIZE',certMoney(e.size,e.ccy,0)]],
+    certId:certId('EV',e.id+'|'+e.date), dateLong:certDate(e.date), foot:'Issued by TWF based on the evaluation recorded in your TWF Journal.',
+    file:`TWF-${st[1].split(' ').map(w=>w[0]+w.slice(1).toLowerCase()).join('-')}-${firm.replace(/[^A-Za-z0-9]+/g,'-')}-Certificate` } }
+function certForEval(id,celebrate){ const e=(D.evals||[]).find(x=>x.id===id); if(e) openCert(()=>evalCertOpts((D.evals||[]).find(x=>x.id===id)||e),celebrate) }
+function openEvalForm(id){ const e=(D.evals||[]).find(x=>x.id===id)||{}, accs=liveKeys().map(k=>withAcct(k,A=>[k,A.name])), firms=[...new Set(firmList().map(f=>f.name).filter(Boolean))];
+  const p=panel(id?L('Eval bewerken','Edit evaluation'):L('Eval gehaald 🎉','Evaluation passed 🎉'),
+   `<div class="field"><label>Prop firm</label><input class="inp" id="evF" list="evFl" value="${esc(e.firm||'')}" placeholder="FTMO"><datalist id="evFl">${firms.map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px"><div class="field"><label>${L('Accountgrootte','Account size')}</label><input class="inp" id="evS" inputmode="decimal" value="${e.size||''}" placeholder="100000"></div>
+     <div class="field"><label>${L('Valuta','Currency')}</label><select class="inp" id="evC">${['USD','EUR','GBP','CHF'].map(c=>`<option ${(e.ccy||'USD')===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label>${L('Wat heb je gehaald?','What did you pass?')}</label><select class="inp" id="evP">${[['funded',L('Eval gehaald → funded','Evaluation passed → funded')],['p1',L('Fase 1','Phase 1')],['p2',L('Fase 2','Phase 2')]].map(([v,l])=>`<option value="${v}" ${(e.phase||'funded')===v?'selected':''}>${l}</option>`).join('')}</select></div>
+     <div class="field"><label>${L('Datum','Date')}</label><input class="inp" type="date" id="evD" value="${e.date||dKey(new Date())}"></div></div>
+    <div class="field"><label>${L('Koppelen aan TWF-rekening','Link to TWF account')}</label><select class="inp" id="evA"><option value="">${L('Geen','None')}</option>${accs.map(([k,n])=>`<option value="${esc(k)}" ${e.acct===k?'selected':''}>${esc(n)}</option>`).join('')}</select></div>`,
+   `${id?`<button class="btn btn-danger" data-evdel>${L('Verwijderen','Delete')}</button>`:''}<button class="btn btn-p" data-evsave>${L('Opslaan','Save')}</button>`,'sm');
+  const q=s=>p.querySelector(s);
+  q('[data-evsave]').onclick=async()=>{ const firm=q('#evF').value.trim(), size=parseFloat(String(q('#evS').value).replace(/[^\d.]/g,''))||0;
+    if(!firm){ toast(L('Vul de prop firm in','Enter the prop firm'),'','err'); return }
+    const rec={id:id||('ev'+Date.now().toString(36)),firm,size,ccy:q('#evC').value,phase:q('#evP').value,date:q('#evD').value||dKey(new Date()),acct:q('#evA').value,created:e.created||Date.now()};
+    try{ await saveEval(rec); p.close(); toast(L('Eval opgeslagen','Evaluation saved'),firm,'ok'); render(); if(!id) setTimeout(()=>certForEval(rec.id,true),300) }
+    catch(err){ toast(L('Opslaan mislukt','Saving failed'),String((err&&err.message)||err),'err') } };
+  const dl=q('[data-evdel]'); if(dl) dl.onclick=async()=>{ if(!await askConfirm(L('Deze eval verwijderen?','Delete this evaluation?'),L('Verwijderen','Delete'))) return; try{ await delEval(id); p.close(); render() }catch(err){ toast(L('Verwijderen mislukt','Delete failed'),String((err&&err.message)||err),'err') } } }
+function pgCerts(){ const tab=S.certTab==='funded'?'funded':'live', isF=p=>!!(p.cfg&&p.cfg.type==='funded'), list=allPayouts().filter(p=>tab==='funded'?isF(p):!isF(p)).reverse(),
+    ev=(D.evals||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))), dt=d=>{ const x=new Date(d); return isNaN(x)?String(d||''):x.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'2-digit'}) };
+  const tile=(attr,c,med,title,sub,extra)=>`<button class="lv on certlv" ${attr} style="--c0:${c[0]};--c1:${c[1]};--c2:${c[2]}"><span class="lvm"><b class="${med.length>2?'sm':''}">${esc(med)}</b></span><b>${esc(title)}</b><small>${esc(sub)}</small>${extra||''}</button>`;
+  const pt=p=>tile(`data-cert="${esc(String(p.id))}"`,TWF_BLUE,ordEn(p.nr).toUpperCase(),`${ordEn(p.nr)} Payout`,`${p.acctName} · ${fmtM(p.amount,p.ccy)} · ${dt(p.date)}`);
+  const et=e=>tile(`data-ecert="${esc(e.id)}"`,EVC,evStage(e)[0],evStage(e)[2],`${e.firm} · ${fmtM(e.size,e.ccy,{dp:0})} · ${dt(e.date)}`,`<span class="certed" data-evedit="${esc(e.id)}" title="${L('Bewerken','Edit')}">${ic('edit',14)}</span>`);
+  const empty=t=>`<div class="muted" style="padding:6px 4px;line-height:1.5">${t}</div>`;
+  return head(L('Certificaten','Certificates'),L('Al je certificaten op één plek. Klik erop om te bekijken, downloaden of printen.','All your certificates in one place. Click one to view, download or print it.'),
+      tab==='funded'?`<button class="btn btn-p" data-evadd>${ic('plus',16)} ${L('Eval gehaald','Evaluation passed')}</button>`:'')+
+    `<div class="seg certseg"><button data-ctab="live" class="${tab==='live'?'on':''}">Live</button><button data-ctab="funded" class="${tab==='funded'?'on':''}">Funded</button></div>
+    <div class="jgrid">`+
+    (tab==='funded'?`<div class="box c12"><div class="boxh"><h3>${ic('trophy',17)} ${L('Evals gehaald','Evaluations passed')}</h3></div>${ev.length?`<div class="lvgrid">${ev.map(et).join('')}</div>`:empty(L('Nog geen evals. Challenge gehaald? Klik op “Eval gehaald”, vul de prop firm in en koppel hem aan je TWF-rekening.','No evaluations yet. Passed a challenge? Click “Evaluation passed”, enter the prop firm and link it to your TWF account.'))}</div>`:'')+
+    `<div class="box c12"><div class="boxh"><h3>${ic('coins',17)} ${tab==='funded'?L('Funded payouts','Funded payouts'):L('Live payouts','Live payouts')}</h3></div>${list.length?`<div class="lvgrid">${list.map(pt).join('')}</div>`:empty(tab==='funded'?L('Nog geen payouts van funded-rekeningen. Zet een rekening op funded via de funded-coach bij Kapitaal.','No payouts from funded accounts yet. Mark an account as funded with the funded coach in Capital.'):L('Nog geen live payouts. Voeg een payout toe bij Kapitaal.','No live payouts yet. Add a payout in Capital.'))}</div>`+
+    levelsBox()+`</div>` }
+
 /* ---------- binding ---------- */
 function bindPage(m){
   m.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{ e.preventDefault(); if(b.dataset.stab) S.setTab=b.dataset.stab; go(b.dataset.go) });
@@ -8511,6 +8569,10 @@ function bindPage(m){
   on('fset',()=>openFunded()); on('fhide',()=>{ lsSet('twfj_fhint_'+fKey(acct()),'0'); render() });
   m.querySelectorAll('[data-cert]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); certForPayout(b.dataset.cert) });
   m.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>certForLevel(b.dataset.lv));
+  m.querySelectorAll('[data-ecert]').forEach(b=>b.onclick=()=>certForEval(b.dataset.ecert));
+  m.querySelectorAll('[data-evedit]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openEvalForm(b.dataset.evedit) });
+  m.querySelectorAll('[data-evadd]').forEach(b=>b.onclick=()=>openEvalForm());
+  m.querySelectorAll('[data-ctab]').forEach(b=>b.onclick=()=>{ S.certTab=b.dataset.ctab; render() });
   on('mt5test',async e=>{ const b=e.currentTarget; b.disabled=true; await fetchTrades(); await fetchSettings(); b.disabled=false; const st=mt5Status(); render(); toast(st.k==='none'?L('Nog geen MT5-trades','No MT5 trades yet'):st.title,st.k==='none'?L('Sluit een trade in MT5 en probeer het opnieuw.','Close a trade in MT5 and try again.'):st.sub,st.k==='live'?'ok':st.k==='none'?'info':'bad') });
   on('keyshow',()=>{ const k=m.querySelector('#apiK'); k.type=k.type==='password'?'text':'password' });
   on('keycopy',()=>copyText(acct().apiKey));
@@ -8552,13 +8614,13 @@ function computeBt(){ const bt={sessions:[],accounts:{},loaded:true};
 async function fetchBt(){ computeBt() }
 
 const JPAGES=[['overview','grid',()=>L('Overzicht','Overview')],['trades','list',()=>'Trades'],['calendar','calendar',()=>L('Kalender','Calendar')],['stats','bars',()=>L('Statistieken','Statistics')],['diary','book',()=>L('Dagboek','Diary')],
-  ['capital','coins',()=>L('Kapitaal','Capital')],['discipline','target',()=>'Discipline'],['mt5','plug',()=>'MT5'],['settings','gear',()=>L('Instellingen','Settings')]];
+  ['capital','coins',()=>L('Kapitaal','Capital')],['certs','trophy',()=>L('Certificaten','Certificates')],['discipline','target',()=>'Discipline'],['mt5','plug',()=>'MT5'],['settings','gear',()=>L('Instellingen','Settings')]];
 function go(p){ if(p==='backtest'){ openBacktest(); return } S.page=p; lsSet('twfj_page',p); window.TWF.go('journal') }
 function subnav(){ return `<div class="jsub"><button class="acctbtn" id="acctBtn"></button><div class="jtabs">${JPAGES.map(([k,i,l])=>`<button data-jp="${k}" class="${S.page===k?'on':''}">${ic(i,16)}<span>${l()}</span></button>`).join('')}</div></div>` }
 function render(){ const m=$('#main'); if(!m) return;
   if(!ME){ m.innerHTML=`<div class="jpage"><div class="box empty"><div class="ei">${ic('book',24)}</div><h4>Journal</h4><div>${L('De Journal laadt…','Loading the Journal…')}</div></div></div>`; return }
   computeBt(); if(!JPAGES.some(p=>p[0]===S.page)) S.page='overview';
-  const pages={overview:pgOverview,trades:pgTrades,calendar:pgCalendar,stats:pgStats,diary:pgDiary,capital:pgCapital,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
+  const pages={overview:pgOverview,trades:pgTrades,calendar:pgCalendar,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
   m.innerHTML=`<div class="jpage">${subnav()}${(pages[S.page]||pgOverview)()}</div>`;
   renderAcctBtn(); $('#acctBtn').onclick=e=>openAcctPicker(e.currentTarget);
   m.querySelectorAll('[data-jp]').forEach(b=>b.onclick=()=>{ S.page=b.dataset.jp; lsSet('twfj_page',S.page); render(); m.scrollTop=0 });
