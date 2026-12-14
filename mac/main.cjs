@@ -35,7 +35,7 @@ function guard(win) {
 }
 
 // ---------------------------------------------------------------- hoofdvenster
-let main = null, retryTimer = null;
+let main = null, retryTimer = null, quitting = false;
 function loadSite() { if (main && !main.isDestroyed()) main.loadURL(SITE); }
 function showOffline() {
   if (!main || main.isDestroyed()) return;
@@ -69,7 +69,7 @@ function startBounds() {
 }
 function createMain() {
   state = readState();
-  main = new BrowserWindow({ ...startBounds(), minWidth: 800, minHeight: 560, backgroundColor: state.bg || '#06080c', title: 'TWF', show: false, webPreferences: webPrefs() });
+  main = new BrowserWindow({ ...startBounds(), minWidth: 800, minHeight: 560, backgroundColor: state.bg || '#06080c', title: 'TWF', show: false, webPreferences: { ...webPrefs(), backgroundThrottling: false } });
   if (state.maximized) main.maximize();
   guard(main);
   main.once('ready-to-show', () => { main.show(); main.focus(); });
@@ -82,7 +82,9 @@ function createMain() {
   });
   main.webContents.on('zoom-changed', saveState);
   for (const ev of ['resize', 'move', 'maximize', 'unmaximize']) main.on(ev, saveState);
-  main.on('close', () => { // meteen opslaan (ook zoom via het menu)
+  main.on('close', (e) => { // meteen opslaan (ook zoom via het menu)
+    // venster dicht = alleen verbergen: TWF blijft op de achtergrond meldingen ophalen. Cmd+Q stopt hem echt.
+    if (!quitting) { e.preventDefault(); if (main.isFullScreen()) { main.once('leave-full-screen', () => main.hide()); main.setFullScreen(false); } else main.hide(); }
     clearTimeout(saveTimer);
     try {
       if (!main.isMinimized() && !main.isFullScreen()) state.bounds = main.getNormalBounds();
@@ -177,6 +179,7 @@ app.whenReady().then(() => {
   menu(); permissions();
   createMain();
 });
-// venster dicht = app blijft in het Dock (Mac-gewoonte); klik op het icoon = venster terug
+// venster dicht = verborgen, app blijft in het Dock en haalt meldingen op; klik op het icoon = venster terug
 app.on('window-all-closed', () => {});
+app.on('before-quit', () => { quitting = true; });
 app.on('activate', bringFront);
