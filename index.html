@@ -2166,7 +2166,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
   </div>
 </div>
 <div id="toasts"></div>
-<button class="fab hide" id="fab" title="TWF AI"></button>
+<button class="fab hide" id="fab" title="Orion · TWF AI"></button>
 
 <script>
 'use strict';
@@ -2177,7 +2177,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.5.10', BUILD: '2026-12-13'
+  VERSION: 'v12.6', BUILD: '2026-12-13'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2348,7 +2348,7 @@ const T = {
   'set.look':'Weergave','set.theme':'Thema','set.dark':'Donker','set.light':'Licht','set.lang':'Taal','set.templates':'Chart-templates','set.tplhint':'Standaard voor nieuwe sessies. Kleuren aanpassen doe je in de chart (tandwiel rechtsonder).',
   'set.data':'Gegevens','set.storage':'Opslag','set.local':'Lokaal in deze browser (testmodus)','set.cloud':'Supabase (cloud)','set.logout':'Uitloggen','set.reset':'Alles wissen','set.resethint':'Wist sessies, rekeningen en strategieën. Je account blijft bestaan.',
   'gs.title':'Aan de slag','gs.sub':'Vier stappen naar je eerste backtest.','gs.go':'Ga',
-  'soon':'Binnenkort','soon.journal':'De koppeling met TWF Journal komt later.','soon.ai':'TWF AI komt later.','soon.chart':'De chart en replay komen in v2. Je sessie is opgeslagen.',
+  'soon':'Binnenkort','soon.journal':'De koppeling met TWF Journal komt later.','soon.ai':'Orion, je TWF AI, komt later.','soon.chart':'De chart en replay komen in v2. Je sessie is opgeslagen.',
   'm.accounts':'Rekeningen','m.strategies':'Strategie','m.more':'Meer','toast.saved':'Opgeslagen','toast.deleted':'Verwijderd','toast.sesscreated':'Sessie aangemaakt','toast.preset':'Preset opgeslagen','toast.welcome':'Welkom','toast.loggedout':'Uitgelogd',
   'notif.title':'Meldingen','notif.empty':'Nog geen meldingen','confirm.del':'Weet je zeker dat je dit wilt verwijderen?','confirm.reset':'Alles wissen? Typ WISSEN om te bevestigen.',
   'err.fill':'Vul alle velden in.','err.login':'Inlognaam of wachtwoord klopt niet.','err.exists':'Deze inlognaam bestaat al.','err.short':'Wachtwoord moet minstens 6 tekens zijn.',
@@ -2445,7 +2445,7 @@ const T = {
   'set.look':'Appearance','set.theme':'Theme','set.dark':'Dark','set.light':'Light','set.lang':'Language','set.templates':'Chart templates','set.tplhint':'Default for new sessions. Change colors inside the chart (gear bottom right).',
   'set.data':'Data','set.storage':'Storage','set.local':'Locally in this browser (test mode)','set.cloud':'Supabase (cloud)','set.logout':'Log out','set.reset':'Erase everything','set.resethint':'Erases sessions, accounts and strategies. Your login stays.',
   'gs.title':'Get started','gs.sub':'Four steps to your first backtest.','gs.go':'Go',
-  'soon':'Coming soon','soon.journal':'The TWF Journal link comes later.','soon.ai':'TWF AI comes later.','soon.chart':'The chart and replay arrive in v2. Your session is saved.',
+  'soon':'Coming soon','soon.journal':'The TWF Journal link comes later.','soon.ai':'Orion, your TWF AI, comes later.','soon.chart':'The chart and replay arrive in v2. Your session is saved.',
   'm.accounts':'Accounts','m.strategies':'Strategies','m.more':'More','toast.saved':'Saved','toast.deleted':'Deleted','toast.sesscreated':'Session created','toast.preset':'Preset saved','toast.welcome':'Welcome','toast.loggedout':'Logged out',
   'notif.title':'Notifications','notif.empty':'No notifications yet','confirm.del':'Are you sure you want to delete this?','confirm.reset':'Erase everything? Type ERASE to confirm.',
   'err.fill':'Please fill in all fields.','err.login':'Login name or password is incorrect.','err.exists':'This login name already exists.','err.short':'Password must be at least 6 characters.',
@@ -2665,6 +2665,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.6':{nl:['Je TWF AI heet nu Orion','Nieuw: berichten van Orion als het goed gaat — week zonder verlies, winstreeks, beste dag ooit, groene weken op rij en een volledige journal (aan/uit bij Instellingen → Meldingen)'],en:['Your TWF AI is now called Orion','New: messages from Orion when things go well — a week without a loss, win streak, best day ever, green weeks in a row and a complete journal (on/off in Settings → Notifications)']},
   'v12.5.10':{nl:['Mac: meldingen zonder plaatje'],en:['Mac: notifications without an image']},
   'v12.5.9':{nl:['iPhone: je blijft weer ingelogd met het welkomstscherm, ook na een update'],en:['iPhone: you stay signed in again with the welcome screen, also after an update']},
   'v12.5.8':{nl:['Meldingen: TWF staat bovenaan, de melding zelf eronder'],en:['Notifications: TWF on top, the message below']},
@@ -3153,7 +3154,7 @@ function pageHome(){ const L=(nl,en)=>LANG==='en'?en:nl, J=JX(), sm=J&&J.ready()
       <div><small>${L('Groene dagen','Green days')}</small><b>${sm.n?Math.round(sm.greenDays)+'%':'—'}</b></div><div><small>${L('Winst / verlies','Wins / losses')}</small><b><span class="pos">${sm.wins}</span> / <span class="neg">${sm.losses}</span></b></div>
       <div><small>${L('Beste trade','Best trade')}</small><b class="pos">${sm.n?sm.fmt(sm.best,{sign:1}):'—'}</b></div><div><small>${L('Max. drawdown','Max drawdown')}</small><b class="neg">${sm.n?sm.fmt(-sm.mdd):'—'}</b></div></div></button>`
     :`<div class="box hcard">${sk}</div>`;
-  return `<div class="hpage"><div class="hhead"><div><h1>${greet()}${nm?', '+esc(nm.split(' ')[0]):''}</h1><p>${dt}</p></div>${sm&&sm.mt5?`<button class="hmt5 ${sm.mt5.k}" data-hgo="journal" data-hjp="mt5"><span class="dot"></span>MT5 · ${esc(sm.mt5.k==='live'?L('verbonden','connected'):sm.mt5.k==='stale'?L('stil','idle'):L('niet gekoppeld','not connected'))}</button>`:''}<button class="hai" data-hai>${ic('spark',16)} TWF AI</button></div>
+  return `<div class="hpage"><div class="hhead"><div><h1>${greet()}${nm?', '+esc(nm.split(' ')[0]):''}</h1><p>${dt}</p></div>${sm&&sm.mt5?`<button class="hmt5 ${sm.mt5.k}" data-hgo="journal" data-hjp="mt5"><span class="dot"></span>MT5 · ${esc(sm.mt5.k==='live'?L('verbonden','connected'):sm.mt5.k==='stale'?L('stil','idle'):L('niet gekoppeld','not connected'))}</button>`:''}<button class="hai" data-hai>${ic('spark',16)} Orion</button></div>
     <div class="hgrid">${live}${disc}${lt}${bt}${diary}${cal}${sts}${sm?`<div class="box hcard hq"><div class="hlab">${ic('wallet',16)} ${L('Live-rekeningen','Live accounts')}<button class="hlink" data-hplus="live">${ic('plus',14)} ${L('Toevoegen','Add')}</button></div>
       <div class="haccts">${sm.accts.map(a=>`<button class="hacc" data-hacct="${esc(a.key)}"><span class="ad">${ic('plug',16)}</span><span class="hat"><b>${esc(a.name)}</b><small>${esc(a.sub)} · ${a.n} trades</small></span><span class="har"><b>${a.f(a.bal)}</b><small class="${sgn(a.today)}">${L('vandaag','today')} ${a.f(a.today,{sign:1})}</small></span></button>`).join('')}</div>
       ${q?`<div class="quote hqt">“${esc(q)}”</div>`:''}</div>`:''}</div></div>` }
@@ -3170,7 +3171,7 @@ function bindHome(m){ const J=JX();
 
 /* ----- ＋ : iets toevoegen ----- */
 function plusSheet(){ const L=(nl,en)=>LANG==='en'?en:nl, J=JX(), ready=J&&J.ready();
-  const items=[['ai','spark','TWF AI',L('Vraag je trading-coach iets','Ask your trading coach'),0],['relive','refresh',L('Live trade herbeleven','Relive a live trade'),L('Had je hem opnieuw genomen?','Would you have taken it again?'),1],['trade','edit',L('Trade toevoegen','Add trade'),L('Handmatig een live trade loggen','Log a live trade manually'),1],
+  const items=[['ai','spark','Orion',L('Vraag je TWF AI iets','Ask your TWF AI'),0],['relive','refresh',L('Live trade herbeleven','Relive a live trade'),L('Had je hem opnieuw genomen?','Would you have taken it again?'),1],['trade','edit',L('Trade toevoegen','Add trade'),L('Handmatig een live trade loggen','Log a live trade manually'),1],
     ['diary','book',L('Dagboek-notitie','Diary entry'),L('Gedachten en lessen van vandaag','Thoughts and lessons from today'),1],
     ['session','chart',L('Backtest-sessie','Backtest session'),L('Nieuwe sessie starten','Start a new session'),0],
     ['payout','coins',L('Payout','Payout'),L('Uitbetaling vastleggen','Record a withdrawal'),1],
@@ -4035,7 +4036,7 @@ function aiMd(t){ let h=esc(t||'');
     .replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>').replace(/<br>(<\/?(ul|li|h4|h5|pre))/g,'$1').replace(/(<\/(ul|li|h4|h5|pre)>)<br>/g,'$1');
   return {html:h,acts} }
 function aiPanel(){ let p=$('#aiPanel'); if(p) return p; const L=(nl,en)=>LANG==='en'?en:nl; p=document.createElement('div'); p.id='aiPanel'; p.className='aipanel';
-  p.innerHTML=`<div class="ai-h"><span class="ai-logo">${ic('spark',18)}</span><div class="ai-t"><b>TWF AI</b><small>${L('Je eigen trading-coach','Your own trading coach')}</small></div><button class="ib" data-aiset title="${L('Instellingen','Settings')}">${ic('gear',17)}</button><button class="ib" data-aiclr title="${L('Nieuw gesprek','New chat')}">${ic('refresh',17)}</button><button class="ib" data-aix>${ic('x',18)}</button></div>
+  p.innerHTML=`<div class="ai-h"><span class="ai-logo">${ic('spark',18)}</span><div class="ai-t"><b>Orion</b><small>${L('Jouw TWF AI','Your TWF AI')}</small></div><button class="ib" data-aiset title="${L('Instellingen','Settings')}">${ic('gear',17)}</button><button class="ib" data-aiclr title="${L('Nieuw gesprek','New chat')}">${ic('refresh',17)}</button><button class="ib" data-aix>${ic('x',18)}</button></div>
     <div class="ai-set hide"><label class="ai-tg"><span class="sw ${aiDiaryOn()?'on':''}" data-aidiary></span><span><b>${L('Dagboek delen met de AI','Share diary with the AI')}</b><small>${L('Uit = je dagboek blijft privé. Aan = de AI mag je laatste 25 notities lezen om verbanden te leggen.','Off = your diary stays private. On = the AI may read your last 25 entries to find links.')}</small></span></label>${IS_ADMIN?`<button class="btn btn-g sm" data-aikeyset style="margin-top:10px">${ic('gear',14)} ${L('Gemini-sleutel instellen/wijzigen','Set/change Gemini key')}</button>`:''}</div>
     <div class="ai-m" id="aiMsgs"></div>
     <div class="ai-chips" id="aiChips"></div>
@@ -4071,9 +4072,9 @@ function aiRender(){ const p=aiPanel(), m=p.querySelector('#aiMsgs'), L=(nl,en)=
   aiThinkTick() }
 function aiSettingsHtml(ROW){ const L=(nl,en)=>LANG==='en'?en:nl, last=AI.lastModel;
   const li=a=>`<ul class="aiul">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  return `<h2>TWF AI</h2>
-  <div class="box"><div class="aihero"><span class="ai-logo big">${ic('spark',24)}</span><div><b>${L('Je eigen trading-coach','Your own trading coach')}</b><small>${L('TWF AI kijkt mee naar je eigen journal, backtests en prop-challenges en geeft eerlijke coaching op basis van jouw cijfers.','TWF AI looks at your own journal, backtests and prop challenges and gives honest coaching based on your numbers.')}</small></div></div>
-    ${ROW(L('TWF AI openen','Open TWF AI'),L('Of gebruik de AI-knop op Home of in het ＋-menu.','Or use the AI button on Home or in the ＋ menu.'),`<button class="btn btn-p" data-aiopen>${ic('spark',15)} ${L('Openen','Open')}</button>`)}
+  return `<h2>Orion · TWF AI</h2>
+  <div class="box"><div class="aihero"><span class="ai-logo big">${ic('spark',24)}</span><div><b>${L('Orion, jouw TWF AI','Orion, your TWF AI')}</b><small>${L('Orion kijkt mee naar je eigen journal, backtests en prop-challenges en geeft eerlijke coaching op basis van jouw cijfers.','Orion looks at your own journal, backtests and prop challenges and gives honest coaching based on your numbers.')}</small></div></div>
+    ${ROW(L('Orion openen','Open Orion'),L('Of gebruik de AI-knop op Home of in het ＋-menu.','Or use the AI button on Home or in the ＋ menu.'),`<button class="btn btn-p" data-aiopen>${ic('spark',15)} ${L('Openen','Open')}</button>`)}
     <div class="srow"><div class="stx"><b>${L('Dagboek delen met de AI','Share diary with the AI')}</b><small>${L('Uit = je dagboek blijft privé. Aan = de AI mag je laatste 25 notities lezen om verbanden te leggen.','Off = your diary stays private. On = the AI may read your last 25 entries to find links.')}</small></div><span class="sw ${aiDiaryOn()?'on':''}" data-aidiary2></span></div>
     ${false?ROW(L('AI-sleutel (beheerder)','AI key (admin)'),L('Gratis Gemini-sleutel (aistudio.google.com) of Groq-sleutel (console.groq.com). Wordt veilig op de server bewaard.','Free Gemini key (aistudio.google.com) or Groq key (console.groq.com). Stored safely on the server.'),`<button class="btn btn-g" data-aikey2>${ic('gear',15)} ${L('Instellen','Set up')}</button>`):''}</div>
   <div class="box"><h3>${L('Welke AI gebruikt TWF?','Which AI does TWF use?')}</h3>
@@ -4086,11 +4087,11 @@ function aiSettingsHtml(ROW){ const L=(nl,en)=>LANG==='en'?en:nl, last=AI.lastMo
     <p class="aip">${L('Die gegevens gaan via de beveiligde TWF-server naar Google (of Groq) en worden alleen gebruikt om je antwoord te maken.','That data goes through the secure TWF server to Google (or Groq) and is only used to create your answer.')}</p>
     ${li([L('<b>TWF bewaart je gesprekken niet.</b> Het gesprek staat alleen in de app en is weg als je op ↻ drukt of de app herstart.','<b>TWF does not store your chats.</b> The chat only lives in the app and is gone when you press ↻ or restart the app.'),L('TWF houdt alleen bij <b>hoeveel</b> vragen je per dag stelt (voor de daglimiet).','TWF only keeps track of <b>how many</b> questions you ask per day (for the daily limit).'),L('Meld je een antwoord met het vlaggetje, dan ziet de beheerder die vraag en dat antwoord.','If you report an answer with the flag, the admin sees that question and answer.'),L('<b>Let op:</b> bij de gratis versie van Google mogen Google-medewerkers en -systemen vragen en antwoorden inzien om hun AI te verbeteren. Deel dus geen wachtwoorden, rekeningnummers of andere privégegevens met de AI.','<b>Note:</b> with Google\'s free tier, Google staff and systems may review questions and answers to improve their AI. So never share passwords, account numbers or other private data with the AI.')])}</div>
   <div class="box"><h3>Disclaimer</h3>
-    ${li([L('TWF AI geeft <b>geen financieel advies</b> en geen koop- of verkoopsignalen. Het is coaching op basis van je eigen resultaten.','TWF AI gives <b>no financial advice</b> and no buy or sell signals. It is coaching based on your own results.'),L('AI kan fouten maken of dingen verkeerd begrijpen. Controleer belangrijke cijfers en conclusies altijd zelf.','AI can make mistakes or misunderstand things. Always check important numbers and conclusions yourself.'),L('Regels en prijzen van prop firms veranderen. Controleer ze altijd op de officiële website van de firm voordat je een challenge koopt.','Prop firm rules and prices change. Always check them on the firm\'s official website before buying a challenge.'),L('Trading brengt risico\'s met zich mee; je kunt (meer dan) je inleg verliezen. Jij blijft zelf verantwoordelijk voor je beslissingen.','Trading involves risk; you can lose (more than) your deposit. You remain responsible for your own decisions.')])}</div>` }
+    ${li([L('Orion geeft <b>geen financieel advies</b> en geen koop- of verkoopsignalen. Het is coaching op basis van je eigen resultaten.','Orion gives <b>no financial advice</b> and no buy or sell signals. It is coaching based on your own results.'),L('AI kan fouten maken of dingen verkeerd begrijpen. Controleer belangrijke cijfers en conclusies altijd zelf.','AI can make mistakes or misunderstand things. Always check important numbers and conclusions yourself.'),L('Regels en prijzen van prop firms veranderen. Controleer ze altijd op de officiële website van de firm voordat je een challenge koopt.','Prop firm rules and prices change. Always check them on the firm\'s official website before buying a challenge.'),L('Trading brengt risico\'s met zich mee; je kunt (meer dan) je inleg verliezen. Jij blijft zelf verantwoordelijk voor je beslissingen.','Trading involves risk; you can lose (more than) your deposit. You remain responsible for your own decisions.')])}</div>` }
 function aiModelInfo(model){ const L=(nl,en)=>LANG==='en'?en:nl; model=model||'';
   const g=model.startsWith('groq:'), name=g?model.slice(5):model;
   const prov=g?'Groq':model?'Google Gemini':L('onbekend','unknown');
-  return `${ic('spark',13)} ${L('Beantwoord door','Answered by')} <b>${esc(prov)}</b>${name?` · <code>${esc(name)}</code>`:''} · ${L('gratis','free')}<br><small>${L('AI kan fouten maken.','AI can make mistakes.')} <a href="#" data-aiabout>${L('Meer over TWF AI','More about TWF AI')}</a></small>` }
+  return `${ic('spark',13)} ${L('Beantwoord door','Answered by')} <b>${esc(prov)}</b>${name?` · <code>${esc(name)}</code>`:''} · ${L('gratis','free')}<br><small>${L('AI kan fouten maken.','AI can make mistakes.')} <a href="#" data-aiabout>${L('Meer over Orion','More about Orion')}</a></small>` }
 function aiReport(i){ const L=(nl,en)=>LANG==='en'?en:nl, x=AI.msgs[i]; if(!x||x.rep) return;
   const ov=modal(`<div class="mh"><h3>${L('Antwoord melden','Report answer')}</h3><div class="spacer"></div><button class="ib" data-x>${ic('x')}</button></div><div class="mbody single"><div class="mcont">
     <p class="muted" style="margin:0 0 10px">${L('Wat klopt er niet? Je melding gaat naar de beheerder, samen met je vraag en dit antwoord.','What is wrong? Your report goes to the admin, together with your question and this answer.')}</p>
@@ -4340,7 +4341,7 @@ document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('inpu
 try{ if(/iPhone|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('iphone') }catch(e){}
 /* ----- v12.5: meldingen (server stuurt ze, ook als TWF dicht is) ----- */
 const NF_URL='https://pntyqppxwibvpxqcchoo.supabase.co/functions/v1/notify';
-const NF_DEF={on:true,payout:{on:true,amt:1000},journal:{on:true,time:'21:00'},trade:{on:true},daily:{on:true},week:{on:true},milestone:{on:true},coach:{on:true}};
+const NF_DEF={on:true,payout:{on:true,amt:1000},journal:{on:true,time:'21:00'},trade:{on:true},daily:{on:true},week:{on:true},milestone:{on:true},coach:{on:true},orion:{on:true}};
 const nfElectron=()=>/Electron/i.test(navigator.userAgent);
 const nfIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function nfLoad(){ const {data}=await DB.sb.from('bt_items').select('data').eq('user_id',DB.uid).eq('kind','jnotif').eq('id','prefs').maybeSingle(); const p=data&&data.data; if(p) try{ localStorage.setItem('twf_nf_server',p.on===false?'0':'1') }catch(e){} return p?{...NF_DEF,...p}:null }
@@ -4388,6 +4389,7 @@ async function nfInit(m){ const box=m.querySelector('#nfBox'); if(!box) return; 
       ${R('daily',L('Dagverlies-waarschuwing ⚠️','Daily loss warning ⚠️'),L('Als je dicht bij je daglimiet komt (funded-rekeningen).','When you get close to your daily limit (funded accounts).'))}
       ${R('week',L('Weekoverzicht 📊','Weekly summary 📊'),L('Vrijdagavond: winst, winrate en gemiddelde R van je week.','Friday evening: profit, win rate and average R of your week.'))}
       ${R('milestone',L('Mijlpaal of certificaat 🏆','Milestone or certificate 🏆'),L('Als je een nieuwe payout-mijlpaal haalt.','When you reach a new payout milestone.'))}
+      ${R('orion',L('Orion, jouw TWF AI ✨','Orion, your TWF AI ✨'),L('Een schouderklopje als het goed gaat: week zonder verlies, winstreeks, beste dag ooit, groene weken op rij en een volledig ingevulde journal.','A pat on the back when things go well: a week without a loss, win streak, best day ever, green weeks in a row and a fully filled journal.'))}
       ${R('coach',L('Funded-coach','Funded coach'),L('Vergeet niet te traden, consistency, winstdoel en inactiviteit. Per rekening in te stellen bij de funded-coach.','Don’t forget to trade, consistency, profit target and inactivity. Set per account in the funded coach.'))}
     </div>
     <div class="box"><h3>${L('Apparaten','Devices')}</h3>
@@ -4409,7 +4411,7 @@ async function nfInit(m){ const box=m.querySelector('#nfBox'); if(!box) return; 
   draw() }
 
 /* ----- Settings ----- */
-const SETTABS=[['profile','user','Profiel','Profile'],['account','lock','Account','Account'],['notif','bell','Meldingen','Notifications'],['look','sun','Weergave','Appearance'],['chart','chart','Chart','Chart'],['replay','play','Replay & handelen','Replay & trading'],['data','db','Data & opslag','Data & storage'],['links','link','Koppelingen','Connections'],['ai','spark','TWF AI','TWF AI'],['about','info','Over TWF','About TWF']];
+const SETTABS=[['profile','user','Profiel','Profile'],['account','lock','Account','Account'],['notif','bell','Meldingen','Notifications'],['look','sun','Weergave','Appearance'],['chart','chart','Chart','Chart'],['replay','play','Replay & handelen','Replay & trading'],['data','db','Data & opslag','Data & storage'],['links','link','Koppelingen','Connections'],['ai','spark','Orion (TWF AI)','Orion (TWF AI)'],['about','info','Over TWF','About TWF']];
 function pageSettings(){
   const p=profile(), pf=p.prefs||{}, ts=trSet(), L=(nl,en)=>LANG==='en'?en:nl, tz=p.chartTz||'UTC', tab=S.setTab||'profile';
   const TOG=(id,on,title,sub)=>`<div class="srow"><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div><span class="sw ${on?'on':''}" data-pt="${id}"></span></div>`;
@@ -6663,7 +6665,7 @@ function pageAdmin(){ const L=(nl,en)=>LANG==='en'?en:nl;
   if(!IS_ADMIN) return pageHome();
   return `<div class="phead"><h1>Admin</h1><div style="color:var(--ink2);margin:-12px 0 24px">${L('Alleen zichtbaar voor jou als beheerder — klanten zien deze pagina niet.','Only visible to you as admin — customers never see this page.')}</div></div>
   <div class="pbody"><div class="dash">
-   <div class="box" style="grid-column:1/-1"><h3 style="margin-bottom:10px">TWF AI</h3>
+   <div class="box" style="grid-column:1/-1"><h3 style="margin-bottom:10px">Orion · TWF AI</h3>
      <div class="srow"><div class="stx"><b>${L('AI-sleutel','AI key')}</b><small id="admKey">${L('Status controleren…','Checking status…')}</small></div><button class="btn btn-g" id="admKeyBtn">${ic('gear',15)} ${L('Sleutel instellen','Set key')}</button></div>
      <div class="srow"><div class="stx"><b>${L('Firm-regels controleren','Check firm rules')}</b><small>${L('Laat de AI de actuele regels en prijzen van prop firms opzoeken; jij keurt wijzigingen goed.','Let the AI look up current prop firm rules and prices; you approve changes.')}</small></div><button class="btn btn-g" id="admRules">${ic('check',15)} ${L('Controleren','Check')}</button></div>
      <div class="srow"><div class="stx"><b>${L('Data-aanvragen samenvatten','Summarise data requests')}</b><small>${L('De AI zet alle open aanvragen op een rij.','The AI lists all open requests.')}</small></div><button class="btn btn-g" id="admDrAi">${ic('spark',15)} ${L('Samenvatten','Summarise')}</button></div></div>

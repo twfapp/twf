@@ -1,6 +1,6 @@
 // Supabase Edge Function: notify
 // TWF-meldingen. Draait elke 15 minuten (pg_cron) en kijkt per gebruiker wat er te melden is:
-// nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekoverzicht, mijlpaal, funded-coach.
+// nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekoverzicht, mijlpaal, funded-coach en Orion (TWF AI).
 // iPhone/browsers krijgen een pushmelding (Web Push); de TWF Mac-app haalt ze op zolang hij openstaat (action 'pull').
 // Instellingen staan in bt_items (kind 'jnotif', id 'prefs'), apparaten in bt_items (kind 'jpush').
 // De pushsleutels maakt deze functie zelf aan en bewaart ze in notif_keys (alleen voor de server leesbaar).
@@ -159,6 +159,40 @@ async function runUser(uid: string, P: Any) {
     const total = (pays || []).reduce((s: number, p: Any) => s + (+p.amount || 0), 0), sym = accts[0].sym;
     await send("lvl:first", T("Mijlpaal: 1st Payout 🏆", "Milestone: 1st Payout 🏆"), T("Je eerste payout staat erin. Je certificaat staat klaar in TWF.", "Your first payout is in. Your certificate is ready in TWF."));
     for (const [amt, id, lab] of LEVELS) if (total >= amt) await send("lvl:" + id, T(`Mijlpaal: ${lab} uitbetaald 🏆`, `Milestone: ${lab} paid out 🏆`), T(`In totaal ${money(total, sym)} uitbetaald. Je certificaat staat klaar in TWF.`, `${money(total, sym)} paid out in total. Your certificate is ready in TWF.`));
+  }
+
+  // 8. Orion, jouw TWF AI: schouderklopjes als het goed gaat
+  if (P.orion?.on !== false && TR.length) {
+    const OT = T("Orion, jouw TWF AI", "Orion, your TWF AI"), sym = accts[0].sym;
+    const ori = (key: string, nl: string, e: string) => send("orion:" + key, OT, T(nl, e));
+    // a. winstreeks (net binnengekomen trade)
+    let streak = 0; for (let i = TR.length - 1; i >= 0 && TR[i].pnl > 0; i--) streak++;
+    const lastT = TR[TR.length - 1];
+    if (streak >= 3 && Date.now() - new Date(lastT.created_at).getTime() < 3 * 3600000) {
+      const lvl = [20, 15, 10, 5, 3].find((n) => streak >= n)!, first = TR[TR.length - streak];
+      await ori(`streak:${lvl}:${first.id}`, `${streak} winnende trades op rij. Blijf bij je plan, dit is precies hoe het moet. 🔥`, `${streak} winning trades in a row. Stick to your plan, this is exactly how it's done. 🔥`);
+    }
+    // per dag en per week
+    const dayP: Any = {}, wkP: Any = {};
+    TR.forEach((t: Any) => { dayP[t.day] = (dayP[t.day] || 0) + t.pnl; const w = isoWeek(t.day); wkP[w] = (wkP[w] || 0) + t.pnl; });
+    // b. beste dag ooit (vanaf de journal-tijd)
+    if (weekday && L.min >= hm(P.journal?.time, "21:00") && dayP[L.day] > 0) {
+      const prev = Object.keys(dayP).filter((d) => d < L.day);
+      if (prev.length >= 5 && dayP[L.day] > Math.max(...prev.map((d) => dayP[d])))
+        await ori(`bestday:${L.day}`, `Je beste dag ooit: ${money(dayP[L.day], sym, true)}. Geniet ervan en neem morgen dezelfde rust mee. 🏆`, `Your best day ever: ${money(dayP[L.day], sym, true)}. Enjoy it and bring the same calm tomorrow. 🏆`);
+    }
+    // c-e. weekafsluiting (vrijdag vanaf 21:00 of in het weekend)
+    if ((L.wd === 5 && L.min >= 21 * 60) || L.wd === 6 || L.wd === 0) {
+      const wk = isoWeek(L.day), wT = TR.filter((t: Any) => isoWeek(t.day) === wk);
+      if (wT.length >= 3 && wT.every((t: Any) => t.pnl >= 0))
+        await ori(`noloss:${wk}`, `Een hele week zonder verliezende trade (${wT.length} trades). Sterk gedaan, dit is discipline. 💪`, `A whole week without a losing trade (${wT.length} trades). Well done, this is discipline. 💪`);
+      if (wT.length >= 3 && wT.every((t: Any) => (t.note || "").trim() || t.had_plan))
+        await ori(`journal:${wk}`, `Al je trades van deze week staan netjes in je journal. Zo leer je het snelst. ✍️`, `All your trades this week are in your journal. That's how you learn fastest. ✍️`);
+      let green = 0; const d0 = new Date(L.day + "T12:00:00Z");
+      for (let k = 0; k < 52; k++) { const w = isoWeek(new Date(d0.getTime() - k * 7 * 86400000).toISOString().slice(0, 10)); if ((wkP[w] || 0) > 0) green++; else break; }
+      if (green >= 3)
+        await ori(`green:${wk}`, `${green} weken op rij in de plus. Consistentie is je grootste kracht. 📈`, `${green} weeks in a row in profit. Consistency is your biggest strength. 📈`);
+    }
   }
 
   if (silent) await admin.from("notif_log").insert({ user_id: uid, key: "init", sent: false, mac_seen: true });
