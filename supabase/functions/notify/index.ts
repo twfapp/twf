@@ -90,10 +90,12 @@ async function runUser(uid: string, P: Any) {
     }
   }
 
-  // 2. journal-herinnering (handelsdagen, vanaf de gekozen tijd)
+  // 2. journal-herinnering: elke handelsdag op de gekozen tijd (ook zonder trades)
   if (P.journal?.on !== false && weekday && L.min >= hm(P.journal?.time, "21:00")) {
     const open = TR.filter((t: Any) => t.day === L.day && !(t.note || "").trim() && (!t.setup || t.setup === "MT5 auto-sync") && !t.had_plan);
-    if (open.length) await send("journal:" + L.day, T("Vergeet niet te journallen ✍️", "Don't forget to journal ✍️"), T(`${open.length} trade${open.length > 1 ? "s" : ""} van vandaag ${open.length > 1 ? "hebben" : "heeft"} nog geen notitie of setup.`, `${open.length} trade${open.length > 1 ? "s" : ""} from today still need${open.length > 1 ? "" : "s"} a note or setup.`));
+    const nToday = TR.filter((t: Any) => t.day === L.day).length;
+    if (!nToday) await send("journal:" + L.day, T("Tijd om te journallen ✍️", "Time to journal ✍️"), T("Geen live trades vandaag. Noteer je back- of forwardtest en wat je in de markt zag.", "No live trades today. Log your back- or forward test and what you saw in the market."));
+    else if (open.length) await send("journal:" + L.day, T("Vergeet niet te journallen ✍️", "Don't forget to journal ✍️"), T(`${open.length} trade${open.length > 1 ? "s" : ""} van vandaag ${open.length > 1 ? "hebben" : "heeft"} nog geen notitie of setup.`, `${open.length} trade${open.length > 1 ? "s" : ""} from today still need${open.length > 1 ? "" : "s"} a note or setup.`));
   }
 
   for (const a of accts) {
