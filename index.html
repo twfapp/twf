@@ -1334,6 +1334,12 @@ body.theme-light .tvsheet .plist button{background:rgba(0,0,0,.035);border-color
 :where(.jpage,.jx) .pin{flex:1;min-width:0;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;padding:7px 8px}
 :where(.jpage,.jx) .pin:hover{border-color:var(--line)}
 :where(.jpage,.jx) .pin:focus{outline:none;border-color:var(--accent);background:var(--panel2)}
+:where(.jpage,.jx) .pmvs{display:flex;gap:2px;flex:none}
+:where(.jpage,.jx) .pmv{background:none;border:0;color:var(--ink3);cursor:pointer;padding:6px;border-radius:8px;display:grid;place-items:center}
+:where(.jpage,.jx) .pmv:hover:not(:disabled){color:var(--ink);background:var(--panel2)}
+:where(.jpage,.jx) .pmv:disabled{opacity:.25;cursor:default}
+:where(.jpage,.jx) .pmv.up svg{transform:rotate(-90deg)}
+:where(.jpage,.jx) .pmv.dn svg{transform:rotate(90deg)}
 :where(.jpage,.jx) .pdx{background:none;border:0;color:var(--ink3);cursor:pointer;padding:6px;border-radius:8px;display:grid;place-items:center}
 :where(.jpage,.jx) .boxh .pdx{margin-left:6px}
 :where(.jpage,.jx) .pdx:hover{color:var(--neg);background:var(--panel2)}
@@ -2205,7 +2211,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.7', BUILD: '2026-12-16'
+  VERSION: 'v12.7.1', BUILD: '2026-12-17'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2693,6 +2699,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.7.1':{nl:['Plan: zet je regels in de volgorde waarop jij let, met de pijltjes omhoog en omlaag. Je checklist bij een trade volgt die volgorde.'],en:['Plan: put your rules in the order you check them, with the up and down arrows. The checklist on a trade follows that order.']},
   'v12.7':{nl:['Nieuw kopje Plan: zet per pair je tradingplan neer (wat wil je zien voordat je instapt), plus regels die altijd gelden','Bij elke trade vink je je plan af; alles afgevinkt = automatisch plan gevolgd. In Trades zie je per trade hoeveel je afvinkte en je winrate met en zonder plan'],en:['New Plan tab: write down your trading plan per pair (what you want to see before you enter), plus rules that always apply','Check off your plan on every trade; all checked = plan followed automatically. Trades shows how much you checked per trade and your win rate with and without a plan']},
   'v12.6':{nl:['Je TWF AI heet nu Orion','Nieuw: berichten van Orion als het goed gaat — week zonder verlies, winstreeks, beste dag ooit, groene weken op rij en een volledige journal (aan/uit bij Instellingen → Meldingen)'],en:['Your TWF AI is now called Orion','New: messages from Orion when things go well — a week without a loss, win streak, best day ever, green weeks in a row and a complete journal (on/off in Settings → Notifications)']},
   'v12.5.10':{nl:['Mac: meldingen zonder plaatje'],en:['Mac: notifications without an image']},
@@ -8415,7 +8422,7 @@ function openMoney(kind,item){ const isPo=kind==='payout', d=item?new Date(item.
 function pgPlan(){ const P=D.plan, pairs=P.order, sel=pairs.includes(S.planSel)?S.planSel:(pairs[0]||null);
   const known=[...new Set([...D.trades.map(t=>pnorm(t.pair)),...D.bt.sessions.flatMap(s=>s.trades.map(t=>pnorm(t.pair)))].filter(Boolean))].filter(p=>!pairs.includes(p)).sort();
   const card=(k,title,rm)=>{ const R=P.rules[k]||[]; return `<div class="box c6"><div class="boxh"><h3>${esc(title)}</h3><span style="display:flex;align-items:center;gap:4px"><span class="chip">${R.length} ${L(R.length===1?'regel':'regels',R.length===1?'rule':'rules')}</span>${rm?`<button class="pdx" data-pdel="${esc(k)}" title="${L('Pair verwijderen','Remove pair')}">${ic('trash',16)}</button>`:''}</span></div>
-    ${R.map((r,i)=>`<div class="prow"><span class="pnum">${i+1}</span><input class="pin" data-pe="${esc(k)}|${esc(r.id)}" value="${esc(r.t)}"><button class="pdx" data-prm="${esc(k)}|${esc(r.id)}" title="${L('Verwijderen','Delete')}">${ic('x',15)}</button></div>`).join('')||`<div class="muted" style="font-size:13.5px;padding:6px 0">${L('Nog geen regels.','No rules yet.')}</div>`}
+    ${R.map((r,i)=>`<div class="prow"><span class="pnum">${i+1}</span><input class="pin" data-pe="${esc(k)}|${esc(r.id)}" value="${esc(r.t)}"><span class="pmvs"><button class="pmv up" data-pmv="${esc(k)}|${esc(r.id)}|-1" title="${L('Omhoog','Move up')}" ${i===0?'disabled':''}>${ic('next',14)}</button><button class="pmv dn" data-pmv="${esc(k)}|${esc(r.id)}|1" title="${L('Omlaag','Move down')}" ${i===R.length-1?'disabled':''}>${ic('next',14)}</button></span><button class="pdx" data-prm="${esc(k)}|${esc(r.id)}" title="${L('Verwijderen','Delete')}">${ic('x',15)}</button></div>`).join('')||`<div class="muted" style="font-size:13.5px;padding:6px 0">${L('Nog geen regels.','No rules yet.')}</div>`}
     <form class="padd" data-pk="${esc(k)}"><input class="inp" placeholder="${k==='*'?L('Nieuwe regel, bijv. Geen groot nieuws binnen 30 min','New rule, e.g. No major news within 30 min'):L('Nieuwe regel, bijv. Trend op 4H in mijn richting','New rule, e.g. 4H trend in my direction')}"><button class="btn btn-g" type="submit">${ic('plus',16)} ${L('Toevoegen','Add')}</button></form></div>` };
   return head(L('Mijn tradingplan','My trading plan'),L('Wat wil je zien vóórdat je een trade neemt? Per pair, plus regels die altijd gelden. Bij elke trade vink je dit af en zie je meteen of je je aan je plan hield.','What do you want to see before you enter a trade? Per pair, plus rules that always apply. Check them off on every trade to see if you followed your plan.'),'')+
   `<div class="pchips">${pairs.map(p=>`<button class="chip ${p===sel?'on':''}" data-pp="${esc(p)}">${esc(p)}</button>`).join('')}
@@ -8429,6 +8436,8 @@ function bindPlan(m){ const P=D.plan, again=()=>{ render() };
     (P.rules[k]=P.rules[k]||[]).push({id:prid(),t:txt}); await savePlan(); _chkV++; again(); const n=$('#main form[data-pk="'+k+'"] input'); if(n) n.focus() });
   m.querySelectorAll('[data-pe]').forEach(inp=>{ inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur() };
     inp.onchange=async()=>{ const [k,id]=inp.dataset.pe.split('|'), r=(P.rules[k]||[]).find(x=>x.id===id), v=inp.value.trim(); if(!r) return; if(!v){ inp.value=r.t; return } r.t=v; await savePlan(); toast(L('Opgeslagen','Saved'),'','ok',1200) } });
+  m.querySelectorAll('[data-pmv]').forEach(b=>b.onclick=async()=>{ const [k,id,d]=b.dataset.pmv.split('|'), R=P.rules[k]||[], i=R.findIndex(x=>x.id===id), j=i+(+d); if(i<0||j<0||j>=R.length) return;
+    [R[i],R[j]]=[R[j],R[i]]; haptic('tick'); again(); const nb=$('#main [data-pmv="'+k+'|'+id+'|'+d+'"]'); if(nb&&!nb.disabled) nb.focus(); await savePlan() });
   m.querySelectorAll('[data-prm]').forEach(b=>b.onclick=async()=>{ const [k,id]=b.dataset.prm.split('|'); P.rules[k]=(P.rules[k]||[]).filter(x=>x.id!==id); await savePlan(); _chkV++; again() });
   m.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=async()=>{ const k=b.dataset.pdel; if(!(await askConfirm(L(k+' en de regels ervan uit je plan halen? Afgevinkte trades houden hun uitslag.','Remove '+k+' and its rules from your plan? Checked trades keep their result.'),L('Verwijderen','Remove')))) return;
     P.order=P.order.filter(x=>x!==k); delete P.rules[k]; await savePlan(); _chkV++; S.planSel=P.order[0]||null; again() }) }
