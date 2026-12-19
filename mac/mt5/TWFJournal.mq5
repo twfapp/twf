@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|                                          TWFJournal.mq5  (v4)    |
+//|                                          TWFJournal.mq5  (v2)    |
 //|  Schrijft elke gesloten trade naar MQL5/Files/twf_outbox.jsonl.   |
 //|  De Mac (twf_sync.command, elke 5 min) stuurt die naar TWF.       |
 //|                                                                    |
@@ -11,14 +11,11 @@
 //|  geplande RR en behaalde R. Bij de eerste start van v2 worden ook |
 //|  oudere trades opnieuw verstuurd, zodat TWF ze kan aanvullen.     |
 //|                                                                    |
-//|  v4: stuurt ook stortingen, opnames, kosten en credits mee, zodat  |
-//|  de saldografiek in TWF weet wanneer er geld bij kwam of af ging. |
-//|                                                                    |
 //|  MEERDERE MT5-ACCOUNTS: AccountKeys = LOGIN1:SLEUTEL1,LOGIN2:...  |
 //|  Eén account? Vul alleen ApiKey in.                               |
 //+------------------------------------------------------------------+
 #property strict
-#property version "4.00"
+#property version "2.00"
 
 input string ApiKey = "";        // API-sleutel (gebruikt als AccountKeys leeg is, of als fallback)
 input string AccountKeys = "";   // Meerdere accounts: LOGIN1:SLEUTEL1,LOGIN2:SLEUTEL2
@@ -226,52 +223,6 @@ string BuildTradeJson(string apiKey, ulong outDeal)
    return j;
 }
 
-//--- v4: stortingen/opnames (balans-deals). Eigen bestand, zodat ook oudere stortingen één keer meegaan.
-string BalFile() { return "twf_v4_bal_" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)) + ".txt"; }
-datetime ReadBalSync()
-{
-   if(!FileIsExist(BalFile())) return 0;
-   int h = FileOpen(BalFile(), FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ);
-   if(h == INVALID_HANDLE) return 0;
-   string c = FileIsEnding(h) ? "" : FileReadString(h); FileClose(h);
-   return StringLen(c) ? (datetime)StringToInteger(c) : 0;
-}
-void WriteBalSync(datetime t)
-{
-   int h = FileOpen(BalFile(), FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
-   if(h == INVALID_HANDLE) return;
-   FileWriteString(h, IntegerToString((long)t)); FileClose(h);
-}
-void RunBalanceSync(string apiKey)
-{
-   datetime from = ReadBalSync();
-   if(from == 0) from = TimeCurrent() - (datetime)CatchupLookbackDays * 86400;
-   if(!HistorySelect(from, TimeCurrent() + 86400)) return;
-   datetime newest = from; int written = 0;
-   for(int i = 0; i < HistoryDealsTotal(); i++)
-   {
-      ulong d = HistoryDealGetTicket(i); if(d == 0) continue;
-      long ty = HistoryDealGetInteger(d, DEAL_TYPE);
-      string kind = "";
-      if(ty == DEAL_TYPE_BALANCE) kind = "balance";
-      else if(ty == DEAL_TYPE_CREDIT) kind = "credit";
-      else if(ty == DEAL_TYPE_CHARGE) kind = "charge";
-      else if(ty == DEAL_TYPE_CORRECTION) kind = "correction";
-      else if(ty == DEAL_TYPE_BONUS) kind = "bonus";
-      if(kind == "") continue;
-      datetime t = (datetime)HistoryDealGetInteger(d, DEAL_TIME);
-      if(t <= from) continue;
-      double amt = HistoryDealGetDouble(d, DEAL_PROFIT);
-      if(amt == 0) { if(t > newest) newest = t; continue; }
-      string j = StringFormat("{\"api_key\":\"%s\",\"kind\":\"balance\",\"type\":\"%s\",\"amount\":%.2f,\"date\":\"%s\",\"deal\":%I64u,\"comment\":\"%s\",\"ea\":\"v4\"}",
-                              Esc(apiKey), kind, amt, IsoTime(t), d, Esc(HistoryDealGetString(d, DEAL_COMMENT)));
-      if(AppendOutbox(j)) { written++; if(t > newest) newest = t; }
-      else break;
-   }
-   if(newest > from) WriteBalSync(newest);
-   if(written > 0) Print("TWF Journal v4: ", written, " storting(en)/opname(s) klaargezet voor TWF.");
-}
-
 bool AppendOutbox(string json)
 {
    int h = FileOpen(OUTBOX_FILE, FILE_READ|FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
@@ -285,7 +236,6 @@ void RunCatchup()
 {
    string apiKey = GetApiKeyForCurrentAccount();
    if(StringLen(apiKey) == 0) { Print("TWF Journal: geen API-sleutel ingevuld."); return; }
-   RunBalanceSync(apiKey);
 
    datetime from = ReadLastSync();
    if(from == 0) from = TimeCurrent() - (datetime)CatchupLookbackDays * 86400;
@@ -313,12 +263,12 @@ void RunCatchup()
    }
    if(g_needRetry) g_rateTries++; else g_rateTries = 0;
    if(newest > from) WriteLastSync(newest);
-   if(written > 0) Print("TWF Journal v4: ", written, " trade(s) klaargezet voor TWF (account ", AccountInfoInteger(ACCOUNT_LOGIN), ").");
+   if(written > 0) Print("TWF Journal v3: ", written, " trade(s) klaargezet voor TWF (account ", AccountInfoInteger(ACCOUNT_LOGIN), ").");
 }
 
 int OnInit()
 {
-   Print("TWF Journal v4 gestart (alleen lezen) voor account ", AccountInfoInteger(ACCOUNT_LOGIN), ".");
+   Print("TWF Journal v3 gestart (alleen lezen) voor account ", AccountInfoInteger(ACCOUNT_LOGIN), ".");
    RememberSlTp();
    RunCatchup();
    EventSetTimer(15);
