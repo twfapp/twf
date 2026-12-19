@@ -1331,6 +1331,10 @@ body.theme-light .tvsheet .plist button{background:rgba(0,0,0,.035);border-color
 :where(.jpage,.jx) .eqwrap svg{display:block;width:100%;height:100%;overflow:visible}
 :where(.jpage,.jx) .eqtip{position:absolute;top:0;pointer-events:none;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:var(--shadow);display:none}
 :where(.jpage,.jx) .eqtip small{display:block;color:var(--ink3);font-weight:600}
+:where(.jpage,.jx) .eqtip em{display:block;font-style:normal;font-size:11.5px}
+:where(.jpage,.jx) .eqflow{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;display:grid;place-items:center;pointer-events:none;border:2px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:1}
+:where(.jpage,.jx) .eqflow.in{background:var(--pos)}:where(.jpage,.jx) .eqflow.out{background:var(--neg)}
+:where(.jpage,.jx) .eqflow i{font-style:normal;font-size:12px;font-weight:800;line-height:1;color:#fff}
 :where(.jpage,.jx) .eqline{position:absolute;top:0;bottom:0;width:1px;background:var(--ink3);opacity:.5;pointer-events:none;display:none}
 :where(.jpage,.jx) .eqdot{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid var(--panel);transform:translate(-50%,-50%);pointer-events:none;display:none}
 :where(.jpage,.jx) .kgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
@@ -2274,7 +2278,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.9', BUILD: '2026-12-19'
+  VERSION: 'v12.10', BUILD: '2026-12-19'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2762,6 +2766,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v12.10':{nl:['Saldografiek realistischer: stortingen en opnames staan als bolletjes in de grafiek (groen = erbij, rood = eraf). Tik erop of beweeg erover voor het bedrag.','Het resultaat boven de grafiek telt nu alleen je trading; gestort of opgenomen geld staat er apart naast. Zo ziet een storting er niet meer uit als winst.','MT5 stuurt stortingen en opnames voortaan zelf mee (EA v4). De eerste storting op je MT5-rekening wordt je startkapitaal.','Kapitaal: nieuwe soort Opname, voor geld dat je van je rekening haalt zonder dat het een payout is.'],en:['More realistic balance chart: deposits and withdrawals show as dots on the chart (green = in, red = out). Tap or hover for the amount.','The result above the chart now counts only your trading; deposited or withdrawn money is shown separately. A deposit no longer looks like profit.','MT5 now sends deposits and withdrawals by itself (EA v4). The first deposit on your MT5 account becomes your starting capital.','Capital: new type Withdrawal, for money you take out that is not a payout.']},
   'v12.9':{nl:['MT5-wachter: een lampje naast je rekening (groen, oranje, rood) laat zien wanneer MT5 voor het laatst synchroniseerde. Valt de koppeling op een handelsdag stil, dan krijg je een melding, en ook als hij weer werkt (Instellingen → Meldingen).','Trades overzichtelijker: per week een inklapbaar blok met weektotalen, plus filters op periode, sessie, setup en plan gevolgd, en een knop om filters te wissen.','Nieuw bij Discipline: wat kost het breken van je plan? Plan gevolgd tegenover regels gebroken, en welke regel je het meeste geld kost. Orion weet dit ook.','Nieuw: weekrapport. Zondagavond een melding met je week in het kort; tik erop (of op Weekrapport in Overzicht) voor het hele rapport per dag, per markt en met tips.'],en:['MT5 watchdog: a light next to your account (green, orange, red) shows when MT5 last synced. If the connection stalls on a trading day you get a notification, and again when it works (Settings → Notifications).','Clearer trades: a collapsible block per week with week totals, plus filters for period, session, setup and plan followed, and a button to clear filters.','New in Discipline: what does breaking your plan cost? Plan followed versus rules broken, and which rule costs you the most. Orion knows this too.','New: weekly report. On Sunday evening a notification with your week in short; tap it (or Weekly report in Overview) for the full report per day, per market and with tips.']},
   'v12.8':{nl:['Orion is slimmer: hij kent nu je tradingplan, welke regels je het vaakst overslaat en je risicoprofiel (slechtste dag, drawdown, verliesreeks).','Funded account kiezen: Orion vergelijkt alle prop firms op jouw cijfers, regels en kosten en geeft een top 3 met advies.','Kies je bij geselecteerde trades zelf Plan gevolgd of Geen plan, dan telt die keuze, ook als de trade een afvinklijst heeft.'],en:['Orion is smarter: it now knows your trading plan, which rules you skip most and your risk profile (worst day, drawdown, losing streak).','Choosing a funded account: Orion compares all prop firms on your numbers, rules and costs and gives a top 3 with advice.','If you set selected trades to Plan followed or No plan yourself, that choice counts, even when the trade has a checklist.']},
   'v12.7.1':{nl:['Plan: zet je regels in de volgorde waarop jij let, met de pijltjes omhoog en omlaag. Je checklist bij een trade volgt die volgorde.'],en:['Plan: put your rules in the order you check them, with the up and down arrows. The checklist on a trade follows that order.']},
@@ -3276,7 +3281,7 @@ function plusSheet(){ const L=(nl,en)=>LANG==='en'?en:nl, J=JX(), ready=J&&J.rea
     ['diary','book',L('Dagboek-notitie','Diary entry'),L('Gedachten en lessen van vandaag','Thoughts and lessons from today'),1],
     ['session','chart',L('Backtest-sessie','Backtest session'),L('Nieuwe sessie starten','Start a new session'),0],
     ['payout','coins',L('Payout','Payout'),L('Uitbetaling vastleggen','Record a withdrawal'),1],
-    ['adj','wallet',L('Storting / upgrade','Deposit / upgrade'),L('Geld erbij of account-upgrade','Added funds or account upgrade'),1],
+    ['adj','wallet',L('Storting / opname','Deposit / withdrawal'),L('Geld erbij, eraf of account-upgrade','Funds in, out or account upgrade'),1],
     ['live','plug',L('Live-rekening','Live account'),L('Nieuwe MT5-rekening met eigen API-sleutel','New MT5 account with its own API key'),1],
     ['notion','download',L('Importeer uit Notion','Import from Notion'),L('Je bestaande dagboek (.zip, .md, .csv)','Your existing diary (.zip, .md, .csv)'),1]];
   const html=`<div class="plist">${items.map(([k,i,t1,t2,j])=>`<button data-pk="${k}" ${j&&!ready?'disabled':''}><span class="pic">${ic(i,20)}</span><span class="ptx"><b>${t1}</b><small>${t2}</small></span>${ic('next',16)}</button>`).join('')}</div>`;
@@ -8111,12 +8116,22 @@ function mergeLayers(list,key){ if(!list.length) return list; const gs=D.groups.
   const single=new Map(D.groups.filter(g=>g.acct===key&&g.ids&&g.ids.length===1&&g.plan!=null).map(g=>[String(g.ids[0]),g.plan]));
   list.forEach(t=>{ if(!used.has(String(t.id))) out.push(single.has(String(t.id))?{...t,hadPlan:!!single.get(String(t.id))}:t) }); out.sort((a,b)=>new Date(a.date)-new Date(b.date));
   _mc.set(list,{sig,n:list.length,out}); return out }
-function acct(){
+function acct(){ return mt5Opening(acct0()) }
+function acct0(){
   if(S.acct.startsWith('bt:')){ const s=D.bt.sessions.find(x=>'bt:'+x.id===S.acct); if(s) return {kind:'bt',id:s.id,name:s.name,sub:(s.type==='propfirm'?'Prop firm':'Backtest')+(s.acctName?' · '+s.acctName:''),ccy:s.ccy,trades:applyChecks(mergeLayers(s.trades,'bt:'+s.id),'bt:'+s.id),raw:s.trades,payouts:[],adjs:[],capital:s.capital,session:s} }
   if(S.acct.startsWith('live:')){ const la=D.live.find(x=>'live:'+x.id===S.acct); if(la){ const raw=D.trades.filter(t=>t.account===la.id); return {kind:'live',id:S.acct,liveId:la.id,la,name:la.name||'Live',sub:'MT5'+(la.login?' · '+la.login:''),ccy:SYM2CODE[la.currency]||'EUR',cur:la.currency||'€',trades:applyChecks(mergeLayers(raw,S.acct),S.acct),raw,payouts:D.payouts.filter(p=>p.account===la.id),adjs:D.adjs.filter(a=>a.account===la.id),capital:Number(la.capital)||0,apiKey:la.api_key,login:la.login,server:la.server||la.broker} } }
   const raw=D.trades.filter(t=>!t.account);
   return {kind:'live',id:'live',liveId:null,name:D.live.length?L('Hoofdrekening','Main account'):'Live',sub:'MT5'+(SETTINGS.login?' · '+SETTINGS.login:''),ccy:SYM2CODE[SETTINGS.currency]||'EUR',cur:SETTINGS.currency,trades:applyChecks(mergeLayers(raw,'live'),'live'),raw,payouts:D.payouts.filter(p=>!p.account),adjs:D.adjs.filter(a=>!a.account),capital:SETTINGS.capital||0,apiKey:SETTINGS.apiKey,login:SETTINGS.login,server:SETTINGS.server||SETTINGS.broker} }
-function capSteps(A){ const st=[]; let base=A.capital; A.adjs.filter(a=>a.kind!=='credit').slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(a=>{ const delta=a.kind==='deposit'?a.amount:a.amount-base; base+=delta; st.push({t:new Date(a.date).getTime(),delta,base}) }); return st }
+function capSteps(A){ const st=[]; let base=A.capital; A.adjs.filter(a=>a.kind!=='credit').slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(a=>{ const delta=a.kind==='deposit'?a.amount:a.kind==='withdrawal'?-a.amount:a.amount-base; base+=delta; st.push({t:new Date(a.date).getTime(),delta,base,kind:a.kind,note:a.note}) }); return st }
+/* v12.10: stortingen/opnames die MT5 zelf meestuurt (notitie 'MT5 #ticket'). Die van vóór de eerste trade vormen samen het startkapitaal. */
+const isMt5Adj=a=>/^MT5 #/.test(a.note||'');
+function mt5Opening(A){ if(A.kind!=='live') return A; const ft=A.raw&&A.raw.length?Math.min(...A.raw.map(t=>new Date(t.date).getTime())):Infinity;
+  const op=A.adjs.filter(a=>isMt5Adj(a)&&(a.kind==='deposit'||a.kind==='withdrawal')&&new Date(a.date).getTime()<=ft); if(!op.length) return A;
+  const cap=op.reduce((s,a)=>s+(a.kind==='withdrawal'?-a.amount:a.amount),0); if(!(cap>0)) return A;
+  return {...A,capitalSet:A.capital,capital:cap,capFromMt5:true,openAdjs:op,adjs:A.adjs.filter(a=>!op.includes(a))} }
+/* alle geldstromen (storting, opname, upgrade, payout) als punten voor de saldografiek */
+function flowEvents(A){ const ev=capSteps(A).filter(s=>s.delta).map(s=>({t:s.t,delta:s.delta,kind:s.kind,mt5:/^MT5 #/.test(s.note||'')})); A.payouts.forEach(p=>ev.push({t:new Date(p.date).getTime(),delta:-p.amount,kind:'payout'})); return ev.sort((a,b)=>a.t-b.t) }
+const flowName=f=>f.kind==='payout'?'Payout':f.kind==='upgrade'?'Upgrade':f.delta>0?L('Storting','Deposit'):L('Opname','Withdrawal');
 function capAt(A,t,steps){ steps=steps||capSteps(A); let b=A.capital; for(const s of steps){ if(s.t<=t) b=s.base; else break } return b }
 function capNow(A){ return capAt(A,Infinity) }
 function balanceOf(A){ return capNow(A)+A.trades.reduce((s,t)=>s+t.pnl,0)-A.payouts.reduce((s,p)=>s+p.amount,0) }
@@ -8203,7 +8218,7 @@ function pgOverview(){
   if(!(S.range in RANGES)) S.range='1M';
   const pts=equitySeries(A), days=RANGES[S.range], from=days?Date.now()-days*86400000:pts[0].t, span=Date.now()-from;
   const step=STEP[S.range]||(span<=31*86400000?H1:span<=366*86400000?24*H1:7*24*H1), inR=sampleSeries(pts,from,step);
-  const startV=(pts.filter(p=>p.t<from).pop()||inR[0]||{v:bal}).v, chg=bal-startV;
+  const startV=(pts.filter(p=>p.t<from).pop()||inR[0]||{v:bal}).v, flows=flowEvents(A).filter(f=>f.t>=from&&f.t<=Date.now()), fIn=flows.reduce((s,f)=>s+f.delta,0), chg=bal-startV-fIn; /* v12.10: resultaat zonder stortingen/opnames */
   const last=tr.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);
   const fine=SETTINGS.boeteEnabled&&A.kind==='live'?(tr.filter(t=>!t.hadPlan).length*(SETTINGS.boeteBedrag||0)):0;
   return head(`${greet()}, ${esc((SETTINGS.name||'Trader').split(' ')[0])}`,`<span style="font-style:italic">${esc(quote())}</span>`,`<button class="btn btn-g" data-wr="${isoWk(dKey(new Date()))}">${ic('bars',16)} ${L('Weekrapport','Weekly report')}</button>`+addBtn())+
@@ -8211,9 +8226,9 @@ function pgOverview(){
   `<div class="jgrid">${coachCard(A)}
     <div class="box hero2 c12"><div class="hl"><div><div class="lab">${A.kind==='live'?ic('plug',15):ic('chart',15)} ${esc(A.name)} · ${L('Saldo','Balance')} <button class="ib" data-act="blur" style="width:28px;height:28px" title="${L('Verbergen','Hide')}">${ic(S.blur?'eyeoff':'eye',15)}</button></div>
       <div class="bal mono ${S.blur?'blur':''}">${fmtM(bal,A.ccy)}</div>
-      <div class="chg"><span class="chip ${chg>=0?'pos':'neg'}">${fmtM(chg,A.ccy,{sign:1})} · ${S.range==='All'?L('totaal','total'):S.range}</span><span class="chip">${(STEPLBL[step]||(()=>''))()}</span><span class="chip ${ret>=0?'pos':'neg'}">${fmtPct(ret)} ${L('rendement','return')}</span></div></div>
+      <div class="chg"><span class="chip ${chg>=0?'pos':'neg'}">${fmtM(chg,A.ccy,{sign:1})} · ${S.range==='All'?L('totaal','total'):S.range}</span>${flows.length?`<span class="chip" title="${L('Stortingen en opnames tellen niet mee in je resultaat','Deposits and withdrawals do not count in your result')}">${ic('wallet',13)} ${S.blur?'••••':fmtM(fIn,A.ccy,{sign:1})} ${fIn>=0?L('gestort','deposited'):L('opgenomen','withdrawn')}</span>`:''}<span class="chip">${(STEPLBL[step]||(()=>''))()}</span><span class="chip ${ret>=0?'pos':'neg'}">${fmtPct(ret)} ${L('rendement','return')}</span></div></div>
       <div class="ranges" id="rgs">${Object.keys(RANGES).map(k=>`<button data-rg="${k}" class="${S.range===k?'on':''}">${k}</button>`).join('')}</div></div>
-      <div class="eqwrap" id="eqw">${eqSvg(inR,A,step)}</div></div>
+      <div class="eqwrap" id="eqw">${eqSvg(inR,A,step,flows,chg>=0)}</div></div>
     <div class="c12"><div class="kgrid">
       ${kc(L('Netto P&L','Net P&L'),fmtM(m.net,A.ccy,{sign:1}),m.net>=0?'pos':'neg',`${fmtM(m.exp,A.ccy,{sign:1})} / trade`,'chart')}
       ${kc(L('Winratio','Win rate'),Math.round(m.wr)+'%',m.wr>=50?'pos':m.n?'neg':'',`${m.wins}W · ${m.losses}L`,'target',m.wr)}
@@ -8227,22 +8242,26 @@ function pgOverview(){
 }
 function kc(l,v,cls,sub,icn,barPct){ return `<div class="kc"><div class="kl">${ic(icn,15)} ${l}</div><div class="kv mono ${cls||''}">${v}</div><div class="ks">${sub||''}</div>${barPct!=null?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,barPct))}%;background:${barPct>=60?'var(--pos)':barPct>=40?'var(--amber)':'var(--neg)'}"></i></div>`:''}</div>` }
 function emptyTrades(){ const A=acct(); return `<div class="empty"><div class="ei">${ic('list',24)}</div><h4>${L('Nog geen trades','No trades yet')}</h4><div>${A.kind==='live'?L('Koppel MT5 of voeg zelf een trade toe.','Connect MT5 or add a trade yourself.'):L('Deze backtest-sessie heeft nog geen trades.','This backtest session has no trades yet.')}</div>${A.kind==='live'?`<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center"><button class="btn btn-p" data-act="add">${ic('plus',16)} ${L('Trade toevoegen','Add trade')}</button><button class="btn btn-g" data-go="mt5">${ic('plug',16)} MT5</button></div>`:''}</div>` }
-function eqSvg(pts,A,step){
+function eqSvg(pts,A,step,flows,upTr){
   if(!pts||pts.length<2) return `<div class="empty" style="height:100%">${L('Nog te weinig data voor een grafiek.','Not enough data for a chart yet.')}</div>`;
   const W=1000,H=230,pad=6, vs=pts.map(p=>p.v), mn=Math.min(...vs), mx=Math.max(...vs), rg=(mx-mn)||Math.max(1,Math.abs(mx)*0.02), t0=pts[0].t, t1=pts[pts.length-1].t||t0+1;
   const X=t=>pad+(W-2*pad)*((t-t0)/((t1-t0)||1)), Y=v=>H-pad-(H-2*pad)*((v-mn+rg*0.08)/(rg*1.16));
-  const up=pts[pts.length-1].v>=pts[0].v, col=up?'#2fbf71':'#e5534b';
+  const up=upTr!=null?upTr:pts[pts.length-1].v>=pts[0].v, col=up?'#2fbf71':'#e5534b';
   const d=pts.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
-  window._eq={pts,X,Y,W,H,ccy:A.ccy,col,step};
+  const fl=(flows||[]).filter(f=>f.t>=t0&&f.t<=t1+60000), vAt=t=>{ let v=pts[0].v; for(const p of pts){ if(p.t<=t+1) v=p.v; else break } return v };
+  const fm=fl.map(f=>{ const x=Math.min(W-pad,X(f.t)), y=Y(vAt(f.t)); return {...f,x,y} });
+  window._eq={pts,X,Y,W,H,ccy:A.ccy,col,step,fl:fm};
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="eqg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
     <line x1="0" x2="${W}" y1="${Y(pts[0].v)}" y2="${Y(pts[0].v)}" stroke="var(--line2)" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>
     <path d="${d} L${X(t1)} ${H} L${X(t0)} ${H} Z" fill="url(#eqg2)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+    ${fm.map(f=>`<div class="eqflow ${f.delta>0?'in':'out'}" style="left:${(f.x/W*100).toFixed(2)}%;top:${(f.y/H*100).toFixed(2)}%"><i>${f.delta>0?'+':'−'}</i></div>`).join('')}
     <div class="eqline"></div><div class="eqdot" style="background:${col}"></div><div class="eqtip"></div>`;
 }
 function bindEq(){ const w=$('#eqw'); if(!w||!window._eq) return; const E=window._eq, line=w.querySelector('.eqline'), dot=w.querySelector('.eqdot'), tip=w.querySelector('.eqtip'); if(!line) return;
   const show=cx=>{ const r=w.getBoundingClientRect(), fx=(cx-r.left)/r.width*E.W; let best=E.pts[0],bd=1e18; E.pts.forEach(p=>{ const d=Math.abs(E.X(p.t)-fx); if(d<bd){bd=d;best=p} });
     const k=(w.offsetWidth||r.width)/r.width, x=E.X(best.t)/E.W*r.width*k, y=E.Y(best.v)/E.H*r.height*k; [line,dot,tip].forEach(e=>e.style.display='block'); line.style.left=x+'px'; dot.style.left=x+'px'; dot.style.top=y+'px';
-    tip.style.left=Math.max(60,Math.min(r.width*k-60,x))+'px'; tip.innerHTML=`${S.blur?'••••':fmtM(best.v,E.ccy)}<small>${E.step&&E.step<24*H1?fmtDate(best.t,{day:'numeric',month:'short'})+' '+fmtTime(best.t):fmtDate(best.t)}</small>`; if(E._last!==best.t){ if(E._last!=null) haptic('tick'); E._last=best.t } };
+    tip.style.left=Math.max(60,Math.min(r.width*k-60,x))+'px'; const bi=E.pts.indexOf(best), pt=bi>0?E.pts[bi-1].t:-Infinity, fh=(E.fl||[]).filter(f=>f.t>pt&&f.t<=best.t+1).map(f=>`<em class="${f.delta>0?'pos':'neg'}">${flowName(f)} ${S.blur?'••••':fmtM(f.delta,E.ccy,{sign:1})}${f.mt5?' · MT5':''}</em>`).join('');
+    tip.innerHTML=`${S.blur?'••••':fmtM(best.v,E.ccy)}${fh}<small>${E.step&&E.step<24*H1?fmtDate(best.t,{day:'numeric',month:'short'})+' '+fmtTime(best.t):fmtDate(best.t)}</small>`; if(E._last!==best.t){ if(E._last!=null) haptic('tick'); E._last=best.t } };
   const hide=()=>[line,dot,tip].forEach(e=>e.style.display='none');
   w.addEventListener('pointermove',e=>show(e.clientX)); w.addEventListener('pointerdown',e=>show(e.clientX)); w.addEventListener('pointerleave',()=>{ hide(); E._last=null }); w.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') setTimeout(hide,1400) }) }
 function miniMonth(A){ const now=new Date(), y=now.getFullYear(), mo=now.getMonth(), first=new Date(y,mo,1), nd=new Date(y,mo+1,0).getDate(), lead=(first.getDay()+6)%7, steps=capSteps(A);
@@ -8466,15 +8485,15 @@ function pgStats(){ const A=acct(), tr=A.trades, m=stats(tr,A);
   </div>` }
 
 /* ---------- Kapitaal ---------- */
-const ADJ={deposit:[()=>L('Storting','Deposit'),'dep','plus'],upgrade:[()=>'Upgrade','up','arrowup'],credit:[()=>'Credit','cr','coins']};
+const ADJ={deposit:[()=>L('Storting','Deposit'),'dep','plus'],withdrawal:[()=>L('Opname','Withdrawal'),'po','download'],upgrade:[()=>'Upgrade','up','arrowup'],credit:[()=>'Credit','cr','coins']};
 function pgCapital(){ const A=acct();
   if(A.kind==='bt'){ const s=A.session; return head(L('Kapitaal','Capital'),esc(A.name),'')+`<div class="jgrid"><div class="c12"><div class="kgrid">${kc(L('Startsaldo','Starting balance'),fmtM(s.capital,A.ccy),'','Backtest','coins')}${kc(L('Saldo nu','Balance now'),fmtM(balanceOf(A),A.ccy),'','','wallet')}${kc(L('Rendement','Return'),fmtPct(retPct(A)),retPct(A)>=0?'pos':'neg','','chart')}</div></div>
     <div class="box c12"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="chip">${ic('info',14)} Backtest</span><span class="muted">${L('Kapitaal van backtest-rekeningen stel je in bij Handelsrekeningen in Backtest.','Capital of backtest accounts is set under Trading accounts in Backtest.')}</span><button class="btn btn-g" data-act="openbt" style="margin-left:auto">${L('Open Backtest','Open Backtest')}</button></div></div></div>` }
   const st=capSteps(A), cr=A.adjs.filter(a=>a.kind==='credit').reduce((s,a)=>s+a.amount,0), po=A.payouts.reduce((s,p)=>s+p.amount,0);
-  return head(L('Kapitaal','Capital'),L('Startkapitaal, stortingen, upgrades, credits en payouts.','Starting capital, deposits, upgrades, credits and payouts.'),`<button class="btn btn-g" data-act="adj">${ic('plus',16)} ${L('Storting / upgrade','Deposit / upgrade')}</button><button class="btn btn-p" data-act="payout">${ic('plus',16)} Payout</button>`)+
-  `<div class="jgrid"><div class="c12"><div class="kgrid">${kc(L('Startkapitaal','Starting capital'),fmtM(A.capital,A.ccy,{dp:2}),'',`<a class="link" data-go="settings" data-stab="profile">${L('Wijzigen','Change')}</a>`,'coins')}${kc(L('Kapitaal nu','Capital now'),fmtM(capNow(A),A.ccy,{dp:2}),'',st.length?`${st.length} ${L('wijziging(en)','change(s)')}`:L('geen wijzigingen','no changes'),'wallet')}${kc(L('Saldo','Balance'),S.blur?'••••':fmtM(balanceOf(A),A.ccy),'',fmtPct(retPct(A))+' '+L('rendement','return'),'chart')}${kc(L('Totaal uitbetaald','Total paid out'),fmtM(po,A.ccy),po?'pos':'',`${A.payouts.length} payout(s)`,'download')}${kc('Credits',fmtM(cr,A.ccy),'',L('telt niet mee in saldo','not counted in balance'),'info')}</div></div>
+  return head(L('Kapitaal','Capital'),L('Startkapitaal, stortingen, upgrades, credits en payouts.','Starting capital, deposits, upgrades, credits and payouts.'),`<button class="btn btn-g" data-act="adj">${ic('plus',16)} ${L('Storting / opname','Deposit / withdrawal')}</button><button class="btn btn-p" data-act="payout">${ic('plus',16)} Payout</button>`)+
+  `<div class="jgrid"><div class="c12"><div class="kgrid">${kc(L('Startkapitaal','Starting capital'),fmtM(A.capital,A.ccy,{dp:2}),'',A.capFromMt5?`${ic('plug',12)} ${L('eerste storting uit MT5','first deposit from MT5')}`:`<a class="link" data-go="settings" data-stab="profile">${L('Wijzigen','Change')}</a>`,'coins')}${kc(L('Kapitaal nu','Capital now'),fmtM(capNow(A),A.ccy,{dp:2}),'',st.length?`${st.length} ${L('wijziging(en)','change(s)')}`:L('geen wijzigingen','no changes'),'wallet')}${kc(L('Saldo','Balance'),S.blur?'••••':fmtM(balanceOf(A),A.ccy),'',fmtPct(retPct(A))+' '+L('rendement','return'),'chart')}${kc(L('Totaal uitbetaald','Total paid out'),fmtM(po,A.ccy),po?'pos':'',`${A.payouts.length} payout(s)`,'download')}${kc('Credits',fmtM(cr,A.ccy),'',L('telt niet mee in saldo','not counted in balance'),'info')}</div></div>
    <div class="box c6"><div class="boxh"><h3>Payouts</h3><button class="btn btn-g" data-act="payout" style="height:34px">${ic('plus',14)}</button></div>${A.payouts.length?(()=>{ const nr={}; A.payouts.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach((p,i)=>nr[p.id]=i+1); return A.payouts.map(p=>`<div class="lrow" data-po="${p.id}" style="cursor:pointer"><span class="li po">${ic('download',17)}</span><span class="lt"><b>Payout #${nr[p.id]}</b><small>${fmtDate(p.date)}${p.note?' · '+esc(p.note):''}</small></span><span class="lv mono neg">−${fmtM(p.amount,A.ccy)}</span><button class="certbtn" data-cert="${p.id}" title="${L('Certificaat','Certificate')}">${ic('trophy',15)}<span>${L('Certificaat','Certificate')}</span></button></div>`).join('') })():`<div class="muted" style="padding:10px 4px">${L('Nog geen payouts.','No payouts yet.')}</div>`}</div>
-   <div class="box c6"><div class="boxh"><h3>${L('Stortingen, upgrades & credits','Deposits, upgrades & credits')}</h3><button class="btn btn-g" data-act="adj" style="height:34px">${ic('plus',14)}</button></div>${D.adjMissing?`<div class="muted">${L('De tabel "adjustments" bestaat nog niet in de database.','The "adjustments" table does not exist in the database yet.')}</div>`:A.adjs.length?A.adjs.map(a=>{ const k=ADJ[a.kind]||ADJ.deposit; return `<div class="lrow" data-adj="${a.id}" style="cursor:pointer"><span class="li ${k[1]}">${ic(k[2],17)}</span><span class="lt"><b>${k[0]()}</b><small>${fmtDate(a.date)}${a.note?' · '+esc(a.note):''}</small></span><span class="lv mono">${a.kind==='upgrade'?'→ ':'+'}${fmtM(a.amount,A.ccy)}</span></div>` }).join(''):`<div class="muted" style="padding:10px 4px">${L('Nog niets toegevoegd.','Nothing added yet.')}</div>`}</div>
+   <div class="box c6"><div class="boxh"><h3>${L('Stortingen, opnames & credits','Deposits, withdrawals & credits')}</h3><button class="btn btn-g" data-act="adj" style="height:34px">${ic('plus',14)}</button></div>${D.adjMissing?`<div class="muted">${L('De tabel "adjustments" bestaat nog niet in de database.','The "adjustments" table does not exist in the database yet.')}</div>`:A.adjs.length?A.adjs.map(a=>{ const k=ADJ[a.kind]||ADJ.deposit; return `<div class="lrow" data-adj="${a.id}" style="cursor:pointer"><span class="li ${k[1]}">${ic(k[2],17)}</span><span class="lt"><b>${k[0]()}</b><small>${fmtDate(a.date)}${a.note?' · '+esc(a.note):''}</small></span><span class="lv mono ${a.kind==='withdrawal'?'neg':''}">${a.kind==='upgrade'?'→ ':a.kind==='withdrawal'?'−':'+'}${fmtM(a.amount,A.ccy)}</span></div>` }).join(''):`<div class="muted" style="padding:10px 4px">${L('Nog niets toegevoegd.','Nothing added yet.')}</div>`}</div>
    ${levelsBox(capKind())}
   </div>` }
 function openMoney(kind,item){ const isPo=kind==='payout', d=item?new Date(item.date):new Date(), p2=n=>String(n).padStart(2,'0');
@@ -8482,9 +8501,9 @@ function openMoney(kind,item){ const isPo=kind==='payout', d=item?new Date(item.
    <div class="field"><label>${L('Bedrag','Amount')} (${esc(SETTINGS.currency)})</label><input class="inp big" id="mA" inputmode="decimal" value="${item?item.amount:''}" placeholder="0"></div>
    <div class="field"><label>${L('Datum','Date')}</label><input class="inp" id="mD" type="date" value="${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}"></div>
    <div class="field"><label>${L('Notitie','Note')}</label><input class="inp" id="mN" value="${esc(item?item.note:'')}"></div>`;
-  const p=panel(item?L('Bewerken','Edit'):isPo?L('Nieuwe payout','New payout'):L('Nieuwe storting / upgrade','New deposit / upgrade'),body,`${item?`<button class="btn btn-danger" data-del>${ic('trash',16)}</button>`:''}<button class="btn btn-g" data-x2>${L('Annuleren','Cancel')}</button><button class="btn btn-p" data-save>${L('Opslaan','Save')}</button>`);
+  const p=panel(item?L('Bewerken','Edit'):isPo?L('Nieuwe payout','New payout'):L('Nieuwe storting / opname','New deposit / withdrawal'),body,`${item?`<button class="btn btn-danger" data-del>${ic('trash',16)}</button>`:''}<button class="btn btn-g" data-x2>${L('Annuleren','Cancel')}</button><button class="btn btn-p" data-save>${L('Opslaan','Save')}</button>`);
   const q=s=>p.querySelector(s), tbl=isPo?'payouts':'adjustments';
-  const hint=()=>{ const h=q('#mH'); if(!h) return; h.textContent={deposit:L('Extra geld op je rekening: verhoogt je kapitaal.','Extra money in your account: raises your capital.'),upgrade:L('Nieuwe accountgrootte (bijv. 50K → 100K): het bedrag is je nieuwe kapitaal.','New account size (e.g. 50K → 100K): the amount is your new capital.'),credit:L('Bonus of credit van de broker: telt niet mee in je saldo.','Broker bonus or credit: not counted in your balance.')}[q('#mK').value] };
+  const hint=()=>{ const h=q('#mH'); if(!h) return; h.textContent={deposit:L('Extra geld op je rekening: verhoogt je kapitaal.','Extra money in your account: raises your capital.'),withdrawal:L('Geld van je rekening gehaald (geen payout): verlaagt je kapitaal, telt niet als verlies.','Money taken out of your account (not a payout): lowers your capital, does not count as a loss.'),upgrade:L('Nieuwe accountgrootte (bijv. 50K → 100K): het bedrag is je nieuwe kapitaal.','New account size (e.g. 50K → 100K): the amount is your new capital.'),credit:L('Bonus of credit van de broker: telt niet mee in je saldo.','Broker bonus or credit: not counted in your balance.')}[q('#mK').value] };
   if(q('#mK')){ q('#mK').onchange=hint; hint() }
   q('[data-x2]').onclick=()=>p.close();
   q('[data-save]').onclick=async()=>{ const amount=parseFloat(String(q('#mA').value).replace(',','.')), dOnly=q('#mD').value, note=q('#mN').value.trim();
