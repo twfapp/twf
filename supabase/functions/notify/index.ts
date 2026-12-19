@@ -1,6 +1,6 @@
 // Supabase Edge Function: notify
 // TWF-meldingen. Draait elke 15 minuten (pg_cron) en kijkt per gebruiker wat er te melden is:
-// nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekoverzicht, mijlpaal, funded-coach en Orion (TWF AI).
+// nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekrapport, mijlpaal, funded-coach, Orion (TWF AI) en MT5-wachter.
 // iPhone/browsers krijgen een pushmelding (Web Push); de TWF Mac-app haalt ze op zolang hij openstaat (action 'pull').
 // Instellingen staan in bt_items (kind 'jnotif', id 'prefs'), apparaten in bt_items (kind 'jpush').
 // De pushsleutels maakt deze functie zelf aan en bewaart ze in notif_keys (alleen voor de server leesbaar).
@@ -41,7 +41,7 @@ function isoWeek(day: string) {
 const money = (v: number, sym: string, sign = false) => (sign && v > 0 ? "+" : v < 0 ? "−" : "") + sym + new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(v));
 
 // ---------- versturen ----------
-async function deliver(uid: string, key: string, title: string, body: string, silent: boolean) {
+async function deliver(uid: string, key: string, title: string, body: string, silent: boolean, url?: string) {
   const { error } = await admin.from("notif_log").insert({ user_id: uid, key, title, body, sent: !silent, mac_seen: silent });
   if (error) return false; // al eerder gemeld (unieke sleutel)
   if (silent) return true;
@@ -50,7 +50,7 @@ async function deliver(uid: string, key: string, title: string, body: string, si
   for (const s of subs || []) {
     const sub = s.data || {};
     if (sub.kind !== "web" || !sub.sub) continue;
-    try { await webpush.sendNotification(sub.sub, JSON.stringify({ title, body, tag: key.split(":")[0] }), { TTL: 86400 }); }
+    try { await webpush.sendNotification(sub.sub, JSON.stringify({ title, body, tag: key.split(":")[0], ...(url ? { url } : {}) }), { TTL: 86400 }); }
     catch (e: any) { if (e && (e.statusCode === 404 || e.statusCode === 410)) await admin.from("bt_items").delete().eq("user_id", uid).eq("kind", "jpush").eq("id", s.id); }
   }
   return true;
@@ -63,14 +63,15 @@ async function runUser(uid: string, P: Any) {
   const tz = P.tz || "Europe/Amsterdam", en = P.lang === "en", T = (nl: string, e: string) => (en ? e : nl);
   const { data: init } = await admin.from("notif_log").select("id").eq("user_id", uid).eq("key", "init").maybeSingle();
   const silent = !init; // eerste keer: alles wat al zo is stil vastleggen, alleen nieuwe dingen melden
-  const send = (key: string, title: string, body: string) => deliver(uid, key, title, body, silent);
+  const send = (key: string, title: string, body: string, url?: string) => deliver(uid, key, title, body, silent, url);
 
-  const [{ data: st }, { data: las }, { data: trades }, { data: pays }, { data: fc }] = await Promise.all([
+  const [{ data: st }, { data: las }, { data: trades }, { data: pays }, { data: fc }, { data: syr }] = await Promise.all([
     admin.from("settings").select("currency,capital").eq("user_id", uid).maybeSingle(),
     admin.from("live_accounts").select("id,name,currency,capital").eq("user_id", uid),
     admin.from("trades").select("id,pair,dir,pnl,rr,date,note,setup,had_plan,account_id,created_at,raw").eq("user_id", uid).order("date", { ascending: true }),
     admin.from("payouts").select("id,amount,date,account_id").eq("user_id", uid).order("date", { ascending: true }),
     admin.from("bt_items").select("id,data").eq("user_id", uid).eq("kind", "jfunded"),
+    admin.from("bt_items").select("data").eq("user_id", uid).eq("kind", "jsync").eq("id", "mac").maybeSingle(),
   ]);
   const fcfg: Any = {}; (fc || []).forEach((r: Any) => (fcfg[r.id] = r.data || {}));
   const accts = [{ key: "live", id: null as string | null, name: "Live", sym: st?.currency || "€", capital: +(st?.capital || 0) },
@@ -144,13 +145,35 @@ async function runUser(uid: string, P: Any) {
     }
   }
 
-  // 5. weekoverzicht (vrijdag vanaf 21:00, of in het weekend als je Mac vrijdag dicht was)
-  if (P.week?.on !== false && ((L.wd === 5 && L.min >= 21 * 60) || L.wd === 6 || L.wd === 0)) {
-    const wk = isoWeek(L.day), wT = TR.filter((t: Any) => isoWeek(t.day) === wk);
+  // 5. weekrapport (zondag vanaf 18:00, of maandagochtend als het zondag niet lukte); tik = rapport in TWF
+  if (P.week?.on !== false && ((L.wd === 0 && L.min >= 18 * 60) || (L.wd === 1 && L.min < 12 * 60))) {
+    const wk = isoWeek(L.wd === 1 ? local(new Date(now.getTime() - 86400000), tz).day : L.day), wT = TR.filter((t: Any) => isoWeek(t.day) === wk);
     if (wT.length) {
-      const pnl = wT.reduce((s: number, t: Any) => s + t.pnl, 0), wins = wT.filter((t: Any) => t.pnl > 0).length, rrs = wT.filter((t: Any) => t.rr != null).map((t: Any) => +t.rr);
-      const avg = rrs.length ? ` · ${T("gem.", "avg")} ${(rrs.reduce((s: number, x: number) => s + x, 0) / rrs.length).toFixed(2)}R` : "";
-      await send("week:" + wk, T("Je week in TWF 📊", "Your week in TWF 📊"), T(`${wT.length} trades · ${money(pnl, accts[0].sym, true)} · winrate ${Math.round(wins / wT.length * 100)}%${avg}`, `${wT.length} trades · ${money(pnl, accts[0].sym, true)} · win rate ${Math.round(wins / wT.length * 100)}%${avg}`));
+      const sym = accts[0].sym, pnl = wT.reduce((s: number, t: Any) => s + t.pnl, 0), wins = wT.filter((t: Any) => t.pnl > 0).length, plan = wT.filter((t: Any) => t.had_plan).length;
+      const best = wT.reduce((a: Any, b: Any) => (b.pnl > a.pnl ? b : a));
+      const d0 = new Date(wT[0].day + "T12:00:00Z"), prevWk = isoWeek(new Date(d0.getTime() - 7 * 86400000).toISOString().slice(0, 10));
+      const pT = TR.filter((t: Any) => isoWeek(t.day) === prevWk), prev = pT.reduce((s: number, t: Any) => s + t.pnl, 0);
+      const cmp = pT.length ? T(` (vorige week ${money(prev, sym, true)})`, ` (last week ${money(prev, sym, true)})`) : "";
+      const bestTxt = best.pnl > 0 ? T(` · beste: ${best.pair} ${money(best.pnl, sym, true)}`, ` · best: ${best.pair} ${money(best.pnl, sym, true)}`) : "";
+      await send("wrep:" + wk, T("Je weekrapport 📊", "Your weekly report 📊"),
+        T(`${money(pnl, sym, true)}${cmp} · ${wT.length} trades · winrate ${Math.round(wins / wT.length * 100)}% · plan ${Math.round(plan / wT.length * 100)}%${bestTxt}`,
+          `${money(pnl, sym, true)}${cmp} · ${wT.length} trades · win rate ${Math.round(wins / wT.length * 100)}% · plan ${Math.round(plan / wT.length * 100)}%${bestTxt}`),
+        "./?wr=" + wk);
+    }
+  }
+
+  // 9. MT5-wachter: koppeling valt stil op een handelsdag (binnen de gekozen tijden), en weer verbonden
+  const sy: Any = syr?.data || null;
+  if (P.mt5?.on !== false && sy?.at && weekday) {
+    const from = hm(P.mt5?.from, "08:00"), to = hm(P.mt5?.to, "18:00"), inWin = L.min >= from && L.min < to;
+    const age = (Date.now() - new Date(sy.at).getTime()) / 60000, lastL = local(new Date(sy.at), tz);
+    const stalled = inWin && age >= 120 && lastL.day === L.day && lastL.min >= from; // Mac synchroniseerde vandaag binnen je tijden en stopte toen
+    const nolink = inWin && sy.mt5 === "nolink" && age < 30 && sy.nolink_since && Date.now() - new Date(sy.nolink_since).getTime() >= 20 * 60000;
+    if (stalled) await send("mt5:" + L.day, T("MT5-koppeling staat stil 🔌", "MT5 connection stalled 🔌"), T(`Al ${Math.floor(age / 60)} uur geen sync van je Mac. Staat je Mac aan (niet in slaap) en is TWF-sync actief?`, `No sync from your Mac for ${Math.floor(age / 60)} hours. Is your Mac on (not asleep) and is TWF sync running?`));
+    else if (nolink) await send("mt5:" + L.day, T("MT5 geeft geen antwoord 🔌", "MT5 is not responding 🔌"), T("Je Mac synct, maar MT5 reageert niet. Staat MT5 open, ben je ingelogd en staat Algo Trading aan?", "Your Mac is syncing, but MT5 does not respond. Is MT5 open, are you logged in and is Algo Trading on?"));
+    else if (age < 15 && sy.mt5 === "ok") {
+      const { data: hit } = await admin.from("notif_log").select("id").eq("user_id", uid).eq("key", "mt5:" + L.day).maybeSingle();
+      if (hit) await send("mt5ok:" + L.day, T("MT5 weer verbonden ✅", "MT5 connected again ✅"), T("De koppeling werkt weer. Gemiste trades komen vanzelf binnen.", "The connection works again. Missed trades come in automatically."));
     }
   }
 
@@ -239,7 +262,9 @@ Deno.serve(async (req) => {
       const { data: dev } = await admin.from("bt_items").select("user_id").eq("kind", "jpush").eq("id", "mac").eq("data->>token", tok).maybeSingle();
       if (!dev) return json({ error: "onbekend apparaat" }, 401);
       const mt5 = ["ok", "open", "weekend", "nolink"].includes(body.mt5) ? body.mt5 : "ok";
-      await admin.from("bt_items").upsert({ user_id: dev.user_id, kind: "jsync", id: "mac", data: { at: new Date().toISOString(), mt5, sent: +body.sent || 0, failed: +body.failed || 0 }, updated_at: new Date().toISOString() }, { onConflict: "user_id,kind,id" });
+      const { data: prev } = await admin.from("bt_items").select("data").eq("user_id", dev.user_id).eq("kind", "jsync").eq("id", "mac").maybeSingle();
+      const nowIso = new Date().toISOString(), nolink_since = mt5 === "nolink" ? (prev?.data?.mt5 === "nolink" && prev?.data?.nolink_since) || nowIso : null;
+      await admin.from("bt_items").upsert({ user_id: dev.user_id, kind: "jsync", id: "mac", data: { at: nowIso, mt5, sent: +body.sent || 0, failed: +body.failed || 0, nolink_since }, updated_at: nowIso }, { onConflict: "user_id,kind,id" });
       return json({ ok: true });
     }
 
@@ -253,7 +278,7 @@ Deno.serve(async (req) => {
     }
     // TWF Mac-app (open): haalt nieuwe meldingen op, alleen recente worden getoond
     if (body.action === "pull") {
-      const { data: rows } = await admin.from("notif_log").select("id,title,body").eq("user_id", uid).eq("mac_seen", false).gte("created_at", new Date(Date.now() - 3 * 3600000).toISOString()).order("id");
+      const { data: rows } = await admin.from("notif_log").select("id,key,title,body").eq("user_id", uid).eq("mac_seen", false).gte("created_at", new Date(Date.now() - 3 * 3600000).toISOString()).order("id");
       await admin.from("notif_log").update({ mac_seen: true }).eq("user_id", uid).eq("mac_seen", false);
       return json({ items: (rows || []).filter((r: Any) => r.title).slice(-5) });
     }
