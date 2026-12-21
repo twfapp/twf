@@ -2144,6 +2144,81 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 .certwrap{position:relative;border-radius:14px;overflow:hidden;background:#06080e;aspect-ratio:1.6;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .certwrap img{width:100%;height:100%;display:block;opacity:0;transition:opacity .35s} .certwrap img.on{opacity:1}
 .certload{position:absolute;inset:0;display:grid;place-items:center;color:#c9a54a;font-weight:600}
+/* v13: Trade Lab, dagbewaker, jaaroverzicht, invulrij, thema's */
+:where(.jpage) .labsrc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
+:where(.jpage) .labsrc .chip,:where(.jpage) .labctl .chip{cursor:pointer;min-height:36px;flex:none}
+:where(.jpage) .labsrc .chip.on{border-color:var(--accent);color:var(--ink)}
+:where(.jpage) .labsrc small{color:var(--ink3)}
+:where(.jpage) .lableak{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+:where(.jpage) .lableak>div{flex:1;min-width:0}
+:where(.jpage) .lableak b{font-weight:800}
+:where(.jpage) .lableak p{margin:5px 0 0;line-height:1.55;color:var(--ink2)}
+.fhi.neg{background:rgba(229,83,75,.14);color:var(--neg)}
+:where(.jpage) .labg{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+:where(.jpage) .labout{display:grid;gap:16px;min-width:0}
+:where(.jpage) .labsl{display:block;padding:10px 0}
+:where(.jpage) .labsl>span{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+:where(.jpage) .labsl b{font-weight:600;color:var(--ink2)}
+:where(.jpage) .labsl output{font-weight:800;color:var(--ink3)}
+:where(.jpage) .labsl.on output{color:var(--accent)}
+:where(.jpage) .labsl input{width:100%;height:28px;margin:4px 0 0;touch-action:pan-y}
+:where(.jpage) .labctl .psets .chip:not(.on){opacity:.55;text-decoration:line-through}
+:where(.jpage) .labhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+:where(.jpage) .labhead small{color:var(--ink3);font-weight:700}
+:where(.jpage) .labhead .big{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+:where(.jpage) .labch{position:relative;height:250px;margin:14px 0 8px}
+:where(.jpage) .labch svg{width:100%;height:100%;display:block}
+:where(.jpage) .labmx,:where(.jpage) .labmn{position:absolute;left:0;font-size:11.5px;color:var(--ink3);background:var(--panel);padding:0 5px 0 0}
+:where(.jpage) .labmx{top:0}:where(.jpage) .labmn{bottom:0}
+:where(.jpage) .lableg{display:flex;gap:16px;font-size:12.5px;color:var(--ink2)}
+:where(.jpage) .lableg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+:where(.jpage) .labks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+:where(.jpage) .labk small,:where(.jpage) .labk span{display:block;color:var(--ink3);font-size:12.5px}
+:where(.jpage) .labk b{display:block;font-size:20px;font-weight:800;margin:3px 0 1px}
+:where(.jpage) .labact{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-top:16px}
+:where(.jpage) .labact p{margin:0;line-height:1.5;color:var(--ink2);flex:1}
+:where(.jpage) .labact>span{flex:1}
+:where(.jpage) .labdet{margin-top:12px}
+:where(.jpage) .labdet summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--ink2)}
+:where(.jpage) .labdet .lrow{width:100%;text-align:left}
+:where(.jpage) .labfans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+:where(.jpage) .labfan>div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+:where(.jpage) .labfan svg{width:100%;height:130px;display:block;margin:10px 0 8px}
+:where(.jpage) .labfan small{color:var(--ink3);font-size:12.5px}
+:where(.jpage) .labfan small b{color:var(--ink)}
+:where(.jpage) .labfind{margin-bottom:16px}
+:where(.jpage) .labfind .boxh{flex-wrap:wrap;gap:10px}
+:where(.jpage) .labit{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+:where(.jpage) .labit>div{flex:1;min-width:0}
+:where(.jpage) .labit small{display:block;color:var(--ink3);font-size:12.5px;margin-top:6px;line-height:1.6}
+:where(.jpage) .guardg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px;align-items:end}
+:where(.jpage) .calmode{display:inline-grid;min-width:200px}
+:where(.jpage) .yrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+:where(.jpage) .yrm{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0}
+:where(.jpage) .yrm:hover,:where(.jpage) .yrm.now{border-color:var(--accent)}
+:where(.jpage) .yrm.e{opacity:.6}
+:where(.jpage) .yrh{display:flex;justify-content:space-between;gap:6px;font-size:13.5px;white-space:nowrap}
+:where(.jpage) .yrh>b{text-transform:capitalize;overflow:hidden;text-overflow:ellipsis}
+:where(.jpage) .yrh>span{font-weight:800}
+:where(.jpage) .yrg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:11px 0 9px;min-height:81px;align-content:start}
+:where(.jpage) .yrg i{height:11px;border-radius:3px;background:var(--line)}
+:where(.jpage) .yrg i.o{visibility:hidden}
+:where(.jpage) .yrg i.p{background:var(--pos);opacity:var(--k)}:where(.jpage) .yrg i.n{background:var(--neg);opacity:var(--k)}
+:where(.jpage) .yrm small{color:var(--ink3);font-size:12px;white-space:nowrap}
+.tqn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;color:var(--ink3);font-size:13px;font-weight:700}
+.tqn .btn:disabled{opacity:.35}
+@media (max-width:900px){:where(.jpage) .labg{grid-template-columns:minmax(0,1fr)}:where(.jpage) .yrs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}:where(.jpage) .yrm{padding:11px}:where(.jpage) .yrh{flex-direction:column;gap:1px}}
+@media (max-width:600px){:where(.jpage) .lableak{flex-wrap:wrap}:where(.jpage) .lableak>div{flex:1 1 calc(100% - 60px)}:where(.jpage) .lableak .btn{width:100%}:where(.jpage) .labks{grid-template-columns:1fr 1fr}:where(.jpage) .labch{height:190px}:where(.jpage) .labact{flex-wrap:wrap}:where(.jpage) .labact p{flex:1 1 100%}:where(.jpage) .labact .btn{flex:1}:where(.jpage) .labact>span{display:none}:where(.jpage) .labit{flex-wrap:wrap}:where(.jpage) .labit>div{flex:1 1 100%}:where(.jpage) .labit>b{flex:1}:where(.jpage) .labfind .boxh .btn{width:100%}}
+body:not(.theme-light) .labsl input{color-scheme:dark}
+@media (max-width:600px){.guardc .fch{flex-wrap:wrap}.guardc .fch>div{flex:1 1 calc(100% - 110px)!important}.guardc .fch>.chip{order:3}.guardc .fmg{grid-template-columns:1fr 1fr;gap:8px}.guardc .fmv{font-size:17px}}
+.srow.col>.stx:has(+.thms){flex:none}
+.thms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;width:100%}
+.thm{text-align:left;border-radius:14px;padding:12px;border:2px solid transparent;box-shadow:inset 0 0 0 1px var(--line2);min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.thm.on{border-color:var(--accent)}
+.thm>span{display:flex;align-items:flex-end;gap:4px;height:38px;border-radius:9px;padding:7px}
+.thm>span i{flex:1;border-radius:3px}
+.thm b{font-size:13px;margin-top:9px}
+body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -8%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--pos) 8%,transparent),transparent 70%);background-attachment:fixed}
 </style>
 </head>
 <body class="">
@@ -2216,6 +2291,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
       <button data-go="journal" data-jp="overview"><span data-ic="grid"></span><span class="lbl" data-t="nav.j.overview">Overzicht</span></button>
       <button data-go="journal" data-jp="trades"><span data-ic="list"></span><span class="lbl" data-t="nav.j.trades">Trades</span></button>
       <button data-go="journal" data-jp="plan"><span data-ic="check"></span><span class="lbl" data-t="nav.j.plan">Plan</span></button>
+      <button data-go="journal" data-jp="lab"><span data-ic="flask"></span><span class="lbl">Trade Lab</span></button>
       <button data-go="journal" data-jp="calendar"><span data-ic="calendar"></span><span class="lbl" data-t="nav.j.calendar">Kalender</span></button>
       <button data-go="journal" data-jp="stats"><span data-ic="bars"></span><span class="lbl" data-t="nav.j.stats">Statistieken</span></button>
       <button data-go="journal" data-jp="diary"><span data-ic="book"></span><span class="lbl" data-t="nav.j.diary">Dagboek</span></button>
@@ -2262,6 +2338,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
     <button data-go="start"><span data-ic="rocket"></span><span data-t="nav.start">Aan de slag</span></button>
     <div class="msh-grp">Journal</div>
     <button data-go="journal" data-jp="plan"><span data-ic="check"></span><span data-t="nav.j.plan">Plan</span></button>
+    <button data-go="journal" data-jp="lab"><span data-ic="flask"></span><span>Trade Lab</span></button>
     <button data-go="journal" data-jp="capital"><span data-ic="coins"></span><span data-t="nav.j.capital">Kapitaal</span></button>
     <button data-go="journal" data-jp="certs"><span data-ic="trophy"></span><span data-t="nav.j.certs">Certificaten</span></button>
     <button data-go="journal" data-jp="mt5"><span data-ic="plug"></span><span>MT5</span></button>
@@ -2295,7 +2372,7 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v12.11', BUILD: '2026-12-20'
+  VERSION: 'v13.0', BUILD: '2026-12-21'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2421,6 +2498,7 @@ const IC = {
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0"/>',
   eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
 };
+IC.flask='<path d="M9 3h6M10 3v6l-5.2 8.6A2.2 2.2 0 0 0 6.7 21h10.6a2.2 2.2 0 0 0 1.9-3.4L14 9V3"/><path d="M7.6 15h8.8"/>';
 const ic=(n,s)=>{const t28=n&&n.startsWith('T_');return `<svg class="i${t28?' ti':''}" viewBox="0 0 ${t28?28:24} ${t28?28:24}"${s?` style="width:${s}px;height:${s}px"`:''}>${IC[n]||''}</svg>`};
 
 /* ---------------- i18n ---------------- */
@@ -2783,6 +2861,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v13.0':{nl:['Nieuw: Trade Lab. Speel je eigen trades of backtests opnieuw af met andere regels, zoals een harde stop, een daglimiet of alleen Londen, en zie meteen wat het had opgeleverd.','Orion zoekt zelf welke regels jou het meest hadden geholpen en zegt erbij of dat stevig is of toeval kan zijn. Ook zie je hoe je volgende 100 trades kunnen lopen.','Nieuw: dagbewaker. Maak je regels vast bij Plan of vanuit het Lab. Overzicht laat live zien hoe je ervoor staat en waarschuwt als je moet stoppen.','Trades achter elkaar aanvullen: met Vorige en Volgende loop je zo door je journal. Nieuwe MT5-trades verschijnen vanzelf terwijl TWF open staat.','Kalender heeft nu een jaaroverzicht, en acht nieuwe thema\'s staan klaar bij Instellingen → Weergave. Statistieken per setup gebruiken nu de setups uit je Plan.'],en:['New: Trade Lab. Replay your own trades or backtests with different rules, such as a hard stop, a daily limit or London only, and see right away what they would have made.','Orion finds which rules would have helped you most and tells you whether that is solid or may be luck. You also see how your next 100 trades could go.','New: day guard. Set your rules in Plan or from the Lab. Overview shows live where you stand and warns you when to stop.','Fill in trades one after another with Previous and Next. New MT5 trades appear by themselves while TWF is open.','Calendar now has a year view, and eight new themes are ready in Settings → Appearance. Statistics by setup now use the setups from your Plan.']},
   'v12.11':{nl:['Plan bij elke trade: je kiest nu zelf Ja of Nee bij "Heb je je aan je plan gehouden?". De checklist is een hulp en beslist niet meer voor je. Trades die je nog niet hebt ingevuld krijgen het label INVULLEN.','Setup, notitie en screenshots vul je direct in bij je plan in de trade, zonder Bewerken. Je setups beheer je bij Plan, onder Mijn setups.','Dagboek en trades zijn gekoppeld: in een trade zie je wat je die dag in je dagboek schreef, en in je dagboek zie je de trades van die dag.','Elke trade heeft nu een R. Trades zonder R van de EA rekenen met een vast risico per trade (instelbaar bij Plan) en staan er met ≈ voor.'],en:['Plan on every trade: you now choose Yes or No for "Did you follow your plan?". The checklist helps but no longer decides for you. Trades you have not filled in yet are labeled TO FILL IN.','Fill in setup, note and screenshots right in the plan section of a trade, no Edit needed. Manage your setups in Plan, under My setups.','Diary and trades are linked: a trade shows what you wrote in your diary that day, and your diary shows that day\'s trades.','Every trade now has an R. Trades without an R from the EA use a fixed risk per trade (set in Plan) and show with ≈ in front.']},
   'v12.10':{nl:['Saldografiek realistischer: stortingen en opnames staan als bolletjes in de grafiek (groen = erbij, rood = eraf). Tik erop of beweeg erover voor het bedrag.','Het resultaat boven de grafiek telt nu alleen je trading; gestort of opgenomen geld staat er apart naast. Zo ziet een storting er niet meer uit als winst.','Kapitaal: nieuwe soort Opname, voor geld dat je van je rekening haalt zonder dat het een payout is.'],en:['More realistic balance chart: deposits and withdrawals show as dots on the chart (green = in, red = out). Tap or hover for the amount.','The result above the chart now counts only your trading; deposited or withdrawn money is shown separately. A deposit no longer looks like profit.','Capital: new type Withdrawal, for money you take out that is not a payout.']},
   'v12.9':{nl:['MT5-wachter: een lampje naast je rekening (groen, oranje, rood) laat zien wanneer MT5 voor het laatst synchroniseerde. Valt de koppeling op een handelsdag stil, dan krijg je een melding, en ook als hij weer werkt (Instellingen → Meldingen).','Trades overzichtelijker: per week een inklapbaar blok met weektotalen, plus filters op periode, sessie, setup en plan gevolgd, en een knop om filters te wissen.','Nieuw bij Discipline: wat kost het breken van je plan? Plan gevolgd tegenover regels gebroken, en welke regel je het meeste geld kost. Orion weet dit ook.','Nieuw: weekrapport. Zondagavond een melding met je week in het kort; tik erop (of op Weekrapport in Overzicht) voor het hele rapport per dag, per markt en met tips.'],en:['MT5 watchdog: a light next to your account (green, orange, red) shows when MT5 last synced. If the connection stalls on a trading day you get a notification, and again when it works (Settings → Notifications).','Clearer trades: a collapsible block per week with week totals, plus filters for period, session, setup and plan followed, and a button to clear filters.','New in Discipline: what does breaking your plan cost? Plan followed versus rules broken, and which rule costs you the most. Orion knows this too.','New: weekly report. On Sunday evening a notification with your week in short; tap it (or Weekly report in Overview) for the full report per day, per market and with tips.']},
@@ -3134,6 +3213,16 @@ const CPRE={
   dark:[['midnight','TWF Midnight',{bg:'#06080c',panel:'#0f131b',ink:'#eef1f6'}],['graphite','Graphite',{bg:'#111214',panel:'#1b1d21',ink:'#ececec'}],['navy','Navy',{bg:'#0a1020',panel:'#121b32',ink:'#e8eefc'}],['oled','OLED zwart',{bg:'#000000',panel:'#0c0c0e',ink:'#f2f2f2'}],['tv','TradingView',{bg:'#131722',panel:'#1e222d',ink:'#d1d4dc'}]],
   light:[['white','Wit',{bg:'#eef1f6',panel:'#ffffff',ink:'#0d1320'}],['paper','Papier',{bg:'#f3efe6',panel:'#fffdf8',ink:'#1d1a14'}],['cool','Koel grijs',{bg:'#e4e8ef',panel:'#f8fafc',ink:'#0f172a'}],['mint','Mint',{bg:'#eaf3ef',panel:'#ffffff',ink:'#0f1f19'}]]
 };
+/* v13: complete thema's in één tik (achtergrond, panelen, accent, winst/verlies en eventueel een gloed) */
+const THEMES=[['aurora','Aurora','dark',{bg:'#070b16',panel:'#10172a',ink:'#e9efff',pos:'#2dd4a7',neg:'#ff5c7a'},'#7c5cff',1],['oceaan','Oceaan','dark',{bg:'#04121a',panel:'#0a1f2b',ink:'#e3f3f8',pos:'#2cc49a',neg:'#f0605a'},'#1487b0',1],['bos','Bos','dark',{bg:'#08110c',panel:'#101c15',ink:'#e8f2ea',pos:'#58c98a',neg:'#e8695c'},'#2f8f5b',1],['zonsondergang','Zonsondergang','dark',{bg:'#140a10',panel:'#20121a',ink:'#fbeaf0',pos:'#3cc48a',neg:'#ff7a45'},'#d6456f',1],['carbon','Carbon','dark',{bg:'#0b0b0c',panel:'#161618',ink:'#f1f1f1',pos:'#35b779',neg:'#e5534b'},'#74808f',0],
+  ['zand','Zand','light',{bg:'#f4ecdf',panel:'#fffaf1',ink:'#2a2118',pos:'#2c7a4b',neg:'#c0392b'},'#a8562a',0],['lavendel','Lavendel','light',{bg:'#efedf8',panel:'#ffffff',ink:'#1c1830',pos:'#1c8a56',neg:'#cf3f52'},'#6a48d7',1],['ijs','IJs','light',{bg:'#e6f0f5',panel:'#fbfeff',ink:'#0d2230',pos:'#17805a',neg:'#cc4444'},'#17759c',1]];
+const themeOn=x=>{ const pf=prefsSafe(), c=((pf.colors)||{})[x[2]]||{}; return curTheme()===x[2]&&c.bg===x[3].bg&&c.panel===x[3].panel&&pf.accent===x[4] };
+function applyFx(){ const x=THEMES.find(themeOn); if(x&&x[5]) document.body.dataset.fx='glow'; else delete document.body.dataset.fx }
+function themesHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, std=!THEMES.some(themeOn)&&!Object.keys(((prefsSafe().colors)||{})[curTheme()]||{}).length&&!prefsSafe().accent;
+  const EN={oceaan:'Ocean',bos:'Forest',zonsondergang:'Sunset',zand:'Sand',lavendel:'Lavender',ijs:'Ice'}, b=(k,n,c,a,on)=>`<button class="thm ${on?'on':''}" data-thm="${k}" style="background:${c.bg};color:${c.ink}"><span style="background:${c.panel}"><i style="height:45%;background:${c.neg}"></i><i style="height:65%;background:${c.pos}"></i><i style="height:52%;background:${c.pos}"></i><i style="height:100%;background:${a}"></i></span><b>${n}</b></button>`;
+  return `<div class="srow col"><div class="stx"><b>${L("Thema's",'Themes')}</b><small>${L('Eén tik verandert alle kleuren. Hieronder kun je alles daarna nog aanpassen.','One tap changes every colour. You can still fine-tune everything below.')}</small></div><div class="thms">${b('std','TWF',CDEF.dark,'#4c74ff',std&&curTheme()==='dark')}${THEMES.map(x=>b(x[0],L(x[1],EN[x[0]]||x[1]),x[3],x[4],themeOn(x))).join('')}</div></div>` }
+function bindThemes(root){ root.querySelectorAll('[data-thm]').forEach(b=>b.onclick=async()=>{ const x=THEMES.find(y=>y[0]===b.dataset.thm), th=x?x[2]:'dark';
+  await savePrefG(np=>{ np.prefs.colors={...(np.prefs.colors||{})}; if(x){ np.prefs.colors[th]={...x[3]}; np.prefs.accent=x[4] } else { delete np.prefs.colors.dark; delete np.prefs.accent } }); setTheme(th); applyAccent(); render() }) }
 const PNPRE=[['std',{nl:'Groen / rood',en:'Green / red'},{pos:'#2fbf71',neg:'#e5534b'}],['tv',{nl:'TradingView',en:'TradingView'},{pos:'#089981',neg:'#f23645'}],['cb',{nl:'Blauw / oranje',en:'Blue / orange'},{pos:'#2f81f7',neg:'#f0883e'}],['neon',{nl:'Neon',en:'Neon'},{pos:'#00e676',neg:'#ff1744'}]];
 const CDEF={dark:{bg:'#06080c',panel:'#0f131b',ink:'#eef1f6',pos:'#2fbf71',neg:'#e5534b'},light:{bg:'#eef1f6',panel:'#ffffff',ink:'#0d1320',pos:'#1f9d55',neg:'#d64545'}};
 const hx=h=>{ h=String(h||'').replace('#',''); if(h.length===3) h=h.split('').map(c=>c+c).join(''); const n=parseInt(h,16)||0; return [n>>16&255,n>>8&255,n&255] };
@@ -3149,7 +3238,7 @@ function applyUiScale(){ const v=uiScalePref(); let z=1;
   document.documentElement.style.setProperty('--uiz',z); setTimeout(()=>{ try{ window.fitSide&&fitSide() }catch(e){} },60) }
 addEventListener('resize',()=>{ clearTimeout(window._uizT); window._uizT=setTimeout(applyUiScale,120) });
 try{ applyUiScale() }catch(e){}
-function applyColors(){ const th=curTheme(), own=((prefsSafe().colors)||{})[th], st=document.body.style;
+function applyColors(){ applyFx(); const th=curTheme(), own=((prefsSafe().colors)||{})[th], st=document.body.style;
   if(!own||!Object.keys(own).length){ CVARS.forEach(k=>st.removeProperty(k)); return }
   const c=themeColors(th), dark=lum(c.bg)<.35;
   const v={'--bg':c.bg,'--bg2':cmix(c.bg,c.panel,.5),'--panel':c.panel,'--panel2':cmix(c.panel,c.ink,dark?.045:.035),'--line':cmix(c.panel,c.ink,dark?.1:.11),'--line2':cmix(c.panel,c.ink,dark?.17:.19),
@@ -3392,7 +3481,7 @@ function tabSessions(){
     <div style="display:flex;gap:6px;flex-wrap:wrap">${(s.assets||[]).map(a=>`<span class="pill" style="display:inline-flex;align-items:center;gap:6px">${symBadge(a).replace('sym"','sym" style="width:16px;height:16px;font-size:7px;background:'+(asset(a)||{}).col+'"')}${esc(a)}</span>`).join('')}</div>
     <div class="meta"><div><small>${t('account')}</small><b>${acc?esc(acc.name):'—'}</b></div><div><small>${t('balance')}</small><b>${fmtMoney(s.balance??(acc&&acc.balance),acc?acc.currency:'USD')}</b></div>
      <div><small>${t('strategy')}</small><b>${str?`<span class="swatch" style="background:${str.color}"></span>${esc(str.name)}`:'—'}</b></div><div><small>${t('period')}</small><b>${fmtDate(s.start)}</b></div></div>
-    <div class="acts"><button class="btn btn-p" data-open="${s.id}">${ic('play',14)} ${t('open')}</button><button class="btn btn-g" data-editsess="${s.id}">${ic('edit',14)}</button><button class="btn btn-g" data-delsess="${s.id}">${ic('trash',14)}</button></div></div>`}).join('')}</div>`;
+    <div class="acts"><button class="btn btn-p" data-open="${s.id}">${ic('play',14)} ${t('open')}</button>${(s.trades||[]).length>=5?`<button class="btn btn-g" data-labsess="${s.id}" title="Trade Lab" aria-label="Trade Lab">${ic('flask',15)}</button>`:''}<button class="btn btn-g" data-editsess="${s.id}">${ic('edit',14)}</button><button class="btn btn-g" data-delsess="${s.id}">${ic('trash',14)}</button></div></div>`}).join('')}</div>`;
 }
 function allTrades(){ return DB.list('sessions').flatMap(s=>(s.trades||[]).map(x=>({...x,sess:s}))).sort((a,b)=>b.closeTime-a.closeTime) }
 function tabTrades(){
@@ -4573,7 +4662,7 @@ function pageSettings(){
        ${ROW(t('set.logout'),'',`<button class="btn btn-g" id="pLogout">${ic('logout',15)} ${t('set.logout')}</button>`)}
        ${DB.sb?ROW(L('Overal uitloggen','Sign out everywhere'),L('Ook op je telefoon en andere computers.','Also on your phone and other computers.'),`<button class="btn btn-g" id="aOutAll">${ic('logout',15)} ${L('Overal uitloggen','Sign out everywhere')}</button>`):''}</div>
      <div class="box dz"><h3>${L('Gevarenzone','Danger zone')}</h3>${ROW(t('set.reset'),t('set.resethint'),`<button class="btn btn-danger" id="pReset">${ic('trash',15)} ${t('set.reset')}</button>`)}</div>`;
-  else if(tab==='look') body=`<h2>${L('Weergave','Appearance')}</h2><div class="box">
+  else if(tab==='look') body=`<h2>${L('Weergave','Appearance')}</h2><div class="box" style="margin-bottom:16px">${themesHtml()}</div><div class="box">
      <div class="srow"><div class="stx"><b>${t('set.theme')}</b></div><div class="seg"><button class="${curTheme()==='dark'?'on':''}" data-th="dark">${t('set.dark')}</button><button class="${curTheme()==='light'?'on':''}" data-th="light">${t('set.light')}</button></div></div>
      <div class="srow"><div class="stx"><b>${t('set.lang')}</b><small>${L('De chart zelf is altijd Engels, net als TradingView.','The chart itself is always English, like TradingView.')}</small></div><div class="seg"><button class="${LANG==='nl'?'on':''}" data-lg="nl">NL</button><button class="${LANG==='en'?'on':''}" data-lg="en">EN</button></div></div>
      <div class="srow"><div class="stx"><b>${L('Accentkleur','Accent colour')}</b><small>${L('Kleur van knoppen en highlights.','Colour of buttons and highlights.')}</small></div><div class="accs">${ACCENTS.map(([c,n],i)=>`<button class="accsw ${(pf.accent||ACCENTS[0][0])===c?'on':''}" data-acc="${i===0?'':c}" title="${n}" style="background:${c}"></button>`).join('')}</div></div>
@@ -4679,6 +4768,7 @@ function bindPage(){
   q('[data-sl]').forEach(b=>b.onclick=()=>{S.slide=+b.dataset.sl;slide()});
   q('[data-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();openSession(b.dataset.open)});
   q('[data-editsess]').forEach(b=>b.onclick=()=>sessionModal(null,b.dataset.editsess));
+  q('[data-labsess]').forEach(b=>b.onclick=()=>{ const J=JX(); if(!J) return; J.setAcct('bt:'+b.dataset.labsess); go('journal','lab') });
   q('[data-delsess]').forEach(b=>b.onclick=async()=>{if(await askConfirm(t('confirm.del'))){await DB.del('sessions',b.dataset.delsess);toast(t('toast.deleted'),'','ok');render()}});
   q('[data-editacc]').forEach(b=>b.onclick=()=>accountModal(b.dataset.editacc));
   q('[data-delacc]').forEach(b=>b.onclick=async()=>{if(await askConfirm(t('confirm.del'))){await DB.del('accounts',b.dataset.delacc);toast(t('toast.deleted'),'','ok');render()}});
@@ -4693,6 +4783,7 @@ function bindPage(){
   let tier=profile().tier||'institute';
   q('[data-tier]').forEach(b=>b.onclick=()=>{tier=b.dataset.tier;q('[data-tier]').forEach(x=>x.classList.toggle('on',x===b))});
   const ps=m.querySelector('#pSave'); if(ps) ps.onclick=async()=>{await DB.put('profile',{...profile(),id:'me',name:m.querySelector('#pName').value.trim()||profile().name,tier,bio:(m.querySelector('#pBio')||{}).value||profile().bio||''});toast(t('toast.saved'),'','ok');render()};
+  bindThemes(document.querySelector('#main'));
   q('[data-th]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);render()});
   { const r=m.querySelector('#uizR'), vv=m.querySelector('#uizV'), ab=m.querySelector('[data-uiauto]');
     if(r){ const set=v=>{ try{ localStorage.setItem('twf_uiscale',v) }catch(e){} applyUiScale() };
@@ -8100,11 +8191,11 @@ async function fetchGroups(){ try{ const {data,error}=await sb.from('bt_items').
 async function saveGroup(g){ D.groups=D.groups.filter(x=>x.id!==g.id).concat([g]); const {error}=await sb.from('bt_items').upsert({user_id:ME.id,kind:'jgroups',id:g.id,data:g,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(error) throw error }
 async function delGroup(id){ D.groups=D.groups.filter(x=>x.id!==id); await sb.from('bt_items').delete().eq('user_id',ME.id).eq('kind','jgroups').eq('id',id) }
 /* tradingplan per pair (kind 'jplan') + afvinklijst per trade (kind 'jchecks'), ook in bt_items */
-D.plan={rules:{'*':[]},order:[],created:null,setups:[],risk:null}; D.chk={}; let _chkV=0;
+D.plan={rules:{'*':[]},order:[],created:null,setups:[],risk:null,guard:null}; D.chk={}; let _chkV=0;
 const pnorm=p=>String(p||'').toUpperCase().split(/[.\s_\-+#]/)[0].replace(/[^A-Z0-9]/g,'');
 const prid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 async function fetchPlan(){ try{ const {data,error}=await sb.from('bt_items').select('id,kind,data').eq('user_id',ME.id).in('kind',['jplan','jchecks']); if(error) return;
-  const chk={}; (data||[]).forEach(r=>{ if(r.kind==='jplan'&&r.id==='main'&&r.data){ const P=r.data; D.plan={rules:{'*':[],...(P.rules||{})},order:Array.isArray(P.order)?P.order:[],created:P.created||null,setups:Array.isArray(P.setups)?P.setups.filter(x=>typeof x==='string'&&x.trim()):[],risk:+P.risk>0?+P.risk:null} } else if(r.kind==='jchecks'&&r.data) chk[r.id]=r.data });
+  const chk={}; (data||[]).forEach(r=>{ if(r.kind==='jplan'&&r.id==='main'&&r.data){ const P=r.data; D.plan={rules:{'*':[],...(P.rules||{})},order:Array.isArray(P.order)?P.order:[],created:P.created||null,setups:Array.isArray(P.setups)?P.setups.filter(x=>typeof x==='string'&&x.trim()):[],risk:+P.risk>0?+P.risk:null,guard:P.guard&&typeof P.guard==='object'?P.guard:null} } else if(r.kind==='jchecks'&&r.data) chk[r.id]=r.data });
   D.chk=chk; _chkV++ }catch(e){} }
 async function savePlan(){ if(!D.plan.created&&(D.plan.rules['*'].length||D.plan.order.some(k=>(D.plan.rules[k]||[]).length))) D.plan.created=new Date().toISOString();
   const {error}=await sb.from('bt_items').upsert({user_id:ME.id,kind:'jplan',id:'main',data:D.plan,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(error) toast(L('Opslaan mislukt','Save failed'),error.message,'bad') }
@@ -8244,7 +8335,7 @@ function pgOverview(){
   const fine=SETTINGS.boeteEnabled&&A.kind==='live'?(tr.filter(t=>!t.hadPlan).length*(SETTINGS.boeteBedrag||0)):0;
   return head(`${greet()}, ${esc((SETTINGS.name||'Trader').split(' ')[0])}`,`<span style="font-style:italic">${esc(quote())}</span>`,`<button class="btn btn-g" data-wr="${isoWk(dKey(new Date()))}">${ic('bars',16)} ${L('Weekrapport','Weekly report')}</button>`+addBtn())+
   (fine>0?`<div class="box finebar" style="display:flex;align-items:center;gap:14px;margin-bottom:18px;border-color:rgba(224,163,58,.4)"><span class="chip amber">${ic('target',14)} ${L('Boete','Fine')}</span><div style="flex:1">${fmtM(fine,A.ccy)} ${L('open','open')}${SETTINGS.goedDoel?` ${L('voor','for')} <b>${esc(SETTINGS.goedDoel)}</b>`:''} · ${tr.filter(t=>!t.hadPlan).length} ${L('trade(s) zonder plan','trade(s) without a plan')}</div><button class="btn btn-g" data-go="discipline">${L('Bekijk','View')}</button></div>`:'')+
-  `<div class="jgrid">${coachCard(A)}
+  `<div class="jgrid">${guardCard(A)}${coachCard(A)}
     <div class="box hero2 c12"><div class="hl"><div><div class="lab">${A.kind==='live'?ic('plug',15):ic('chart',15)} ${esc(A.name)} · ${L('Saldo','Balance')} <button class="ib" data-act="blur" style="width:28px;height:28px" title="${L('Verbergen','Hide')}">${ic(S.blur?'eyeoff':'eye',15)}</button></div>
       <div class="bal mono ${S.blur?'blur':''}">${fmtM(bal,A.ccy)}</div>
       <div class="chg"><span class="chip ${chg>=0?'pos':'neg'}">${fmtM(chg,A.ccy,{sign:1})} · ${S.range==='All'?L('totaal','total'):S.range}</span>${flows.length?`<span class="chip" title="${L('Stortingen en opnames tellen niet mee in je resultaat','Deposits and withdrawals do not count in your result')}">${ic('wallet',13)} ${S.blur?'••••':fmtM(fIn,A.ccy,{sign:1})} ${fIn>=0?L('gestort','deposited'):L('opgenomen','withdrawn')}</span>`:''}<span class="chip">${(STEPLBL[step]||(()=>''))()}</span><span class="chip ${ret>=0?'pos':'neg'}">${fmtPct(ret)} ${L('rendement','return')}</span></div></div>
@@ -8312,11 +8403,12 @@ function pgTrades(){
   const groups=weeks.map((W,i)=>{ const wg=grp(W.tr), lb=wkLabel(W.wk), open=act||(S.wkO[W.wk]!=null?S.wkO[W.wk]:i<2);
     let days='', lastDay=''; if(open){ W.tr.forEach(t=>{ const k=dKey(t.date); if(k!==lastDay){ const dt=W.tr.filter(x=>dKey(x.date)===k).reduce((s,x)=>s+x.pnl,0); days+=`${lastDay?'</div>':''}<div class="dayh"><span>${fmtDate(t.date,{weekday:'long',day:'numeric',month:'long'})}</span><span class="${dt>=0?'pos':'neg'}">${fmtM(dt,A.ccy,{sign:1})}</span></div><div class="tlist">`; lastDay=k } days+=tRow(t) }); if(lastDay) days+='</div>' }
     return `<div class="wkb${open?' open':''}"><div class="wkh" data-wk="${W.wk}" role="button" tabindex="0"><span class="wkc">${ic('next',15)}</span><div class="wkt"><b>${W.wk===curW?L('Deze week','This week'):L('Week','Week')+' '+lb.n}</b><small>${lb.range} · ${wg.n} trades · ${L('winrate','win rate')} ${Math.round(wg.wr)}% · plan ${Math.round(wg.planPct)}%${wg.avgR!=null?' · '+wg.avgR.toFixed(2)+'R':''}</small></div><button class="btn btn-g sm wkr" data-wr="${W.wk}" title="${L('Weekrapport','Weekly report')}">${ic('bars',14)}<span class="hide-m">${L('Rapport','Report')}</span></button><span class="mono wkn ${wg.net>=0?'pos':'neg'}">${fmtM(wg.net,A.ccy,{sign:1})}</span></div>${open?`<div class="wkd">${days}</div>`:''}</div>` }).join('');
-  return head('Trades',`${list.length} ${L('van','of')} ${all.length} trades · <b class="${g.net>=0?'pos':'neg'}">${fmtM(g.net,A.ccy,{sign:1})}</b>${list.length?` · ${L('winrate','win rate')} ${Math.round(g.wr)}%`:''}`,`<button class="btn ${SEL.on?'btn-p':'btn-g'}" data-act="selmode">${ic('check',16)} ${SEL.on?L('Klaar','Done'):L('Selecteren','Select')}</button>`+addBtn())+
+  const todo=list.filter(tradeTodo).length;
+  return head('Trades',`${list.length} ${L('van','of')} ${all.length} trades · <b class="${g.net>=0?'pos':'neg'}">${fmtM(g.net,A.ccy,{sign:1})}</b>${list.length?` · ${L('winrate','win rate')} ${Math.round(g.wr)}%`:''}`,(todo&&!SEL.on?`<button class="btn btn-g" data-todo title="${L('Trades zonder setup, notitie of plankeuze','Trades without a setup, note or plan choice')}">${ic('edit',16)} ${L('Aanvullen','Complete')} (${todo})</button>`:'')+`<button class="btn ${SEL.on?'btn-p':'btn-g'}" data-act="selmode">${ic('check',16)} ${SEL.on?L('Klaar','Done'):L('Selecteren','Select')}</button>`+addBtn())+
    (SEL.on?`<div class="selbar"><span><b>${SEL.ids.size}</b> ${L('geselecteerd','selected')}</span><button class="btn btn-p" data-act="selmerge" ${SEL.ids.size<2?'disabled':''}>${ic('layers',16)} ${L('Samenvoegen','Merge')}</button><button class="btn btn-g" data-act="selplan" ${SEL.ids.size?'':'disabled'}>${ic('shield',16)} ${L('Plan gevolgd','Plan followed')}</button><button class="btn btn-g" data-act="selnoplan" ${SEL.ids.size?'':'disabled'}>${L('Geen plan','No plan')}</button></div>`:'')+
    planKpis(all)+`<div class="tfilters"><input class="inp search" data-tf="q" placeholder="${L('Zoek op markt, setup of notitie','Search market, setup or note')}" value="${esc(F.q)}" type="search"><div class="tfsel">
     ${sel('per',[['',L('Alle periodes','All periods')],['w',L('Deze week','This week')],['pw',L('Vorige week','Last week')],['m',L('Deze maand','This month')],['pm',L('Vorige maand','Last month')],['30',L('Laatste 30 dagen','Last 30 days')]])}
-    ${sel('res',[['',L('Alle uitkomsten','All outcomes')],['win',L('Winst','Wins')],['loss',L('Verlies','Losses')],['plan',L('Plan gevolgd','Plan followed')],['noplan',L('Zonder plan','Without plan')]])}
+    ${sel('res',[['',L('Alle uitkomsten','All outcomes')],['win',L('Winst','Wins')],['loss',L('Verlies','Losses')],['plan',L('Plan gevolgd','Plan followed')],['noplan',L('Zonder plan','Without plan')],['todo',L('Nog aanvullen','To complete')]])}
     ${sel('pair',[['',L('Alle markten','All markets')],...pairs.map(p=>[p,p])])}
     ${sel('sess',[['',L('Alle sessies','All sessions')],...SESS.map(([k,l])=>[k,l()])])}
     ${setups.length?sel('setup',[['',L('Alle setups','All setups')],...setups.map(x=>[x,x])]):''}
@@ -8395,13 +8487,13 @@ function bindPlanBox(p,t){ p.querySelectorAll('[data-pgo]').forEach(g=>g.onclick
   shots.addEventListener('drop',e=>{ e.preventDefault(); shots.classList.remove('drag'); add(e.dataTransfer.files) });
   const onPaste=e=>{ if(!document.body.contains(p)){ document.removeEventListener('paste',onPaste); return } const fs=[...(e.clipboardData&&e.clipboardData.files||[])]; if(fs.length){ e.preventDefault(); add(fs) } };
   document.addEventListener('paste',onPaste); draw() }
-function openTrade(id){ const t=findTrade(id); if(!t) return; const A=acct();
+function openTrade(id,Q){ const t=findTrade(id); if(!t) return; const A=acct(), qi=Q?Q.indexOf(String(id)):-1;
   const meta=[[L('Datum','Date'),fmtDate(t.date)+' '+fmtTime(t.date)],[L('Richting','Direction'),t.dir==='long'?'Long':'Short'],['R:R',t.rr!=null?(t.rrEst?'≈ ':'')+t.rr.toFixed(2)+'R'+(t.rrEst?' '+(t.rrEst==='plan'?L('(vast risico)','(fixed risk)'):L('(geschat)','(estimated)')):''):'—'],
     [L('Plan','Plan'),`<span data-pmeta>${t.hadPlan?L('Gevolgd ✓','Followed ✓'):L('Geen plan','No plan')}</span>`],[t.bt&&!t.planSetup?L('Reden','Reason'):'Setup',esc(t.planSetup||(t.bt?(t.reason||'—'):(t.mt5?'—':t.setup||'—')))],[L('Bron','Source'),t.bt?'Backtest':t.mt5?'MT5':L('Handmatig','Manual')]];
   if(t.lots!=null) meta.push(['Lots',fmtN(t.lots,2)]); if(t.entry!=null) meta.push(['Entry',fmtN(t.entry,2)]); if(t.exitPrice!=null) meta.push(['Exit',fmtN(t.exitPrice,2)]); if(t.sl!=null) meta.push(['SL',fmtN(t.sl,2)]); if(t.tp!=null) meta.push(['TP',fmtN(t.tp,2)]); if(t.openTime&&!t.layers) meta.push([L('Geopend','Opened'),fmtDate(t.openTime)+' '+fmtTime(t.openTime)]);
   if(t.risk!=null) meta.push([t.rrEst==='plan'?L('Risico (vast, uit je plan)','Risk (fixed, from your plan)'):t.rrEst?L('Risico (max. tegen je in)','Risk (max adverse)'):L('Risico','Risk'),fmtM(t.risk,A.ccy)]); if(t.plannedRR!=null) meta.push([L('Geplande R:R','Planned R:R'),t.plannedRR.toFixed(2)+'R']);
   if(t.closeReason){ const CR={tp:['Take profit','Take profit'],sl:['Stop loss','Stop loss'],stopout:['Stop-out','Stop-out'],manual:['Handmatig','Manual'],expert:['Door EA','By EA']}[t.closeReason]; if(CR) meta.push([L('Gesloten via','Closed by'),L(CR[0],CR[1])]) }
-  const body=`<div class="tdet"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="dpill ${t.dir}" style="font-size:12px">${dirArrow(t.dir==='long',13)}${t.dir==='long'?'LONG':'SHORT'}</span><b style="font-size:18px">${esc(t.pair)}</b></div>
+  const body=`<div class="tdet">${qi>=0&&Q.length>1?`<div class="tqn"><button class="btn btn-g sm" data-tq="-1" ${qi?'':'disabled'}>${ic('back',15)} ${L('Vorige','Previous')}</button><span>${qi+1} / ${Q.length}</span><button class="btn btn-g sm" data-tq="1" ${qi<Q.length-1?'':'disabled'}>${L('Volgende','Next')} ${ic('next',15)}</button></div>`:''}<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="dpill ${t.dir}" style="font-size:12px">${dirArrow(t.dir==='long',13)}${t.dir==='long'?'LONG':'SHORT'}</span><b style="font-size:18px">${esc(t.pair)}</b></div>
     <div class="big mono ${t.pnl>=0?'pos':'neg'}">${fmtM(t.pnl,A.ccy,{sign:1})}</div>
     <div class="mgrid">${meta.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
     ${planBox(t)}
@@ -8414,6 +8506,10 @@ function openTrade(id){ const t=findTrade(id); if(!t) return; const A=acct();
   p.querySelectorAll('[data-lb]').forEach(el=>el.onclick=()=>lightbox(t.photos,+el.dataset.lb));
   p.querySelectorAll('[data-tdy]').forEach(b=>b.onclick=()=>{ p.close(); setTimeout(()=>openDiary(DB.get('diary',b.dataset.tdy)),isPhone()?240:0) });
   p.querySelectorAll('[data-tdynew]').forEach(b=>b.onclick=()=>{ p.close(); setTimeout(()=>editDiary(null,dKey(t.date)),isPhone()?240:0) });
+  /* v13: door je trades bladeren, ook met de pijltjestoetsen */
+  if(qi>=0){ const step=d=>{ const n=Q[qi+d]; if(n==null) return; document.removeEventListener('keydown',kd); const ae=document.activeElement; if(ae&&ae.blur) ae.blur(); p.close(); setTimeout(()=>openTrade(n,Q),isPhone()?240:0) };
+    const kd=e=>{ if(!document.body.contains(p)){ document.removeEventListener('keydown',kd); return } if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('.lbox')) return; if(e.key==='ArrowRight') step(1); else if(e.key==='ArrowLeft') step(-1) };
+    document.addEventListener('keydown',kd); p.querySelectorAll('[data-tq]').forEach(b=>b.onclick=()=>step(+b.dataset.tq)) }
   p.querySelectorAll('[data-relive]').forEach(b=>b.onclick=()=>{ try{ p.close() }catch(e){} setTimeout(()=>reliveModal({...t,acct:'',ccy:A.ccy}),isPhone()?240:0) });
   p.querySelectorAll('[data-rlopen]').forEach(b=>b.onclick=()=>{ try{ p.close() }catch(e){} reliveOpen(b.dataset.rlopen) });
   p.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ p.close(); setTimeout(()=>openTrade(b.dataset.tr),isPhone()?240:0) });
@@ -8495,7 +8591,8 @@ function openEditor(t){
 }
 
 /* ---------- Kalender ---------- */
-function pgCalendar(){ const A=acct(), c=S.cal, y=c.getFullYear(), mo=c.getMonth(), first=new Date(y,mo,1), nd=new Date(y,mo+1,0).getDate(), lead=(first.getDay()+6)%7, steps=capSteps(A), ph=isPhone();
+function pgCalendar(){ if(S.calY){ const A=acct(); return head(L('Kalender','Calendar'),L('Je hele jaar in één oogopslag. Tik op een maand voor de dagen.','Your whole year at a glance. Tap a month to see its days.'),`<div class="seg2 calmode"><button data-calm="m" class="${S.calY?'':'on'}">${L('Maand','Month')}</button><button data-calm="y" class="${S.calY?'on':''}">${L('Jaar','Year')}</button></div>`)+pgYear(A) }
+  const A=acct(), c=S.cal, y=c.getFullYear(), mo=c.getMonth(), first=new Date(y,mo,1), nd=new Date(y,mo+1,0).getDate(), lead=(first.getDay()+6)%7, steps=capSteps(A), ph=isPhone();
   const days={}; A.trades.forEach(t=>{ const d=new Date(t.date); if(d.getFullYear()===y&&d.getMonth()===mo){ const k=d.getDate(); (days[k]=days[k]||{v:0,n:0,w:0,cap:capAt(A,new Date(y,mo,k).getTime(),steps)}); days[k].v+=t.pnl; days[k].n++; if(t.pnl>0) days[k].w++ } });
   const pct=(v,cap)=>cap?v/cap*100:0, mx=Math.max(1,...Object.values(days).map(d=>Math.abs(d.v)));
   const mt=A.trades.filter(t=>{const d=new Date(t.date);return d.getFullYear()===y&&d.getMonth()===mo}), ms=stats(mt,A), mCap=capAt(A,first.getTime(),steps), tdy=new Date();
@@ -8509,7 +8606,7 @@ function pgCalendar(){ const A=acct(), c=S.cal, y=c.getFullYear(), mo=c.getMonth
       cells+=`<button class="cd ${v?(v.v>0?'p':v.v<0?'n':'z'):'e'} ${today?'today':''}" data-day="${dnum}" ${v?`style="--k:${(0.10+k*0.34).toFixed(3)}"`:''}><span class="dn">${dnum}${v&&!ph?`<i>${v.n}</i>`:''}</span>${v?`<span class="dm mono">${money(v.v)}</span><span class="dp mono">${fmtPct(pct(v.v,v.cap),ph?1:2)}</span>`:''}</button>` }
     cells+=`<div class="cd wk ${wn?(wv>=0?'p':'n'):''}"><span class="dn">${L('Week','Week')} ${r+1}</span>${wn?`<span class="dm mono">${fmtM(wv,A.ccy,{dp:2,sign:1})}</span><span class="dp mono">${fmtPct(pct(wv,wcap),2)} · ${wn} trades</span>`:`<span class="dp">—</span>`}</div>` }
   const dv=Object.values(days);
-  return head(L('Kalender','Calendar'),L('Je resultaat per dag in geld en procent van je kapitaal. Tik op een dag voor de trades.','Your result per day in money and percent of your capital. Tap a day to see its trades.'),'')+
+  return head(L('Kalender','Calendar'),L('Je resultaat per dag in geld en procent van je kapitaal. Tik op een dag voor de trades.','Your result per day in money and percent of your capital. Tap a day to see its trades.'),`<div class="seg2 calmode"><button data-calm="m" class="${S.calY?'':'on'}">${L('Maand','Month')}</button><button data-calm="y" class="${S.calY?'on':''}">${L('Jaar','Year')}</button></div>`)+
    `<div class="jgrid"><div class="box c12 calbox"><div class="calh2"><button class="ib" data-cal="-1">${ic('back')}</button><div class="calt"><b>${first.toLocaleDateString(locale(),{month:'long',year:'numeric'})}</b><span class="${ms.net>=0?'pos':'neg'} mono">${fmtM(ms.net,A.ccy,{sign:1})} · ${fmtPct(pct(ms.net,mCap),2)}</span></div><button class="ib" data-cal="1">${ic('next')}</button></div><div class="jcalg">${cells}</div></div>
    <div class="c12"><div class="kgrid">${kc(L('Maand P&L','Month P&L'),fmtM(ms.net,A.ccy,{sign:1}),ms.net>=0?'pos':'neg',`${fmtPct(pct(ms.net,mCap),2)} · ${ms.n} trades`,'chart')}${kc(L('Winratio','Win rate'),Math.round(ms.wr)+'%','',`${ms.wins}W · ${ms.losses}L`,'target',ms.wr)}${kc(L('Groene dagen','Green days'),Math.round(ms.greenDays)+'%','',`${dv.filter(v=>v.v>0).length} / ${dv.length} ${L('dagen','days')}`,'calendar')}${kc(L('Beste dag','Best day'),dv.length?fmtM(Math.max(...dv.map(v=>v.v)),A.ccy,{sign:1}):'—','pos',dv.length?fmtPct(Math.max(...dv.map(v=>pct(v.v,v.cap))),2):'','arrowup')}${kc(L('Slechtste dag','Worst day'),dv.length?fmtM(Math.min(...dv.map(v=>v.v)),A.ccy,{sign:1}):'—','neg',dv.length?fmtPct(Math.min(...dv.map(v=>pct(v.v,v.cap))),2):'','arrowdown')}</div></div></div>` }
 function openDay(day){ const A=acct(), c=S.cal; const tr=A.trades.filter(t=>{ const d=new Date(t.date); return d.getFullYear()===c.getFullYear()&&d.getMonth()===c.getMonth()&&d.getDate()===day }).sort((a,b)=>new Date(a.date)-new Date(b.date));
@@ -8541,7 +8638,7 @@ function pgStats(){ const A=acct(), tr=A.trades, m=stats(tr,A);
    <div class="box c6"><div class="boxh"><h3>${L('Per weekdag','By weekday')}</h3></div>${hbars(byDay.filter(x=>x.n),A.ccy)}</div>
    <div class="box c6"><div class="boxh"><h3>${L('Per uur van de dag','By hour of day')}</h3></div>${vbars(byHour,A.ccy)}</div>
    <div class="box c6"><div class="boxh"><h3>${L('Per markt','By market')}</h3></div><div class="tscroll">${tbl(grp(t=>t.pair),L('Markt','Market'))}</div></div>
-   <div class="box c6"><div class="boxh"><h3>${A.kind==='bt'?L('Per reden','By reason'):L('Per setup','By setup')}</h3></div><div class="tscroll">${tbl(grp(t=>t.mt5?'MT5':t.setup||L('Geen setup','No setup')),'Setup')}</div></div>
+   <div class="box c6"><div class="boxh"><h3>${A.kind==='bt'?L('Per reden','By reason'):L('Per setup','By setup')}</h3></div><div class="tscroll">${tbl(grp(t=>setupOf(t)||L('Geen setup','No setup')),'Setup')}</div></div>
    <div class="box c6"><div class="boxh"><h3>${L('R-verdeling','R distribution')}</h3></div>${vbars(rd.map(x=>({...x,v:Math.abs(x.v)*(x.l.startsWith('-')?-1:1)})),A.ccy).replace(/title="[^"]*"/g,'')}</div>
    <div class="box c6"><div class="boxh"><h3>${L('Meer cijfers','More numbers')}</h3></div>${[[L('Beste trade','Best trade'),fmtM(m.best,A.ccy,{sign:1}),'pos'],[L('Slechtste trade','Worst trade'),fmtM(m.worst,A.ccy,{sign:1}),'neg'],[L('Langste winreeks','Longest win streak'),m.ws,''],[L('Langste verliesreeks','Longest loss streak'),m.ls,''],[L('Groene dagen','Green days'),Math.round(m.greenDays)+'%',''],[L('Plan gevolgd','Plan followed'),Math.round(m.planPct)+'%',''],[L('Herstelfactor','Recovery factor'),m.rec.toFixed(2),'']].map(([a,b,c])=>`<div class="lrow"><span class="lt">${a}</span><span class="lv mono ${c}">${b}</span></div>`).join('')}</div>
   </div>` }
@@ -8589,7 +8686,7 @@ function pgPlan(){ const P=D.plan, pairs=P.order, sel=pairs.includes(S.planSel)?
   (top?`<div class="box pctop"><span class="chip neg">${ic('coins',14)} ${L('Duurste regel','Costliest rule')}</span><div style="flex:1;min-width:0"><b>${esc(top.t)}</b><small>${top.miss.n}× ${L('overgeslagen','skipped')} · ${fmtM(top.miss.net,acct().ccy,{sign:1})} ${L('op die trades','on those trades')}</small></div><button class="btn btn-g" data-jp="discipline">${L('Bekijk','View')}</button></div>`:'')+
   `<div class="pchips">${pairs.map(p=>`<button class="chip ${p===sel?'on':''}" data-pp="${esc(p)}">${esc(p)}</button>`).join('')}
     <form class="pnew" id="pNewF"><input class="inp" id="pNew" list="pNewL" placeholder="${L('Nieuw pair, bijv. EURUSD','New pair, e.g. EURUSD')}" autocapitalize="characters"><datalist id="pNewL">${known.map(p=>`<option value="${esc(p)}">`).join('')}</datalist><button class="btn btn-g" type="submit">${ic('plus',16)} Pair</button></form></div>
-  <div class="jgrid">${card('*',L('Altijd (alle pairs)','Always (all pairs)'),false)}${sel?card(sel,sel,true):`<div class="box c6 empty"><div class="ei">${ic('plus',22)}</div><h4>${L('Voeg je eerste pair toe','Add your first pair')}</h4><div>${L('Typ hierboven een pair, bijvoorbeeld EURUSD, en zet erin wat je per se wilt zien voordat je instapt.','Type a pair above, for example EURUSD, and add what you need to see before you enter.')}</div></div>`}</div>`+planExtras() }
+  <div class="jgrid">${card('*',L('Altijd (alle pairs)','Always (all pairs)'),false)}${sel?card(sel,sel,true):`<div class="box c6 empty"><div class="ei">${ic('plus',22)}</div><h4>${L('Voeg je eerste pair toe','Add your first pair')}</h4><div>${L('Typ hierboven een pair, bijvoorbeeld EURUSD, en zet erin wat je per se wilt zien voordat je instapt.','Type a pair above, for example EURUSD, and add what you need to see before you enter.')}</div></div>`}</div>`+guardBox()+planExtras() }
 /* v12.11: setups en vast risico horen bij je plan */
 function planExtras(){ const P=D.plan, S2=P.setups||[], A=acct(), auto=planRiskAuto(), noR=D.trades.filter(t=>t.rr==null).length, cur=SETTINGS.currency||'€';
   return `<div class="jgrid" style="margin-top:14px"><div class="box c6"><div class="boxh"><h3>${L('Mijn setups','My setups')}</h3><span class="chip">${S2.length}</span></div>
@@ -8654,9 +8751,9 @@ function perBounds(p){ if(!p) return null; const n=new Date(), y=n.getFullYear()
   return p==='w'?[mon,add(mon,7)]:p==='pw'?[add(mon,-7),mon]:p==='m'?[new Date(y,mo,1),new Date(y,mo+1,1)]:p==='pm'?[new Date(y,mo-1,1),new Date(y,mo,1)]:p==='30'?[add(n,-30),add(n,1)]:null }
 const tfActive=()=>{ const F=S.tf; return !!(F.q||F.res||F.dir||F.pair||F.sess||F.setup||F.per) };
 function filtered(){ const A=acct(), F=S.tf, q=(F.q||'').trim().toLowerCase(), pb=perBounds(F.per);
-  return A.trades.filter(t=>(!F.res||(F.res==='win'?t.pnl>0:F.res==='loss'?t.pnl<0:F.res==='plan'?t.hadPlan:!t.hadPlan))&&(!F.dir||t.dir===F.dir)&&(!F.pair||t.pair===F.pair)
+  return A.trades.filter(t=>(!F.res||(F.res==='win'?t.pnl>0:F.res==='loss'?t.pnl<0:F.res==='plan'?t.hadPlan:F.res==='todo'?tradeTodo(t):!t.hadPlan))&&(!F.dir||t.dir===F.dir)&&(!F.pair||t.pair===F.pair)
     &&(!F.sess||sessOf(t)===F.sess)&&(!F.setup||setupOf(t)===F.setup)&&(!pb||(new Date(t.date)>=pb[0]&&new Date(t.date)<pb[1]))
-    &&(!q||[t.pair,t.setup,t.note,t.reason].join(' ').toLowerCase().includes(q))).sort((a,b)=>new Date(b.date)-new Date(a.date)) }
+    &&(!q||[t.pair,t.setup,t.planSetup,t.note,t.reason].join(' ').toLowerCase().includes(q))).sort((a,b)=>new Date(b.date)-new Date(a.date)) }
 function grp(x){ const n=x.length, net=x.reduce((s,t)=>s+t.pnl,0), w=x.filter(t=>t.pnl>0).length, rs=x.filter(t=>t.rr!=null), pl=x.filter(t=>t.hadPlan).length;
   return {n,net,avg:n?net/n:0,wr:n?w/n*100:0,wins:w,avgR:rs.length?rs.reduce((s,t)=>s+t.rr,0)/rs.length:null,planPct:n?pl/n*100:0} }
 
@@ -8714,6 +8811,172 @@ function openWeekReport(wk){ wk=wk||isoWk(dKey(new Date())); const A=acct();
   const bind=()=>p.querySelectorAll('[data-wrb] [data-tr]').forEach(b=>b.onclick=()=>openTrade(b.dataset.tr));
   bind(); p.querySelectorAll('[data-wp]').forEach(b=>b.onclick=()=>{ wk=wkShift(wk,+b.dataset.wp); p.querySelector('[data-wrb]').innerHTML=weekReportHtml(A,wk); bind();
     const nx=p.querySelector('[data-wp="1"]'); if(nx) nx.disabled=wk>=isoWk(dKey(new Date())) }); return p }
+
+/* ---------- v13: Trade Lab — jouw trades opnieuw, maar dan met regels ----------
+   Eén motor (labRun) voor het Lab, de dagbewaker en de terugblik. Een regel kijkt alleen naar wat je
+   op het moment van instappen al wist: trades die toen al gesloten waren tellen mee, latere niet. */
+const LAB={r:{},best:{},src:null};
+const RNUM=['cap','dayLoss','maxTrades','streak','maxOpen'], RLST=['noSess','noDays'];
+const rulesOn=r=>!!r&&(RNUM.some(k=>r[k]>0)||RLST.some(k=>(r[k]||[]).length)||!!r.dir);
+function cleanRules(r){ const o={}; RNUM.forEach(k=>{ if(+r[k]>0) o[k]=+r[k] }); RLST.forEach(k=>{ if((r[k]||[]).length) o[k]=r[k].slice() }); if(r.dir) o.dir=r.dir; return o }
+const tOpen=t=>new Date(t.openTime||t.date).getTime(), tClose=t=>new Date(t.date).getTime();
+const wdName=(i,long)=>new Date(2024,0,1+i).toLocaleDateString(locale(),{weekday:long?'long':'short'});
+function labRun(tr,r){ r=r||{}; const taken=[], skip=[]; let day=null, D0=[];
+  tr.slice().sort((a,b)=>tOpen(a)-tOpen(b)||tClose(a)-tClose(b)).forEach(t=>{ const o=tOpen(t), k=dKey(o); if(k!==day){ day=k; D0=[] } let why=null;
+    if(r.dir&&t.dir!==r.dir) why='dir'; else if((r.noSess||[]).includes(sessOf(t))) why='sess'; else if((r.noDays||[]).includes((new Date(o).getDay()+6)%7)) why='day';
+    else if(r.maxOpen&&taken.filter(x=>x.c>o).length>=r.maxOpen) why='open';
+    else if(r.maxTrades&&D0.length>=r.maxTrades) why='n';
+    else if(r.dayLoss||r.streak){ const done=D0.filter(x=>x.c<=o).sort((a,b)=>a.c-b.c); let s=0; for(let i=done.length-1;i>=0&&done[i].pnl<0;i--) s++;
+      if(r.dayLoss&&done.reduce((a,x)=>a+x.pnl,0)<=-r.dayLoss) why='loss'; else if(r.streak&&s>=r.streak) why='streak' }
+    if(why){ skip.push({t,why}); return }
+    const cut=!!r.cap&&t.pnl<-r.cap, x={t,c:tClose(t),pnl:cut?-r.cap:t.pnl,cut}; taken.push(x); D0.push(x) });
+  return {taken:taken.sort((a,b)=>a.c-b.c),skip} }
+function labSum(p){ const n=p.length, w=p.filter(x=>x>0), l=p.filter(x=>x<0), gp=w.reduce((a,b)=>a+b,0), gl=-l.reduce((a,b)=>a+b,0); let c=0,pk=0,dd=0; p.forEach(x=>{ c+=x; pk=Math.max(pk,c); dd=Math.max(dd,pk-c) });
+  return {n,net:gp-gl,wr:n?w.length/n*100:0,pf:gl?gp/gl:gp?99:0,dd,aw:w.length?gp/w.length:0,al:l.length?gl/l.length:0,worst:n?Math.min(0,...p):0} }
+const sumT=(tr,r)=>labSum(labRun(tr,r).taken.map(x=>x.pnl));
+/* ronde bedragen voor de schuiven, van klein tot net boven je grootste verlies */
+function moneySteps(mx){ const out=[]; for(let e=0;e<7;e++) [1,1.5,2,2.5,3,4,5,6,7.5].forEach(m=>{ const v=m*Math.pow(10,e); if(v>=2&&(Number.isInteger(v))) out.push(v) }); const hi=out.findIndex(v=>v>=mx); return out.slice(0,hi<0?out.length:Math.max(6,hi+1)) }
+function ruleTxt(k,v,ccy){ const M=x=>fmtM(x,ccy,{dp:0});
+  return k==='cap'?L(`Harde stop: max ${M(v)} verlies per trade`,`Hard stop: max ${M(v)} loss per trade`):k==='dayLoss'?L(`Stoppen na ${M(v)} verlies op een dag`,`Stop after losing ${M(v)} in a day`)
+   :k==='maxTrades'?L(`Max ${v} ${v===1?'trade':'trades'} per dag`,`Max ${v} ${v===1?'trade':'trades'} a day`):k==='streak'?L(`Stoppen na ${v} ${v===1?'verlies':'verliezen op rij'}`,`Stop after ${v} ${v===1?'loss':'losses in a row'}`)
+   :k==='maxOpen'?L(`Max ${v} ${v===1?'trade':'trades'} tegelijk open`,`Max ${v} ${v===1?'trade':'trades'} open at once`):k==='noSess'?L('Niet handelen in ','No trading in ')+v.map(s=>SESS.find(x=>x[0]===s)[1]()).join(', ')
+   :k==='noDays'?L('Niet handelen op ','No trading on ')+v.map(d=>wdName(d,1)).join(', '):v==='long'?L('Alleen long','Long only'):L('Alleen short','Short only') }
+const ruleList=(r,ccy)=>[...RNUM,...RLST,'dir'].filter(k=>Array.isArray(r[k])?r[k].length:r[k]).map(k=>ruleTxt(k,r[k],ccy));
+/* zoekt per soort regel de beste stand en controleert of het geen toeval is:
+   werkt hij in de eerste én de tweede helft van je trades, en blijft er winst over zonder de grootste uitschieter? */
+function labSearch(tr){ if(tr.length<20) return []; const base=sumT(tr,{}), ord=tr.slice().sort((a,b)=>tOpen(a)-tOpen(b)), half=Math.floor(ord.length/2), H=[ord.slice(0,half),ord.slice(half)], HB=H.map(h=>sumT(h,{}).net);
+  const q=(a,p)=>a[Math.min(a.length-1,Math.floor(a.length*p))], los=tr.filter(t=>t.pnl<0).map(t=>-t.pnl).sort((a,b)=>a-b), dl={}; ord.forEach(t=>{ const k=dKey(tOpen(t)); dl[k]=(dl[k]||0)+t.pnl }); const dls=Object.values(dl).filter(v=>v<0).map(v=>-v).sort((a,b)=>a-b);
+  const near=(v,st)=>st.reduce((b,x)=>Math.abs(x-v)<Math.abs(b-v)?x:b,st[0]), uniq=a=>[...new Set(a)], C={cap:[],dayLoss:[],maxTrades:[1,2,3,4,5],streak:[1,2,3],maxOpen:[1,2,3],noSess:SESS.map(s=>[s[0]]),noDays:[0,1,2,3,4,5,6].map(d=>[d]),dir:['long','short']};
+  if(los.length>=5){ const st=moneySteps(los[los.length-1]); C.cap=uniq([.6,.75,.85,.92].map(p=>near(q(los,p),st))) } if(dls.length>=3){ const st=moneySteps(dls[dls.length-1]); C.dayLoss=uniq([.3,.5,.75].map(p=>near(q(dls,p),st))) }
+  const out=[]; Object.entries(C).forEach(([k,vs])=>{ let best=null; vs.forEach(v=>{ const r={[k]:v}, R=labRun(tr,r), s=labSum(R.taken.map(x=>x.pnl)), gain=s.net-base.net, hit=R.skip.length+R.taken.filter(x=>x.cut).length;
+      if(gain<=0||hit<3||s.n<Math.max(10,tr.length*.4)) return;
+      const eff=[...R.skip.map(x=>-x.t.pnl),...R.taken.filter(x=>x.cut).map(x=>x.pnl-x.t.pnl)], top=Math.max(...eff), h=H.map((x,i)=>sumT(x,r).net-HB[i]), rest=gain-top, one=rest<gain*.5, solid=h[0]>0&&h[1]>0&&!one;
+      if(one&&['noSess','noDays','dir'].includes(k)) return; /* een dag of sessie schrappen vanwege één slechte trade is toeval */
+      const c={k,v,r,gain,hit,top,rest,one,solid,net:s.net,score:(solid?1e9:k==='cap'?1e8:0)+(rest>0?rest:0)+gain*1e-3}; if(!best||c.score>best.score) best=c }); if(best) out.push(best) });
+  return out.sort((a,b)=>b.score-a.score) }
+function labCombo(tr,found){ const good=found.filter(f=>f.solid); if(good.length<2) return null; let r={}, net=sumT(tr,{}).net, n=0; const b0=net;
+  for(let i=0;i<3;i++){ let bst=null; good.forEach(f=>{ if(r[f.k]!=null) return; const s=sumT(tr,{...r,...f.r}); if(s.n>=Math.max(10,tr.length*.4)&&s.net>net+Math.abs(b0)*.02&&(!bst||s.net>bst.net)) bst={f,net:s.net} }); if(!bst) break; r={...r,...bst.f.r}; net=bst.net; n++ }
+  return n>1?{r,net,gain:net-b0}:null }
+/* toekomst: 600 keer 100 willekeurige trades trekken uit je eigen resultaten (vaste reeks, dus geen springende cijfers) */
+function labFuture(p,N=100,runs=600){ if(p.length<10) return null; let s=20261221; const rnd=()=>{ s|=0; s=s+0x6D2B79F5|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296 };
+  const G=11, cols=Array.from({length:G},()=>[]); for(let i=0;i<runs;i++){ let c=0; cols[0].push(0); for(let j=1;j<=N;j++){ c+=p[Math.floor(rnd()*p.length)]; if(j%10===0) cols[j/10].push(c) } }
+  const pc=(a,q)=>a[Math.floor((a.length-1)*q)]; cols.forEach(a=>a.sort((x,y)=>x-y)); const e=cols[G-1]; return {lo:cols.map(a=>pc(a,.1)),md:cols.map(a=>pc(a,.5)),hi:cols.map(a=>pc(a,.9)),win:e.filter(x=>x>0).length/e.length*100} }
+
+/* ---- weergave ---- */
+function labTrades(){ return acct().trades.filter(t=>isFinite(t.pnl)&&t.date) }
+function labCfg(tr){ const mx=Math.max(2,...tr.map(t=>-t.pnl)), dl={}; tr.forEach(t=>{ const k=dKey(tOpen(t)); dl[k]=(dl[k]||0)+t.pnl }); const md=Math.max(mx,...Object.values(dl).map(v=>-v));
+  return {cap:moneySteps(mx),dayLoss:moneySteps(md),maxTrades:[1,2,3,4,5,6,7,8,9,10],streak:[1,2,3,4,5,6],maxOpen:[1,2,3,4,5,6,8,10]} }
+const labR=()=>LAB.r[S.acct]||(LAB.r[S.acct]={...(D.plan.guard&&acct().kind==='live'?cleanRules(D.plan.guard):{})});
+const LBLR={cap:()=>L('Harde stop per trade','Hard stop per trade'),dayLoss:()=>L('Max verlies per dag','Max loss per day'),maxTrades:()=>L('Max trades per dag','Max trades per day'),streak:()=>L('Stoppen na verliezen op rij','Stop after losses in a row'),maxOpen:()=>L('Max trades tegelijk open','Max trades open at once')};
+const rVal=(k,v,ccy)=>v?(k==='cap'||k==='dayLoss'?fmtM(v,ccy,{dp:0}):String(v)):L('uit','off');
+function pgLab(){ const A=acct(), tr=labTrades(), r=labR();
+  const src=[...liveKeys(),...D.bt.sessions.filter(s=>s.trades.length).map(s=>'bt:'+s.id)].map(k=>withAcct(k,x=>({k,name:x.name,n:x.trades.length,bt:x.kind==='bt'}))).filter(x=>x.n||x.k===S.acct);
+  const top=head('Trade Lab',L('Speel je eigen trades opnieuw af met andere regels en zie wat het had opgeleverd.','Replay your own trades with different rules and see what they would have made.'),'')+
+    (src.length>1?`<div class="labsrc">${src.map(x=>`<button class="chip ${x.k===S.acct?'on':''}" data-labsrc="${esc(x.k)}">${ic(x.bt?'chart':'plug',14)} ${esc(x.name)} <small>${x.n}</small></button>`).join('')}</div>`:'');
+  if(tr.length<5) return top+`<div class="box empty"><div class="ei">${ic('flask',24)}</div><h4>${L('Nog te weinig trades','Not enough trades yet')}</h4><div>${L('Het Lab heeft minstens 5 trades nodig. Kies een andere rekening of doe een backtest.','The Lab needs at least 5 trades. Pick another account or run a backtest.')}</div></div>`;
+  const C=labCfg(tr), base=labSum(tr.slice().sort((a,b)=>tClose(a)-tClose(b)).map(t=>t.pnl)), worst=tr.reduce((a,b)=>b.pnl<a.pnl?b:a), F=v=>fmtM(v,A.ccy,{sign:1});
+  const leak=base.aw&&-worst.pnl>base.aw*5?`<div class="box lableak"><span class="fhi neg">${ic('target',19)}</span><div><b>${L('Je grootste lek: één trade','Your biggest leak: one trade')}</b><p>${L(`Op ${fmtDate(worst.date,{day:'numeric',month:'long'})} verloor je <b class="neg">${F(worst.pnl)}</b> op ${esc(worst.pair)}. Dat zijn ongeveer <b>${Math.round(-worst.pnl/base.aw)} gemiddelde winsttrades</b>. Zonder die ene trade stond je op <b class="${base.net-worst.pnl>=0?'pos':'neg'}">${F(base.net-worst.pnl)}</b> in plaats van <b>${F(base.net)}</b>.`,`On ${fmtDate(worst.date,{day:'numeric',month:'long'})} you lost <b class="neg">${F(worst.pnl)}</b> on ${esc(worst.pair)}. That is about <b>${Math.round(-worst.pnl/base.aw)} average winners</b>. Without that one trade you would be at <b class="${base.net-worst.pnl>=0?'pos':'neg'}">${F(base.net-worst.pnl)}</b> instead of <b>${F(base.net)}</b>.`)}</p></div><button class="btn btn-g" data-tr="${esc(worst.id)}">${L('Bekijk trade','View trade')}</button></div>`:'';
+  const sl=k=>{ const st=C[k], i=r[k]?st.reduce((b,x,j)=>Math.abs(x-r[k])<Math.abs(st[b]-r[k])?j:b,0):st.length; return `<label class="labsl ${r[k]?'on':''}" data-lw="${k}"><span><b>${LBLR[k]()}</b><output class="mono">${rVal(k,r[k],A.ccy)}</output></span><input type="range" min="0" max="${st.length}" step="1" value="${i}" data-ls="${k}" aria-label="${LBLR[k]()}"></label>` };
+  const ck=(k,v,l)=>`<button class="chip ${(k==='dir'?!r.dir||r.dir===v:!(r[k]||[]).includes(v))?'on':''}" data-lc="${k}|${v}">${l}</button>`;
+  const days=[...new Set(tr.map(t=>(new Date(tOpen(t)).getDay()+6)%7))].sort((a,b)=>a-b);
+  return top+leak+`<div class="labg"><div class="box labctl"><div class="boxh"><h3>${L('Regels','Rules')}</h3><span class="chip" id="labMini"></span><button class="link" data-lreset>${L('Wissen','Reset')}</button></div>
+     ${RNUM.map(sl).join('')}
+     <div class="pcg">${L('Sessies','Sessions')}</div><div class="psets">${SESS.map(([k,l])=>ck('noSess',k,l())).join('')}</div>
+     <div class="pcg">${L('Dagen','Days')}</div><div class="psets">${days.map(d=>ck('noDays',d,wdName(d))).join('')}</div>
+     <div class="pcg">${L('Richting','Direction')}</div><div class="psets">${ck('dir','long','Long')}${ck('dir','short','Short')}</div></div>
+    <div class="labout" id="labOut">${labOut(A,tr,r)}</div></div>
+   <div class="box labfind"><div class="boxh"><h3>${ic('spark',17)} ${L('Orion zoekt je beste regels','Orion finds your best rules')}</h3><button class="btn btn-p" data-lfind>${ic('flask',16)} ${LAB.best[S.acct]?L('Opnieuw zoeken','Search again'):L('Zoek in mijn trades','Search my trades')}</button></div><div id="labFind">${labFindHtml(A,tr)}</div></div>`+btLiveBox() }
+function labLines(a,b,ccy){ const W=1000,H=250,p=8; const run=x=>{ let c=0; return [0,...x.map(v=>c+=v)] }, P=run(a), Q=b?run(b):null, all=[...P,...(Q||[])], mn=Math.min(...all), mx=Math.max(...all), rg=mx-mn||1, N=P.length-1;
+  const X=i=>p+(W-2*p)*i/(N||1), Y=v=>H-p-(H-2*p)*(v-mn)/rg, path=s=>s.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  return `<div class="labch"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${L('Resultaat per trade','Result per trade')}"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line2)" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/><path d="${path(P)}" fill="none" stroke="var(--ink3)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>${Q?`<path d="${path(Q)}" fill="none" stroke="var(--accent)" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}</svg><span class="labmx mono">${fmtM(mx,ccy,{dp:0,sign:1})}</span><span class="labmn mono">${fmtM(mn,ccy,{dp:0,sign:1})}</span></div>` }
+function fanSvg(f,mn,mx,col,ccy){ const W=400,H=130,Y=v=>H-6-(H-12)*(v-mn)/((mx-mn)||1), X=i=>W*i/10, ln=a=>a.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${ln(f.hi)} ${f.lo.map((v,i)=>'L'+X(10-i)+' '+Y(f.lo[10-i]).toFixed(1)).join(' ')} Z" fill="${col}" opacity=".18"/><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line2)" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/><path d="${ln(f.md)}" fill="none" stroke="${col}" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>` }
+function labOut(A,tr,r){ const on=rulesOn(r), ord=tr.slice().sort((a,b)=>tClose(a)-tClose(b)), p0=ord.map(t=>t.pnl), R=labRun(tr,r), m=new Map(R.taken.map(x=>[x.t,x.pnl])), p1=R.taken.map(x=>x.pnl), a=labSum(p0), b=labSum(p1), F=v=>fmtM(v,A.ccy,{sign:1}), d=b.net-a.net;
+  /* overgeslagen trades tellen als 0, zodat beide lijnen gelijk oplopen */
+  const row=(l,x,y,good)=>`<div class="labk"><small>${l}</small><b class="mono ${on?(good==null?'':good?'pos':'neg'):''}">${on?y:x}</b><span>${on?L('was ','was ')+x:'&nbsp;'}</span></div>`, pf=v=>v>=99?'∞':v.toFixed(2);
+  const cut=R.taken.filter(x=>x.cut), avoided=R.skip.filter(x=>x.t.pnl<0).reduce((s,x)=>s-x.t.pnl,0)+cut.reduce((s,x)=>s+x.pnl-x.t.pnl,0), missed=R.skip.filter(x=>x.t.pnl>0).reduce((s,x)=>s+x.t.pnl,0), f0=labFuture(p0), f1=on?labFuture(p1):null, g=cleanRules(D.plan.guard||{}), same=JSON.stringify(g)===JSON.stringify(cleanRules(r));
+  const all=[f0,f1].filter(Boolean), mn=Math.min(0,...all.flatMap(f=>f.lo)), mx=Math.max(0,...all.flatMap(f=>f.hi)), fan=(f,t,col)=>`<div class="labfan"><div><b>${t}</b><span class="chip ${f.win>=50?'pos':'neg'}">${Math.round(f.win)}% ${L('kans op winst','chance of profit')}</span></div>${fanSvg(f,mn,mx,col,A.ccy)}<small>${L('Meestal rond','Usually around')} <b class="mono">${fmtM(f.md[10],A.ccy,{dp:0,sign:1})}</b> · ${L('tussen','between')} ${fmtM(f.lo[10],A.ccy,{dp:0,sign:1})} ${L('en','and')} ${fmtM(f.hi[10],A.ccy,{dp:0,sign:1})}</small></div>`;
+  const chg=[...R.skip.map(x=>({t:x.t,e:-x.t.pnl})),...cut.map(x=>({t:x.t,e:x.pnl-x.t.pnl}))].sort((x,y)=>Math.abs(y.e)-Math.abs(x.e));
+  return `<div class="box"><div class="labhead"><div><small>${on?L('Met deze regels','With these rules'):L('Zoals het echt ging','As it really went')}</small><div class="big mono ${(on?b:a).net>=0?'pos':'neg'}">${F(on?b.net:a.net)}</div></div>${on?`<span class="chip ${d>=0?'pos':'neg'}">${F(d)} ${L('verschil','difference')}</span>`:`<span class="chip">${L('Schuif aan een regel om te vergelijken','Move a rule to compare')}</span>`}</div>
+     ${labLines(p0,on?ord.map(t=>m.has(t)?m.get(t):0):null,A.ccy)}<div class="lableg"><span><i style="background:var(--ink3)"></i>${L('Echt','Real')}</span>${on?`<span><i style="background:var(--accent)"></i>${L('Met regels','With rules')}</span>`:''}</div>
+     <div class="labks">${row('Trades',a.n,b.n)}${row('Winrate',Math.round(a.wr)+'%',Math.round(b.wr)+'%',b.wr>=a.wr)}${row(L('Winstfactor','Profit factor'),pf(a.pf),pf(b.pf),b.pf>=a.pf)}${row(L('Diepste dip','Deepest dip'),fmtM(-a.dd,A.ccy,{dp:0}),fmtM(-b.dd,A.ccy,{dp:0}),b.dd<=a.dd)}</div>
+     ${on?`<div class="labact"><p>${L(`${[R.skip.length?`${R.skip.length} ${R.skip.length===1?'trade':'trades'} niet genomen`:'',cut.length?`${cut.length} eerder gestopt`:''].filter(Boolean).join(', ')||'Geen enkele trade verandert'}. <b class="pos">${fmtM(avoided,A.ccy)}</b> verlies voorkomen, <b class="neg">${fmtM(missed,A.ccy)}</b> winst gemist.`,`${[R.skip.length?`${R.skip.length} ${R.skip.length===1?'trade':'trades'} not taken`:'',cut.length?`${cut.length} stopped earlier`:''].filter(Boolean).join(', ')||'No trade changes'}. <b class="pos">${fmtM(avoided,A.ccy)}</b> loss avoided, <b class="neg">${fmtM(missed,A.ccy)}</b> profit missed.`)}</p>
+       <button class="btn btn-p" data-lguard ${same?'disabled':''}>${ic('shield',16)} ${same?L('Dit zijn je regels','These are your rules'):L('Maak dit mijn regels','Make these my rules')}</button></div>
+       ${chg.length?`<details class="labdet"><summary>${L('Welke trades maken het verschil?','Which trades make the difference?')}</summary>${chg.slice(0,8).map(x=>`<button class="lrow" data-tr="${esc(x.t.id)}"><span class="lt">${fmtDate(x.t.date,{day:'numeric',month:'short'})} · ${esc(x.t.pair)} · ${F(x.t.pnl)}</span><span class="lv mono ${x.e>=0?'pos':'neg'}">${F(x.e)}</span></button>`).join('')}</details>`:''}
+       ${r.cap?`<div class="pcs">${L('De harde stop gaat ervan uit dat je stop precies wordt geraakt. Winnaars die onderweg dieper in de min stonden, waren misschien ook gestopt; dat staat niet in je data.','The hard stop assumes your stop fills exactly. Winners that were deeper in the red along the way might also have been stopped; your data does not show that.')}</div>`:''}`:''}</div>
+   ${f0?`<div class="box"><div class="boxh"><h3>${L('Je volgende 100 trades','Your next 100 trades')}</h3></div><div class="labfans">${fan(f0,L('Als je zo doorgaat','If you carry on like this'),'var(--ink3)')}${f1?fan(f1,L('Met deze regels','With these rules'),'var(--accent)'):''}</div><div class="pcs">${L('600 simulaties met willekeurige trades uit je eigen geschiedenis. Een schatting, geen voorspelling.','600 simulations drawing random trades from your own history. An estimate, not a prediction.')}</div></div>`:''}` }
+function labFindHtml(A,tr){ const B=LAB.best[S.acct]; if(!B) return `<div class="muted">${L('Orion probeert tientallen regels op je trades en controleert of ze echt werken of alleen toeval zijn.','Orion tries dozens of rules on your trades and checks whether they really work or are just luck.')}</div>`;
+  if(!B.list.length) return `<div class="muted">${tr.length<20?L('Hiervoor zijn minstens 20 trades nodig.','This needs at least 20 trades.'):L('Geen enkele regel had je resultaat duidelijk verbeterd.','No single rule would have clearly improved your result.')}</div>`;
+  const F=v=>fmtM(v,A.ccy,{sign:1}), it=(t,sub,gain,cls,lab,i)=>`<div class="labit"><div><b>${t}</b><small><span class="chip ${cls}">${lab}</span> ${sub}</small></div><b class="mono pos">${F(gain)}</b><button class="btn btn-g sm" data-lapply="${i}">${L('Proberen','Try')}</button></div>`;
+  return (B.combo?it(ruleList(B.combo.r,A.ccy).map(esc).join(' + '),L('beste combinatie van stevige regels','best combination of solid rules'),B.combo.gain,'acc',L('Combinatie','Combination'),'c'):'')+
+    B.list.slice(0,6).map((f,i)=>it(esc(ruleTxt(f.k,f.v,A.ccy)),f.solid?L('hielp in beide helften van je trades','helped in both halves of your trades'):f.k==='cap'&&f.one?L(`had vooral je grootste verlies beperkt (${F(f.top)}); precies waar een stop voor is`,`would mainly have limited your biggest loss (${F(f.top)}); exactly what a stop is for`):f.one?L(`leunt vooral op één trade (${F(f.top)})`,`rests mostly on one trade (${F(f.top)})`):L('hielp maar in één helft van je trades','helped in only one half of your trades'),f.gain,f.solid?'pos':f.k==='cap'&&f.one?'acc':'amber',f.solid?L('Stevig','Solid'):f.k==='cap'&&f.one?L('Vangnet','Safety net'):L('Kan toeval zijn','May be luck'),i)).join('')+
+    `<div class="pcs">${L('Dit is terugkijken: een regel die toen werkte, hoeft straks niet te werken. Hoe meer trades, hoe betrouwbaarder.','This is hindsight: a rule that worked then may not work later. More trades make it more reliable.')}</div>` }
+/* backtest naast echt: handel je live zoals je test? */
+function btLiveBox(){ const lv=liveKeys().flatMap(k=>withAcct(k,A=>A.trades.map(t=>t.pnl))), bt=D.bt.sessions.filter(s=>s.trades.length); const bp=bt.flatMap(s=>s.trades.map(t=>t.pnl)); if(lv.length<10||bp.length<10) return '';
+  const a=labSum(bp), b=labSum(lv), rt=m=>m.al?m.aw/m.al:0, wx=m=>m.aw?-m.worst/m.aw:0, rows=[['Trades',a.n,b.n],['Winrate',Math.round(a.wr)+'%',Math.round(b.wr)+'%'],[L('Winstfactor','Profit factor'),a.pf>=99?'∞':a.pf.toFixed(2),b.pf>=99?'∞':b.pf.toFixed(2)],[L('Gem. winst ÷ gem. verlies','Avg win ÷ avg loss'),rt(a).toFixed(2),rt(b).toFixed(2)],[L('Grootste verlies in winsttrades','Largest loss in winning trades'),Math.round(wx(a))+'×',Math.round(wx(b))+'×']];
+  const same=wx(a)>5&&wx(b)>5, msg=same?L('In je backtests én live gebeurt hetzelfde: je wint vaak, maar een paar grote verliezen eten alles op. Oefen de harde stop eerst in een backtest.','The same thing happens in your backtests and live: you win often, but a few big losses eat it all. Practise the hard stop in a backtest first.')
+    :a.pf>b.pf*1.25?L('Je backtests doen het beter dan je echte trades. Kijk of je live andere instapmomenten of een ander risico neemt.','Your backtests do better than your real trades. Check whether you enter differently or risk more live.'):b.pf>a.pf*1.25?L('Live doe je het beter dan in je backtests.','You do better live than in your backtests.'):L('Je handelt live ongeveer zoals in je backtests.','You trade live roughly the way you do in backtests.');
+  return `<div class="box"><div class="boxh"><h3>${L('Backtest naast echt','Backtest next to real')}</h3></div><p class="pclead">${msg}</p><table class="mtable"><thead><tr><th></th><th>Backtest</th><th>Live</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td class="mono"><b>${x[1]}</b></td><td class="mono"><b>${x[2]}</b></td></tr>`).join('')}</tbody></table></div>` }
+function bindLab(m){ const A=acct(), tr=labTrades(), r=labR(), C=tr.length>=5?labCfg(tr):null, out=m.querySelector('#labOut');
+  const trs=()=>m.querySelectorAll('#labOut [data-tr]').forEach(b=>b.onclick=()=>openTrade(b.dataset.tr));
+  const guard=()=>{ const g=m.querySelector('[data-lguard]'); if(g) g.onclick=async()=>{ g.disabled=true; await saveGuard(cleanRules(r)); haptic('ok'); toast(L('Dit zijn nu je regels','These are now your rules'),L('De dagbewaker op Overzicht houdt ze in de gaten.','The day guard on Overview keeps an eye on them.'),'ok',3500); paint() } };
+  const mini=()=>{ const e=m.querySelector('#labMini'); if(!e) return; const on=rulesOn(r), d=on?sumT(tr,r).net-sumT(tr,{}).net:0; e.textContent=on?fmtM(d,A.ccy,{sign:1,dp:0}):L('geen','none'); e.className='chip '+(on?(d>=0?'pos':'neg'):'') };
+  let raf=0; const paint=()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ if(!out) return; const op=out.querySelector('details')?.open; out.innerHTML=labOut(A,tr,r); if(op&&out.querySelector('details')) out.querySelector('details').open=true; trs(); guard(); mini() }) };
+  m.querySelectorAll('[data-ls]').forEach(i=>i.oninput=()=>{ const k=i.dataset.ls, v=C[k][+i.value]; if(v) r[k]=v; else delete r[k]; const w=i.closest('.labsl'); w.classList.toggle('on',!!v); w.querySelector('output').textContent=rVal(k,v,A.ccy); haptic('tick'); paint() });
+  m.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{ let [k,v]=b.dataset.lc.split('|'); if(k==='dir') r.dir=r.dir?null:(v==='long'?'short':'long'); else { if(k==='noDays') v=+v; const s=new Set(r[k]||[]); s.has(v)?s.delete(v):s.add(v); r[k]=[...s] }
+    m.querySelectorAll('[data-lc]').forEach(x=>{ const [a,w]=x.dataset.lc.split('|'); x.classList.toggle('on',a==='dir'?!r.dir||r.dir===w:!(r[a]||[]).includes(a==='noDays'?+w:w)) }); haptic('tick'); paint() });
+  const keep=()=>{ const y=m.scrollTop; render(); m.scrollTop=y };
+  const rs=m.querySelector('[data-lreset]'); if(rs) rs.onclick=()=>{ LAB.r[S.acct]={}; keep() };
+  m.querySelectorAll('[data-labsrc]').forEach(b=>b.onclick=()=>{ S.acct=b.dataset.labsrc; lsSet('twfj_acct',S.acct); render() });
+  const fb=m.querySelector('[data-lfind]'); if(fb) fb.onclick=()=>{ fb.disabled=true; setTimeout(()=>{ const list=labSearch(tr); LAB.best[S.acct]={list,combo:labCombo(tr,list)}; haptic('ok'); keep() },30) };
+  m.querySelectorAll('[data-lapply]').forEach(b=>b.onclick=()=>{ const B=LAB.best[S.acct], f=b.dataset.lapply==='c'?B.combo:B.list[+b.dataset.lapply]; LAB.r[S.acct]=cleanRules(f.r); render(); const o=$('#labOut'); if(o) o.scrollIntoView({block:'start',behavior:'smooth'}) });
+  trs(); guard(); mini() }
+
+/* ---------- v13: dagbewaker — jouw eigen regels, live bijgehouden ---------- */
+async function saveGuard(g){ D.plan.guard=rulesOn(g)?g:null; LAB.r={}; await savePlan() }
+function guardState(A){ const g=D.plan.guard; if(!rulesOn(g)||A.kind!=='live') return null; const k=dKey(new Date()), td=A.trades.filter(t=>dKey(tOpen(t))===k||dKey(t.date)===k).sort((a,b)=>tClose(a)-tClose(b)), net=td.reduce((s,t)=>s+t.pnl,0); let s=0; for(let i=td.length-1;i>=0&&td[i].pnl<0;i--) s++;
+  const worst=td.length?Math.max(0,...td.map(t=>-t.pnl)):0, now=new Date(), m=[], M=v=>S.blur?'••••':fmtM(v,A.ccy,{dp:0});
+  if(g.maxTrades) m.push({k:'n',l:LBLR.maxTrades(),v:td.length+' / '+g.maxTrades,p:td.length/g.maxTrades,stop:td.length>=g.maxTrades,over:td.length>g.maxTrades,t:L(`Je hebt vandaag ${td.length} trades gedaan, je maximum is ${g.maxTrades}.`,`You made ${td.length} trades today, your maximum is ${g.maxTrades}.`)});
+  if(g.dayLoss) m.push({k:'loss',l:LBLR.dayLoss(),v:M(Math.max(0,-net))+' / '+M(g.dayLoss),p:Math.max(0,-net)/g.dayLoss,stop:-net>=g.dayLoss,t:L(`Je staat vandaag ${fmtM(net,A.ccy)}. Je grens is ${fmtM(g.dayLoss,A.ccy,{dp:0})}.`,`You are at ${fmtM(net,A.ccy)} today. Your limit is ${fmtM(g.dayLoss,A.ccy,{dp:0})}.`)});
+  if(g.streak) m.push({k:'streak',l:L('Verliezen op rij','Losses in a row'),v:s+' / '+g.streak,p:s/g.streak,stop:s>=g.streak,t:L(`${s} verliezen op rij. Morgen weer een dag.`,`${s} losses in a row. Tomorrow is another day.`)});
+  if(g.cap) m.push({k:'cap',l:LBLR.cap(),v:M(worst)+' / '+M(g.cap),p:worst/g.cap,over:worst>g.cap*1.05});
+  const sess=sessOf({date:now}), wd=(now.getDay()+6)%7, off=(g.noSess||[]).includes(sess)?L('Je handelt niet in deze sessie: ','You do not trade this session: ')+SESS.find(x=>x[0]===sess)[1]():(g.noDays||[]).includes(wd)?L('Je handelt niet op ','You do not trade on ')+wdName(wd,1):null;
+  return {g,m,td,net,stop:m.find(x=>x.stop),off,warn:m.some(x=>x.p>=.66)} }
+function guardCard(A){ if(A.kind!=='live') return ''; const G=guardState(A);
+  if(!G){ if(A.trades.length<10||lsGet('twfj_labhint')==='0') return ''; return `<div class="box fhint c12"><span class="fhi">${ic('flask',19)}</span><div style="flex:1;min-width:0"><b>${L('Nieuw: Trade Lab','New: Trade Lab')}</b><small>${L('Test welke regels je resultaat hadden verbeterd en laat de dagbewaker ze voor je bijhouden.','Test which rules would have improved your result and let the day guard track them for you.')}</small></div><button class="btn btn-p" data-jp="lab">${L('Open Lab','Open Lab')}</button><button class="ib" data-labhide title="${L('Verbergen','Hide')}">${ic('x',16)}</button></div>` }
+  const st=G.stop?['neg',L('Stop voor vandaag','Stop for today')]:G.off?['amber',L('Nu niet handelen','Do not trade now')]:G.warn?['amber',L('Bijna bij je grens','Close to your limit')]:['pos',L('Je mag handelen','You can trade')];
+  return `<div class="box fcoach guardc c12"><div class="fch"><span class="fhi">${ic('shield',19)}</span><div style="flex:1;min-width:0"><b>${L('Dagbewaker','Day guard')}</b><small>${G.stop&&G.stop.t?G.stop.t:G.off||L('Jouw regels voor vandaag','Your rules for today')}</small></div><span class="chip ${st[0]}">${st[1]}</span><button class="ib" data-jp="plan" title="${L('Regels aanpassen','Edit rules')}">${ic('gear',16)}</button></div>
+    ${G.m.length?`<div class="fmg">${G.m.map(x=>`<div class="fm"><div class="fml">${x.l}</div><div class="fmv mono">${x.v}</div><div class="fmb"><i style="width:${Math.max(0,Math.min(100,x.p*100))}%;background:${x.stop||x.over?'var(--neg)':x.p>=.66?'var(--amber)':'var(--accent)'}"></i></div></div>`).join('')}</div>`:''}</div>` }
+/* bij Plan: regels met de hand invullen, plus wat ze in het verleden hadden gedaan */
+function guardBox(){ const g=D.plan.guard||{}, cur=SETTINGS.currency||'€', on=rulesOn(g), A=withAcct(S.acct.startsWith('bt:')?'live':S.acct,x=>x), tr=A.trades;
+  const f=(k,ph)=>`<div class="field"><label>${LBLR[k]()}${k==='cap'||k==='dayLoss'?` (${esc(cur)})`:''}</label><input class="inp" data-gf="${k}" inputmode="decimal" value="${g[k]?String(g[k]).replace('.',','):''}" placeholder="${ph}"></div>`;
+  let past=''; if(on&&tr.length){ const R=labRun(tr,g), n=R.skip.length+R.taken.filter(x=>x.cut).length, d=labSum(R.taken.map(x=>x.pnl)).net-labSum(tr.map(t=>t.pnl)).net; past=`<div class="pcs">${n?L(`Terugkijkend braken ${n} van je ${tr.length} trades deze regels. Met de regels was je resultaat ${fmtM(Math.abs(d),A.ccy)} ${d>=0?'hoger':'lager'} geweest.`,`Looking back, ${n} of your ${tr.length} trades broke these rules. With them your result would have been ${fmtM(Math.abs(d),A.ccy)} ${d>=0?'higher':'lower'}.`):L('Terugkijkend brak geen enkele trade deze regels.','Looking back, no trade broke these rules.')}</div>` }
+  const ex=ruleList({noSess:g.noSess,noDays:g.noDays,dir:g.dir},A.ccy);
+  return `<div class="box" style="margin-top:14px"><div class="boxh"><h3>${ic('shield',17)} ${L('Dagbewaker','Day guard')}</h3><button class="btn btn-g" data-jp="lab">${ic('flask',16)} ${L('Test in Trade Lab','Test in Trade Lab')}</button></div>
+    <div class="muted" style="font-size:13.5px;margin:0 0 12px">${L('Jouw grenzen per dag. Op Overzicht zie je live hoe je ervoor staat, en je krijgt een melding als je moet stoppen. Leeg = geen grens.','Your limits per day. Overview shows live where you stand, and you get an alert when it is time to stop. Empty = no limit.')}</div>
+    <form id="gF"><div class="guardg">${f('cap',L('bijv. 25','e.g. 25'))}${f('dayLoss',L('bijv. 50','e.g. 50'))}${f('maxTrades',L('bijv. 3','e.g. 3'))}${f('streak',L('bijv. 2','e.g. 2'))}${f('maxOpen',L('bijv. 2','e.g. 2'))}</div>
+    <div class="pcs">${L('MT5 stuurt alleen gesloten trades door. De dagbewaker telt een trade dus mee zodra je hem sluit; het maximum tegelijk open werkt alleen in de terugblik en het Lab.','MT5 only sends closed trades. The day guard counts a trade once you close it; the maximum open at once only works in the look-back and the Lab.')}</div>${ex.length?`<div class="pcs">${ex.map(esc).join(' · ')}</div>`:''}${past}<div class="labact" style="margin-top:12px"><span></span>${on?`<button type="button" class="btn btn-g" data-goff>${L('Uitzetten','Turn off')}</button>`:''}<button class="btn btn-p" type="submit">${L('Opslaan','Save')}</button></div></form></div>` }
+function bindGuard(m){ const f=m.querySelector('#gF'); if(!f) return; f.onsubmit=async e=>{ e.preventDefault(); const g=cleanRules(D.plan.guard||{}); let bad=false; f.querySelectorAll('[data-gf]').forEach(i=>{ const k=i.dataset.gf, raw=i.value.trim().replace(/\s/g,'').replace(',','.'), v=k==='cap'||k==='dayLoss'?parseFloat(raw):Math.round(parseFloat(raw)); if(!raw) delete g[k]; else if(!(v>0)||!/^\d+(\.\d+)?$/.test(raw)) bad=true; else g[k]=v });
+    if(bad){ toast(L('Ongeldige waarde','Invalid value'),L('Vul een getal groter dan 0 in, of laat het leeg.','Enter a number above 0, or leave it empty.'),'bad'); return } await saveGuard(g); render(); toast(L('Opgeslagen','Saved'),'','ok',1500) };
+  const o=f.querySelector('[data-goff]'); if(o) o.onclick=async()=>{ await saveGuard(null); render() } }
+function guardAlerts(fire){ if(!rulesOn(D.plan.guard)) return; liveKeys().forEach(k=>withAcct(k,A=>{ const G=guardState(A); if(!G||!G.td.length) return; if(G.stop) fire(k+':guard-'+G.stop.k,'bad',L('Stop voor vandaag ✋','Stop for today ✋'),G.stop.t+(liveKeys().length>1?' ('+A.name+')':'')) })) }
+/* nieuwe MT5-trades vanzelf binnenhalen terwijl de app open staat (alleen lezen) */
+let _tNew=null, _tBusy=false;
+async function pollTrades(){ if(!ME||!D.ready||_tBusy) return; _tBusy=true; try{ const {data,error}=await sb.from('trades').select('id').eq('user_id',ME.id).order('created_at',{ascending:false}).limit(1); if(error) return; const id=data&&data[0]?String(data[0].id):'';
+    const known=!id||D.trades.some(t=>String(t.id)===id); if(known||_tNew===id) return; _tNew=id; const n0=D.trades.length; await fetchTrades(); const n=D.trades.length-n0; if(n>0) toast(n===1?L('Nieuwe trade binnen','New trade in'):n+L(' nieuwe trades binnen',' new trades in'),L('Je journal is bijgewerkt.','Your journal is up to date.'),'ok',3000);
+    const ae=document.activeElement, typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName); if($('#main .jpage')&&!typing&&!SEL.on&&!document.querySelector('.ov,.tvsheet')) render(); runCoach() }catch(e){} finally{ _tBusy=false } }
+setInterval(()=>{ if(!document.hidden||window.twfApp) pollTrades() },60000);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') pollTrades() });
+
+/* ---------- v13: trades achter elkaar aanvullen ---------- */
+const tradeTodo=t=>!t.bt&&!(t.note||'').trim()&&!setupOf(t)&&!(t.pchk&&planAns(t.pchk)!=null);
+
+/* ---------- v13: jaaroverzicht in de kalender ---------- */
+function pgYear(A){ const y=S.cal.getFullYear(), steps=capSteps(A), mo=Array.from({length:12},(_,i)=>({i,v:0,n:0,w:0,d:{}})); A.trades.forEach(t=>{ const d=new Date(t.date); if(d.getFullYear()!==y) return; const m=mo[d.getMonth()]; m.v+=t.pnl; m.n++; if(t.pnl>0) m.w++; m.d[d.getDate()]=(m.d[d.getDate()]||0)+t.pnl });
+  const act=mo.filter(m=>m.n), tot=act.reduce((s,m)=>s+m.v,0), mx=Math.max(1,...mo.flatMap(m=>Object.values(m.d).map(Math.abs))), best=act.length?act.reduce((a,b)=>b.v>a.v?b:a):null, worst=act.length?act.reduce((a,b)=>b.v<a.v?b:a):null, nm=(i,l)=>new Date(y,i,1).toLocaleDateString(locale(),{month:l?'long':'short'}), F=v=>fmtM(v,A.ccy,{sign:1}), now=new Date(), dn=act.flatMap(m=>Object.values(m.d));
+  const card=m=>{ const lead=(new Date(y,m.i,1).getDay()+6)%7, nd=new Date(y,m.i+1,0).getDate(), cap=capAt(A,new Date(y,m.i,1).getTime(),steps); return `<button class="yrm ${m.n?'':'e'} ${y===now.getFullYear()&&m.i===now.getMonth()?'now':''}" data-yrm="${m.i}"><span class="yrh"><b>${nm(m.i,1)}</b><span class="mono ${m.n?(m.v>=0?'pos':'neg'):''}">${m.n?F(m.v):'–'}</span></span><span class="yrg">${'<i class="o"></i>'.repeat(lead)}${Array.from({length:nd},(_,j)=>{ const v=m.d[j+1]; return `<i ${v!=null?`class="${v>=0?'p':'n'}" style="--k:${(.28+.72*Math.sqrt(Math.abs(v)/mx)).toFixed(2)}"`:''}></i>` }).join('')}</span><small>${m.n?`${m.n} trades · ${Math.round(m.w/m.n*100)}% · ${fmtPct(cap?m.v/cap*100:0)}`:L('Geen trades','No trades')}</small></button>` };
+  return `<div class="box calbox"><div class="calh2"><button class="ib" data-caly="-1" aria-label="${L('Vorig jaar','Previous year')}">${ic('back')}</button><div class="calt"><b>${y}</b><span class="${tot>=0?'pos':'neg'} mono">${F(tot)}</span></div><button class="ib" data-caly="1" aria-label="${L('Volgend jaar','Next year')}">${ic('next')}</button></div><div class="yrs">${mo.map(card).join('')}</div></div>
+   <div class="kgrid" style="margin-top:14px">${kc(L('Jaar P&L','Year P&L'),F(tot),tot>=0?'pos':'neg',act.reduce((s,m)=>s+m.n,0)+' trades','chart')}${kc(L('Beste maand','Best month'),best?F(best.v):'—',best&&best.v>=0?'pos':'neg',best?nm(best.i,1):'','arrowup')}${kc(L('Slechtste maand','Worst month'),worst?F(worst.v):'—',worst&&worst.v>=0?'pos':'neg',worst?nm(worst.i,1):'','arrowdown')}${kc(L('Groene maanden','Green months'),act.filter(m=>m.v>0).length+' / '+act.length,'','','calendar')}${kc(L('Groene dagen','Green days'),dn.filter(v=>v>0).length+' / '+dn.length,'','','calendar')}</div>` }
 
 /* ---------- MT5 ---------- */
 function mt5Status(){ const A0=acct(); const mt=(A0.raw||[]).filter(t=>t.mt5), sy=D.sync&&D.sync.at&&(A0.id==='live'||mt.length)?D.sync:null;
@@ -8895,6 +9158,8 @@ function runCoach(){ if(!ME) return; const today=dKey(new Date()); let seen={}; 
     if(remindDue(cfg)&&!A.trades.some(t=>dKey(t.date)===today)&&!E.breached){ const left=E.minD&&E.nDays<E.minD?L(` Je hebt ${E.nDays}/${E.minD} handelsdagen.`,` You have ${E.nDays}/${E.minD} trading days.`):E.c&&E.profit>0?L(' Een kleine, rustige trade helpt ook je consistency.',' A small, calm trade also helps your consistency.'):'';
       fire(key+':remind','info',L('Vergeet niet te traden 📈','Don’t forget to trade 📈'),L(`Nog geen trade vandaag op ${A.name}.`,`No trade yet today on ${A.name}.`)+left) }
     coachTips(A,cfg,E).filter(t=>t.notify).forEach(t=>fire(key+':'+t.k,t.sev,t.title,t.msg)) }));
+  /* de server kent de dagbewaker niet, dus deze melding komt altijd uit de app zelf */
+  guardAlerts((id,sev,title,msg)=>{ const k=id+'|'+today; if(seen[k]) return; seen[k]=1; sysNotify(title,msg,id).then(ok=>{ if(!ok||document.visibilityState==='visible') toast(title,msg,sev,9000) }) });
   lsSet('twfj_seen',JSON.stringify(seen)) }
 function startCoach(){ if(_coachT) return; _coachT=setInterval(runCoach,10*60000); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') setTimeout(runCoach,1500) }); setTimeout(runCoach,4000) }
 
@@ -9086,7 +9351,12 @@ function pgCerts(){ const tab=['live','funded'].includes(S.certTab)?S.certTab:'a
 /* ---------- binding ---------- */
 function bindPage(m){
   m.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{ e.preventDefault(); if(b.dataset.stab) S.setTab=b.dataset.stab; go(b.dataset.go) });
-  m.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ if(SEL.on&&S.page==='trades'){ const k=b.dataset.tr; SEL.ids.has(k)?SEL.ids.delete(k):SEL.ids.add(k); haptic(); render(); return } openTrade(b.dataset.tr) });
+  m.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ if(SEL.on&&S.page==='trades'){ const k=b.dataset.tr; SEL.ids.has(k)?SEL.ids.delete(k):SEL.ids.add(k); haptic(); render(); return } openTrade(b.dataset.tr,S.page==='trades'?filtered().map(t=>String(t.id)):undefined) });
+  m.querySelectorAll('[data-todo]').forEach(b=>b.onclick=()=>{ const q=filtered().filter(tradeTodo).map(t=>String(t.id)); if(q.length) openTrade(q[0],q) });
+  m.querySelectorAll('[data-caly]').forEach(b=>b.onclick=()=>{ S.cal=new Date(S.cal.getFullYear()+(+b.dataset.caly),S.cal.getMonth(),1); render() });
+  m.querySelectorAll('[data-calm]').forEach(b=>b.onclick=()=>{ S.calY=b.dataset.calm==='y'; render() });
+  m.querySelectorAll('[data-yrm]').forEach(b=>b.onclick=()=>{ S.cal=new Date(S.cal.getFullYear(),+b.dataset.yrm,1); S.calY=false; render(); m.scrollTop=0 });
+  m.querySelectorAll('[data-labhide]').forEach(b=>b.onclick=()=>{ lsSet('twfj_labhint','0'); render() });
   m.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{ S.range=b.dataset.rg; lsSet('twfj_range',S.range); render() });
   m.querySelectorAll('[data-tf]').forEach(el=>{ const k=el.dataset.tf; el[el.tagName==='INPUT'?'oninput':'onchange']=()=>{ S.tf[k]=el.value; const pos=el.selectionStart; render(); if(el.tagName==='INPUT'){ const n=$('#main [data-tf="q"]'); if(n){ n.focus(); try{n.setSelectionRange(pos,pos)}catch(e){} } } } });
   m.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{ S.cal=new Date(S.cal.getFullYear(),S.cal.getMonth()+(+b.dataset.cal),1); render() });
@@ -9129,7 +9399,7 @@ function bindPage(m){
   bindEq();
 }
 function copyText(v){ if(!v) return; (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(L('Gekopieerd','Copied'),'','ok',1500)).catch(()=>{ const t=document.createElement('textarea'); t.value=v; document.body.appendChild(t); t.select(); try{document.execCommand('copy');toast(L('Gekopieerd','Copied'),'','ok',1500)}catch(e){} t.remove() }) }
-function exportCsv(){ const A=acct(); const rows=[['date','pair','dir','pnl','rr','setup','had_plan','note']].concat(A.trades.map(t=>[t.date,t.pair,t.dir,t.pnl,t.rr??'',t.setup,t.hadPlan?1:0,(t.note||'').replace(/\n/g,' ')]));
+function exportCsv(){ const A=acct(); const rows=[['date','pair','dir','pnl','rr','setup','had_plan','note']].concat(A.trades.map(t=>[t.date,t.pair,t.dir,t.pnl,t.rr??'',setupOf(t),t.hadPlan?1:0,(t.note||'').replace(/\n/g,' ')]));
   const csv=rows.map(r=>r.map(v=>{ const s=String(v??''); return /[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s }).join(',')).join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='twf-journal-'+(A.kind==='live'?'live':A.name.replace(/\W+/g,'-'))+'-'+dKey(new Date())+'.csv'; a.click() }
 async function resetAccount(){ if(!(await askConfirm(L('Al je live trades, payouts en instellingen (behalve je API-sleutel) worden verwijderd.','All your live trades, payouts and settings (except your API key) will be deleted.'),L('Herstarten','Reset'),true,L('HERSTARTEN','RESET')))) return;
@@ -9155,19 +9425,19 @@ function computeBt(){ const bt={sessions:[],accounts:{},loaded:true};
   D.bt=bt; if(S.acct.startsWith('bt:')&&!bt.sessions.some(s=>'bt:'+s.id===S.acct)) S.acct='live' }
 async function fetchBt(){ computeBt() }
 
-const JPAGES=[['overview','grid',()=>L('Overzicht','Overview')],['trades','list',()=>'Trades'],['plan','check',()=>'Plan'],['calendar','calendar',()=>L('Kalender','Calendar')],['stats','bars',()=>L('Statistieken','Statistics')],['diary','book',()=>L('Dagboek','Diary')],
+const JPAGES=[['overview','grid',()=>L('Overzicht','Overview')],['trades','list',()=>'Trades'],['plan','check',()=>'Plan'],['lab','flask',()=>'Trade Lab'],['calendar','calendar',()=>L('Kalender','Calendar')],['stats','bars',()=>L('Statistieken','Statistics')],['diary','book',()=>L('Dagboek','Diary')],
   ['capital','coins',()=>L('Kapitaal','Capital')],['certs','trophy',()=>L('Certificaten','Certificates')],['discipline','target',()=>'Discipline'],['mt5','plug',()=>'MT5'],['settings','gear',()=>L('Instellingen','Settings')]];
 function go(p){ if(p==='backtest'){ openBacktest(); return } S.page=p; lsSet('twfj_page',p); window.TWF.go('journal') }
 function subnav(){ return `<div class="jsub"><button class="acctbtn" id="acctBtn"></button>${m5Pill()}<div class="jtabs">${JPAGES.map(([k,i,l])=>`<button data-jp="${k}" class="${S.page===k?'on':''}">${ic(i,16)}<span>${l()}</span></button>`).join('')}</div></div>` }
 function render(){ const m=$('#main'); if(!m) return;
   if(!ME){ m.innerHTML=`<div class="jpage"><div class="box empty"><div class="ei">${ic('book',24)}</div><h4>Journal</h4><div>${L('De Journal laadt…','Loading the Journal…')}</div></div></div>`; return }
   computeBt(); if(!JPAGES.some(p=>p[0]===S.page)) S.page='overview';
-  const pages={overview:pgOverview,trades:pgTrades,plan:pgPlan,calendar:pgCalendar,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
+  const pages={overview:pgOverview,trades:pgTrades,plan:pgPlan,lab:pgLab,calendar:pgCalendar,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
   m.innerHTML=`<div class="jpage">${subnav()}${(pages[S.page]||pgOverview)()}</div>`;
   renderAcctBtn(); $('#acctBtn').onclick=e=>openAcctPicker(e.currentTarget);
   m.querySelectorAll('[data-jp]').forEach(b=>b.onclick=()=>{ S.page=b.dataset.jp; lsSet('twfj_page',S.page); render(); m.scrollTop=0 });
   const jt=m.querySelector('.jtabs'), on=jt&&jt.querySelector('.on'); if(on) jt.scrollLeft=Math.max(0,on.offsetLeft-(jt.clientWidth-on.offsetWidth)/2);
-  bindPage(m); bindDiary(m); if(S.page==='plan') bindPlan(m);
+  bindPage(m); bindDiary(m); if(S.page==='plan'){ bindPlan(m); bindGuard(m) } if(S.page==='lab') bindLab(m);
   /* v12.9: weekblokken, weekrapport, filters wissen, MT5-lampje */
   m.querySelectorAll('[data-wk]').forEach(h=>{ const tg=()=>{ const w=h.dataset.wk, open=h.parentElement.classList.contains('open'); S.wkO[w]=!open; render() }; h.onclick=e=>{ if(e.target.closest('[data-wr]')) return; tg() }; h.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg() } } });
   m.querySelectorAll('[data-wr]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openWeekReport(b.dataset.wr) });
@@ -9313,7 +9583,7 @@ window.TWFJ={ planInfo:()=>{ const T=r=>r.map(x=>x.t), rules={}; if((D.plan.rule
     cs.forEach(([k,c])=>{ if(c.man) man++; if(c.ok) full++; const p=pnorm(c.pair||''), ids=[...(D.plan.rules['*']||[]),...D.plan.order.filter(o=>p===o||p.startsWith(o)).flatMap(o=>D.plan.rules[o]||[])].map(r=>r.id); ids.forEach(id=>{ if(!(c.c||[]).includes(id)&&byId[id]) miss[byId[id]]=(miss[byId[id]]||0)+1 }) });
     const s0=S.acct; S.acct='live'; let PC=null; try{ PC=planCost(acct().trades) }finally{ S.acct=s0 }
     const g2=g=>({trades:g.n,net:+g.net.toFixed(2),avgPerTrade:+g.avg.toFixed(2),winrate:Math.round(g.wr)});
-    return {rules, since:D.plan.created, checkedTrades:cs.length, allChecked:full, manual:man, planFollowed:g2(PC.F), rulesBroken:g2(PC.B), estCostOfBreakingRules:+PC.cost.toFixed(2),
+    return {rules, dayGuardRules:ruleList(D.plan.guard||{},SYM2CODE[SETTINGS.currency]||'EUR'), since:D.plan.created, checkedTrades:cs.length, allChecked:full, manual:man, planFollowed:g2(PC.F), rulesBroken:g2(PC.B), estCostOfBreakingRules:+PC.cost.toFixed(2),
       costliestRules:PC.rules.slice(0,5).map(r=>({rule:(r.g==='Altijd'||r.g==='Always'?'Altijd':r.g)+': '+r.t,timesSkipped:r.miss.n,netWhenSkipped:+r.miss.net.toFixed(2),winrateWhenSkipped:Math.round(r.miss.wr),winrateWhenChecked:r.hit.n?Math.round(r.hit.wr):null,estCost:+r.cost.toFixed(2)})), mostMissed:Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([rule,n])=>({rule,timesNotChecked:n}))} }, funded:()=>liveKeys().map(k=>withAcct(k,A=>({key:k,name:A.name,cfg:fCfg(A),E:isFunded(A)?fundedEval(A):null}))).filter(x=>x.cfg&&x.cfg.type==='funded'), load:jLoad, render, summary, ready:()=>!!ME, liveTrades:()=>{ const s0=S.acct, out=[]; try{ ['live',...D.live.map(l=>'live:'+l.id)].forEach(k=>{ S.acct=k; const A=acct(); A.trades.forEach(t=>out.push({...t,acct:D.live.length?A.name:'',ccy:A.ccy})) }) }finally{ S.acct=s0 } return out }, allTrades:()=>{ const s0=S.acct; S.acct='live'; const A=acct(); S.acct=s0; return A.trades.map(t=>({id:t.id,date:t.date,pair:t.pair,dir:t.dir,pnl:+t.pnl||0,rr:t.rr!=null?+t.rr:null,setup:t.setup||'',plan:!!t.hadPlan,entry:t.entry,exit:t.exitPrice,lots:t.lots})) }, recentTrades:n=>{ const s0=S.acct; S.acct='live'; const A=acct(); S.acct=s0; return A.trades.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,n).map(t=>({date:t.date,pair:t.pair,dir:t.dir,pnl:+(+t.pnl).toFixed(2),rr:t.rr,setup:t.setup||'',plan:!!t.hadPlan,note:(t.note||'').slice(0,200)})) }, setAcct:k=>{ S.acct=k; lsSet('twfj_acct',k) }, setPage:p=>{ S.page=p; lsSet('twfj_page',p) }, page:()=>S.page,
   addTrade:()=>{ if(acct().kind!=='live'){ S.acct='live'; lsSet('twfj_acct','live') } openEditor() }, addDiary:()=>editDiary(), addMoney:k=>{ if(acct().kind!=='live'){ S.acct='live' } openMoney(k) }, addLive:()=>newLive(),
   openTrade:id=>{ S.acct='live'; openTrade(id) }, weekReport:wk=>openWeekReport(wk), openDiary:id=>openDiary(DB.get('diary',id)), importNotion };
