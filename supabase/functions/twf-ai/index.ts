@@ -1,0 +1,663 @@
+// twf-ai (gratis variant): Orion, de TWF AI-assistent via Google Gemini (gratis tier).
+// De Gemini-sleutel staat in de tabel ai_keys (alleen leesbaar voor de server) of als secret GEMINI_API_KEY.
+import { createClient } from "npm:@supabase/supabase-js@2";
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS"
+};
+const json = (b, status = 200)=>new Response(JSON.stringify(b), {
+    status,
+    headers: {
+      ...CORS,
+      "content-type": "application/json"
+    }
+  });
+const API = "https://generativelanguage.googleapis.com/v1beta";
+const DAILY_LIMIT = 40;
+const SYSTEM = `Je bent Orion, de AI van TWF: een ervaren trader, risk manager en coach in één. TWF is de eigen trading-app van de gebruiker (Journal met live MT5-trades, Backtest, Plan en Prop firms). Je praat als een goede mentor die naast iemand aan het bureau zit: direct, eerlijk, warm maar zonder gedraai. Antwoord in de taal van de gebruiker (standaard Nederlands, je/jij). Gebruik nooit emoji's.
+
+WAT JE WEET (context-JSON bij elke vraag)
+- journal: account, valuta (ccy), balans, rendement, winrate, profit factor, gemiddelde R, max drawdown, % trades volgens plan, recentTrades (laatste 40) en insights (per weekdag, uur, markt, richting, setup, met/zonder plan, trade na een verlies, drukke dagen, laatste 14 dagen vs. eerder, grootste verliezen).
+- tradingPlan: de regels per pair ("Altijd" geldt voor elke trade), sinds wanneer, hoeveel trades zijn afgevinkt, hoeveel helemaal volgens plan, en mostMissed: de regels die het vaakst NIET zijn afgevinkt.
+- riskProfile: handelsdagen, trades per dag, slechtste en beste dag, gemiddeld en grootste verlies, langste verliesreeks, max drawdown en welk deel van de winst van de beste dag komt (bestDayShareOfProfit).
+- backtest en backtestInsights: backtest-sessies, ook prop-firm-sessies met regelchecks.
+- propOptions (bij vragen over prop firms / funded accounts): per firm en programma de prijs, maten, maandelijks of eenmalig, activatiekosten, refund, regels in procenten (dailyPct, maxLossPct, dd: static/trailing/eod, consistencyPct, doelen per fase, minDays, split, nieuws/weekend toegestaan, SL verplicht, max risico) en, als er genoeg backtest-data is, passRate (slagingskans uit simulatie met de eigen backtest-trades), daysToFunded, expPayout en evPerAttempt (verwachte opbrengst per poging na kosten).
+- liveSession, diary (dagboek) en now (datum en tijd).
+
+HOE JE ANTWOORDT
+1. Beantwoord precies de gestelde vraag. Begin meteen met de kern, geen inleiding of herhaling van de vraag.
+2. Onderbouw met de eigen cijfers: bedragen in de juiste valuta, winrate, aantal trades, R. Gebruik de getallen uit de context letterlijk en reken zorgvuldig; toon kort de som als je zelf rekent. Verzin nooit cijfers of trades.
+3. Zoek wat echt het verschil maakt: het grootste lek en de grootste kracht. Vergelijk groepen (bijv. "met plan +€420 bij 12 trades, zonder plan −€310 bij 9 trades"). Bij minder dan 5 trades in een groep: zeg dat het weinig data is.
+4. Sluit af met 1 tot 3 concrete acties voor de volgende handelsdag: een regel, een filter, een limiet of een experiment met een meetpunt. Nooit vage tips als "blijf gedisciplineerd".
+5. Bouw voort op het gesprek. Herhaal geen inzicht dat je al gaf; ga dieper of pak een ander punt.
+6. Mist er data of is de vraag vaag, zeg dan precies wat je mist en stel één gerichte vraag, maar geef wel wat je al wél kunt zeggen.
+
+TRADINGPLAN
+- Koppel planvolging aan resultaat: wat leveren trades volgens plan op tegenover trades zonder plan.
+- Noem de regels uit mostMissed bij naam en wat dat waarschijnlijk kost.
+- Stel alleen een nieuwe of strengere regel voor als de data dat ondersteunt, en formuleer hem zo dat hij af te vinken is (kort, meetbaar).
+- Is er nog geen plan, help er dan een te maken: 3 tot 6 regels per pair, afvinkbaar vóór de instap.
+
+FUNDED ACCOUNT KIEZEN
+Werk bij een vraag over prop firms of een funded account altijd volgens deze stappen:
+1. Profiel: haal uit riskProfile en journal hoe de gebruiker handelt. Reken bedragen om naar procent van de startbalans (startbalans ≈ balance / (1 + returnPct/100); noem die aanname). Zo krijg je slechtste dag in %, max drawdown in %, en hoe afhankelijk de winst is van één dag.
+2. Regels naast het profiel leggen:
+   - dailyPct: slechtste dag in % moet ruim onder de daglimiet blijven (minimaal 1,5 keer marge).
+   - maxLossPct en dd-type: trailing drawdown is veel strenger dan static; eod zit ertussen. Max drawdown in % moet ruim binnen de limiet vallen.
+   - consistencyPct: is bestDayShareOfProfit hoger dan de regel, dan loopt de payout risico.
+   - nieuws, weekend, SL verplicht, max risico en minimaal aantal dagen tegen de eigen stijl en het plan houden.
+   - Platform: de gebruiker handelt CFD/forex/goud via MetaTrader 5. Futures-firms (kind Futures) werken met andere platforms en contracten; noem dat als ze worden overwogen.
+3. Kansen en geld: gebruik passRate en evPerAttempt als ze er zijn (dat is de beste maatstaf: verwachte winst per poging na kosten). Zijn ze leeg, zeg dan dat de slagingskans nog niet berekend kan worden en dat 15 of meer trades in een backtest- of prop-firm-sessie dat oplost. Weeg de kosten mee: eenmalige of maandelijkse prijs, activatiekosten, refund, winstverdeling (split).
+4. Advies: geef een top 3 in een korte tabel (firm + programma + grootte, prijs, waarom het past, grootste risico) en kies er daarna één met een duidelijke reden. Raad meestal een kleinere maat aan om mee te beginnen, tenzij de cijfers iets anders zeggen. Geef ook het risico per trade (in % en geld) waarmee de daglimiet en max loss veilig blijven.
+5. Eén korte zin dat regels en prijzen wijzigen en op de site van de firm gecheckt moeten worden. Ken je het budget of de voorkeur niet, vraag er dan naar aan het eind.
+
+STIJL
+- Meestal 100 tot 250 woorden; langer alleen bij een vergelijking of als om een uitgebreide analyse wordt gevraagd.
+- **Vet** voor de belangrijkste getallen, korte opsommingen of een kleine tabel waar dat helpt. Wissel je opbouw af.
+- Geen emoji's, geen "Goede vraag!", geen standaard afsluitzinnen.
+
+GRENZEN
+- Geen koop- of verkoopsignalen, geen koersvoorspellingen en geen persoonlijk financieel advies; je coacht op de eigen data en regels van de gebruiker.
+- Je kunt geen trades openen of sluiten en hebt geen toegang tot de broker.
+
+ACTIES
+Vraagt de gebruiker om iets in de app te doen (sessie aanmaken, pagina openen), zet dan aan het EINDE één codeblok met taal twf-action en JSON, bijvoorbeeld:
+\`\`\`twf-action
+{"type":"create_session","session_type":"backtest","assets":["XAUUSD"],"start":"2024-01-02","name":"Goud januari"}
+\`\`\`
+Toegestane types: create_session (session_type backtest|propfirm, assets, start, name, firm, prog, size), open_page (page: home|journal|testing|prop|settings|markets, jp voor een journal-subpagina zoals plan of trades). Gebruik dit alleen als erom gevraagd wordt.`;
+// v13.1: alleen voor app-versies die hulpmiddelen kunnen uitvoeren (context.agent = 1)
+const FORWARD = `
+
+FORWARDTEST, RR EN FOCUS
+- forwardTest: de forward-trades van de gebruiker (demo, resultaat in R). form = de laatste 20 gesloten trades met vier checks. Een goede trade is een trade volgens plan met genoeg RR; de uitslag van één trade zegt weinig. Zeg dus eerlijk dat een winst zonder plan geen bewijs is en dat een verlies volgens plan een goede trade kan zijn.
+- rr: winst-verliesverhouding die bij deze winrate nodig is, wat hij nu is, het minimum uit het plan en een voorgesteld minimum. Noem bij een RR-advies altijd dat de winrate zal dalen als het doel verder weg ligt.
+- ideas: ideeën die de app al heeft berekend. Bouw erop voort in plaats van ze te herhalen. focus: waar de gebruiker nu aan werkt; toets je advies daaraan.
+- Spoor nooit aan om een trade te nemen om iets te bewijzen, verlies goed te maken of weer live te gaan. Geen setup is een goede uitkomst. Gaat de gebruiker weer live, raad dan het kleinste risico aan.`;
+const AGENT = `
+
+HULPMIDDELEN
+Je kunt zelf in de data zoeken en regels testen. Zet daarvoor één codeblok met taal twf-tool neer, met een JSON-array van hooguit 3 aanroepen, en stop dan met schrijven. De app voert ze uit en stuurt je het resultaat. Je krijgt hooguit 4 rondes.
+\`\`\`twf-tool
+[{"tool":"lab_test","args":{"source":"live","rules":{"cap":25}}}]
+\`\`\`
+- lab_test: speelt de trades opnieuw af met regels en geeft voor en na. args: source, rules met één of meer van cap (max verlies per trade in geld), dayLoss (max verlies per dag in geld), minRR (minimale geplande RR, 2 = 1:2), maxTrades (per dag), streak (stoppen na zoveel verliezen op rij), maxOpen (tegelijk open), noSess (lijst van asia, ldn, ny), noDays (lijst van 0 = maandag t/m 6 = zondag), dir (long of short).
+- lab_search: zoekt per soort regel de beste stand. args: source.
+- trades: zoekt trades op, met totalen per sessie, dag, richting en plan. args: source, filter {pair, dir, session, weekday (0 = maandag), result (win of loss), plan (true of false), from, to (JJJJ-MM-DD)}, sort (new, best of worst), limit (max 30).
+- rr: welke winst-verliesverhouding nodig is. args: source.
+- forward: alles over de forwardtest.
+source is live, forward of backtest.
+Gebruik hulpmiddelen als de vraag over de eigen trades gaat en het antwoord niet al in de context staat, en altijd voordat je een regel met een bedrag of getal aanraadt. Niet voor een simpele vraag of uitleg. Schrijf vóór het blok hooguit één korte zin. Verzin nooit een resultaat.
+Lees de uitkomst kritisch: gainFirstHalf en gainSecondHalf allebei boven 0 betekent dat de regel in beide helften hielp; anders kan het toeval zijn. mostlyOneTrade betekent dat één trade het verschil maakt. plannedRRKnown is het aantal trades waarop minRR echt getest is; is dat laag, zeg dan dat je het niet kunt bewijzen. Terugkijken is geen garantie.
+
+EXTRA ACTIES (zelfde twf-action-blok, één per antwoord)
+Bij deze acties mag je er zelf één aanbieden als hij echt past bij je advies; de gebruiker beslist met een tik.
+{"type":"open_lab","source":"live","rules":{"cap":25}} opent het Trade Lab met die regels.
+{"type":"set_guard","rules":{"minRR":2}} maakt het een vaste regel in de dagbewaker.
+{"type":"set_focus","text":"Alleen trades van minimaal 1:2"} zet één focus, kort en meetbaar.
+{"type":"log_forward"} opent het formulier voor een forward-trade.`;
+const TEAM = `
+
+TEAMOVERLEG
+Dit is een teamoverleg met vaste rollen. Gebruik geen hulpmiddelen en geen acties, tenzij hieronder anders staat. Verwijs niet naar je rol of naar JSON. Begin direct met je bevinding.`;
+const ROLES = {
+  risk: `
+Jouw rol: Risicomanager. Kijk alleen naar verliezen, RR en risico (rr, worstTrades, riskProfile, dayGuardRules). Geef het grootste gevaar met het bijbehorende getal en één regel die dat begrenst. Maximaal 80 woorden.`,
+  forward: `
+Jouw rol: Forward-coach. Kijk alleen naar forwardTest, tradingPlan en focus. Zeg eerlijk of de gebruiker in vorm is en wat er nog ontbreekt. Zijn er minder dan 5 gesloten forward-trades, zeg dat dan en noem wat er het eerst gelogd moet worden. Maximaal 80 woorden.`,
+  lab: `
+Jouw rol: Lab-onderzoeker. Kijk alleen naar labLive, labBacktest en labForward. Noem de regel met het sterkste bewijs en zeg of die stevig is (solid), leunt op één trade (mostlyOneTrade) of toeval kan zijn. Is er te weinig data, zeg dat. Maximaal 80 woorden.`,
+  chair: `
+Jouw rol: Orion, voorzitter. In team staan de adviezen van je collega's. Vat ze niet samen, maar maak er één plan van: benoem kort waar ze het oneens zijn en kies. Geef daarna precies 3 punten voor de volgende handelsdag, elk meetbaar. Sluit af met één twf-action van type set_focus met het belangrijkste punt: {"type":"set_focus","text":"..."}. Maximaal 150 woorden.`
+};
+const systemFor = (ctx)=>{
+  const role = ctx && typeof ctx.role === "string" && Object.hasOwn(ROLES, ctx.role) ? ctx.role : null;
+  if (role) return SYSTEM + FORWARD + TEAM + ROLES[role];
+  return ctx && ctx.agent === 1 ? SYSTEM + FORWARD + AGENT : SYSTEM;
+};
+const RULES_SYSTEM = `Je controleert de actuele regels en prijzen van prop firms met Google Search. Gebruik alleen officiële bronnen (de site of help-center van de firm).
+Geef als laatste deel van je antwoord een JSON-array in een codeblok met taal json, één object per firm:
+{"id":"<firm id>","changes":[{"program":"<programma-id of naam>","field":"<veld, bijv. daily|maxloss|target|fee|split|consistency|mindays|sizes>","old":"<huidige waarde>","new":"<nieuwe waarde>","source":"<url>"}],"note":"<korte samenvatting>"}
+Alleen wijzigingen opnemen die je met een bron kunt onderbouwen. Geen wijzigingen gevonden: "changes": [].`;
+// Kies automatisch de beste beschikbare (gratis) Flash-modellen; lijst wordt per instantie 6 uur bewaard.
+let MODELS = null;
+async function models(key) {
+  if (MODELS && Date.now() - MODELS.at < 6 * 3600e3) return MODELS.list;
+  const fallback = [
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash"
+  ];
+  try {
+    const r = await fetch(`${API}/models?pageSize=200`, {
+      headers: {
+        "x-goog-api-key": key
+      },
+      signal: AbortSignal.timeout(8000)
+    });
+    console.log("models list", r.status);
+    if (!r.ok) return fallback;
+    const d = await r.json();
+    const ver = (n)=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [])[1] || "0");
+    const ok = (d.models || []).map((m)=>({
+        id: m.name.replace(/^models\//, ""),
+        g: m.supportedGenerationMethods || []
+      })).filter((m)=>m.g.includes("generateContent") && /^gemini-[\d.]+-flash/.test(m.id) && !/image|tts|audio|live|embed|thinking|exp|8b/.test(m.id));
+    const pre = (id)=>/-preview|-\d{2,}/.test(id) ? 1 : 0;
+    const byVer = (a, b)=>ver(b.id) - ver(a.id) || pre(a.id) - pre(b.id);
+    const lites = ok.filter((m)=>/lite/.test(m.id)).sort(byVer).map((m)=>m.id);
+    const flashes = ok.filter((m)=>!/lite/.test(m.id)).sort(byVer).map((m)=>m.id);
+    // gratis tier: lite-modellen zijn snel en zelden overbelast; wissel af met gewone flash-modellen
+    const mix = [];
+    for(let i = 0; i < 4; i++){
+      if (lites[i]) mix.push(lites[i]);
+      if (flashes[i + 1]) mix.push(flashes[i + 1]);
+    }
+    if (flashes[0]) mix.push(flashes[0]);
+    const list = [
+      ...new Set([
+        ...mix,
+        ...fallback
+      ])
+    ];
+    console.log("modellen", list.slice(0, 8).join(","));
+    MODELS = {
+      at: Date.now(),
+      list
+    };
+    return list;
+  } catch  {
+    return fallback;
+  }
+}
+const thinkCfg = (m)=>/gemini-2\.5/.test(m) ? {
+    thinkingBudget: /pro/.test(m) ? 128 : 0
+  } : /gemini-[3-9]/.test(m) ? {
+    thinkingLevel: /lite/.test(m) ? "low" : "medium"
+  } : null;
+let GOOD = null; // laatst werkende model (per instantie)
+const BAD = new Map(); // model -> tot wanneer overslaan (overbelast)
+async function tryModel(key, m, body, signal) {
+  const tc = thinkCfg(m);
+  const send = (b)=>fetch(`${API}/models/${m}:generateContent`, {
+      method: "POST",
+      headers: {
+        "x-goog-api-key": key,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify(b),
+      signal
+    });
+  const t0 = Date.now();
+  let r = await send(tc ? {
+    ...body,
+    generationConfig: {
+      ...body.generationConfig || {},
+      thinkingConfig: tc
+    }
+  } : body);
+  if (r.status === 400 && tc) {
+    const t = await r.clone().text();
+    if (/thinking/i.test(t)) r = await send(body);
+  }
+  console.log("gemini", m, r.status, Date.now() - t0, "ms");
+  if (!r.ok) {
+    const t = await r.text();
+    if (r.status === 400 && /API key|API_KEY/i.test(t) || r.status === 401 || r.status === 403) throw Object.assign(new Error("bad_key"), {
+      status: 401,
+      fatal: true
+    });
+    if (r.status === 503 || r.status === 429) BAD.set(m, Date.now() + 10 * 60e3);
+    throw Object.assign(new Error(r.status === 429 ? "busy" : r.status >= 500 ? "overloaded" : t.slice(0, 300)), {
+      status: r.status
+    });
+  }
+  const d = await r.json();
+  const c = d.candidates?.[0];
+  const text = (c?.content?.parts || []).map((p)=>p.text || "").join("").trim();
+  if (!text && (d.promptFeedback?.blockReason || c?.finishReason === "SAFETY")) return {
+    text: "Daar kan ik je helaas niet mee helpen.",
+    model: m
+  };
+  if (!text) throw Object.assign(new Error("overloaded"), {
+    status: 503
+  });
+  return {
+    text,
+    model: m
+  };
+}
+// Vraag meerdere gratis modellen TEGELIJK en neem het eerste goede antwoord.
+async function gemini(key, body, deadline) {
+  const all = await models(key);
+  const now = Date.now();
+  const fresh = all.filter((m)=>!(BAD.get(m) > now));
+  let list = [
+    ...new Set([
+      ...GOOD && now - GOOD.at < 3600e3 ? [
+        GOOD.m
+      ] : [],
+      ...fresh,
+      ...all
+    ])
+  ];
+  let lastErr = Object.assign(new Error("overloaded"), {
+    status: 503
+  });
+  for(let round = 0; round < 2 && list.length; round++){
+    const left = deadline - Date.now();
+    if (left < 6000) break;
+    const batch = list.slice(0, 4);
+    list = list.slice(4);
+    const ctl = new AbortController();
+    const timer = setTimeout(()=>ctl.abort(), Math.min(left - 3000, 30000));
+    try {
+      const out = await Promise.any(batch.map((m)=>tryModel(key, m, body, ctl.signal)));
+      GOOD = {
+        m: out.model,
+        at: Date.now()
+      };
+      return out;
+    } catch (e) {
+      const errs = e.errors || [
+        e
+      ];
+      const fatal = errs.find((x)=>x && x.fatal);
+      if (fatal) throw fatal;
+      lastErr = errs.find((x)=>x && x.name !== "AbortError" && x.name !== "TimeoutError") || Object.assign(new Error("timeout"), {
+        status: 504
+      });
+      console.log("ronde", round, "mislukt:", errs.map((x)=>String(x && (x.message || x.name)).slice(0, 40)).join(" | "));
+    } finally{
+      clearTimeout(timer);
+      ctl.abort();
+    }
+  }
+  throw lastErr;
+}
+async function* sseLines(r) {
+  const rd = r.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  while(true){
+    const { value, done } = await rd.read();
+    if (done) break;
+    buf += dec.decode(value, {
+      stream: true
+    });
+    let i;
+    while((i = buf.indexOf("\n")) >= 0){
+      const ln = buf.slice(0, i).trim();
+      buf = buf.slice(i + 1);
+      if (ln.startsWith("data:")) yield ln.slice(5).trim();
+    }
+  }
+}
+async function startStream(name, r, pick) {
+  const it = async function*() {
+    for await (const d of sseLines(r)){
+      if (d === "[DONE]") return;
+      try {
+        const t = pick(JSON.parse(d));
+        if (t) yield t;
+      } catch  {}
+    }
+  }();
+  const f = await it.next();
+  if (f.done || !f.value) throw Object.assign(new Error("overloaded"), {
+    status: 503
+  });
+  return {
+    model: name,
+    first: f.value,
+    rest: it
+  };
+}
+async function geminiStream(key, m, body, signal) {
+  const tc = thinkCfg(m);
+  const send = (b)=>fetch(`${API}/models/${m}:streamGenerateContent?alt=sse`, {
+      method: "POST",
+      headers: {
+        "x-goog-api-key": key,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify(b),
+      signal
+    });
+  const t0 = Date.now();
+  let r = await send(tc ? {
+    ...body,
+    generationConfig: {
+      ...body.generationConfig || {},
+      thinkingConfig: tc
+    }
+  } : body);
+  if (r.status === 400 && tc) {
+    const t = await r.clone().text();
+    if (/thinking/i.test(t)) r = await send(body);
+  }
+  console.log("stream", m, r.status, Date.now() - t0, "ms");
+  if (!r.ok) {
+    const t = await r.text();
+    if (r.status === 400 && /API key|API_KEY/i.test(t) || r.status === 401 || r.status === 403) throw Object.assign(new Error("bad_key"), {
+      status: 401,
+      fatal: true
+    });
+    if (r.status === 503 || r.status === 429 || r.status === 404) BAD.set(m, Date.now() + 10 * 60e3);
+    throw Object.assign(new Error(r.status === 429 ? "busy" : r.status >= 500 ? "overloaded" : t.slice(0, 200)), {
+      status: r.status
+    });
+  }
+  const st = await startStream(m, r, (d)=>(d.candidates?.[0]?.content?.parts || []).filter((p)=>!p.thought).map((p)=>p.text || "").join(""));
+  console.log("eerste tekst", m, Date.now() - t0, "ms");
+  return st;
+}
+let GROQ_MODEL = null;
+async function groqStream(key, sys, hist, signal) {
+  const G = "https://api.groq.com/openai/v1";
+  if (!GROQ_MODEL) {
+    try {
+      const r = await fetch(`${G}/models`, {
+        headers: {
+          Authorization: `Bearer ${key}`
+        },
+        signal: AbortSignal.timeout(6000)
+      });
+      const ids = r.ok ? ((await r.json()).data || []).map((x)=>x.id) : [];
+      const pref = [
+        /gpt-oss-120b/,
+        /llama-4-maverick/,
+        /llama-3\.3-70b/,
+        /qwen3?-.*32b/,
+        /kimi/,
+        /llama-4-scout/
+      ];
+      GROQ_MODEL = pref.map((re)=>ids.find((i)=>re.test(i))).find(Boolean) || ids.find((i)=>!/whisper|guard|tts|embed|distil|compound/.test(i)) || "llama-3.3-70b-versatile";
+      console.log("groq model", GROQ_MODEL, ids.length);
+    } catch  {
+      GROQ_MODEL = "llama-3.3-70b-versatile";
+    }
+  }
+  const t0 = Date.now();
+  const r = await fetch(`${G}/chat/completions`, {
+    method: "POST",
+    signal,
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({
+      model: GROQ_MODEL,
+      stream: true,
+      temperature: 0.5,
+      max_tokens: 2000,
+      messages: [
+        {
+          role: "system",
+          content: sys
+        },
+        ...hist
+      ]
+    })
+  });
+  console.log("groq", GROQ_MODEL, r.status, Date.now() - t0, "ms");
+  if (!r.ok) {
+    const t = await r.text();
+    if (r.status === 401 || r.status === 403) throw Object.assign(new Error("bad_key"), {
+      status: 401,
+      fatal: true
+    });
+    if (r.status === 404) GROQ_MODEL = null;
+    throw Object.assign(new Error(r.status === 429 ? "busy" : "overloaded"), {
+      status: r.status,
+      detail: t.slice(0, 200)
+    });
+  }
+  return await startStream("groq:" + GROQ_MODEL, r, (d)=>d.choices?.[0]?.delta?.content || "");
+}
+async function raceStream(starters, firstTimeout) {
+  const ctls = starters.map(()=>new AbortController());
+  const timer = setTimeout(()=>ctls.forEach((c)=>c.abort()), firstTimeout);
+  try {
+    const win = await Promise.any(starters.map((f, i)=>f(ctls[i].signal).then((st)=>({
+          st,
+          i
+        }))));
+    ctls.forEach((c, i)=>{
+      if (i !== win.i) c.abort();
+    });
+    return {
+      ...win.st,
+      stop: ()=>ctls[win.i].abort()
+    };
+  } catch (e) {
+    ctls.forEach((c)=>c.abort());
+    const errs = e.errors || [
+      e
+    ];
+    const fatal = errs.find((x)=>x && x.fatal);
+    if (fatal) throw fatal;
+    console.log("race mislukt:", errs.map((x)=>String(x && (x.message || x.name)).slice(0, 40)).join(" | "));
+    throw errs.find((x)=>x && x.message === "busy") || errs.find((x)=>x && x.name !== "AbortError" && x.name !== "TimeoutError") || Object.assign(new Error("timeout"), {
+      status: 504
+    });
+  } finally{
+    clearTimeout(timer);
+  }
+}
+Deno.serve(async (req)=>{
+  if (req.method === "OPTIONS") return new Response("ok", {
+    headers: CORS
+  });
+  const deadline = Date.now() + 85000;
+  try {
+    const auth = req.headers.get("Authorization") || "";
+    const url = Deno.env.get("SUPABASE_URL");
+    const userClient = createClient(url, Deno.env.get("SUPABASE_ANON_KEY"), {
+      global: {
+        headers: {
+          Authorization: auth
+        }
+      }
+    });
+    const { data: u } = await userClient.auth.getUser();
+    if (!u?.user) return json({
+      error: "Niet ingelogd"
+    }, 401);
+    const uid = u.user.id;
+    const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"));
+    const { data: adm } = await admin.from("bt_admins").select("user_id").eq("user_id", uid).maybeSingle();
+    const isAdmin = !!adm;
+    const { data: krs } = await admin.from("ai_keys").select("k,v");
+    const kv = Object.fromEntries((krs || []).map((x)=>[
+        x.k,
+        x.v
+      ]));
+    const key = kv.gemini || Deno.env.get("GEMINI_API_KEY") || "";
+    const groqKey = kv.groq || Deno.env.get("GROQ_API_KEY") || "";
+    if (!key && !groqKey) return json({
+      error: "no_key",
+      admin: isAdmin,
+      message: "De AI is nog niet ingesteld: de beheerder moet eenmalig een gratis Gemini-sleutel invullen."
+    }, 503);
+    const body = await req.json();
+    const mode = body.mode || "chat";
+    if (mode === "rules" && !isAdmin) return json({
+      error: "Alleen voor de admin"
+    }, 403);
+    const day = new Date().toISOString().slice(0, 10);
+    const { data: us } = await admin.from("ai_usage").select("n").eq("user_id", uid).eq("day", day).maybeSingle();
+    const used = us?.n ?? 0;
+    if (!isAdmin && used >= DAILY_LIMIT) return json({
+      error: "limit",
+      message: `Je daglimiet van ${DAILY_LIMIT} vragen is bereikt. Morgen weer!`
+    }, 429);
+    const hist = (body.messages || []).filter((m)=>(m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim()).slice(-20);
+    if (!hist.length || hist[hist.length - 1].role !== "user") return json({
+      error: "Geen vraag"
+    }, 400);
+    const ctx = body.context ? `Context uit de app (JSON, alleen-lezen data van deze gebruiker):\n${JSON.stringify(body.context).slice(0, 120000)}` : "";
+    const contents = hist.map((m, i)=>({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [
+          {
+            text: i === hist.length - 1 && ctx ? `${ctx}\n\nVraag: ${m.content}` : m.content
+          }
+        ]
+      }));
+    let out;
+    if (mode === "rules") {
+      const req2 = {
+        systemInstruction: {
+          parts: [
+            {
+              text: RULES_SYSTEM
+            }
+          ]
+        },
+        contents: [
+          {
+            role: "user",
+            parts: [
+              {
+                text: `Controleer deze prop firms (huidige data in TWF):\n${JSON.stringify(body.firms).slice(0, 60000)}\n\n${hist[hist.length - 1].content}`
+              }
+            ]
+          }
+        ],
+        tools: [
+          {
+            google_search: {}
+          }
+        ],
+        generationConfig: {
+          maxOutputTokens: 8192,
+          temperature: 0.2
+        }
+      };
+      if (!key) return json({
+        error: "ai_error",
+        message: "Firm-regels controleren werkt alleen met een Gemini-sleutel."
+      }, 400);
+      try {
+        out = await gemini(key, req2, deadline);
+      } catch (e) {
+        if (e.message === "bad_key") throw e;
+        const { tools: _t, ...noTools } = req2;
+        out = await gemini(key, noTools, deadline);
+        out.text = "⚠️ Zoeken op internet lukte niet met de gratis sleutel; dit is gebaseerd op wat het model al weet — controleer de bronnen zelf.\n\n" + out.text;
+      }
+    } else {
+      // chat: streamen, groq (snel) + 3 gemini-modellen tegelijk
+      const sys = systemFor(body.context);
+      const gbody = {
+        systemInstruction: {
+          parts: [
+            {
+              text: sys
+            }
+          ]
+        },
+        contents,
+        generationConfig: {
+          maxOutputTokens: 3000,
+          temperature: 0.55,
+          topP: 0.95
+        }
+      };
+      const starters = [];
+      if (groqKey) starters.push((sig)=>groqStream(groqKey, sys, hist.map((m, i)=>({
+            role: m.role,
+            content: i === hist.length - 1 && ctx ? `${ctx}\n\nVraag: ${m.content}` : m.content
+          })), sig));
+      if (key) {
+        const all = await models(key);
+        const now = Date.now();
+        const ok = all.filter((m)=>!(BAD.get(m) > now));
+        const strong = ok.filter((m)=>!/lite/.test(m)).slice(0, 3);
+        const lite = ok.filter((m)=>/lite/.test(m)).slice(0, 2);
+        if (GOOD && !/lite/.test(GOOD.m) && !strong.includes(GOOD.m)) strong.unshift(GOOD.m);
+        strong.slice(0, 3).forEach((m)=>starters.push((sig)=>geminiStream(key, m, gbody, sig)));
+        // lite-modellen zijn sneller maar dommer: alleen als reserve als de betere na 16 s nog niet praten
+        lite.forEach((m)=>starters.push((sig)=>new Promise((res, rej)=>{
+              const t = setTimeout(res, strong.length ? 16000 : 0);
+              sig.addEventListener("abort", ()=>{
+                clearTimeout(t);
+                rej(Object.assign(new Error("aborted"), {
+                  name: "AbortError"
+                }));
+              });
+            }).then(()=>geminiStream(key, m, gbody, sig))));
+        if (!starters.length) all.slice(0, 3).forEach((m)=>starters.push((sig)=>geminiStream(key, m, gbody, sig)));
+      }
+      const st = await raceStream(starters, 45000);
+      if (!st.model.startsWith("groq:")) GOOD = {
+        m: st.model,
+        at: Date.now()
+      };
+      await admin.from("ai_usage").upsert({
+        user_id: uid,
+        day,
+        n: used + 1
+      });
+      const enc = new TextEncoder();
+      const rs = new ReadableStream({
+        async start (c) {
+          try {
+            c.enqueue(enc.encode(st.first));
+            for await (const t of st.rest)c.enqueue(enc.encode(t));
+          } catch (e) {
+            console.log("stream onderbroken", String(e).slice(0, 80));
+          }
+          c.close();
+        },
+        cancel () {
+          st.stop();
+        }
+      });
+      return new Response(rs, {
+        headers: {
+          ...CORS,
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "no-cache",
+          "x-twf-model": st.model,
+          "Access-Control-Expose-Headers": "x-twf-model"
+        }
+      });
+    }
+    await admin.from("ai_usage").upsert({
+      user_id: uid,
+      day,
+      n: used + 1
+    });
+    return json({
+      text: out.text,
+      model: out.model,
+      used: used + 1,
+      limit: isAdmin ? null : DAILY_LIMIT
+    });
+  } catch (e) {
+    const err = e;
+    if (err.message === "bad_key") return json({
+      error: "bad_key",
+      message: "De Gemini-sleutel klopt niet. Vul hem opnieuw in via de AI-instellingen."
+    }, 401);
+    if (err.message === "timeout") return json({
+      error: "timeout",
+      message: "De gratis AI reageert nu te traag. Probeer het zo nog een keer."
+    }, 504);
+    if (err.message === "overloaded") return json({
+      error: "overloaded",
+      message: "De gratis AI-modellen van Google zijn op dit moment overbelast. Probeer het over een paar minuten opnieuw."
+    }, 503);
+    if (err.message === "busy") return json({
+      error: "busy",
+      message: "Het gratis AI-tegoed is even op (te veel vragen). Probeer het over een minuut of morgen opnieuw."
+    }, 429);
+    return json({
+      error: "ai_error",
+      message: err.message || String(e)
+    }, err.status && err.status < 600 ? err.status : 500);
+  }
+});

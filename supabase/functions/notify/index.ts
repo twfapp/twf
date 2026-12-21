@@ -1,6 +1,7 @@
 // Supabase Edge Function: notify
 // TWF-meldingen. Draait elke 15 minuten (pg_cron) en kijkt per gebruiker wat er te melden is:
-// nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekrapport, mijlpaal, funded-coach, Orion (TWF AI) en MT5-wachter.
+// nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekrapport, mijlpaal, funded-coach, Orion (TWF AI), MT5-wachter,
+// de vraag naar je forward-trade en ideeën uit je eigen cijfers (berekend in de app, kind 'jorion').
 // iPhone/browsers krijgen een pushmelding (Web Push); de TWF Mac-app haalt ze op zolang hij openstaat (action 'pull').
 // Instellingen staan in bt_items (kind 'jnotif', id 'prefs'), apparaten in bt_items (kind 'jpush').
 // De pushsleutels maakt deze functie zelf aan en bewaart ze in notif_keys (alleen voor de server leesbaar).
@@ -65,13 +66,15 @@ async function runUser(uid: string, P: Any) {
   const silent = !init; // eerste keer: alles wat al zo is stil vastleggen, alleen nieuwe dingen melden
   const send = (key: string, title: string, body: string, url?: string) => deliver(uid, key, title, body, silent, url);
 
-  const [{ data: st }, { data: las }, { data: trades }, { data: pays }, { data: fc }, { data: syr }] = await Promise.all([
+  const [{ data: st }, { data: las }, { data: trades }, { data: pays }, { data: fc }, { data: syr }, { data: fwd }, { data: idr }] = await Promise.all([
     admin.from("settings").select("currency,capital").eq("user_id", uid).maybeSingle(),
     admin.from("live_accounts").select("id,name,currency,capital").eq("user_id", uid),
     admin.from("trades").select("id,pair,dir,pnl,rr,date,note,setup,had_plan,account_id,created_at,raw").eq("user_id", uid).order("date", { ascending: true }),
     admin.from("payouts").select("id,amount,date,account_id").eq("user_id", uid).order("date", { ascending: true }),
     admin.from("bt_items").select("id,data").eq("user_id", uid).eq("kind", "jfunded"),
     admin.from("bt_items").select("data").eq("user_id", uid).eq("kind", "jsync").eq("id", "mac").maybeSingle(),
+    admin.from("bt_items").select("id,data,updated_at").eq("user_id", uid).eq("kind", "jfwd"),
+    admin.from("bt_items").select("data").eq("user_id", uid).eq("kind", "jorion").eq("id", "ideas").maybeSingle(),
   ]);
   const fcfg: Any = {}; (fc || []).forEach((r: Any) => (fcfg[r.id] = r.data || {}));
   const accts = [{ key: "live", id: null as string | null, name: "Live", sym: st?.currency || "€", capital: +(st?.capital || 0) },
@@ -216,6 +219,37 @@ async function runUser(uid: string, P: Any) {
       if (green >= 3)
         await ori(`green:${wk}`, `${green} weken op rij in de plus. Consistentie is je grootste kracht. 📈`, `${green} weeks in a row in profit. Consistency is your biggest strength. 📈`);
     }
+  }
+
+  // 10. Orion vraagt naar je forward-trade (handelsdagen, niet als je vandaag al iets logde of live handelde)
+  if (P.fwd?.on !== false && weekday && !/-(12-25|01-01)$/.test(L.day) && L.min >= hm(P.fwd?.time, "20:00")) {
+    const F = (fwd || []).map((r: Any) => ({ ...r.data, at: r.updated_at })).filter((x: Any) => x.date).sort((a: Any, b: Any) => String(a.date).localeCompare(String(b.date)));
+    const tr = F.filter((x: Any) => x.type !== "none"), open = tr.filter((x: Any) => x.r == null).pop(), last = tr.filter((x: Any) => x.r != null).slice(-5);
+    const today = F.some((x: Any) => local(new Date(x.date), tz).day === L.day), live = TR.some((t: Any) => t.day === L.day);
+    if (open || (!today && !live)) {
+      // al 5 keer gevraagd zonder reactie: dan alleen nog maandag, woensdag en vrijdag
+      const lastAct = F.reduce((m: string, x: Any) => (String(x.at) > m ? String(x.at) : m), "1970-01-01T00:00:00Z");
+      const { count } = await admin.from("notif_log").select("id", { count: "exact", head: true }).eq("user_id", uid).like("key", "fwdq:%").gt("created_at", lastAct);
+      if ((count || 0) < 5 || [1, 3, 5].includes(L.wd)) {
+        const R = last.reduce((s: number, x: Any) => s + +x.r, 0), pl = last.filter((x: Any) => x.plan === true).length, rt = (R > 0 ? "+" : R < 0 ? "−" : "") + new Intl.NumberFormat(en ? "en-GB" : "nl-NL", { maximumFractionDigits: 1 }).format(Math.abs(R)) + "R";
+        await send("fwdq:" + L.day, "Orion 🎯",
+          open ? T(`Hoe is je ${open.pair}-forwardtrade afgelopen? Vul je resultaat in.`, `How did your ${open.pair} forward trade end? Enter your result.`)
+            : last.length ? T(`Heb je vandaag nog een goede forward-trade gemaakt? Je laatste ${last.length}: ${rt}, ${pl} volgens plan.`, `Did you make a good forward trade today? Your last ${last.length}: ${rt}, ${pl} by the plan.`)
+            : T("Heb je vandaag nog een goede forward-trade gemaakt? Log hem, dan houd ik je vorm bij. Geen goede setup is ook een antwoord.", "Did you make a good forward trade today? Log it and I will track your form. No good setup is an answer too."),
+          "./?orion=vraag");
+      }
+    }
+  }
+
+  // 11. Orion: idee uit je eigen cijfers (dinsdag en vrijdag vanaf 16:00, elk idee één keer, hooguit één per dag)
+  const ideas = Array.isArray(idr?.data?.list) ? idr!.data.list : [];
+  if (P.idea?.on !== false && ideas.length && (L.wd === 2 || L.wd === 5) && L.min >= 16 * 60) {
+    const { data: had } = await admin.from("notif_log").select("key,created_at").eq("user_id", uid).like("key", "idea:%");
+    const seen = new Set((had || []).map((x: Any) => x.key)), did = (had || []).some((x: Any) => local(new Date(x.created_at), tz).day === L.day);
+    const it = did ? null : ideas.find((x: Any) => x && x.id && x.t && !seen.has("idea:" + String(x.id).slice(0, 80)));
+    // zoveel hele zinnen als er in een melding passen
+    let txt = String(it?.t || "").slice(0, 140) + "."; for (const z of String(it?.b || "").split(/(?<=[.!?])\s+/)) { if ((txt + " " + z).length > 230) break; txt += " " + z; }
+    if (it) await send("idea:" + String(it.id).slice(0, 80), T("Idee van Orion 💡", "Idea from Orion 💡"), txt, "./?orion=idee");
   }
 
   if (silent) await admin.from("notif_log").insert({ user_id: uid, key: "init", sent: false, mac_seen: true });
