@@ -2372,7 +2372,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v13.0', BUILD: '2026-12-21'
+  VERSION: 'v13.0.1', BUILD: '2026-12-21'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2818,12 +2818,16 @@ const SupaBackend={
   name:'supabase',
   async init(){
     if(this.sb) return;
-    if(!window.supabase) await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=res;s.onerror=()=>rej(new Error('Supabase kon niet laden'));document.head.appendChild(s)});
+    if(!window.supabase) await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=res;s.onerror=()=>{ s.remove(); rej(new Error('net')) };document.head.appendChild(s)});
     this.sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:false}});
-    try{ this.sb.auth.onAuthStateChange((ev,sess)=>{ if(sess&&sess.refresh_token&&sess.user){ PK.update(sess.user.id,sess.refresh_token); try{ IP.update(sess.user.id,sess.refresh_token) }catch(e){} } }) }catch(e){}
+    try{ this.sb.auth.onAuthStateChange((ev,sess)=>{ if(sess&&sess.refresh_token&&sess.user){ /* v13.0.1: wachten tot de nieuwe sleutel echt bewaard is (max 1,5 s) */
+      return Promise.race([Promise.allSettled([PK.update(sess.user.id,sess.refresh_token),IP.update(sess.user.id,sess.refresh_token)]),new Promise(r=>setTimeout(r,1500))]) } }) }catch(e){}
   },
   async secret(){ try{ const {data}=await this.sb.auth.getSession(); return data&&data.session?data.session.refresh_token:null }catch(e){ return null } },
-  async resume(rt){ await this.init(); const {data,error}=await this.sb.auth.refreshSession({refresh_token:rt}); if(error||!data||!data.session) throw new Error('expired'); this.uid=data.session.user.id; await this.load(); return {id:this.uid} },
+  async resume(rt){ await this.init(); const {data,error}=await this.sb.auth.refreshSession({refresh_token:rt});
+    /* v13.0.1: alleen 'expired' als de server de sessie echt weigert; geen internet of een storing is 'net' (dan blijft de passkey staan) */
+    if(error||!data||!data.session){ const st=error&&error.status; throw new Error(st>=400&&st<500&&st!==408&&st!==429?'expired':'net') }
+    this.uid=data.session.user.id; try{ await this.load() }catch(e){ throw new Error('net') } return {id:this.uid} },
   async signUp(login,pass){await this.init();const {data,error}=await this.sb.auth.signUp({email:loginNameToEmail(login),password:pass});if(error) throw new Error(/registered/i.test(error.message)?t('err.exists'):error.message);if(!data.session){const r=await this.sb.auth.signInWithPassword({email:loginNameToEmail(login),password:pass});if(r.error) throw r.error;} this.uid=(await this.sb.auth.getUser()).data.user.id;await this.load();return {id:this.uid}},
   async signIn(login,pass){await this.init();const {data,error}=await this.sb.auth.signInWithPassword({email:loginNameToEmail(login),password:pass});if(error) throw new Error(t('err.login'));this.uid=data.user.id;await this.load();return {id:this.uid}},
   async journalName(){ try{ const {data}=await this.sb.from('settings').select('name').eq('user_id',this.uid).maybeSingle(); return data&&data.name||null }catch(e){ return null } },
@@ -2861,6 +2865,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v13.0.1':{nl:['Inloggen met passkey: TWF vergeet je passkey niet meer als er even geen internet is, bijvoorbeeld net na het openen van je Mac.','Is je sessie echt verlopen? Dan log je één keer in met je wachtwoord en werkt je passkey daarna vanzelf weer.','iPhone: je blijft ook ingelogd als je TWF opent zonder verbinding.'],en:['Passkey sign-in: TWF no longer forgets your passkey when there is no internet for a moment, for example right after opening your Mac.','Session really expired? Sign in once with your password and your passkey works again by itself.','iPhone: you also stay signed in when you open TWF without a connection.']},
   'v13.0':{nl:['Nieuw: Trade Lab. Speel je eigen trades of backtests opnieuw af met andere regels, zoals een harde stop, een daglimiet of alleen Londen, en zie meteen wat het had opgeleverd.','Orion zoekt zelf welke regels jou het meest hadden geholpen en zegt erbij of dat stevig is of toeval kan zijn. Ook zie je hoe je volgende 100 trades kunnen lopen.','Nieuw: dagbewaker. Maak je regels vast bij Plan of vanuit het Lab. Overzicht laat live zien hoe je ervoor staat en waarschuwt als je moet stoppen.','Trades achter elkaar aanvullen: met Vorige en Volgende loop je zo door je journal. Nieuwe MT5-trades verschijnen vanzelf terwijl TWF open staat.','Kalender heeft nu een jaaroverzicht, en acht nieuwe thema\'s staan klaar bij Instellingen → Weergave. Statistieken per setup gebruiken nu de setups uit je Plan.'],en:['New: Trade Lab. Replay your own trades or backtests with different rules, such as a hard stop, a daily limit or London only, and see right away what they would have made.','Orion finds which rules would have helped you most and tells you whether that is solid or may be luck. You also see how your next 100 trades could go.','New: day guard. Set your rules in Plan or from the Lab. Overview shows live where you stand and warns you when to stop.','Fill in trades one after another with Previous and Next. New MT5 trades appear by themselves while TWF is open.','Calendar now has a year view, and eight new themes are ready in Settings → Appearance. Statistics by setup now use the setups from your Plan.']},
   'v12.11':{nl:['Plan bij elke trade: je kiest nu zelf Ja of Nee bij "Heb je je aan je plan gehouden?". De checklist is een hulp en beslist niet meer voor je. Trades die je nog niet hebt ingevuld krijgen het label INVULLEN.','Setup, notitie en screenshots vul je direct in bij je plan in de trade, zonder Bewerken. Je setups beheer je bij Plan, onder Mijn setups.','Dagboek en trades zijn gekoppeld: in een trade zie je wat je die dag in je dagboek schreef, en in je dagboek zie je de trades van die dag.','Elke trade heeft nu een R. Trades zonder R van de EA rekenen met een vast risico per trade (instelbaar bij Plan) en staan er met ≈ voor.'],en:['Plan on every trade: you now choose Yes or No for "Did you follow your plan?". The checklist helps but no longer decides for you. Trades you have not filled in yet are labeled TO FILL IN.','Fill in setup, note and screenshots right in the plan section of a trade, no Edit needed. Manage your setups in Plan, under My setups.','Diary and trades are linked: a trade shows what you wrote in your diary that day, and your diary shows that day\'s trades.','Every trade now has an R. Trades without an R from the EA use a fixed risk per trade (set in Plan) and show with ≈ in front.']},
   'v12.10':{nl:['Saldografiek realistischer: stortingen en opnames staan als bolletjes in de grafiek (groen = erbij, rood = eraf). Tik erop of beweeg erover voor het bedrag.','Het resultaat boven de grafiek telt nu alleen je trading; gestort of opgenomen geld staat er apart naast. Zo ziet een storting er niet meer uit als winst.','Kapitaal: nieuwe soort Opname, voor geld dat je van je rekening haalt zonder dat het een payout is.'],en:['More realistic balance chart: deposits and withdrawals show as dots on the chart (green = in, red = out). Tap or hover for the amount.','The result above the chart now counts only your trading; deposited or withdrawn money is shown separately. A deposit no longer looks like profit.','Capital: new type Withdrawal, for money you take out that is not a payout.']},
@@ -3003,7 +3008,9 @@ const PK={
     let k=await get(); if(!k&&create){ k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']); await new Promise((res,rej)=>{ const tx=db.transaction('k','readwrite'); tx.objectStore('k').put(k,'pk'); tx.oncomplete=res; tx.onerror=()=>rej(tx.error) }) } return k },
   async seal(secret){ const k=await this.key(true), iv=crypto.getRandomValues(new Uint8Array(12)); const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(secret)); return {iv:b64u.enc(iv),ct:b64u.enc(ct)} },
   async open(r){ const k=await this.key(false); if(!k) throw new Error('nokey'); const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.dec(r.iv)},k,b64u.dec(r.ct)); return new TextDecoder().decode(pt) },
-  async update(uidv,secret){ const r=this.rec(); if(!r||r.uid!==uidv||!secret) return; try{ const sl=await this.seal(secret); this.save({...r,...sl,upd:Date.now()}) }catch(e){} },
+  async update(uidv,secret){ const r=this.rec(); if(!r||r.uid!==uidv||!secret) return; try{ const sl=await this.seal(secret); this.save({...r,...sl,stale:0,upd:Date.now()}) }catch(e){} },
+  /* sessie geweigerd: passkey bewaren, na één keer je wachtwoord werkt hij weer vanzelf (update() hierboven) */
+  stale(){ const r=this.rec(); if(r) this.save({...r,stale:1}) },
   async enroll(){ const L=(nl,en)=>LANG==='en'?en:nl;
     if(!this.supported()) throw new Error(L('Deze browser ondersteunt geen passkeys.','This browser does not support passkeys.'));
     const p=profile(), login=(lsGet('twfbt_lastlogin')||p.name||'TWF').slice(0,60);
@@ -3012,12 +3019,19 @@ const PK={
       pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}], authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'}, timeout:60000, attestation:'none' }});
     if(!cred) throw new Error('cancel');
     const sec=await DB.secret(); if(!sec) throw new Error(L('Geen actieve sessie, log opnieuw in.','No active session, sign in again.'));
-    const sl=await this.seal(sec); this.save({id:b64u.enc(cred.rawId),uid:DB.uid,name:p.name||login,login,be:DB.name,created:Date.now(),...sl}); return true },
-  async login(){ const r=this.rec(); if(!r) throw new Error('none');
+    const sl=await this.seal(sec); this.save({id:b64u.enc(cred.rawId),uid:DB.uid,name:p.name||login,login,be:DB.name,created:Date.now(),...sl}); try{ localStorage.removeItem('twfbt_pkoff'); if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}) }catch(e){} return true },
+  async login(onWait){ const r=this.rec(); if(!r) throw new Error('none'); if(r.stale) throw new Error('expired');
     const as=await navigator.credentials.get({publicKey:{ challenge:crypto.getRandomValues(new Uint8Array(32)), rpId:location.hostname, userVerification:'required', timeout:60000, ...(r.id?{allowCredentials:[{type:'public-key',id:b64u.dec(r.id),transports:['internal']}]}:{}) }});
-    if(!as) throw new Error('cancel'); const sec=await this.open(r); await DB.resume(sec); return true },
+    if(!as) throw new Error('cancel');
+    const open=async x=>{ try{ return await this.open(x) }catch(e){ throw new Error('expired') } }; /* sleutel weg: ook één keer wachtwoord */
+    const r1=this.rec()||r;
+    try{ await resumeRetry(await open(r1),onWait) }
+    catch(e){ const r2=this.rec(); if(!e||e.message!=='expired'||!r2||r2.ct===r1.ct) throw e; await resumeRetry(await open(r2),onWait) } /* ander tabblad had intussen een nieuwere sleutel */
+    return true },
   remove(){ try{localStorage.removeItem('twfbt_pk')}catch(e){} }
 };
+/* v13.0.1: net wakker of nog geen wifi? Een halve minuut blijven proberen in plaats van opgeven */
+async function resumeRetry(sec,onWait){ const t0=Date.now(); for(;;){ try{ return await DB.resume(sec) }catch(e){ if(!e||e.message!=='net'||Date.now()-t0>25000) throw e; if(onWait) onWait(); await new Promise(r=>setTimeout(r,2000)) } } }
 const isStandalone=()=>{ try{ return !!(navigator.standalone||matchMedia('(display-mode: standalone)').matches) }catch(e){ return false } };
 /* v12.5.2: alleen iPhone. Elke 30 dagen inloggen met je wachtwoord, daartussen alleen Face ID. */
 const IP={ is:()=>/iPhone|iPod/.test(navigator.userAgent), DAYS:30,
@@ -3041,21 +3055,27 @@ async function ipBoot(){ if(!IP.is()||DB.name!=='supabase') return; const r=IP.r
   if(!r) return;
   if(IP.due()){ IP.clear(); $('#lgErr').textContent=L('Maandelijkse controle: log in met je wachtwoord. Daarna blijf je weer 30 dagen ingelogd.','Monthly check: sign in with your password. You then stay signed in for another 30 days.'); return }
   const el=ipWelcome(r.name), t0=Date.now();
-  try{ const sec=await IP.secret(r); await DB.resume(sec); const wait=Math.max(0,700-(Date.now()-t0)); setTimeout(()=>{ enterApp(true); ipHide(el) },wait) }
-  catch(e){ IP.clear(); ipHide(el); $('#lgErr').textContent=L('Je sessie is verlopen. Log één keer in met je wachtwoord.','Your session expired. Sign in once with your password.') } }
+  try{ const sec=await IP.secret(r); await resumeRetry(sec); const wait=Math.max(0,700-(Date.now()-t0)); setTimeout(()=>{ enterApp(true); ipHide(el) },wait) }
+  catch(e){ ipHide(el);
+    if(e&&(e.message==='expired'||e.message==='nokey'||e.name==='OperationError')){ IP.clear(); $('#lgErr').textContent=L('Je sessie is verlopen. Log één keer in met je wachtwoord.','Your session expired. Sign in once with your password.'); return }
+    /* v13.0.1: geen verbinding is geen reden om uit te loggen: bewaren en opnieuw proberen zodra het kan */
+    $('#lgErr').textContent=L('Geen verbinding. Je blijft ingelogd; TWF probeert het opnieuw zodra er internet is.','No connection. You stay signed in; TWF tries again as soon as you are online.');
+    const again=()=>{ if(document.visibilityState!=='visible') return; clearInterval(iv); removeEventListener('online',again); if(!$('#login').classList.contains('hide')&&!$('#lgPass').value){ $('#lgErr').textContent=''; ipBoot() } };
+    const iv=setInterval(again,15000); addEventListener('online',again) } }
 function pkLoginUI(){ const b=$('#lgPk'), o=$('#lgPkOr'); if(!b) return; const on=PK.supported()&&!IP.is(); b.classList.toggle('hide',!on); o.classList.toggle('hide',!on);
   const r=PK.rec(), L=(nl,en)=>LANG==='en'?en:nl; $('#lgPkT').innerHTML=r?`${L('Inloggen met passkey','Sign in with passkey')} <small>· ${esc(r.name||'')}</small>`:L('Inloggen met passkey','Sign in with passkey') }
 async function doPkLogin(){ const L=(nl,en)=>LANG==='en'?en:nl, er=$('#lgErr'); er.textContent='';
   if(!PK.rec()){ er.textContent=isStandalone()?L('In de beginscherm-app staat je passkey nog niet aan (de app bewaart zijn eigen gegevens). Log hier één keer in met je wachtwoord, dan vragen we meteen of je Face ID wilt gebruiken.','The home-screen app keeps its own data, so the passkey is not on yet here. Sign in once with your password and we will offer Face ID right away.'):L('Nog geen passkey op dit apparaat. Log één keer in met je wachtwoord en zet hem aan via Instellingen → Account.','No passkey on this device yet. Sign in once with your password and turn it on in Settings → Account.'); return }
   const b=$('#lgPk'); b.disabled=true;
-  try{ await PK.login(); enterApp() }
+  try{ await PK.login(()=>{ er.textContent=L('Verbinding maken…','Connecting…') }); er.textContent=''; enterApp() }
   catch(e){ if(e&&(e.name==='NotAllowedError'||e.message==='cancel')) er.textContent=L('Passkey geannuleerd.','Passkey cancelled.');
-    else if(e&&e.message==='expired'){ er.textContent=L('Je passkey-sessie is verlopen. Log één keer in met je wachtwoord; de passkey werkt daarna weer.','Your passkey session expired. Sign in once with your password; the passkey works again after that.'); PK.remove(); pkLoginUI() }
+    else if(e&&e.message==='expired'){ er.textContent=L('Je passkey-sessie is verlopen. Log één keer in met je wachtwoord; de passkey werkt daarna weer.','Your passkey session expired. Sign in once with your password; the passkey works again after that.'); PK.stale(); try{ $('#lgPass').focus() }catch(x){} }
+    else if(e&&e.message==='net') er.textContent=L('Geen verbinding met TWF. Je passkey staat er nog; probeer het zo opnieuw.','No connection to TWF. Your passkey is still there; try again in a moment.');
     else er.textContent=(e&&e.message)||'Passkey error' }
   finally{ b.disabled=false } }
-function pkOffer(){ if(IP.is()||!PK.supported()||PK.rec()||(lsGet('twfbt_pkno')&&!isStandalone())) return; const L=(nl,en)=>LANG==='en'?en:nl;
+function pkOffer(){ if(IP.is()||!PK.supported()||PK.rec()||lsGet('twfbt_pkoff')) return; const L=(nl,en)=>LANG==='en'?en:nl;
   if(sessionStorage.getItem('twfbt_pkasked')) return;
-  setTimeout(()=>{ if(SX||document.querySelector('.ov')) return; try{sessionStorage.setItem('twfbt_pkasked','1')}catch(e){} toast(L('Sneller inloggen?','Sign in faster?'),L('Zet een passkey aan en log voortaan in met Touch ID of Face ID.','Turn on a passkey and sign in with Touch ID or Face ID.'),'info',12000,{label:L('Passkey instellen','Set up passkey'),fn:()=>{ lsSet('twfbt_pkno','1'); S.setTab='account'; go('settings') }}) },1800) }
+  setTimeout(()=>{ if(SX||document.querySelector('.ov')) return; try{sessionStorage.setItem('twfbt_pkasked','1')}catch(e){} toast(L('Sneller inloggen?','Sign in faster?'),L('Zet een passkey aan en log voortaan in met Touch ID of Face ID.','Turn on a passkey and sign in with Touch ID or Face ID.'),'info',12000,{label:L('Passkey instellen','Set up passkey'),fn:()=>{ S.setTab='account'; go('settings') }}) },1800) }
 
 /* ---------------- State ---------------- */
 const S={page:'testing',tab:'dash',slide:0,notifs:[],q:''};
@@ -3142,7 +3162,7 @@ function enterApp(resumed){
   { const pf=profile(); const ob=!!pf.onboarded||DB.list('sessions').length>0; document.body.classList.toggle('onboarded',ob); if(!pf.onboarded&&DB.uid) Promise.resolve().then(()=>DB.put('profile',{...pf,id:'me',onboarded:new Date().toISOString()})).catch(()=>{}) }
   S.page='home';S.tab='dash';render(); journalLoad(true); setTimeout(()=>{ newsSync(); loadRuleOverrides() },1500); Promise.all([MD.loadManifest(),MK.load(),checkAdmin()]).then(()=>{ if(!SX&&S.page!=='journal') render() });
   if(!resumed) toast(t('toast.welcome')+', '+(profile().name||''),'', 'ok',2500);
-  updatedToast(); startUpdateWatch(); markUpdate(); if(!resumed) pkOffer(); setTimeout(()=>instOffer(),9000);
+  updatedToast(); startUpdateWatch(); markUpdate(); if(!resumed||lsGet('twfbt_pkno')) pkOffer(); /* pkno = had al eens een passkey: ook na een update weer aanbieden als hij weg is */ setTimeout(()=>instOffer(),9000);
 }
 async function logout(){ try{ IP.clear() }catch(e){} const r=PK.rec(), keep=!!(r&&r.uid&&r.uid===DB.uid&&DB.name==='supabase'); await DB.signOut(keep);document.body.classList.remove('in-app');closeSheet(); pkLoginUI();$('#app').classList.add('hide');$('#fab').classList.add('hide');$('#session').classList.add('hide');$('#login').classList.remove('hide');showReg(false);document.querySelectorAll('.ov').forEach(o=>o.remove())}
 
@@ -4817,7 +4837,7 @@ function bindPage(){
       try{ await PK.enroll(); toast(L('Passkey ingesteld','Passkey set up'),L('Log voortaan in met de passkey-knop.','Use the passkey button to sign in from now on.'),'ok'); render() }
       catch(e){ toast('Passkey',e&&e.name==='NotAllowedError'?L('Geannuleerd.','Cancelled.'):e&&e.name==='InvalidStateError'?L('Er staat al een passkey voor dit account op dit apparaat.','A passkey for this account already exists on this device.'):((e&&e.message)||'Error'),'bad') }
       finally{ pka.disabled=false } };
-    const pkd=m.querySelector('#pkDel'); if(pkd) pkd.onclick=async()=>{ const L=(nl,en)=>LANG==='en'?en:nl; if(await askConfirm(L('Passkey verwijderen van dit apparaat? Je logt dan weer in met je wachtwoord.','Remove passkey from this device? You will sign in with your password again.'),L('Verwijderen','Remove'),true)){ PK.remove(); toast(L('Passkey verwijderd','Passkey removed'),'','ok'); render() } };
+    const pkd=m.querySelector('#pkDel'); if(pkd) pkd.onclick=async()=>{ const L=(nl,en)=>LANG==='en'?en:nl; if(await askConfirm(L('Passkey verwijderen van dit apparaat? Je logt dan weer in met je wachtwoord.','Remove passkey from this device? You will sign in with your password again.'),L('Verwijderen','Remove'),true)){ PK.remove(); lsSet('twfbt_pkoff','1'); toast(L('Passkey verwijderd','Passkey removed'),'','ok'); render() } };
     const ac=m.querySelector('#aCopy'); if(ac) ac.onclick=()=>{ try{navigator.clipboard.writeText(DB.uid||'')}catch(e){} toast('Copied','','ok',1200) };
     const pw=m.querySelector('#aPwB'); if(pw) pw.onclick=async()=>{ const a=m.querySelector('#aPw1').value, b=m.querySelector('#aPw2').value, er=m.querySelector('#aPwE'); er.textContent='';
       if(a.length<6){er.textContent=t('err.short');return} if(a!==b){er.textContent=LANG==='en'?'Passwords do not match':'Wachtwoorden zijn niet gelijk';return}
