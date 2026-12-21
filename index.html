@@ -742,7 +742,18 @@ body.theme-light .chk.ok,body.theme-light .ahealth.ok{color:#137a43}body.theme-l
 .ahealth .dot{width:10px;height:10px;border-radius:50%;background:#787b86}.ahealth.ok{color:#2fbf71;background:rgba(47,191,113,.1)}.ahealth.ok .dot{background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.2)}.ahealth.bad{color:#e5534b}.ahealth.bad .dot{background:#e5534b}
 code.warn{color:#e5534b}.setbody .sslogo .sym{width:30px;height:30px}
 .btn.sm{height:32px;padding:0 10px}
-@media(max-width:820px){.setwrap{grid-template-columns:1fr}.setnav{position:static;flex-direction:row;overflow:auto}.setnav button span{display:none}.sstats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.sstats{grid-template-columns:repeat(2,1fr)}}
+/* v13.0.1: menu van de instellingen blijft altijd in beeld; past het niet in de hoogte, dan scrolt het zelf */
+@media(min-width:901px){.setnav{max-height:calc(100vh/var(--uiz,1) - 88px);overflow-y:auto;scrollbar-width:none}.setnav::-webkit-scrollbar{display:none}.setnav button{flex:none}}
+/* smal venster en telefoon: vaste balk met namen, die je opzij schuift */
+@media(max-width:900px){
+  .setwrap{display:block}.setnav{top:0;z-index:20;flex-direction:row;gap:6px;margin:-18px -18px 14px;padding:10px 18px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .setnav::-webkit-scrollbar{display:none}
+  .setnav button{flex:none;gap:7px;height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);font-size:13px;font-weight:600;white-space:nowrap}
+  .setnav button svg{width:16px;height:16px}.setbody{max-width:none}}
+@media(max-width:430px){.lktabs{gap:5px}.lktabs button{padding:0 10px!important}}
+.lktabs{display:flex;flex-wrap:wrap;gap:6px}.lktabs button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);font-size:13px;font-weight:600}
+.lktabs button:hover{color:var(--ink)}.lktabs button.on{background:var(--accentSoft);border-color:var(--accent);color:var(--ink)}
 
 /* v7.6: ronde elementen en iconen netjes (Safari) */
 button{-webkit-appearance:none;appearance:none}
@@ -1935,8 +1946,6 @@ html.updating #updScr.hide{display:grid!important}
 @media (max-width:400px){
   .vbars{gap:2px!important}.vbars .vb,.vbars .vt{min-width:0!important}.vbars .vl{font-size:8.5px!important}
   .pfgrid{grid-template-columns:minmax(0,1fr)!important}.pfgrid>*{min-width:0}
-  .setwrap{grid-template-columns:minmax(0,1fr)!important}.setwrap>*{min-width:0}
-  .setnav{overflow-x:auto;scrollbar-width:none;max-width:100%}.setnav::-webkit-scrollbar{display:none}
   .tvsheet .tvs-foot{gap:6px!important}.tvsheet .tvs-foot .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:14px}
   .phead h1{font-size:23px!important}
   .seg.ccyx{flex-wrap:wrap}.srow{flex-wrap:wrap}
@@ -2010,7 +2019,6 @@ html.updating #updScr.hide{display:grid!important}
 body.ai-on .ov{z-index:220}
 .aihero{display:flex;gap:14px;align-items:center;margin-bottom:6px}.aihero b{display:block;font-size:16px}.aihero small{display:block;color:var(--ink3);line-height:1.5;margin-top:3px}
 .aip{margin:0 0 8px;line-height:1.6;color:var(--ink2)}.aiul{margin:0 0 4px;padding-left:20px;line-height:1.6;color:var(--ink2)}.aiul li{margin:5px 0}
-@media (max-width:700px){ .setnav{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px!important;overflow:visible!important} .setnav button{min-width:0!important;width:auto!important;padding-left:0!important;padding-right:0!important;justify-content:center} }
 .sxbal{cursor:pointer}.sxbal:hover{border-color:var(--accent)}
 .sxmenu.walpop{width:320px;padding:14px!important}
 .wtop{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}.wtop small{color:var(--ink3);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}.wtop b{font-size:24px;font-variant-numeric:tabular-nums}.wtop span{font-size:13px;font-weight:700}.wtop span:not(.pos):not(.neg){color:var(--ink3)}
@@ -2372,7 +2380,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v13.0', BUILD: '2026-12-21'
+  VERSION: 'v13.0.1', BUILD: '2026-12-21'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2861,6 +2869,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v13.0.1':{nl:['Instellingen: je blijft staan waar je was als je iets aanpast; de pagina springt niet meer naar boven.','Instellingen in een klein venster en op iPhone: het menu blijft bovenin staan, met namen erbij.','Weergave is opgedeeld in Thema, Kleuren, Grootte, Valuta en Logo, zodat je veel minder hoeft te scrollen.'],en:['Settings: you stay where you were when you change something; the page no longer jumps to the top.','Settings in a small window and on iPhone: the menu stays at the top, now with names.','Appearance is split into Theme, Colours, Size, Currency and Logo, so there is far less scrolling.']},
   'v13.0':{nl:['Nieuw: Trade Lab. Speel je eigen trades of backtests opnieuw af met andere regels, zoals een harde stop, een daglimiet of alleen Londen, en zie meteen wat het had opgeleverd.','Orion zoekt zelf welke regels jou het meest hadden geholpen en zegt erbij of dat stevig is of toeval kan zijn. Ook zie je hoe je volgende 100 trades kunnen lopen.','Nieuw: dagbewaker. Maak je regels vast bij Plan of vanuit het Lab. Overzicht laat live zien hoe je ervoor staat en waarschuwt als je moet stoppen.','Trades achter elkaar aanvullen: met Vorige en Volgende loop je zo door je journal. Nieuwe MT5-trades verschijnen vanzelf terwijl TWF open staat.','Kalender heeft nu een jaaroverzicht, en acht nieuwe thema\'s staan klaar bij Instellingen → Weergave. Statistieken per setup gebruiken nu de setups uit je Plan.'],en:['New: Trade Lab. Replay your own trades or backtests with different rules, such as a hard stop, a daily limit or London only, and see right away what they would have made.','Orion finds which rules would have helped you most and tells you whether that is solid or may be luck. You also see how your next 100 trades could go.','New: day guard. Set your rules in Plan or from the Lab. Overview shows live where you stand and warns you when to stop.','Fill in trades one after another with Previous and Next. New MT5 trades appear by themselves while TWF is open.','Calendar now has a year view, and eight new themes are ready in Settings → Appearance. Statistics by setup now use the setups from your Plan.']},
   'v12.11':{nl:['Plan bij elke trade: je kiest nu zelf Ja of Nee bij "Heb je je aan je plan gehouden?". De checklist is een hulp en beslist niet meer voor je. Trades die je nog niet hebt ingevuld krijgen het label INVULLEN.','Setup, notitie en screenshots vul je direct in bij je plan in de trade, zonder Bewerken. Je setups beheer je bij Plan, onder Mijn setups.','Dagboek en trades zijn gekoppeld: in een trade zie je wat je die dag in je dagboek schreef, en in je dagboek zie je de trades van die dag.','Elke trade heeft nu een R. Trades zonder R van de EA rekenen met een vast risico per trade (instelbaar bij Plan) en staan er met ≈ voor.'],en:['Plan on every trade: you now choose Yes or No for "Did you follow your plan?". The checklist helps but no longer decides for you. Trades you have not filled in yet are labeled TO FILL IN.','Fill in setup, note and screenshots right in the plan section of a trade, no Edit needed. Manage your setups in Plan, under My setups.','Diary and trades are linked: a trade shows what you wrote in your diary that day, and your diary shows that day\'s trades.','Every trade now has an R. Trades without an R from the EA use a fixed risk per trade (set in Plan) and show with ≈ in front.']},
   'v12.10':{nl:['Saldografiek realistischer: stortingen en opnames staan als bolletjes in de grafiek (groen = erbij, rood = eraf). Tik erop of beweeg erover voor het bedrag.','Het resultaat boven de grafiek telt nu alleen je trading; gestort of opgenomen geld staat er apart naast. Zo ziet een storting er niet meer uit als winst.','Kapitaal: nieuwe soort Opname, voor geld dat je van je rekening haalt zonder dat het een payout is.'],en:['More realistic balance chart: deposits and withdrawals show as dots on the chart (green = in, red = out). Tap or hover for the amount.','The result above the chart now counts only your trading; deposited or withdrawn money is shown separately. A deposit no longer looks like profit.','Capital: new type Withdrawal, for money you take out that is not a payout.']},
@@ -3220,7 +3229,7 @@ const themeOn=x=>{ const pf=prefsSafe(), c=((pf.colors)||{})[x[2]]||{}; return c
 function applyFx(){ const x=THEMES.find(themeOn); if(x&&x[5]) document.body.dataset.fx='glow'; else delete document.body.dataset.fx }
 function themesHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, std=!THEMES.some(themeOn)&&!Object.keys(((prefsSafe().colors)||{})[curTheme()]||{}).length&&!prefsSafe().accent;
   const EN={oceaan:'Ocean',bos:'Forest',zonsondergang:'Sunset',zand:'Sand',lavendel:'Lavender',ijs:'Ice'}, b=(k,n,c,a,on)=>`<button class="thm ${on?'on':''}" data-thm="${k}" style="background:${c.bg};color:${c.ink}"><span style="background:${c.panel}"><i style="height:45%;background:${c.neg}"></i><i style="height:65%;background:${c.pos}"></i><i style="height:52%;background:${c.pos}"></i><i style="height:100%;background:${a}"></i></span><b>${n}</b></button>`;
-  return `<div class="srow col"><div class="stx"><b>${L("Thema's",'Themes')}</b><small>${L('Eén tik verandert alle kleuren. Hieronder kun je alles daarna nog aanpassen.','One tap changes every colour. You can still fine-tune everything below.')}</small></div><div class="thms">${b('std','TWF',CDEF.dark,'#4c74ff',std&&curTheme()==='dark')}${THEMES.map(x=>b(x[0],L(x[1],EN[x[0]]||x[1]),x[3],x[4],themeOn(x))).join('')}</div></div>` }
+  return `<div class="srow col"><div class="stx"><b>${L("Thema's",'Themes')}</b><small>${L('Eén tik verandert alle kleuren. Bij Kleuren kun je alles daarna nog aanpassen.','One tap changes every colour. You can still fine-tune everything under Colours.')}</small></div><div class="thms">${b('std','TWF',CDEF.dark,'#4c74ff',std&&curTheme()==='dark')}${THEMES.map(x=>b(x[0],L(x[1],EN[x[0]]||x[1]),x[3],x[4],themeOn(x))).join('')}</div></div>` }
 function bindThemes(root){ root.querySelectorAll('[data-thm]').forEach(b=>b.onclick=async()=>{ const x=THEMES.find(y=>y[0]===b.dataset.thm), th=x?x[2]:'dark';
   await savePrefG(np=>{ np.prefs.colors={...(np.prefs.colors||{})}; if(x){ np.prefs.colors[th]={...x[3]}; np.prefs.accent=x[4] } else { delete np.prefs.colors.dark; delete np.prefs.accent } }); setTheme(th); applyAccent(); render() }) }
 const PNPRE=[['std',{nl:'Groen / rood',en:'Green / red'},{pos:'#2fbf71',neg:'#e5534b'}],['tv',{nl:'TradingView',en:'TradingView'},{pos:'#089981',neg:'#f23645'}],['cb',{nl:'Blauw / oranje',en:'Blue / orange'},{pos:'#2f81f7',neg:'#f0883e'}],['neon',{nl:'Neon',en:'Neon'},{pos:'#00e676',neg:'#ff1744'}]];
@@ -3285,7 +3294,9 @@ function render(){
   document.body.dataset.area=areaOf(S.page);
   if(S.page==='journal'&&JX()){ if(!JX().ready()) journalLoad(); JX().render(); return }
   const pages={home:pageHome,start:pageStart,testing:pageTesting,relive:pageRelive,admin:pageAdmin,accounts:pageAccounts,strategies:pageStrategies,settings:pageSettings,data:pageData,markets:pageMarkets,prop:pageProp};
-  m.innerHTML=(pages[S.page]||pageHome)(); m.scrollTop=0;
+  /* v13.0.1: instellingen opnieuw tekenen na een keuze = blijven staan waar je was; ander tabblad = bovenaan */
+  const rk=S.page==='settings'?'settings|'+(S.setTab||'profile')+'|'+(S.lookTab||'theme'):'', keep=rk&&rk===S._rk?m.scrollTop:0; S._rk=rk;
+  m.innerHTML=(pages[S.page]||pageHome)(); m.scrollTop=keep;
   wrapTables(m); bindPage(); if(S.page==='home') bindHome(m); if(S.page==='relive') bindRelive(m); if(S.page==='admin'&&IS_ADMIN) bindAdmin(m);
 }
 
@@ -3302,7 +3313,7 @@ function areaOf(p){ return p==='home'?'home':p==='journal'?'journal':BT_PAGES.in
 let _jLoading=null;
 function journalLoad(force){ const J=JX(); if(!J) return Promise.resolve(false); if(_jLoading&&!force) return _jLoading;
   _jLoading=J.load().catch(e=>{ console.warn('journal',e); return false }).then(ok=>{ if(['home','journal','relive'].includes(S.page)&&!SX&&!document.querySelector('.ov,.tvsheet')) render(); return ok }); return _jLoading }
-function go(p,jp){ closeSheet(); if(p==='backtest') p='testing'; if(p==='journal'&&jp&&JX()) JX().setPage(jp); S.page=p; render(); }
+function go(p,jp){ closeSheet(); if(p==='backtest') p='testing'; if(p==='journal'&&jp&&JX()) JX().setPage(jp); S.page=p; S._rk=''; render(); }
 window.TWF={ go:p=>{ go(p) }, render:()=>render() };
 
 /* ----- Home ----- */
@@ -4632,8 +4643,10 @@ async function nfInit(m){ const box=m.querySelector('#nfBox'); if(!box) return; 
 
 /* ----- Settings ----- */
 const SETTABS=[['profile','user','Profiel','Profile'],['account','lock','Account','Account'],['notif','bell','Meldingen','Notifications'],['look','sun','Weergave','Appearance'],['chart','chart','Chart','Chart'],['replay','play','Replay & handelen','Replay & trading'],['data','db','Data & opslag','Data & storage'],['links','link','Koppelingen','Connections'],['ai','spark','Orion (TWF AI)','Orion (TWF AI)'],['about','info','Over TWF','About TWF']];
+/* v13.0.1: Weergave was één lange pagina; nu per onderdeel */
+const LOOKTABS=[['theme','Thema','Theme'],['colors','Kleuren','Colours'],['size','Grootte','Size'],['ccy','Valuta','Currency'],['logo','Logo','Logo']];
 function pageSettings(){
-  const p=profile(), pf=p.prefs||{}, ts=trSet(), L=(nl,en)=>LANG==='en'?en:nl, tz=p.chartTz||'UTC', tab=S.setTab||'profile';
+  const p=profile(), pf=p.prefs||{}, ts=trSet(), L=(nl,en)=>LANG==='en'?en:nl, tz=p.chartTz||'UTC', tab=S.setTab||'profile', lk=S.lookTab||'theme';
   const TOG=(id,on,title,sub)=>`<div class="srow"><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div><span class="sw ${on?'on':''}" data-pt="${id}"></span></div>`;
   const SELR=(id,title,sub,opts,val)=>`<div class="srow"><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div><select class="inp ssel" data-ps="${id}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
   const ROW=(title,sub,right)=>`<div class="srow"><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div>${right||''}</div>`;
@@ -4662,24 +4675,22 @@ function pageSettings(){
        ${ROW(t('set.logout'),'',`<button class="btn btn-g" id="pLogout">${ic('logout',15)} ${t('set.logout')}</button>`)}
        ${DB.sb?ROW(L('Overal uitloggen','Sign out everywhere'),L('Ook op je telefoon en andere computers.','Also on your phone and other computers.'),`<button class="btn btn-g" id="aOutAll">${ic('logout',15)} ${L('Overal uitloggen','Sign out everywhere')}</button>`):''}</div>
      <div class="box dz"><h3>${L('Gevarenzone','Danger zone')}</h3>${ROW(t('set.reset'),t('set.resethint'),`<button class="btn btn-danger" id="pReset">${ic('trash',15)} ${t('set.reset')}</button>`)}</div>`;
-  else if(tab==='look') body=`<h2>${L('Weergave','Appearance')}</h2><div class="box" style="margin-bottom:16px">${themesHtml()}</div><div class="box">
+  else if(tab==='look') body=`<h2>${L('Weergave','Appearance')}</h2><div class="lktabs">${LOOKTABS.map(([k,nl,en])=>`<button data-lkt="${k}" class="${lk===k?'on':''}">${L(nl,en)}</button>`).join('')}</div>`+(lk==='theme'?`<div class="box">${themesHtml()}</div><div class="box">
      <div class="srow"><div class="stx"><b>${t('set.theme')}</b></div><div class="seg"><button class="${curTheme()==='dark'?'on':''}" data-th="dark">${t('set.dark')}</button><button class="${curTheme()==='light'?'on':''}" data-th="light">${t('set.light')}</button></div></div>
      <div class="srow"><div class="stx"><b>${t('set.lang')}</b><small>${L('De chart zelf is altijd Engels, net als TradingView.','The chart itself is always English, like TradingView.')}</small></div><div class="seg"><button class="${LANG==='nl'?'on':''}" data-lg="nl">NL</button><button class="${LANG==='en'?'on':''}" data-lg="en">EN</button></div></div>
      <div class="srow"><div class="stx"><b>${L('Accentkleur','Accent colour')}</b><small>${L('Kleur van knoppen en highlights.','Colour of buttons and highlights.')}</small></div><div class="accs">${ACCENTS.map(([c,n],i)=>`<button class="accsw ${(pf.accent||ACCENTS[0][0])===c?'on':''}" data-acc="${i===0?'':c}" title="${n}" style="background:${c}"></button>`).join('')}</div></div>
-     </div>
-     <h3 style="margin:22px 0 10px">${L('Kleuren','Colours')}</h3><div class="box" id="colBox">${colorsHtml()}</div>
-     <h3 style="margin:22px 0 10px">${L('Grootte','Size')}</h3><div class="box"><div class="srow"><div class="stx"><b>${L('Grootte van de app','App size')}</b><small>${L('Van 50% tot 200%. Auto past zich aan je venster aan. Wordt per apparaat onthouden.','From 50% to 200%. Auto fits your window. Saved per device.')}</small></div>
-       <div class="uizc"><button class="btn btn-g${uiScalePref()==='auto'?' on':''}" data-uiauto>${L('Auto','Auto')}</button><input type="range" min="50" max="200" step="5" id="uizR" value="${Math.round((uiScalePref()==='auto'?parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uiz'))||1:parseFloat(uiScalePref()))*100)}"><b id="uizV">${uiScalePref()==='auto'?'Auto · ':''}${Math.round((uiScalePref()==='auto'?parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uiz'))||1:parseFloat(uiScalePref()))*100)}%</b></div></div></div></div><div class="box" style="margin-top:14px">
+     </div>`:lk==='colors'?`<div class="box" id="colBox">${colorsHtml()}</div>`:lk==='size'?`<div class="box"><div class="srow"><div class="stx"><b>${L('Grootte van de app','App size')}</b><small>${L('Van 50% tot 200%. Auto past zich aan je venster aan. Wordt per apparaat onthouden.','From 50% to 200%. Auto fits your window. Saved per device.')}</small></div>
+       <div class="uizc"><button class="btn btn-g${uiScalePref()==='auto'?' on':''}" data-uiauto>${L('Auto','Auto')}</button><input type="range" min="50" max="200" step="5" id="uizR" value="${Math.round((uiScalePref()==='auto'?parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uiz'))||1:parseFloat(uiScalePref()))*100)}"><b id="uizV">${uiScalePref()==='auto'?'Auto · ':''}${Math.round((uiScalePref()==='auto'?parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uiz'))||1:parseFloat(uiScalePref()))*100)}%</b></div></div></div><div class="box">
      ${TOG('compact',!!pf.compact,L('Compacte weergave','Compact view'),L('Kleinere marges in lijsten en tabellen.','Tighter spacing in lists and tables.'))}
      ${TOG('anim',pf.anim!==false,L('Animaties','Animations'),L('Vloeiende overgangen in de app.','Smooth transitions in the app.'))}</div>
-     <h3 style="margin:22px 0 10px">${L('Valuta','Currency')}</h3><div class="box">
+`:lk==='ccy'?`<div class="box">
      <div class="srow"><div class="stx"><b>${L('Hoofdvaluta','Main currency')}</b><small>${L('Totalen en statistieken worden hierin getoond. Standaard: de valuta van je rekening.','Totals and statistics are shown in this. Default: your account currency.')}</small></div><select class="inp ssel" id="pCcy"><option value="">${L('Automatisch','Automatic')} (${primCcy()})</option>${CCYS.map(c=>`<option value="${c}" ${pf.ccy===c?'selected':''}>${c}</option>`).join('')}</select></div>
      <div class="srow"><div class="stx"><b>${L('Ook tonen in','Also show in')}</b><small>${L('Naast de hoofdvaluta staat altijd '+(primCcy()==='USD'?'EUR':'USD')+'. Zet hier extra valuta aan.','Next to the main currency '+(primCcy()==='USD'?'EUR':'USD')+' is always shown. Turn on extra currencies here.')}</small></div><div class="seg ccyx">${CCYS.filter(c=>!showCcys().slice(0,2).includes(c)).map(c=>`<button class="${(pf.ccyExtra||[]).includes(c)?'on':''}" data-ccyx="${c}">${c}</button>`).join('')}</div></div>
      <div class="srow"><div class="stx"><b>${L('Wisselkoers','Exchange rate')}</b><small>${L('ECB-koersen via Frankfurter, elke 6 uur ververst.','ECB rates via Frankfurter, refreshed every 6 hours.')}${FX.date?' · '+FX.date:''}</small></div><span class="pill">1 USD = ${fmtCcy(FX.rate('USD',primCcy()==='USD'?'EUR':primCcy()),primCcy()==='USD'?'EUR':primCcy(),4)}</span></div></div>
-     <h3 style="margin:22px 0 10px">Logo</h3><div class="box">
+`:`<div class="box">
      <div class="srow"><div class="stx"><b>${L('Logo in de app','Logo in the app')}</b><small>${L('Kleur van het TWF-logo bovenin en in meldingen.','Colour of the TWF logo at the top and in notifications.')}</small></div><div class="lgpick">${Object.keys(LOGO_THEMES).map(k=>`<button class="${(pf.logoTheme||'blue')===k?'on':''}" data-lgt="${k}">${markTile(k,38)}<span>${LOGO_THEMES[k][LANG==='en'?'en':'nl']}</span></button>`).join('')}</div></div>
      <div class="srow"><div class="stx"><b>${L('App-icoon (beginscherm)','App icon (home screen)')}</b><small>${L('Het icoon als je TWF op je iPhone of iPad op het beginscherm zet.','The icon when you add TWF to your iPhone or iPad home screen.')}</small></div><div class="lgpick">${Object.keys(LOGO_THEMES).map(k=>`<button class="${(pf.iconTheme||'blue')===k?'on':''}" data-ict="${k}">${markTile(k,38)}<span>${LOGO_THEMES[k][LANG==='en'?'en':'nl']}</span></button>`).join('')}</div></div>
-     <div class="lgprev">${markTile(pf.iconTheme||'blue',60)}<small>${L('<b>Let op:</b> iOS onthoudt het icoon op het moment dat je de app op je beginscherm zet. Heb je hem er al op staan? Houd het icoon ingedrukt → <i>Verwijder app</i>, en zet hem opnieuw op je beginscherm via Safari → Delen → <i>Zet op beginscherm</i>. Je data blijft gewoon bewaard.','<b>Note:</b> iOS keeps the icon from the moment you add the app to your home screen. Already added? Long-press the icon → <i>Remove App</i>, then add it again via Safari → Share → <i>Add to Home Screen</i>. Your data stays safe.')}</small></div></div>`;
+     <div class="lgprev">${markTile(pf.iconTheme||'blue',60)}<small>${L('<b>Let op:</b> iOS onthoudt het icoon op het moment dat je de app op je beginscherm zet. Heb je hem er al op staan? Houd het icoon ingedrukt → <i>Verwijder app</i>, en zet hem opnieuw op je beginscherm via Safari → Delen → <i>Zet op beginscherm</i>. Je data blijft gewoon bewaard.','<b>Note:</b> iOS keeps the icon from the moment you add the app to your home screen. Already added? Long-press the icon → <i>Remove App</i>, then add it again via Safari → Share → <i>Add to Home Screen</i>. Your data stays safe.')}</small></div></div>`);
   else if(tab==='chart') body=`<h2>Chart</h2><div class="box">
      ${SELR('defaultTemplate',t('set.templates'),t('set.tplhint'),allTplOpts(),p.defaultTemplate||'tv-dark')}
      ${SELR('chartTz',L('Tijdzone','Timezone'),L('Tijden op de chart en in de klok.','Times on the chart and in the clock.'),TZS,tz)}
@@ -4809,7 +4820,9 @@ function bindPage(){
   const pr=m.querySelector('#pReset'); if(pr) pr.onclick=async()=>{const w=LANG==='en'?'ERASE':'WISSEN';if(await askConfirm(t('confirm.reset'),t('set.reset'),true,w)){await DB.wipe();toast(t('toast.deleted'),'','ok');render()}};
   const pl=m.querySelector('#pLogout'); if(pl) pl.onclick=()=>{logout();toast(t('toast.loggedout'),'','ok')};
   if(S.page==='settings'){
-    q('[data-stab]').forEach(b=>b.onclick=()=>{ S.setTab=b.dataset.stab; render() });
+    q('[data-stab]').forEach(b=>b.onclick=()=>{ S.setTab=b.dataset.stab; S._rk=''; render() });
+    q('[data-lkt]').forEach(b=>b.onclick=()=>{ S.lookTab=b.dataset.lkt; render() });
+    { const sn=m.querySelector('.setnav'), on=sn&&sn.querySelector('.on'); if(on&&sn.scrollWidth>sn.clientWidth) sn.scrollLeft=Math.max(0,on.offsetLeft-(sn.clientWidth-on.offsetWidth)/2) }
     const pb=m.querySelector('#pBio'); if(pb) pb.onchange=async()=>{ await DB.put('profile',{...profile(),id:'me',bio:pb.value.trim()}) };
     { const au=m.querySelector('#autoUpd'); if(au) au.onclick=()=>{ const on=!au.classList.contains('on'); au.classList.toggle('on',on); try{ localStorage.setItem('twf_autoupd',on?'1':'0') }catch(e){} toast(on?(LANG==='en'?'Automatic updates on':'Automatisch updaten aan'):(LANG==='en'?'Automatic updates off':'Automatisch updaten uit'),'','ok',1800); if(on) checkUpdate() }; const wn=m.querySelector('#wnBtn'); if(wn) wn.onclick=whatsNew }
     bindUpdBox(); if(S.setTab==='about') checkUpdate(true).then(()=>{ const el=document.querySelector('#updBox'); if(el&&S.page==='settings'){ el.outerHTML=updBoxHtml(); bindUpdBox() } });
