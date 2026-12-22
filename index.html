@@ -1343,11 +1343,16 @@ body.theme-light .tvsheet .plist button{background:rgba(0,0,0,.035);border-color
 :where(.jpage,.jx) .eqtip{position:absolute;top:0;pointer-events:none;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:var(--shadow);display:none}
 :where(.jpage,.jx) .eqtip small{display:block;color:var(--ink3);font-weight:600}
 :where(.jpage,.jx) .eqtip em{display:block;font-style:normal;font-size:11.5px}
-:where(.jpage,.jx) .eqflow{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;display:grid;place-items:center;pointer-events:none;border:2px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:1}
+:where(.jpage,.jx) .eqflow{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:1;cursor:default}
 :where(.jpage,.jx) .eqflow.in{background:var(--pos)}:where(.jpage,.jx) .eqflow.out{background:var(--neg)}
-:where(.jpage,.jx) .eqflow i{font-style:normal;font-size:12px;font-weight:800;line-height:1;color:#fff}
-:where(.jpage,.jx) .eqflag{position:absolute;transform:translateX(-50%);pointer-events:none;white-space:nowrap;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--panel);border:1px solid;box-shadow:0 1px 4px rgba(0,0,0,.18);z-index:1}
-:where(.jpage,.jx) .eqflag.l{transform:none}:where(.jpage,.jx) .eqflag.r{transform:translateX(-100%)}
+:where(.jpage,.jx) .eqflow::before,:where(.jpage,.jx) .eqflow.in::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:2px;margin:-1px 0 0 -4px;border-radius:1px;background:#fff}
+:where(.jpage,.jx) .eqflow.in::after{width:2px;height:8px;margin:-4px 0 0 -1px}
+:where(.jpage,.jx) .eqflow:hover{z-index:3;transform:scale(1.15)}
+:where(.jpage,.jx) .eqflag{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);display:none;pointer-events:none;white-space:nowrap;font-size:12px;font-weight:700;padding:5px 10px;border-radius:10px;background:var(--panel);border:1px solid;box-shadow:0 2px 8px rgba(0,0,0,.25);text-align:center}
+:where(.jpage,.jx) .eqflag small{display:block;color:var(--ink3);font-weight:600;font-size:11px}
+:where(.jpage,.jx) .eqflag.l{left:-4px;transform:none}:where(.jpage,.jx) .eqflag.r{left:auto;right:-4px;transform:none}
+:where(.jpage,.jx) .eqflow:hover .eqflag{display:block}
+:where(.jpage,.jx) .eqwrap:has(.eqflow:hover) :is(.eqtip,.eqline,.eqdot){display:none!important}
 :where(.jpage,.jx) .eqflag.in{color:var(--pos);border-color:rgba(47,191,113,.5)}:where(.jpage,.jx) .eqflag.out{color:var(--neg);border-color:rgba(229,83,75,.5)}
 :where(.jpage,.jx) .eqfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px}
 :where(.jpage,.jx) .eqleg{display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:var(--ink2)}
@@ -2420,7 +2425,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v13.3.1', BUILD: '2026-12-22'
+  VERSION: 'v13.3.2', BUILD: '2026-12-22'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2913,6 +2918,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v13.3.2':{nl:['Balansgrafiek: plusje en minnetje staan netjes midden in het bolletje. Het bedrag van een storting of payout zie je pas als je met je muis over het bolletje gaat, dus geen tekst meer over elkaar heen.'],en:['Balance chart: plus and minus sit neatly in the middle of the dot. The amount of a deposit or payout only shows when you hover over the dot, so no more overlapping text.']},
   'v13.3.1':{nl:['Balansgrafiek minder blokkerig: de lijn loopt nu vloeiend van trade naar trade in plaats van in trapjes per uur of per dag. Stortingen en payouts blijven een duidelijke trede.'],en:['Smoother balance chart: the line now runs from trade to trade instead of in hourly or daily steps. Deposits and payouts stay a clear step.']},
   'v13.3':{nl:['Forwardtest: vul je lotsize in en TWF rekent je echte winst uit: prijsverschil × lots × contractgrootte, omgerekend naar je eigen valuta. Goud: 10 dollar verschil met 0,1 lot is 100 dollar.','Je ziet de som erbij, en ook wat je verliest bij je stop en wint bij je doel.','De forwardtest staat niet meer onder Backtest, maar heeft een eigen plek met een eigen demo-saldo. Het startsaldo pas je aan bij Kapitaal.','De contractgrootte staat per instrument klaar en kun je aanpassen als jouw broker iets anders gebruikt.'],en:['Forward test: enter your lot size and TWF calculates your real profit: price difference × lots × contract size, converted to your own currency. Gold: a 10 dollar move with 0.1 lot is 100 dollars.','You see the sum, plus what you lose at your stop and win at your target.','The forward test is no longer listed under Backtest and has its own place with its own demo balance. Change the starting balance under Capital.','The contract size is preset per instrument and can be changed if your broker uses something else.']},
   'v13.2.3':{nl:['Balansgrafiek: stortingen, opnames en payouts staan nu als duidelijke trede precies op de dag zelf, met een stippellijn en een label met het bedrag boven in de grafiek.','Nieuw onder de grafiek: wissel tussen Saldo en Alleen trading. Alleen trading laat stortingen en payouts weg, zodat je ziet wat je trading zelf deed.'],en:['Balance chart: deposits, withdrawals and payouts now show as a clear step on the exact day, with a dotted line and an amount label at the top of the chart.','New below the chart: switch between Balance and Trading only. Trading only leaves out deposits and payouts, so you see what your trading itself did.']},
@@ -8486,13 +8492,12 @@ function eqSvg(pts,A,step,flows,upTr){
   const fm=fl.map(f=>{ const x=Math.min(W-pad,X(f.t)); return {...f,x,y:Y(vAt(f.t))} });
   /* dicht bij elkaar = één markering met het totaal; labels boven in de grafiek, om en om op twee rijen als ze botsen */
   const grp=[]; fm.forEach(f=>{ const g=grp.filter(q=>(q.delta>=0)===(f.delta>=0)).pop(); if(g&&f.x-g.x<14&&g===grp[grp.length-1]){ g.items.push(f); g.delta+=f.delta; g.y=f.y } else grp.push({x:f.x,y:f.y,delta:f.delta,items:[f]}) });
-  let lastX=-1e9,row=0; grp.forEach(g=>{ row=g.x-lastX<95?(row+1)%2:0; g.row=row; lastX=g.x });
   window._eq={pts,X,Y,W,H,ccy:A.ccy,col,step,fl:fm};
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="eqg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
     <line x1="0" x2="${W}" y1="${Y(pts[0].v)}" y2="${Y(pts[0].v)}" stroke="var(--line2)" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>
     ${grp.map(g=>`<line x1="${g.x.toFixed(1)}" x2="${g.x.toFixed(1)}" y1="0" y2="${H}" stroke="${g.delta>=0?'var(--pos)':'var(--neg)'}" stroke-opacity=".55" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>`).join('')}
     <path d="${d} L${X(t1)} ${H} L${X(t0)} ${H} Z" fill="url(#eqg2)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
-    ${grp.map(g=>{ const cls=g.delta>=0?'in':'out', lx=(g.x/W*100).toFixed(2), nm=g.items.length>1?`${g.items.length}× ${g.delta>=0?L('storting','deposit'):L('eraf','out')}`:flowName(g.items[0]); return `<div class="eqflow ${cls}" style="left:${lx}%;top:${(g.y/H*100).toFixed(2)}%"><i>${g.delta>=0?'+':'−'}</i></div><div class="eqflag ${cls}${g.x>W*0.85?' r':g.x<W*0.15?' l':''}" style="left:${lx}%;top:${2+g.row*24}px">${S.blur?nm:`${esc(nm)} ${fmtM(g.delta,A.ccy,{sign:1})}`}</div>` }).join('')}
+    ${grp.map(g=>{ const cls=g.delta>=0?'in':'out', lx=(g.x/W*100).toFixed(2), nm=g.items.length>1?`${g.items.length}× ${g.delta>=0?L('storting','deposit'):L('eraf','out')}`:flowName(g.items[0]); const dt=fmtDate(g.items[g.items.length-1].t); return `<div class="eqflow ${cls}" style="left:${lx}%;top:${(g.y/H*100).toFixed(2)}%"><div class="eqflag ${cls}${g.x>W*0.85?' r':g.x<W*0.15?' l':''}">${S.blur?esc(nm):`${esc(nm)} ${fmtM(g.delta,A.ccy,{sign:1})}`}<small>${dt}</small></div></div>` }).join('')}
     <div class="eqline"></div><div class="eqdot" style="background:${col}"></div><div class="eqtip"></div>`;
 }
 function bindEq(){ const w=$('#eqw'); if(!w||!window._eq) return; const E=window._eq, line=w.querySelector('.eqline'), dot=w.querySelector('.eqdot'), tip=w.querySelector('.eqtip'); if(!line) return;
