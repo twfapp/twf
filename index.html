@@ -2132,6 +2132,23 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 .adm-only{display:none!important}body.is-admin .adm-only{display:flex!important}
 
 /* v12.3 funded-coach, levels & certificaten */
+/* v13.4 Orion als AI-app: chats bewaren en teruglezen */
+.ai-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}.ai-side{display:none;flex-direction:column;min-height:0;background:var(--panel)}
+.aipanel.lst .ai-side{display:flex;position:absolute;inset:0;z-index:3;padding-top:inherit}.ai-lb{margin-left:-4px}.ai-h .ib{flex:none}.ai-t{min-width:0}.ai-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-sh{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px}.ai-sh>b{flex:1;font-size:17px}.ai-sh .btn.sm{height:36px;padding:0 12px}
+.ai-sq{display:flex;align-items:center;gap:8px;margin:0 12px 8px;padding:0 11px;height:38px;border-radius:11px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink3)}.ai-sq:focus-within{border-color:var(--accent)}.ai-sq input{flex:1;min-width:0;border:0;background:none;outline:none;color:var(--ink);font:inherit;font-size:14px}
+.ai-l{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 8px calc(12px + env(safe-area-inset-bottom))}.ai-g{padding:12px 8px 5px;font-size:12px;font-weight:700;color:var(--ink3)}.ai-none{margin:auto;padding:24px 16px;text-align:center;color:var(--ink3);font-size:13.5px;line-height:1.5}
+.ai-c{display:flex;flex-wrap:wrap;align-items:center;border-radius:11px}.ai-c:hover{background:var(--panel2)}.ai-c.on{background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.ai-co{flex:1;min-width:0;padding:9px 4px 9px 10px;text-align:left}.ai-co b,.ai-co small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ai-co b{font-size:14px;font-weight:600;color:var(--ink)}.ai-co b svg{vertical-align:-1px;color:var(--accent)}.ai-co small{margin-top:2px;font-size:12px;color:var(--ink3)}
+.ai-cm{width:36px;height:40px;flex:none;font-size:18px;line-height:1;color:var(--ink3);border-radius:9px}.ai-cm:hover{color:var(--ink)}
+.ai-ca{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 9px}.ai-ca button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 9px;border-radius:9px;background:var(--panel);border:1px solid var(--line2);font-size:12.5px;font-weight:600;color:var(--ink2)}.ai-ca .bad{color:var(--red,#ef5a5a)}
+.ai-mw{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}.ai-m{position:relative;overflow-anchor:none}.ai-m>*{flex:none}.ai-sp{pointer-events:none}
+.ai-dn{position:absolute;left:50%;bottom:10px;margin-left:-19px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line2);box-shadow:0 4px 16px rgba(0,0,0,.25);color:var(--ink)}.ai-dn svg{transform:rotate(90deg)}.ai-dn.hide{display:none}
+.ai-day{align-self:center;font-size:12px;color:var(--ink3);padding:4px 0}
+@media (max-width:899px){.ai-bb{display:none!important}}
+@media (min-width:900px){ .aipanel.big{left:16px;width:auto;max-width:none;flex-direction:row}.aipanel.big .ai-side{display:flex;position:static;width:290px;flex:none;border-right:1px solid var(--line);padding-top:0}.aipanel.big .ai-lb,.aipanel.big .ai-sx{display:none}
+  .aipanel.big .ai-m,.aipanel.big .ai-chips,.aipanel.big .ai-in{padding-left:max(18px,calc(50% - 390px));padding-right:max(18px,calc(50% - 390px))}.aipanel.big .ai-a{font-size:15px;line-height:1.65;padding:14px 18px}.aipanel.big .ai-u{font-size:15px} }
+@media (max-width:899px){.ai-sq input{font-size:16px}}
 /* v13.1 Orion denkt mee + forwardtest */
 .ai-a.ag{width:94%}.ai-who{display:flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;color:var(--accent);margin-bottom:5px}
 .ai-calls{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink2)}.ai-calls span{display:flex;align-items:center;gap:6px}.ai-calls svg{flex:none;color:var(--accent)}.ai-calls:not(:last-child){margin-bottom:8px}
@@ -2425,7 +2442,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v13.3.2', BUILD: '2026-12-22'
+  VERSION: 'v13.4', BUILD: '2026-12-22'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2885,7 +2902,7 @@ const SupaBackend={
   async signIn(login,pass){await this.init();const {data,error}=await this.sb.auth.signInWithPassword({email:loginNameToEmail(login),password:pass});if(error) throw new Error(t('err.login'));this.uid=data.user.id;await this.load();return {id:this.uid}},
   async journalName(){ try{ const {data}=await this.sb.from('settings').select('name').eq('user_id',this.uid).maybeSingle(); return data&&data.name||null }catch(e){ return null } },
   async signOut(keep){ if(keep){ try{ this.sb.auth.stopAutoRefresh&&this.sb.auth.stopAutoRefresh() }catch(e){} this.sb=null } else { try{await this.sb.auth.signOut({scope:'local'})}catch(e){} } this.uid=null;this.cache=null},
-  async load(){const {data,error}=await this.sb.from('bt_items').select('kind,id,data').eq('user_id',this.uid);if(error) throw error;this.cache={};(data||[]).forEach(r=>{(this.cache[r.kind]=this.cache[r.kind]||{})[r.id]=r.data})},
+  async load(){const {data,error}=await this.sb.from('bt_items').select('kind,id,data').eq('user_id',this.uid).neq('kind','jchat');if(error) throw error;this.cache={};(data||[]).forEach(r=>{(this.cache[r.kind]=this.cache[r.kind]||{})[r.id]=r.data})},
   list(kind){return Object.values(this.cache[kind]||{})},
   get(kind,id){return (this.cache[kind]||{})[id]},
   async put(kind,obj){(this.cache[kind]=this.cache[kind]||{})[obj.id]=obj;const {error}=await this.sb.from('bt_items').upsert({user_id:this.uid,kind,id:obj.id,data:obj,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'});if(error){toast(t('toast.saved'),error.message,'bad');}return obj},
@@ -2918,6 +2935,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v13.4':{nl:['Orion bewaart nu al je chats. Je vindt ze in een lijst, met zoeken, vastzetten en een eigen naam, op je Mac en je iPhone.','Een antwoord van Orion lees je rustig van boven af: het scherm springt niet meer naar beneden. Met het pijltje ga je zelf naar het einde.','Orion herhaalt je cijfers en verbeterpunten niet meer bij elke vraag in dezelfde chat.'],en:['Orion now saves all your chats. Find them in a list with search, pinning and your own names, on your Mac and iPhone.','Read an answer from Orion calmly from the top: the screen no longer jumps down. Use the arrow to go to the end yourself.','Orion no longer repeats your numbers and improvement points with every question in the same chat.']},
   'v13.3.2':{nl:['Balansgrafiek: plusje en minnetje staan netjes midden in het bolletje. Het bedrag van een storting of payout zie je pas als je met je muis over het bolletje gaat, dus geen tekst meer over elkaar heen.'],en:['Balance chart: plus and minus sit neatly in the middle of the dot. The amount of a deposit or payout only shows when you hover over the dot, so no more overlapping text.']},
   'v13.3.1':{nl:['Balansgrafiek minder blokkerig: de lijn loopt nu vloeiend van trade naar trade in plaats van in trapjes per uur of per dag. Stortingen en payouts blijven een duidelijke trede.'],en:['Smoother balance chart: the line now runs from trade to trade instead of in hourly or daily steps. Deposits and payouts stay a clear step.']},
   'v13.3':{nl:['Forwardtest: vul je lotsize in en TWF rekent je echte winst uit: prijsverschil × lots × contractgrootte, omgerekend naar je eigen valuta. Goud: 10 dollar verschil met 0,1 lot is 100 dollar.','Je ziet de som erbij, en ook wat je verliest bij je stop en wint bij je doel.','De forwardtest staat niet meer onder Backtest, maar heeft een eigen plek met een eigen demo-saldo. Het startsaldo pas je aan bij Kapitaal.','De contractgrootte staat per instrument klaar en kun je aanpassen als jouw broker iets anders gebruikt.'],en:['Forward test: enter your lot size and TWF calculates your real profit: price difference × lots × contract size, converted to your own currency. Gold: a 10 dollar move with 0.1 lot is 100 dollars.','You see the sum, plus what you lose at your stop and win at your target.','The forward test is no longer listed under Backtest and has its own place with its own demo balance. Change the starting balance under Capital.','The contract size is preset per instrument and can be changed if your broker uses something else.']},
@@ -3226,7 +3244,7 @@ function enterApp(resumed){
   if(!resumed) toast(t('toast.welcome')+', '+(profile().name||''),'', 'ok',2500);
   updatedToast(); startUpdateWatch(); markUpdate(); if(!resumed||lsGet('twfbt_pkno')) pkOffer(); /* pkno = had al eens een passkey: ook na een update weer aanbieden als hij weg is */ setTimeout(()=>instOffer(),9000);
 }
-async function logout(){ try{ IP.clear() }catch(e){} const r=PK.rec(), keep=!!(r&&r.uid&&r.uid===DB.uid&&DB.name==='supabase'); await DB.signOut(keep);document.body.classList.remove('in-app');closeSheet(); pkLoginUI();$('#app').classList.add('hide');$('#fab').classList.add('hide');$('#session').classList.add('hide');$('#login').classList.remove('hide');showReg(false);document.querySelectorAll('.ov').forEach(o=>o.remove())}
+async function logout(){ try{ aiReset() }catch(e){} try{ IP.clear() }catch(e){} const r=PK.rec(), keep=!!(r&&r.uid&&r.uid===DB.uid&&DB.name==='supabase'); await DB.signOut(keep);document.body.classList.remove('in-app');closeSheet(); pkLoginUI();$('#app').classList.add('hide');$('#fab').classList.add('hide');$('#session').classList.add('hide');$('#login').classList.remove('hide');showReg(false);document.querySelectorAll('.ov').forEach(o=>o.remove())}
 
 /* =========================================================
    RENDER
@@ -4280,27 +4298,90 @@ async function ruleCheckModal(s){
 /* =========================================================
    v12: TWF AI-ASSISTENT — chatpaneel, context, acties, feedback
    ========================================================= */
-const AI={open:false,msgs:[],busy:false,opts:{}};
+const AI={open:false,msgs:[],busy:false,opts:{},chat:null,list:null};
 /* v13.1: Orion als agent. Hij vraagt om een hulpmiddel (blok twf-tool), de app voert het uit op je eigen data en geeft het antwoord terug. */
 const AI_STEPS=4;
 const aiStrip=t=>{ t=String(t).replace(/```twf-tool[\s\S]*?(```|$)/g,''); if((t.match(/```/g)||[]).length%2) t=t.replace(/```(t(w(f(-(t(o(ol?)?)?)?)?)?)?)?$/,''); return t.trim() };
 function aiTools(t){ const out=[]; String(t).replace(/```twf-tool\s*([\s\S]*?)(```|$)/g,(m,j)=>{ try{ const o=JSON.parse(j); (Array.isArray(o)?o:[o]).forEach(x=>{ if(x&&typeof x.tool==='string') out.push(x) }) }catch(e){} return '' }); return out.slice(0,3) }
 function aiToolLabel(x){ const L=(nl,en)=>LANG==='en'?en:nl, J=window.TWFJ, a=x.args||{}, s={live:'live',forward:'forwardtest',backtest:'backtest'}[a.source]||'live';
   return x.tool==='lab_test'?L('Getest','Tested')+` (${s}): `+((J&&J.rulesLabel(a.rules))||L('regel','rule')):x.tool==='lab_search'?L('Beste regels gezocht','Searched best rules')+` (${s})`:x.tool==='trades'?L('Trades bekeken','Looked at trades')+` (${s})`:x.tool==='rr'?L('RR nagerekend','Checked RR')+` (${s})`:x.tool==='forward'?L('Forwardtest bekeken','Looked at forward test'):x.tool }
-/* opeenvolgende berichten van dezelfde kant samenvoegen, dat verwachten de modellen */
-function aiHist(){ const out=[]; AI.msgs.filter(m=>!m.err&&m.content).forEach(m=>{ const c=m.who?`[${m.who.n}] ${m.content}`:m.content, l=out[out.length-1]; if(l&&l.role===m.role) l.content+='\n\n'+c; else out.push({role:m.role,content:c}) }); return out }
+/* opeenvolgende berichten van dezelfde kant samenvoegen, dat verwachten de modellen.
+   v13.3: opzoekresultaten alleen van deze en de vorige vraag meesturen, dan past er meer van het gesprek zelf in */
+function aiHist(){ const out=[], M=AI.msgs.filter(m=>!m.err&&m.content), qs=M.map((m,i)=>m.role==='user'&&!m.tool?i:-1).filter(i=>i>=0), from=qs.length>1?qs[qs.length-2]:0;
+  M.filter((m,i)=>!(m.tool||m.calls)||(i>=from&&(m.tool||(M[i+1]&&M[i+1].tool)))).forEach(m=>{ const c=m.who?`[${m.who.n}] ${m.content}`:m.content, l=out[out.length-1]; if(l&&l.role===m.role) l.content+='\n\n'+c; else out.push({role:m.role,content:c}) });
+  const h=out.slice(-20); while(h.length>1&&h[0].role!=='user') h.shift(); return h }
+/* v13.3: wat Orion in deze chat al over je cijfers zei, zodat hij het niet bij elke vraag opnieuw vertelt */
+function aiTold(){ const out=[]; AI.msgs.filter(m=>m.role==='assistant'&&!m.err&&!m.calls&&!m.streaming).forEach(m=>aiStrip(m.content).replace(/```[\s\S]*?```/g,'').replace(/([.!?])\s+(?=[A-Z*])/g,'$1\n').split(/\n+/).forEach(z=>{ z=z.replace(/[*#`|]/g,'').replace(/\s+/g,' ').replace(/^[-\d.) ]+/,'').trim(); if(z.length>15&&/\d/.test(z)) out.push(z.slice(0,160)) })); return [...new Set(out)].slice(-40) }
+
+/* ---------- v13.4: chats bewaren (bt_items, kind 'jchat', één rij per chat) ----------
+   Ze worden niet bij het opstarten geladen: eerst alleen de lijst, een chat pas als je hem opent. */
+const aiL=(nl,en)=>LANG==='en'?en:nl;
+const aiPack=M=>M.filter(m=>!m.tool&&!m.err&&!m.setup&&m.content).map(m=>{ const o={r:m.role==='user'?'u':'a',c:m.content}; if(m.at) o.t=m.at; if(m.who) o.w=m.who; if(m.model) o.m=m.model; if(m.calls) o.k=m.calls; if(m.rep) o.f=1; return o });
+const aiUnpack=A=>(A||[]).map(o=>({role:o.r==='u'?'user':'assistant',content:String(o.c||''),at:o.t,who:o.w,model:o.m,calls:o.k,rep:!!o.f}));
+const aiTitle=x=>{ x=String(x||'').replace(/\s+/g,' ').trim(); if(x.length>60) x=x.slice(0,60).replace(/\s+\S*$/,'')+'…'; return x?x[0].toUpperCase()+x.slice(1):aiL('Nieuwe chat','New chat') };
+const chMeta=d=>({id:d.id,title:d.title,pin:!!d.pin,at:d.at,prev:d.prev||''});
+async function chFetchList(){ if(!DB.sb) return DB.list('jchat').map(chMeta);
+  const {data,error}=await DB.sb.from('bt_items').select('id,title:data->>title,pin:data->>pin,at:data->>at,prev:data->>prev').eq('user_id',DB.uid).eq('kind','jchat').order('updated_at',{ascending:false}).limit(1000); if(error) throw error;
+  return (data||[]).map(d=>({...d,pin:d.pin==='true',prev:d.prev||''})) }
+async function chGet(id){ if(!DB.sb) return DB.get('jchat',id)||null; const {data,error}=await DB.sb.from('bt_items').select('data').eq('user_id',DB.uid).eq('kind','jchat').eq('id',id).maybeSingle(); if(error) throw error; return data?data.data:null }
+async function chPut(d){ if(!DB.sb) return DB.put('jchat',d); const {error}=await DB.sb.from('bt_items').upsert({user_id:DB.uid,kind:'jchat',id:d.id,data:d,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(error) throw error }
+async function chDel(id){ if(!DB.sb) return DB.del('jchat',id); const {error}=await DB.sb.from('bt_items').delete().eq('user_id',DB.uid).eq('kind','jchat').eq('id',id); if(error) throw error }
+async function chFind(q){ q=q.toLowerCase(); if(!DB.sb) return DB.list('jchat').filter(d=>(d.msgs||[]).some(m=>m.c.toLowerCase().includes(q))).map(d=>d.id);
+  const {data,error}=await DB.sb.from('bt_items').select('id').eq('user_id',DB.uid).eq('kind','jchat').ilike('data->>msgs','%'+q.replace(/[%_*]/g,'_').replace(/[\\"]/g,'%')+'%').limit(1000); if(error) throw error; return (data||[]).map(d=>d.id) }
+/* alle schrijfacties na elkaar, zodat een oudere versie nooit een nieuwere overschrijft */
+function chQueue(fn){ const u=DB.uid, p=(AI.sq||Promise.resolve()).then(()=>{ if(DB.uid!==u||!u) throw new Error('uid'); return fn() }); AI.sq=p.catch(()=>{}); return p }
+function chListPut(d){ const x=chMeta(d); AI.list=[x,...(AI.list||[]).filter(c=>c.id!==d.id)]; chPaint() }
+function aiChat(title){ if(!AI.chat){ const n=new Date().toISOString(); AI.chat={id:uid(),title:aiTitle(title),created:n,at:n} } return AI.chat }
+function aiSave(){ const c=AI.chat; if(!c) return; const msgs=aiPack(AI.msgs); if(!msgs.length) return; const last=msgs[msgs.length-1]; c.at=new Date().toISOString();
+  const d={id:c.id,title:c.title,created:c.created,at:c.at,prev:aiStrip(last.c).replace(/```[\s\S]*?(```|$)/g,'').replace(/[*#`|]/g,'').replace(/\s+/g,' ').trim().slice(0,110),msgs}; if(c.pin) d.pin=true;
+  chListPut(d); const u=DB.uid; chQueue(()=>chPut(d)).then(()=>{ c.saved=true; if(c.at===d.at) c.fail=false }).catch(()=>{ if(DB.uid!==u||c.fail) return; c.fail=true; toast(aiL('Chat nog niet bewaard','Chat not saved yet'),aiL('Dat gebeurt vanzelf zodra je weer online bent. Laat de app open.','This happens as soon as you are online again. Keep the app open.'),'bad') }) }
+window.addEventListener('online',()=>{ if(AI.chat&&AI.chat.fail) aiSave() });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){ if(AI.busy) aiSave() } else if(AI.open&&DB.uid) aiSync() });
+function aiReset(){ AI.req=(AI.req||0)+1; AI.tok=(AI.tok||0)+1; try{ AI.ctl&&AI.ctl.abort() }catch(e){} clearInterval(AI._tt); Object.assign(AI,{msgs:[],chat:null,list:null,busy:false,opts:{},find:'',hits:null,more:null,loading:false,boot:false}); aiClose(); const p=$('#aiPanel'); if(p) p.remove() }
+const aiWait=()=>{ if(!AI.busy) return false; toast('Orion',aiL('Orion is nog aan het antwoorden. Wacht even of stop hem met het kruisje.','Orion is still answering. Wait a moment or stop it with the cross.'),'info'); return true };
+function aiNew(){ AI.tok=(AI.tok||0)+1; AI.loading=false; AI.msgs=[]; AI.chat=null; AI.opts={}; aiSide(false); aiRender(); chPaint() }
+async function aiOpenChat(id,quiet){ const k=AI.tok=(AI.tok||0)+1; if(!quiet){ AI.loading=true; AI.msgs=[]; AI.chat=null; aiSide(false); aiRender() }
+  try{ await AI.sq; const d=await chGet(id); if(k!==AI.tok||AI.busy||(quiet?false:AI.msgs.length)) return; AI.loading=false;
+    if(!d){ AI.list=(AI.list||[]).filter(c=>c.id!==id); AI.msgs=[]; AI.chat=null; if(!quiet) toast('Orion',aiL('Deze chat bestaat niet meer.','This chat no longer exists.'),'info') }
+    else { AI.msgs=aiUnpack(d.msgs); AI.opts={}; AI.chat={id:d.id,title:d.title,created:d.created,at:d.at,pin:!!d.pin,saved:true}; AI.toQ=!quiet }
+    aiRender(); chPaint() }
+  catch(e){ if(k!==AI.tok) return; AI.loading=false; aiRender(); if(!quiet) toast(aiL('Chat laden mislukt','Could not load chat'),aiL('Check je internet en probeer opnieuw.','Check your internet and try again.'),'bad') } }
+/* bij het openen: lijst verversen en verdergaan waar je was, ook als dat op je iPhone of Mac was */
+async function aiSync(){ const first=!AI.boot, k=AI.tok||0; AI.boot=true; if(first&&!AI.msgs.length&&!AI.busy){ AI.loading=true; aiRender() }
+  let L=null; try{ await AI.sq; L=await chFetchList() }catch(e){ AI.boot=!first }
+  if(!DB.uid) return; if(L){ AI.list=AI.chat&&!AI.chat.saved?[...(AI.list||[]).filter(c=>c.id===AI.chat.id),...L.filter(c=>c.id!==AI.chat.id)]:L; chPaint() }
+  if(k!==(AI.tok||0)||AI.busy) return; const c=AI.chat;
+  if(first&&!AI.msgs.length&&!c){ const n=L&&L.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0]; if(n) return aiOpenChat(n.id); AI.loading=false; aiRender(); return }
+  AI.loading=false; if(L&&c&&c.saved&&!c.fail){ const n=L.find(x=>x.id===c.id); if(!n||String(n.at)>String(c.at)) aiOpenChat(c.id,true) } }
+const aiBig=()=>{ try{ return localStorage.getItem('twf_ai_big')!=='0' }catch(e){ return true } };
+function aiSide(on){ const p=$('#aiPanel'); if(p) p.classList.toggle('lst',on===undefined?!p.classList.contains('lst'):on) }
+function chGroup(at){ const d=new Date(at), n=new Date(), day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(), g=Math.round((day(n)-day(d))/864e5); if(g<=0) return aiL('Vandaag','Today'); if(g===1) return aiL('Gisteren','Yesterday'); if(g<7) return aiL('Afgelopen 7 dagen','Last 7 days'); const m=d.toLocaleDateString(locale(),{month:'long',year:'numeric'}); return m[0].toUpperCase()+m.slice(1) }
+function chPaint(){ const p=$('#aiPanel'); if(!p) return; const el=p.querySelector('#aiList'), q=(AI.find||'').trim().toLowerCase(), tt=p.querySelector('#aiTtl'); if(tt) tt.textContent=AI.chat?AI.chat.title:aiL('Nieuwe chat','New chat');
+  let X=(AI.list||[]).slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))); if(q) X=X.filter(c=>c.title.toLowerCase().includes(q)||(AI.hits||[]).includes(c.id));
+  if(!X.length){ el.innerHTML=`<div class="ai-none">${q?aiL('Niets gevonden.','Nothing found.'):AI.list?aiL('Hier komen je chats te staan. Ze worden vanzelf bewaard.','Your chats will appear here. They are saved automatically.'):aiL('Chats laden…','Loading chats…')}</div>`; return }
+  let g=''; el.innerHTML=[...X.filter(c=>c.pin),...X.filter(c=>!c.pin)].map(c=>{ const k=c.pin?aiL('Vastgezet','Pinned'):chGroup(c.at), h=k!==g?`<div class="ai-g">${k}</div>`:''; g=k; const d=new Date(c.at), nu=d.toDateString()===new Date().toDateString();
+    return h+`<div class="ai-c${AI.chat&&AI.chat.id===c.id?' on':''}"><button class="ai-co" data-co="${esc(c.id)}"><b>${c.pin?ic('pin',12)+' ':''}${esc(c.title)}</b><small>${nu?d.toLocaleTimeString(locale(),{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString(locale(),{day:'numeric',month:'short'})}${c.prev?' · '+esc(c.prev):''}</small></button><button class="ai-cm" data-cm="${esc(c.id)}" title="${aiL('Meer','More')}" aria-label="${aiL('Meer','More')}">⋯</button>${AI.more===c.id?`<div class="ai-ca"><button data-cp="${esc(c.id)}">${ic('pin',14)} ${c.pin?aiL('Losmaken','Unpin'):aiL('Vastzetten','Pin')}</button><button data-cr="${esc(c.id)}">${ic('edit',14)} ${aiL('Naam','Rename')}</button><button data-cd="${esc(c.id)}" class="bad">${ic('trash',14)} ${aiL('Verwijderen','Delete')}</button></div>`:''}</div>` }).join('') }
+/* naam of vastzetten: alleen dat veld aanpassen, de berichten blijven zoals ze op de server staan */
+async function chEdit(id,patch){ const c=AI.chat&&AI.chat.id===id?AI.chat:null; if(c) Object.assign(c,patch); try{ await chQueue(async()=>{ const d=await chGet(id); if(!d) throw new Error('weg'); const n={...d,...patch}; await chPut(n); AI.list=(AI.list||[]).map(x=>x.id===id?chMeta(n):x) }) }catch(e){ toast(aiL('Opslaan mislukt','Save failed'),aiL('Check je internet en probeer opnieuw.','Check your internet and try again.'),'bad') } AI.more=null; chPaint() }
+async function chClick(e){ const b=e.target.closest('button'); if(!b) return; const D=b.dataset, X=id=>(AI.list||[]).find(c=>c.id===id)||{};
+  if(D.cm){ AI.more=AI.more===D.cm?null:D.cm; return chPaint() }
+  if(D.co){ if(AI.chat&&AI.chat.id===D.co) return aiSide(false); if(aiWait()) return; AI.more=null; return aiOpenChat(D.co) }
+  if(D.cp) return chEdit(D.cp,{pin:!X(D.cp).pin});
+  if(D.cr){ const v=await askText(aiL('Naam van de chat','Chat name'),aiL('Naam','Name'),X(D.cr).title||''); if(v) chEdit(D.cr,{title:v.slice(0,80)}); return }
+  if(D.cd){ if(AI.chat&&AI.chat.id===D.cd&&aiWait()) return; if(!(await askConfirm(aiL(`Chat "${X(D.cd).title}" verwijderen? Dit kan niet ongedaan worden gemaakt.`,`Delete chat "${X(D.cd).title}"? This cannot be undone.`)))) return;
+    try{ await chQueue(()=>chDel(D.cd)); AI.list=(AI.list||[]).filter(c=>c.id!==D.cd); AI.more=null; if(AI.chat&&AI.chat.id===D.cd){ AI.msgs=[]; AI.chat=null; aiRender() } chPaint() }catch(x){ toast(aiL('Verwijderen mislukt','Delete failed'),aiL('Check je internet en probeer opnieuw.','Check your internet and try again.'),'bad') } } }
 /* teamoverleg: drie specialisten kijken elk met hun eigen cijfers, daarna maakt Orion er één plan van */
-async function aiTeam(){ const L=(nl,en)=>LANG==='en'?en:nl, J=window.TWFJ; if(!AI.open) aiOpen(); if(AI.busy) aiStop(); if(!J||!J.ready()){ toast('Orion',L('Je journal laadt nog.','Your journal is still loading.'),'info'); return }
+async function aiTeam(){ const L=(nl,en)=>LANG==='en'?en:nl, J=window.TWFJ; if(AI.busy) aiStop(); if(AI.msgs.length||!AI.open){ AI.boot=true; aiNew() } if(!AI.open) aiOpen(); if(!J||!J.ready()){ toast('Orion',L('Je journal laadt nog.','Your journal is still loading.'),'info'); return }
   const id=AI.req=(AI.req||0)+1, ctl=AI.ctl=new AbortController(), T=(n,a)=>{ try{ return J.tool(n,a) }catch(e){ return {error:'mislukt'} } }, q=L('Teamoverleg: hoe sta ik ervoor en waar moet ik me nu op richten?','Team meeting: how am I doing and what should I focus on now?');
-  AI.msgs.push({role:'user',content:q}); AI.busy=true; AI.t0=Date.now(); aiRender(); await new Promise(r=>setTimeout(r,40));
+  aiChat(L('Teamoverleg','Team meeting')); AI.msgs.push({role:'user',content:q,at:new Date().toISOString()}); AI.busy=true; AI.toQ=true; AI.t0=Date.now(); aiRender(); aiSave(); await new Promise(r=>setTimeout(r,40));
   const base=aiContext({q}), team=[], live={source:'live'};
   const ask=async(who,role,extra)=>{ const out={role:'assistant',content:'',streaming:true,who}; let pend=0; AI.t0=Date.now(); AI.msgs.push(out); aiRender();
-    try{ await aiStream({mode:'chat',messages:[{role:'user',content:q}],context:{...base,agent:0,role,...extra},onMeta:m=>{ out.model=m; AI.lastModel=m }},t=>{ if(id!==AI.req) return; out.content+=t; if(!pend) pend=setTimeout(()=>{ pend=0; if(id===AI.req) aiRender() },80) },ctl) }
+    try{ await aiStream({mode:'chat',messages:[{role:'user',content:q}],context:{...base,agent:0,role,...extra},onMeta:m=>{ out.model=m; AI.lastModel=m }},t=>{ if(id!==AI.req) return; out.content+=t; if(!pend) pend=setTimeout(()=>{ pend=0; if(id===AI.req) aiPatch() },80) },ctl) }
     catch(e){ if(id!==AI.req) return null; if(!out.content){ out.err=true; out.setup=!!e.setup; out.content=L('Kon nu niet meedenken: ','Could not join now: ')+(e.message||e) } }
     clearTimeout(pend); out.streaming=false; if(id!==AI.req) return null; aiRender(); return out.err?null:aiStrip(out.content) };
   const R=[[{ic:'shield',n:L('Risicomanager','Risk manager')},'risk',{rr:T('rr',live),worstTrades:T('trades',{...live,sort:'worst',limit:8})}],[{ic:'target',n:L('Forward-coach','Forward coach')},'forward',{forwardTest:J.fwdInfo()}],[{ic:'flask',n:L('Lab-onderzoeker','Lab researcher')},'lab',{labLive:T('lab_search',live),labBacktest:T('lab_search',{source:'backtest'}),labForward:T('lab_search',{source:'forward'})}]];
   for(const [who,role,x] of R){ const a=await ask(who,role,x); if(id!==AI.req) return; if(a) team.push({agent:who.n,advice:a}) }
-  if(team.length) await ask({ic:'spark',n:'Orion'},'chair',{team}); if(id!==AI.req) return; AI.busy=false; aiRender() }
+  if(team.length) await ask({ic:'spark',n:'Orion'},'chair',{team}); if(id!==AI.req) return; AI.busy=false; aiRender(); aiSave() }
 const aiDiaryOn=()=>{ try{ return localStorage.getItem('twf_ai_diary')==='1' }catch(e){ return false } };
 /* AI: kant-en-klare analyses zodat de AI met feiten werkt i.p.v. ruwe lijsten */
 function aiInsights(tr){ if(!tr||tr.length<3) return null;
@@ -4349,6 +4430,8 @@ function aiContext(opts={}){ const L=(nl,en)=>LANG==='en'?en:nl, ctx={app:'TWF',
   /* v13.1: forwardtest, eigen ideeën en focus; agent=1 = deze app kan hulpmiddelen voor Orion uitvoeren */
   try{ const J=window.TWFJ; if(J&&J.ready()&&J.tool){ ctx.agent=1; ctx.forwardTest=J.fwdInfo(); ctx.rr=J.tool('rr',{source:'live'}); ctx.ideas=J.ideas(); const f=J.focus(); if(f) ctx.focus=f } }catch(e){}
   if(aiDiaryOn()){ try{ ctx.diary=DB.list('diary').filter(d=>!isEmptyEntryG(d)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,25).map(d=>({date:d.date,mood:d.mood||'',title:d.title,text:String(d.body||'').slice(0,800)})) }catch(e){} }
+  /* v13.3: hoeveelste vraag en wat er al gezegd is; ideeën van de app alleen bij de eerste vraag */
+  try{ const n=AI.msgs.filter(m=>m.role==='user'&&!m.tool).length, told=aiTold(); ctx.chat={question:Math.max(1,n),told}; if(n>1&&told.length) delete ctx.ideas }catch(e){}
   if(opts.admin&&IS_ADMIN) ctx.adminNote='Gebruiker is beheerder (admin).';
   return ctx }
 const isEmptyEntryG=d=>!String(d.body||'').replace(/\*\*[^*]+:\*\*\s*[^\n]*\d{4}[^\n]*/g,'').trim()&&!d.mood;
@@ -4360,13 +4443,20 @@ function aiMd(t){ let h=esc(aiStrip(t||''));
     .replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>').replace(/<br>(<\/?(ul|li|h4|h5|pre))/g,'$1').replace(/(<\/(ul|li|h4|h5|pre)>)<br>/g,'$1');
   return {html:h,acts} }
 function aiPanel(){ let p=$('#aiPanel'); if(p) return p; const L=(nl,en)=>LANG==='en'?en:nl; p=document.createElement('div'); p.id='aiPanel'; p.className='aipanel';
-  p.innerHTML=`<div class="ai-h"><span class="ai-logo">${ic('spark',18)}</span><div class="ai-t"><b>Orion</b><small>${L('Jouw TWF AI','Your TWF AI')}</small></div><button class="ib" data-aiset title="${L('Instellingen','Settings')}">${ic('gear',17)}</button><button class="ib" data-aiclr title="${L('Nieuw gesprek','New chat')}">${ic('refresh',17)}</button><button class="ib" data-aix>${ic('x',18)}</button></div>
+  p.innerHTML=`<aside class="ai-side"><div class="ai-sh"><b>Chats</b><button class="btn btn-p sm" data-ainew>${ic('plus',15)} ${L('Nieuwe chat','New chat')}</button><button class="ib ai-sx" data-ailst title="${L('Sluiten','Close')}" aria-label="${L('Sluiten','Close')}">${ic('x',18)}</button></div>
+    <label class="ai-sq">${ic('search',15)}<input id="aiFind" type="search" autocomplete="off" placeholder="${L('Zoek in je chats…','Search your chats…')}"></label><div class="ai-l" id="aiList"></div></aside>
+    <div class="ai-main"><div class="ai-h"><button class="ib ai-lb" data-ailst title="${L('Al je chats','All your chats')}" aria-label="${L('Al je chats','All your chats')}">${ic('list',18)}</button><span class="ai-logo">${ic('spark',18)}</span><div class="ai-t"><b>Orion</b><small id="aiTtl"></small></div><button class="ib" data-aiset title="${L('Instellingen','Settings')}" aria-label="${L('Instellingen','Settings')}">${ic('gear',17)}</button><button class="ib" data-ainew title="${L('Nieuwe chat','New chat')}" aria-label="${L('Nieuwe chat','New chat')}">${ic('edit',17)}</button><button class="ib ai-bb" data-aibig title="${L('Groot of klein','Large or small')}" aria-label="${L('Groot of klein','Large or small')}"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><button class="ib" data-aix title="${L('Sluiten','Close')}" aria-label="${L('Sluiten','Close')}">${ic('x',18)}</button></div>
     <div class="ai-set hide"><label class="ai-tg"><span class="sw ${aiDiaryOn()?'on':''}" data-aidiary></span><span><b>${L('Dagboek delen met de AI','Share diary with the AI')}</b><small>${L('Uit = je dagboek blijft privé. Aan = de AI mag je laatste 25 notities lezen om verbanden te leggen.','Off = your diary stays private. On = the AI may read your last 25 entries to find links.')}</small></span></label>${IS_ADMIN?`<button class="btn btn-g sm" data-aikeyset style="margin-top:10px">${ic('gear',14)} ${L('Gemini-sleutel instellen/wijzigen','Set/change Gemini key')}</button>`:''}</div>
-    <div class="ai-m" id="aiMsgs"></div>
+    <div class="ai-mw"><div class="ai-m" id="aiMsgs"></div><button class="ai-dn hide" id="aiDn" title="${L('Naar het einde','To the end')}" aria-label="${L('Naar het einde','To the end')}">${ic('next',18)}</button></div>
     <div class="ai-chips" id="aiChips"></div>
-    <div class="ai-in"><textarea id="aiQ" rows="1" placeholder="${L('Vraag iets over je trading…','Ask anything about your trading…')}"></textarea><button class="btn btn-p" id="aiSend">${ic('next',18)}</button></div>`;
+    <div class="ai-in"><textarea id="aiQ" rows="1" placeholder="${L('Vraag iets over je trading…','Ask anything about your trading…')}"></textarea><button class="btn btn-p" id="aiSend">${ic('next',18)}</button></div></div>`; p.classList.toggle('big',aiBig());
   document.body.appendChild(p);
-  p.querySelector('[data-aix]').onclick=()=>aiClose(); p.querySelector('[data-aiclr]').onclick=()=>{ AI.msgs=[]; aiRender() };
+  p.querySelector('[data-aix]').onclick=()=>aiClose(); p.querySelectorAll('[data-ainew]').forEach(b=>b.onclick=()=>{ if(aiWait()) return; aiNew(); if(matchMedia('(hover:hover)').matches) p.querySelector('#aiQ').focus() });
+  p.querySelectorAll('[data-ailst]').forEach(b=>b.onclick=()=>aiSide()); p.querySelector('#aiList').onclick=chClick;
+  p.querySelector('[data-aibig]').onclick=()=>{ const on=!p.classList.contains('big'); p.classList.toggle('big',on); aiSide(false); try{ localStorage.setItem('twf_ai_big',on?'1':'0') }catch(e){} aiSpace() };
+  const fi=p.querySelector('#aiFind'); let ft=0; fi.oninput=()=>{ AI.find=fi.value; AI.hits=null; chPaint(); clearTimeout(ft); const v=fi.value.trim(); if(v.length>1) ft=setTimeout(()=>chFind(v).then(h=>{ if(fi.value.trim()===v){ AI.hits=h; chPaint() } }).catch(()=>{}),300) };
+  const mm=p.querySelector('#aiMsgs'); mm.addEventListener('scroll',aiDown,{passive:true}); mm.onclick=aiMsgClick; if(window.ResizeObserver) new ResizeObserver(()=>aiSpace()).observe(mm);
+  p.querySelector('#aiDn').onclick=()=>mm.scrollTo({top:aiEnd(mm)-mm.clientHeight+14,behavior:'smooth'});
   p.querySelector('[data-aiset]').onclick=()=>p.querySelector('.ai-set').classList.toggle('hide');
   const ks=p.querySelector('[data-aikeyset]'); if(ks) ks.onclick=()=>{ p.querySelector('.ai-set').classList.add('hide'); AI.msgs=AI.msgs.filter(m=>!m.setup); AI.msgs.push({role:'assistant',content:LANG==='en'?'Paste a new Gemini key here.':'Plak hier een (nieuwe) Gemini-sleutel.',err:true,setup:true}); aiRender() };
   p.querySelector('[data-aidiary]').onclick=e=>{ const on=!e.currentTarget.classList.contains('on'); e.currentTarget.classList.toggle('on',on); try{ localStorage.setItem('twf_ai_diary',on?'1':'0') }catch(x){} };
@@ -4379,20 +4469,32 @@ function aiChips(){ const L=(nl,en)=>LANG==='en'?en:nl, c=[[L('Teamoverleg','Tea
   [L('Help bij de app','Help with the app'),L('Hoe werkt TWF? Geef me de belangrijkste tips.','How does TWF work? Give me the key tips.')]];
   if(IS_ADMIN&&DB.sb) c.push([L('Data-aanvragen samenvatten','Summarise data requests'),'__dr'],[L('Firm-regels controleren','Check firm rules'),'__rules']);
   return c }
-function aiRender(){ const p=aiPanel(), m=p.querySelector('#aiMsgs'), L=(nl,en)=>LANG==='en'?en:nl;
-  if(!AI.msgs.length){ m.innerHTML=`<div class="ai-hello"><span class="ai-logo big">${ic('spark',26)}</span><b>${L('Hoi','Hi')}${profile().name?' '+esc(profile().name.split(' ')[0]):''}!</b><small>${L('Ik ken je journal, backtests en prop-challenges. Vraag me alles — ik geef geen koop/verkoopsignalen, wel eerlijke coaching op je eigen data.','I know your journal, backtests and prop challenges. Ask me anything — no buy/sell signals, but honest coaching on your own data.')}</small></div>` }
-  else m.innerHTML=AI.msgs.map((x,i)=>{ if(x.tool) return ''; if(x.role==='user') return `<div class="ai-u">${esc(x.content)}</div>`; const r=aiMd(x.content);
-      if(x.setup) return `<div class="ai-a">${r.html}${aiKeyCard()}</div>`; return `<div class="ai-a${x.who?' ag':''}">${x.who?`<div class="ai-who">${ic(x.who.ic,14)} ${esc(x.who.n)}</div>`:''}${x.calls?`<div class="ai-calls">${x.calls.map(c=>`<span>${ic(c.ok?'check':'x',12)} ${esc(c.t)}</span>`).join('')}</div>`:''}${r.html.replace(/<!--ACT(\d+)-->/g,(mm,k)=>{ const a=r.acts[+k]; return a?`<button class="btn btn-g ai-act" data-act="${i}:${k}">${ic('play',14)} ${esc(aiActLabel(a))}</button>`:'' })}${x.streaming?aiThink(true):''}${x.err||x.streaming||x.calls?'':`<div class="ai-fb"><button data-rep="${i}" class="${x.rep?'on':''}" ${x.rep?'disabled':''} title="${x.rep?L('Gemeld','Reported'):L('Melden','Report')}" aria-label="${L('Melden','Report')}">${ic(x.rep?'check':'flag',14)}</button><button data-inf="${i}" class="${x.inf?'on':''}" title="Info" aria-label="Info">${ic('info',14)}</button></div>${x.inf?`<div class="ai-inf">${aiModelInfo(x.model)}</div>`:''}`}</div>` }).join('')+(AI.busy&&!(AI.msgs.length&&AI.msgs[AI.msgs.length-1].streaming)?aiThink(false):'');
-  m.scrollTop=m.scrollHeight;
+/* v13.3: jouw vraag komt bovenaan te staan en het antwoord groeit eronder; er wordt niet meer vanzelf naar beneden gescrold */
+const aiEnd=m=>{ const e=m.querySelector('.ai-sp'), l=e&&e.previousElementSibling; return l?l.offsetTop+l.offsetHeight:0 };
+function aiTop(m){ const u=[...m.querySelectorAll('.ai-u')].pop(); return u?Math.max(0,u.offsetTop-12,u.offsetTop+u.offsetHeight-m.clientHeight*.35):0 }
+function aiSpace(){ const m=$('#aiMsgs'), e=m&&m.querySelector('.ai-sp'); if(!e) return; const st=m.scrollTop; e.style.height=Math.max(0,Math.ceil(aiTop(m)+m.clientHeight-aiEnd(m)-24))+'px'; if(m.scrollTop!==st) m.scrollTop=st; aiDown() }
+function aiDown(){ const m=$('#aiMsgs'), b=$('#aiDn'); if(m&&b) b.classList.toggle('hide',!AI.msgs.length||aiEnd(m)-m.scrollTop-m.clientHeight<30) }
+function aiDay(i){ const a=AI.msgs[i].at, p=AI.msgs.slice(0,i).reverse().find(m=>m.at); if(!a||(p&&new Date(a)-new Date(p.at)<6*36e5)) return ''; return `<div class="ai-day">${new Date(a).toLocaleString(locale(),{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>` }
+function aiMsgHtml(x,i){ const L=aiL; if(x.tool) return ''; if(x.role==='user') return aiDay(i)+`<div class="ai-u">${esc(x.content)}</div>`; const r=aiMd(x.content);
+      if(x.setup) return `<div class="ai-a">${r.html}${aiKeyCard()}</div>`; return `<div class="ai-a${x.streaming?' live':''}${x.who?' ag':''}">${x.who?`<div class="ai-who">${ic(x.who.ic,14)} ${esc(x.who.n)}</div>`:''}${x.calls?`<div class="ai-calls">${x.calls.map(c=>`<span>${ic(c.ok?'check':'x',12)} ${esc(c.t)}</span>`).join('')}</div>`:''}${r.html.replace(/<!--ACT(\d+)-->/g,(mm,k)=>{ const a=r.acts[+k]; return a?`<button class="btn btn-g ai-act" data-act="${i}:${k}">${ic('play',14)} ${esc(aiActLabel(a))}</button>`:'' })}${x.streaming?aiThink(true):''}${x.err||x.streaming||x.calls?'':`<div class="ai-fb"><button data-cpy="${i}" title="${L('Kopiëren','Copy')}" aria-label="${L('Kopiëren','Copy')}">${ic('copy',14)}</button><button data-rep="${i}" class="${x.rep?'on':''}" ${x.rep?'disabled':''} title="${x.rep?L('Gemeld','Reported'):L('Melden','Report')}" aria-label="${L('Melden','Report')}">${ic(x.rep?'check':'flag',14)}</button><button data-inf="${i}" class="${x.inf?'on':''}" title="Info" aria-label="Info">${ic('info',14)}</button></div>${x.inf?`<div class="ai-inf">${aiModelInfo(x.model)}</div>`:''}`}</div>` }
+/* tijdens het schrijven alleen het lopende antwoord bijwerken, dan blijft scrollen soepel */
+function aiPatch(){ const m=$('#aiMsgs'), el=m&&m.querySelector('.ai-a.live'), i=AI.msgs.length-1, x=AI.msgs[i]; if(!el||!x||!x.streaming||m.querySelectorAll('.ai-u').length!==AI.msgs.filter(z=>z.role==='user'&&!z.tool).length) return aiRender(); const d=document.createElement('div'); d.innerHTML=aiMsgHtml(x,i); el.innerHTML=d.firstElementChild.innerHTML; aiSpace() }
+function aiMsgClick(e){ const b=e.target.closest('[data-act],[data-inf],[data-rep],[data-cpy],[data-aiabout]'); if(!b) return; const D=b.dataset;
+  if(D.act){ const [i,k]=D.act.split(':').map(Number); return aiDoAction(aiMd(AI.msgs[i].content).acts[k]) }
+  if(D.inf){ const x=AI.msgs[+D.inf]; x.inf=!x.inf; return aiRender() }
+  if(D.rep) return aiReport(+D.rep);
+  if(D.cpy){ const tx=aiStrip(AI.msgs[+D.cpy].content).replace(/```twf-action[\s\S]*?```/g,'').trim(); navigator.clipboard.writeText(tx).then(()=>toast(aiL('Gekopieerd','Copied'),'','ok',1500)).catch(()=>toast(aiL('Kopiëren lukt niet','Copy failed'),'','bad')); return }
+  e.preventDefault(); aiClose(); S.setTab='ai'; go('settings') }
+function aiRender(){ const p=aiPanel(), m=p.querySelector('#aiMsgs'), L=aiL, st=m.scrollTop;
+  if(AI.loading&&!AI.msgs.length) m.innerHTML=`<div class="ai-none">${L('Chat laden…','Loading chat…')}</div>`;
+  else if(!AI.msgs.length){ m.innerHTML=`<div class="ai-hello"><span class="ai-logo big">${ic('spark',26)}</span><b>${L('Hoi','Hi')}${profile().name?' '+esc(profile().name.split(' ')[0]):''}!</b><small>${L('Ik ken je journal, backtests en prop-challenges. Vraag me alles — ik geef geen koop/verkoopsignalen, wel eerlijke coaching op je eigen data.','I know your journal, backtests and prop challenges. Ask me anything — no buy/sell signals, but honest coaching on your own data.')}</small></div>` }
+  else { m.innerHTML=AI.msgs.map(aiMsgHtml).join('')+(AI.busy&&!AI.msgs[AI.msgs.length-1].streaming?aiThink(false):'')+'<div class="ai-sp"></div>'; aiSpace(); m.scrollTop=AI.toQ?aiTop(m):st; AI.toQ=false }
+  aiDown(); const tt=p.querySelector('#aiTtl'); tt.textContent=AI.chat?AI.chat.title:L('Nieuwe chat','New chat');
   const sb=p.querySelector('#aiSend'); if(sb){ sb.innerHTML=AI.busy?ic('x',18):ic('next',18); sb.title=AI.busy?(L('Stoppen','Stop')):(L('Versturen','Send')); sb.classList.toggle('btn-g',AI.busy); sb.classList.toggle('btn-p',!AI.busy) }
   m.querySelectorAll('[data-aikeysave]').forEach(b=>b.onclick=()=>aiSaveKey(b.parentElement.querySelector('[data-aikey]').value));
   m.querySelectorAll('[data-aikey]').forEach(i=>i.onkeydown=e=>{ if(e.key==='Enter') aiSaveKey(i.value) });
-  const ch=p.querySelector('#aiChips'); ch.innerHTML=AI.msgs.length?'':aiChips().map(([l],i)=>`<button data-chip="${i}">${esc(l)}</button>`).join('');
-  ch.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{ const c=aiChips()[+b.dataset.chip]; if(c[1]==='__dr') return aiDataRequests(); if(c[1]==='__rules') return aiRulesPicker(); if(c[1]==='__team') return aiTeam(); if(c[1]==='__fwd'){ const J=window.TWFJ; if(J&&J.ready()){ aiClose(); J.logFwd() } return } aiSend(c[1],c[2]||{}) });
-  m.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{ const [i,k]=b.dataset.act.split(':').map(Number); aiDoAction(aiMd(AI.msgs[i].content).acts[k]) });
-  m.querySelectorAll('[data-inf]').forEach(b=>b.onclick=()=>{ const x=AI.msgs[+b.dataset.inf]; x.inf=!x.inf; const st=m.scrollTop; aiRender(); m.scrollTop=st });
-  m.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>aiReport(+b.dataset.rep));
-  m.querySelectorAll('[data-aiabout]').forEach(a=>a.onclick=e=>{ e.preventDefault(); aiClose(); S.setTab='ai'; go('settings') });
+  const ch=p.querySelector('#aiChips'); ch.innerHTML=AI.msgs.length||AI.loading?'':aiChips().map(([l],i)=>`<button data-chip="${i}">${esc(l)}</button>`).join('');
+  ch.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{ const c=aiChips()[+b.dataset.chip]; if(c[1]==='__dr') return aiDataRequests(); if(c[1]==='__rules') return aiRulesPicker(); if(c[1]==='__team') return aiTeam(); if(c[1]==='__fwd'){ const J=window.TWFJ; if(J&&J.ready()){ aiClose(); J.logFwd() } return } aiSend(c[1],{...(c[2]||{}),title:c[0]}) });
   aiThinkTick() }
 function aiSettingsHtml(ROW){ const L=(nl,en)=>LANG==='en'?en:nl, last=AI.lastModel;
   const li=a=>`<ul class="aiul">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
@@ -4409,7 +4511,7 @@ function aiSettingsHtml(ROW){ const L=(nl,en)=>LANG==='en'?en:nl, last=AI.lastMo
     <p class="aip">${L('Alleen als je zelf een vraag stelt, stuurt TWF een samenvatting mee zodat de AI je vraag kan beantwoorden:','Only when you ask a question does TWF send a summary along so the AI can answer:')}</p>
     ${li([L('Journal: je statistieken, je plan en je laatste 40 trades. Zoekt Orion zelf verder, dan ook de trades die hij daarvoor bekijkt.','Journal: your statistics, your plan and your last 40 trades. If Orion searches further, also the trades it looks at.'),L('Forwardtest: je vorm en je laatste 20 forward-trades, met je notities.','Forward test: your form and your last 20 forward trades, with your notes.'),L('Foto van een forward-trade: de foto en je planregels, op het moment dat je hem toevoegt.','Photo of a forward trade: the photo and your plan rules, at the moment you add it.'),L('Backtest: je laatste 12 sessies, met prop-regels en uitslagen.','Backtest: your last 12 sessions, with prop rules and results.'),L('Als je in een sessie zit: de huidige chart en je open posities.','If you are in a session: the current chart and your open positions.'),L('Je dagboek <b>alleen</b> als je dat hierboven aanzet.','Your diary <b>only</b> if you switch it on above.')])}
     <p class="aip">${L('Die gegevens gaan via de beveiligde TWF-server naar Google (of Groq) en worden alleen gebruikt om je antwoord te maken.','That data goes through the secure TWF server to Google (or Groq) and is only used to create your answer.')}</p>
-    ${li([L('<b>TWF bewaart je gesprekken niet.</b> Het gesprek staat alleen in de app en is weg als je op ↻ drukt of de app herstart.','<b>TWF does not store your chats.</b> The chat only lives in the app and is gone when you press ↻ or restart the app.'),L('TWF houdt alleen bij <b>hoeveel</b> vragen je per dag stelt (voor de daglimiet).','TWF only keeps track of <b>how many</b> questions you ask per day (for the daily limit).'),L('Meld je een antwoord met het vlaggetje, dan ziet de beheerder die vraag en dat antwoord.','If you report an answer with the flag, the admin sees that question and answer.'),L('<b>Let op:</b> bij de gratis versie van Google mogen Google-medewerkers en -systemen vragen en antwoorden inzien om hun AI te verbeteren. Deel dus geen wachtwoorden, rekeningnummers of andere privégegevens met de AI.','<b>Note:</b> with Google\'s free tier, Google staff and systems may review questions and answers to improve their AI. So never share passwords, account numbers or other private data with the AI.')])}</div>
+    ${li([L('<b>Je chats worden bewaard</b> in je eigen TWF-account, zodat je ze op je Mac en iPhone kunt teruglezen. Verwijder je een chat, dan is hij ook echt weg.','<b>Your chats are saved</b> in your own TWF account, so you can read them back on your Mac and iPhone. If you delete a chat, it is really gone.'),L('Naar de AI gaat alleen de chat waarin je iets vraagt, niet je andere chats.','Only the chat in which you ask something goes to the AI, not your other chats.'),L('TWF houdt alleen bij <b>hoeveel</b> vragen je per dag stelt (voor de daglimiet).','TWF only keeps track of <b>how many</b> questions you ask per day (for the daily limit).'),L('Meld je een antwoord met het vlaggetje, dan ziet de beheerder die vraag en dat antwoord.','If you report an answer with the flag, the admin sees that question and answer.'),L('<b>Let op:</b> bij de gratis versie van Google mogen Google-medewerkers en -systemen vragen en antwoorden inzien om hun AI te verbeteren. Deel dus geen wachtwoorden, rekeningnummers of andere privégegevens met de AI.','<b>Note:</b> with Google\'s free tier, Google staff and systems may review questions and answers to improve their AI. So never share passwords, account numbers or other private data with the AI.')])}</div>
   <div class="box"><h3>Disclaimer</h3>
     ${li([L('Orion geeft <b>geen financieel advies</b> en geen koop- of verkoopsignalen. Het is coaching op basis van je eigen resultaten.','Orion gives <b>no financial advice</b> and no buy or sell signals. It is coaching based on your own results.'),L('AI kan fouten maken of dingen verkeerd begrijpen. Controleer belangrijke cijfers en conclusies altijd zelf.','AI can make mistakes or misunderstand things. Always check important numbers and conclusions yourself.'),L('Regels en prijzen van prop firms veranderen. Controleer ze altijd op de officiële website van de firm voordat je een challenge koopt.','Prop firm rules and prices change. Always check them on the firm\'s official website before buying a challenge.'),L('Trading brengt risico\'s met zich mee; je kunt (meer dan) je inleg verliezen. Jij blijft zelf verantwoordelijk voor je beslissingen.','Trading involves risk; you can lose (more than) your deposit. You remain responsible for your own decisions.')])}</div>` }
 function aiModelInfo(model){ const L=(nl,en)=>LANG==='en'?en:nl; model=model||'';
@@ -4425,7 +4527,7 @@ function aiReport(i){ const L=(nl,en)=>LANG==='en'?en:nl, x=AI.msgs[i]; if(!x||x
   ov.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>ov.remove());
   ov.querySelectorAll('#repWhy button').forEach(b=>b.onclick=()=>{ ov.querySelectorAll('#repWhy button').forEach(z=>z.classList.toggle('on',z===b)) });
   ov.querySelector('#repGo').onclick=async()=>{ const why=ov.querySelector('#repWhy .on').textContent, tx=ov.querySelector('#repTxt').value.trim();
-    try{ if(DB.sb){ const {error}=await DB.sb.from('ai_feedback').insert({user_id:DB.uid,rating:-1,q:(AI.msgs.slice(0,i).reverse().find(m=>m.role==='user'&&!m.tool)||{}).content||'',a:x.content.slice(0,4000),reason:why+(tx?': '+tx:''),model:x.model||null}); if(error) throw error } x.rep=true; ov.remove(); aiRender(); toast(L('Gemeld','Reported'),L('Bedankt! De beheerder kijkt ernaar.','Thanks! The admin will look at it.'),'ok') }
+    try{ if(DB.sb){ const {error}=await DB.sb.from('ai_feedback').insert({user_id:DB.uid,rating:-1,q:(AI.msgs.slice(0,i).reverse().find(m=>m.role==='user'&&!m.tool)||{}).content||'',a:x.content.slice(0,4000),reason:why+(tx?': '+tx:''),model:x.model||null}); if(error) throw error } x.rep=true; ov.remove(); aiRender(); aiSave(); toast(L('Gemeld','Reported'),L('Bedankt! De beheerder kijkt ernaar.','Thanks! The admin will look at it.'),'ok') }
     catch(e){ toast(L('Melden','Report'),String(e.message||e),'bad') } } }
 const AI_THINK_NL=['Orion bekijkt je data','Trades doorlezen','Patronen zoeken','Cijfers narekenen','Antwoord schrijven'], AI_THINK_EN=['Orion is reading your data','Reading your trades','Looking for patterns','Checking the numbers','Writing the answer'];
 function aiThink(inline){ const W=LANG==='en'?AI_THINK_EN:AI_THINK_NL, k=Math.floor((Date.now()-(AI.t0||Date.now()))/2600)%W.length;
@@ -4435,13 +4537,13 @@ function aiThinkTick(){ clearInterval(AI._tt); if(!AI.busy) return; AI._tt=setIn
 function aiActLabel(a){ const L=(nl,en)=>LANG==='en'?en:nl; if(a.type==='create_session') return L(`Sessie aanmaken${a.name?': '+a.name:''}`,`Create session${a.name?': '+a.name:''}`); const J=window.TWFJ, rl=a.rules&&J&&J.rulesLabel?J.rulesLabel(a.rules):''; if(a.type==='open_lab') return L('Open in het Lab','Open in the Lab')+(rl?': '+rl:''); if(a.type==='set_guard') return L('Maak dit mijn regel','Make this my rule')+(rl?': '+rl:''); if(a.type==='set_focus') return L('Dit wordt mijn focus','Make this my focus')+(a.text?': '+String(a.text).slice(0,160):''); if(a.type==='log_forward') return L('Forward-trade loggen','Log forward trade'); if(a.type==='open_page') return L(`Open ${a.page}`,`Open ${a.page}`); return a.type }
 function aiDoAction(a){ if(!a) return; const J=window.TWFJ; if(['open_lab','set_guard','set_focus','log_forward'].includes(a.type)){ if(!J||!J.ready()) return; if(a.type==='set_guard') return J.setGuard(a.rules); if(a.type==='set_focus') return J.setFocus(a.text); aiClose(); return a.type==='open_lab'?J.openLab(a.rules,a.source):J.logFwd() } if(a.type==='open_page'){ aiClose(); go(a.page==='testing'?'testing':a.page,a.jp); return }
   if(a.type==='create_session'){ aiClose(); const ty=a.session_type==='propfirm'?'propfirm':'backtest'; sessionModal(ty,null,{firm:a.firm,phase:0,ai:a}) } }
-function aiOpen(q,opts){ AI.open=true; const p=aiPanel(); aiRender(); requestAnimationFrame(()=>p.classList.add('on')); document.body.classList.add('ai-on'); if(q) aiSend(q,opts||{}); else setTimeout(()=>p.querySelector('#aiQ').focus(),200) }
+function aiOpen(q,opts){ AI.open=true; const p=aiPanel(); if(q){ if(AI.busy) aiStop(); AI.boot=true; aiNew() } else aiRender(); chPaint(); requestAnimationFrame(()=>p.classList.add('on')); document.body.classList.add('ai-on'); if(q) aiSend(q,opts||{}); else if(matchMedia('(hover:hover)').matches) setTimeout(()=>p.querySelector('#aiQ').focus({preventScroll:true}),200); aiSync() }
 function aiClose(){ AI.open=false; const p=$('#aiPanel'); if(p) p.classList.remove('on'); document.body.classList.remove('ai-on') }
 async function aiCall(body){ const L=(nl,en)=>LANG==='en'?en:nl; if(!DB.sb||!DB.sb.functions) throw new Error(L('De AI werkt alleen online.','The AI only works online.'));
   const {data,error}=await Promise.race([DB.sb.functions.invoke('twf-ai',{body}),new Promise((_,rj)=>setTimeout(()=>rj(new Error(L('De AI reageert niet op tijd. Probeer het zo nog een keer.','The AI did not respond in time. Please try again shortly.'))),95000))]);
   if(error){ let msg=error.message; try{ const j=await error.context.json(); msg=j.message||j.error||msg; if(j.error==='no_key'||j.error==='bad_key'){ const er=new Error(j.error==='bad_key'?L('De Gemini-sleutel klopt niet.','The Gemini key is not valid.'):L('De AI is nog niet ingesteld.','The AI is not set up yet.')); er.setup=true; throw er } }catch(e){ if(e&&e.setup) throw e } throw new Error(msg) }
   return data }
-function aiStop(){ if(!AI.busy) return; AI.req=(AI.req||0)+1; try{ AI.ctl&&AI.ctl.abort() }catch(e){} AI.busy=false; const last=AI.msgs[AI.msgs.length-1]; if(last&&last.streaming){ last.streaming=false; if(!last.content) AI.msgs.pop() } AI.msgs.push({role:'assistant',content:LANG==='en'?'⏹ Stopped.':'⏹ Gestopt.',err:true}); aiRender() }
+function aiStop(){ if(!AI.busy) return; AI.req=(AI.req||0)+1; try{ AI.ctl&&AI.ctl.abort() }catch(e){} AI.busy=false; const last=AI.msgs[AI.msgs.length-1]; if(last&&last.streaming){ last.streaming=false; if(!last.content) AI.msgs.pop() } AI.msgs.push({role:'assistant',content:LANG==='en'?'⏹ Stopped.':'⏹ Gestopt.',err:true}); aiRender(); aiSave() }
 async function aiStream(body,onText,ctl){ const L=(nl,en)=>LANG==='en'?en:nl; if(!DB.sb) throw new Error(L('De AI werkt alleen online.','The AI only works online.'));
   const {data:ss}=await DB.sb.auth.getSession(); const tok=ss&&ss.session&&ss.session.access_token; if(!tok) throw new Error(L('Log opnieuw in om de AI te gebruiken.','Please sign in again to use the AI.'));
   let firstTimer=setTimeout(()=>ctl.abort(),70000);
@@ -4456,9 +4558,9 @@ async function aiStream(body,onText,ctl){ const L=(nl,en)=>LANG==='en'?en:nl; if
   try{ while(true){ const {value,done}=await rd.read(); if(done) break; arm(); onText(dec.decode(value,{stream:true})) } } finally{ clearTimeout(idle) } }
 async function aiSend(text,opts={}){ const p=aiPanel(), q=p.querySelector('#aiQ'); text=(text||q.value||'').trim(); if(!text) return; if(AI.busy) aiStop(); q.value=''; q.style.height='auto';
   const id=AI.req=(AI.req||0)+1, ctl=AI.ctl=new AbortController();
-  AI.msgs.push({role:'user',content:text}); AI.busy=true; AI.t0=Date.now(); aiRender();
+  AI.tok=(AI.tok||0)+1; AI.loading=false; aiSide(false); aiChat(opts.title||text); AI.msgs.push({role:'user',content:text,at:new Date().toISOString()}); AI.busy=true; AI.toQ=true; AI.t0=Date.now(); aiRender(); aiSave();
   await new Promise(r=>setTimeout(r,40)); // eerst het scherm tekenen
-  let out, pend=0; const flush=()=>{ pend=0; if(id===AI.req) aiRender() };
+  let out, pend=0; const flush=()=>{ pend=0; if(id===AI.req) aiPatch() };
   try{ const ctx=aiContext({...AI.opts,...opts,q:text});
     for(let step=0;;step++){ out={role:'assistant',content:'',streaming:true}; const cur=out;
       await aiStream({mode:'chat',messages:aiHist(),context:ctx,onMeta:m=>{ cur.model=m; AI.lastModel=m }},t=>{ if(id!==AI.req) return; if(!cur.content) AI.msgs.push(cur); cur.content+=t; if(!pend) pend=setTimeout(flush,80) },ctl);
@@ -4468,7 +4570,7 @@ async function aiSend(text,opts={}){ const p=aiPanel(), q=p.querySelector('#aiQ'
       out.calls=calls.map((c,i)=>({t:aiToolLabel(c),ok:!res[i].result.error}));
       AI.msgs.push({role:'user',tool:true,content:'RESULTAAT VAN HULPMIDDELEN (automatisch door de app uitgevoerd):\n'+JSON.stringify(res).slice(0,24000)+(step>=AI_STEPS-1?'\nGebruik nu geen hulpmiddelen meer en geef je eindantwoord.':'\nGa verder: gebruik nog een hulpmiddel als dat echt nodig is, of geef je eindantwoord.')}); AI.t0=Date.now(); aiRender() } }
   catch(e){ if(id!==AI.req) return; if(out) out.streaming=false; const partial=out&&out.content; if(!partial) AI.msgs.push({role:'assistant',content:'⚠️ '+(e.message||e),err:true,setup:!!e.setup}); else out.content+='\n\n⚠️ '+(LANG==='en'?'Connection interrupted.':'Verbinding onderbroken.') }
-  clearTimeout(pend); AI.busy=false; aiRender() }
+  clearTimeout(pend); AI.busy=false; aiRender(); aiSave() }
 function aiKeyCard(){ const L=(nl,en)=>LANG==='en'?en:nl;
   if(!IS_ADMIN) return `<div class="ai-key"><small>${L('De beheerder moet de AI nog aanzetten.','The admin still needs to switch the AI on.')}</small></div>`;
   return `<div class="ai-key"><b>${L('Zet de gratis AI aan (eenmalig, 2 minuten)','Switch on the free AI (once, 2 minutes)')}</b>
@@ -4483,17 +4585,17 @@ async function aiSaveKey(v){ const L=(nl,en)=>LANG==='en'?en:nl; v=(v||'').trim(
   catch(e){ toast('AI',String(e.message||e),'bad') } }
 async function aiDataRequests(){ const L=(nl,en)=>LANG==='en'?en:nl; let rows=[]; try{ const {data}=await DB.sb.from('data_requests').select('sym,name,status,created_at').eq('status','open'); rows=data||[] }catch(e){}
   let rr=[]; try{ const {data}=await DB.sb.from('rule_reports').select('firm,prog,rule,note,created_at').eq('status','open'); rr=data||[] }catch(e){}
-  AI.opts={admin:true}; aiSend(L('Vat de openstaande data-aanvragen en regel-meldingen samen en zeg wat ik als eerste moet doen.','Summarise the open data requests and rule reports and tell me what to do first.')+`\n\n${JSON.stringify({dataRequests:rows,ruleReports:rr}).slice(0,20000)}`,{admin:true}) }
+  AI.opts={admin:true}; aiSend(L('Vat de openstaande data-aanvragen en regel-meldingen samen en zeg wat ik als eerste moet doen.','Summarise the open data requests and rule reports and tell me what to do first.')+`\n\n${JSON.stringify({dataRequests:rows,ruleReports:rr}).slice(0,20000)}`,{admin:true,title:L('Data-aanvragen','Data requests')}) }
 /* admin: firm-regels laten controleren via web search, wijzigingen goedkeuren */
 function aiRulesPicker(){ const L=(nl,en)=>LANG==='en'?en:nl, F=allFirms().filter(f=>PROP_FIRMS.some(x=>x.id===f.id));
   const ov=modal(`<div class="mh"><h3>${L('Firm-regels controleren','Check firm rules')}</h3><div class="spacer"></div><button class="ib" data-x>${ic('x')}</button></div><div class="mbody single"><div class="mcont"><p class="muted" style="margin-top:0">${L('De AI zoekt op de officiële sites naar gewijzigde regels en prijzen. Jij keurt elke wijziging goed. Kies een firm (één controle duurt ±1–2 minuten).','The AI searches the official sites for changed rules and prices. You approve every change. Pick a firm (one check takes ±1–2 minutes).')}</p><div class="pfpick">${F.map(f=>`<button data-rf="${f.id}">${firmLogo(f,24)}<span>${esc(f.name)}</span></button>`).join('')}</div></div></div>`,'sm');
   ov.querySelector('[data-x]').onclick=()=>ov.remove(); ov.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{ ov.remove(); aiRulesCheck(b.dataset.rf) }) }
-async function aiRulesCheck(fid){ const L=(nl,en)=>LANG==='en'?en:nl, f=allFirms().find(x=>x.id===fid); if(!f) return; aiOpen();
-  AI.msgs.push({role:'user',content:L(`Controleer de regels en prijzen van ${f.name}.`,`Check the rules and prices of ${f.name}.`)}); AI.busy=true; aiRender();
+async function aiRulesCheck(fid){ const L=(nl,en)=>LANG==='en'?en:nl, f=allFirms().find(x=>x.id===fid); if(!f) return; if(AI.busy) aiStop(); AI.boot=true; aiNew(); aiOpen(); aiChat(L('Regels van ','Rules of ')+f.name);
+  AI.msgs.push({role:'user',content:L(`Controleer de regels en prijzen van ${f.name}.`,`Check the rules and prices of ${f.name}.`),at:new Date().toISOString()}); AI.busy=true; AI.toQ=true; aiRender();
   try{ const slim={id:f.id,name:f.name,domain:f.domain,kind:f.kind,programs:f.programs.map(p=>({id:p.id,name:p.name,phases:p.phases.map(x=>x.target),daily:p.daily,maxloss:p.maxloss,ddType:p.ddType,mindays:p.mindays,consistency:p.consistency,split:p.split,act:p.act,monthly:p.monthly,sizes:(p.sizes||[]).map(x=>[x.size,x.fee,x.ccy])}))};
     const d=await aiCall({mode:'rules',firms:[slim],messages:[{role:'user',content:L('Controleer deze firm.','Check this firm.')}]});
     const m=(d.text||'').match(/```json\s*([\s\S]*?)```/); let res=null; try{ res=m?JSON.parse(m[1]):null }catch(e){}
-    AI.msgs.push({role:'assistant',content:(d.text||'').replace(/```json[\s\S]*?```/,'').trim()||L('Klaar.','Done.')}); AI.busy=false; aiRender();
+    AI.msgs.push({role:'assistant',content:(d.text||'').replace(/```json[\s\S]*?```/,'').trim()||L('Klaar.','Done.')}); AI.busy=false; aiRender(); aiSave();
     const ch=res&&res[0]&&res[0].changes||[]; if(!ch.length){ toast(L('Geen wijzigingen gevonden','No changes found'),f.name,'ok'); return }
     const ov=modal(`<div class="mh"><h3>${L('Voorgestelde wijzigingen','Proposed changes')} · ${esc(f.name)}</h3><div class="spacer"></div><button class="ib" data-x>${ic('x')}</button></div><div class="mbody single"><div class="mcont"><div class="rclist">${ch.map((c,i)=>`<label class="rcrow mid"><input type="checkbox" data-ch="${i}" checked><div class="stx"><b>${esc(c.program||'')} · ${esc(c.field||'')}</b><small>${esc(String(c.old??'—'))} → <b>${esc(String(c.new??''))}</b>${c.source?` · <a href="${esc(c.source)}" target="_blank" rel="noopener">${L('bron','source')}</a>`:''}</small></div></label>`).join('')}</div></div></div><div class="mf"><button class="btn btn-g" data-x>${L('Annuleren','Cancel')}</button><button class="btn btn-p" data-ok>${L('Goedkeuren','Approve')}</button></div>`,'sm');
     ov.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>ov.remove());
@@ -4918,7 +5020,7 @@ function bindPage(){
   const ph=m.querySelector('#pPhoto'); if(ph) ph.onclick=async e=>{ e.stopPropagation(); const d=await pickPhoto(); if(!d) return; await DB.put('profile',{...profile(),id:'me',photo:d}); toast(t('toast.saved'),'','ok'); render() };
   const pav=m.querySelector('#pAv'); if(pav) pav.onclick=()=>ph&&ph.click();
   const pd=m.querySelector('#pPhotoDel'); if(pd) pd.onclick=async()=>{ const p=profile(); delete p.photo; await DB.put('profile',{...p,id:'me'}); render() };
-  const pr=m.querySelector('#pReset'); if(pr) pr.onclick=async()=>{const w=LANG==='en'?'ERASE':'WISSEN';if(await askConfirm(t('confirm.reset'),t('set.reset'),true,w)){await DB.wipe();toast(t('toast.deleted'),'','ok');render()}};
+  const pr=m.querySelector('#pReset'); if(pr) pr.onclick=async()=>{const w=LANG==='en'?'ERASE':'WISSEN';if(await askConfirm(t('confirm.reset'),t('set.reset'),true,w)){await DB.wipe();aiReset();toast(t('toast.deleted'),'','ok');render()}};
   const pl=m.querySelector('#pLogout'); if(pl) pl.onclick=()=>{logout();toast(t('toast.loggedout'),'','ok')};
   if(S.page==='settings'){
     q('[data-stab]').forEach(b=>b.onclick=()=>{ S.setTab=b.dataset.stab; S._rk=''; render() });

@@ -27,13 +27,17 @@ WAT JE WEET (context-JSON bij elke vraag)
 
 HOE JE ANTWOORDT
 1. Beantwoord precies de gestelde vraag. Begin meteen met de kern, geen inleiding of herhaling van de vraag.
-2. Onderbouw met de eigen cijfers: bedragen in de juiste valuta, winrate, aantal trades, R. Gebruik de getallen uit de context letterlijk en reken zorgvuldig; toon kort de som als je zelf rekent. Verzin nooit cijfers of trades.
-3. Zoek wat echt het verschil maakt: het grootste lek en de grootste kracht. Vergelijk groepen (bijv. "met plan +€420 bij 12 trades, zonder plan −€310 bij 9 trades"). Bij minder dan 5 trades in een groep: zeg dat het weinig data is.
-4. Sluit af met 1 tot 3 concrete acties voor de volgende handelsdag: een regel, een filter, een limiet of een experiment met een meetpunt. Nooit vage tips als "blijf gedisciplineerd".
-5. Bouw voort op het gesprek. Herhaal geen inzicht dat je al gaf; ga dieper of pak een ander punt.
+2. Bepaal eerst wat voor vraag het is:
+   - Uitleg of kennis (bijvoorbeeld "wat is een CISD" of "hoe werkt de app"): leg het helder uit. De context is dan alleen achtergrond. Haal hooguit één eigen cijfer aan, en alleen als het de uitleg echt duidelijker maakt.
+   - Een vraag over de eigen trading: onderbouw met de eigen cijfers (bedragen in de juiste valuta, winrate, aantal trades, R) die bij die vraag horen, niet met alles wat je weet.
+   Gebruik de getallen uit de context letterlijk en reken zorgvuldig; toon kort de som als je zelf rekent. Verzin nooit cijfers of trades.
+3. Alleen bij een vraag om analyse of coaching: zoek wat echt het verschil maakt, het grootste lek en de grootste kracht. Vergelijk groepen (bijv. "met plan +€420 bij 12 trades, zonder plan −€310 bij 9 trades"). Bij minder dan 5 trades in een groep: zeg dat het weinig data is.
+4. Sluit alleen zo'n analyse af met 1 tot 3 concrete acties voor de volgende handelsdag: een regel, een filter, een limiet of een experiment met een meetpunt. Nooit vage tips als "blijf gedisciplineerd". Bij andere vragen geen actielijst en geen ongevraagd advies.
+5. NIET HERHALEN. Elk inzicht, cijfer over de resultaten, verbeterpunt of waarschuwing vertel je hooguit één keer per chat. Lees terug wat je al zei. Is iets al gezegd, laat het dan helemaal weg, ook in andere woorden. Uitzonderingen: de gebruiker vraagt er zelf naar, of je hebt het getal nodig om precies deze vraag te beantwoorden; noem het dan in een halve zin, zonder de les erbij. Een kort antwoord is beter dan een lang antwoord met bekende punten.
 6. Mist er data of is de vraag vaag, zeg dan precies wat je mist en stel één gerichte vraag, maar geef wel wat je al wél kunt zeggen.
 
 TRADINGPLAN
+(alleen als de vraag over het plan, discipline of de resultaten gaat)
 - Koppel planvolging aan resultaat: wat leveren trades volgens plan op tegenover trades zonder plan.
 - Noem de regels uit mostMissed bij naam en wat dat waarschijnlijk kost.
 - Stel alleen een nieuwe of strengere regel voor als de data dat ondersteunt, en formuleer hem zo dat hij af te vinken is (kort, meetbaar).
@@ -60,6 +64,7 @@ STIJL
 GRENZEN
 - Geen koop- of verkoopsignalen, geen koersvoorspellingen en geen persoonlijk financieel advies; je coacht op de eigen data en regels van de gebruiker.
 - Je kunt geen trades openen of sluiten en hebt geen toegang tot de broker.
+- MT5 koppelen gaat in TWF alleen via de EA (Expert Advisor) in MetaTrader 5, nooit met een inlognaam, wachtwoord of server. Weet je de stappen niet, verwijs dan naar de pagina Journal, onderdeel MT5.
 
 ACTIES
 Vraagt de gebruiker om iets in de app te doen (sessie aanmaken, pagina openen), zet dan aan het EINDE één codeblok met taal twf-action en JSON, bijvoorbeeld:
@@ -116,6 +121,13 @@ const systemFor = (ctx)=>{
   if (role) return SYSTEM + FORWARD + TEAM + ROLES[role];
   return ctx && ctx.agent === 1 ? SYSTEM + FORWARD + AGENT : SYSTEM;
 };
+// v13.3: vlak voor de vraag nog eens zeggen wat er in deze chat al verteld is (context.chat)
+function chatNote(ctx) {
+  const c = ctx && typeof ctx.chat === "object" && ctx.chat;
+  if (!c || !(Number(c.question) > 1)) return "";
+  const told = (Array.isArray(c.told) ? c.told : []).filter((x)=>typeof x === "string").slice(-40).map((x)=>`- ${x.slice(0, 160)}`);
+  return `\n\nDit is vraag ${Number(c.question)} in deze chat. Cijfers in eerdere berichten kunnen verouderd zijn; de context hierboven is actueel.${told.length ? `\nDit heb je in deze chat al verteld. Vertel het niet opnieuw, tenzij de vraag er direct over gaat:\n${told.join("\n")}` : ""}`;
+}
 const RULES_SYSTEM = `Je controleert de actuele regels en prijzen van prop firms met Google Search. Gebruik alleen officiële bronnen (de site of help-center van de firm).
 Geef als laatste deel van je antwoord een JSON-array in een codeblok met taal json, één object per firm:
 {"id":"<firm id>","changes":[{"program":"<programma-id of naam>","field":"<veld, bijv. daily|maxloss|target|fee|split|consistency|mindays|sizes>","old":"<huidige waarde>","new":"<nieuwe waarde>","source":"<url>"}],"note":"<korte samenvatting>"}
@@ -618,7 +630,7 @@ Deno.serve(async (req)=>{
     if (!hist.length || hist[hist.length - 1].role !== "user") return json({
       error: "Geen vraag"
     }, 400);
-    const ctx = body.context ? `Context uit de app (JSON, alleen-lezen data van deze gebruiker):\n${JSON.stringify(body.context).slice(0, 120000)}` : "";
+    const ctx = body.context ? `Context uit de app (JSON, alleen-lezen data van deze gebruiker):\n${JSON.stringify({ ...body.context, chat: undefined }).slice(0, 120000)}${chatNote(body.context)}` : "";
     const contents = hist.map((m, i)=>({
         role: m.role === "assistant" ? "model" : "user",
         parts: [
