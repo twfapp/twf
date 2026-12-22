@@ -59,6 +59,21 @@ async function deliver(uid: string, key: string, title: string, body: string, si
 
 const LEVELS: [number, string, string][] = [[1000, "1k", "1K"], [5000, "5k", "5K"], [10000, "10k", "10K"], [15000, "15k", "15K"], [25000, "25k", "25K"], [50000, "50k", "50K"], [100000, "100k", "100K"], [250000, "250k", "250K"], [500000, "500k", "500K"], [1000000, "1m", "1 miljoen"]];
 
+// Wat staat er vandaag al in het journal? any = een dagboeknotitie of forward-trade (ook "geen goede setup") van vandaag;
+// trades = live trades die in de app al beoordeeld zijn (plan-antwoord, setup of notitie bij de trade of bij de samengevoegde groep).
+async function journaledToday(uid: string, tz: string, day: string, fwd: Any[]) {
+  const { data } = await admin.from("bt_items").select("id,kind,data").eq("user_id", uid).in("kind", ["diary", "jchecks", "jgroups"]);
+  const rows = (data || []) as Any[], on = (d: unknown) => !!d && !isNaN(+new Date(String(d))) && local(new Date(String(d)), tz).day === day;
+  // een notitie met alleen de lege datumkop telt niet (zelfde regel als in de app)
+  const filled = (d: Any) => !!d.mood || !!String(d.body || "").replace(/\*\*[^*]+:\*\*\s*[^\n]*\d{4}[^\n]*/g, "").trim();
+  const any = rows.some((r) => r.kind === "diary" && String(r.data?.date || "").slice(0, 10) === day && filled(r.data)) || fwd.some((r) => on(r.data?.date) || on(r.data?.created));
+  const trades = new Set<string>(), groups = new Map(rows.filter((r) => r.kind === "jgroups").map((r) => [String(r.id), r.data || {}]));
+  const add = (id: string) => { const g = id.startsWith("g:") ? groups.get(id.slice(2)) : null; (g ? g.ids || [] : [id]).forEach((x: unknown) => trades.add(String(x))); };
+  for (const r of rows) if (r.kind === "jchecks" && r.data && (r.data.ans !== null || r.data.setup || r.data.note)) add(String(r.id).split("|").slice(1).join("|"));
+  groups.forEach((g, id) => { if (String(g.note || "").trim() || g.plan === true) add("g:" + id); });
+  return { any, trades };
+}
+
 // ---------- alle controles voor één gebruiker ----------
 async function runUser(uid: string, P: Any) {
   const tz = P.tz || "Europe/Amsterdam", en = P.lang === "en", T = (nl: string, e: string) => (en ? e : nl);
@@ -94,9 +109,10 @@ async function runUser(uid: string, P: Any) {
     }
   }
 
-  // 2. journal-herinnering: elke handelsdag op de gekozen tijd (ook zonder trades)
-  if (P.journal?.on !== false && weekday && L.min >= hm(P.journal?.time, "21:00")) {
-    const open = TR.filter((t: Any) => t.day === L.day && !(t.note || "").trim() && (!t.setup || t.setup === "MT5 auto-sync") && !t.had_plan);
+  // 2. journal-herinnering: elke handelsdag op de gekozen tijd (ook zonder trades), maar niet als je vandaag al iets invulde
+  const journaled = (P.journal?.on !== false && weekday && L.min >= hm(P.journal?.time, "21:00")) ? await journaledToday(uid, tz, L.day, fwd || []) : null;
+  if (journaled && !journaled.any) {
+    const open = TR.filter((t: Any) => t.day === L.day && !(t.note || "").trim() && (!t.setup || t.setup === "MT5 auto-sync") && !t.had_plan && !journaled.trades.has(String(t.id)));
     const nToday = TR.filter((t: Any) => t.day === L.day).length;
     if (!nToday) await send("journal:" + L.day, T("Tijd om te journallen ✍️", "Time to journal ✍️"), T("Geen live trades vandaag. Noteer je back- of forwardtest en wat je in de markt zag.", "No live trades today. Log your back- or forward test and what you saw in the market."));
     else if (open.length) await send("journal:" + L.day, T("Vergeet niet te journallen ✍️", "Don't forget to journal ✍️"), T(`${open.length} trade${open.length > 1 ? "s" : ""} van vandaag ${open.length > 1 ? "hebben" : "heeft"} nog geen notitie of setup.`, `${open.length} trade${open.length > 1 ? "s" : ""} from today still need${open.length > 1 ? "" : "s"} a note or setup.`));
