@@ -2420,7 +2420,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v13.3', BUILD: '2026-12-22'
+  VERSION: 'v13.3.1', BUILD: '2026-12-22'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2913,6 +2913,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v13.3.1':{nl:['Balansgrafiek minder blokkerig: de lijn loopt nu vloeiend van trade naar trade in plaats van in trapjes per uur of per dag. Stortingen en payouts blijven een duidelijke trede.'],en:['Smoother balance chart: the line now runs from trade to trade instead of in hourly or daily steps. Deposits and payouts stay a clear step.']},
   'v13.3':{nl:['Forwardtest: vul je lotsize in en TWF rekent je echte winst uit: prijsverschil × lots × contractgrootte, omgerekend naar je eigen valuta. Goud: 10 dollar verschil met 0,1 lot is 100 dollar.','Je ziet de som erbij, en ook wat je verliest bij je stop en wint bij je doel.','De forwardtest staat niet meer onder Backtest, maar heeft een eigen plek met een eigen demo-saldo. Het startsaldo pas je aan bij Kapitaal.','De contractgrootte staat per instrument klaar en kun je aanpassen als jouw broker iets anders gebruikt.'],en:['Forward test: enter your lot size and TWF calculates your real profit: price difference × lots × contract size, converted to your own currency. Gold: a 10 dollar move with 0.1 lot is 100 dollars.','You see the sum, plus what you lose at your stop and win at your target.','The forward test is no longer listed under Backtest and has its own place with its own demo balance. Change the starting balance under Capital.','The contract size is preset per instrument and can be changed if your broker uses something else.']},
   'v13.2.3':{nl:['Balansgrafiek: stortingen, opnames en payouts staan nu als duidelijke trede precies op de dag zelf, met een stippellijn en een label met het bedrag boven in de grafiek.','Nieuw onder de grafiek: wissel tussen Saldo en Alleen trading. Alleen trading laat stortingen en payouts weg, zodat je ziet wat je trading zelf deed.'],en:['Balance chart: deposits, withdrawals and payouts now show as a clear step on the exact day, with a dotted line and an amount label at the top of the chart.','New below the chart: switch between Balance and Trading only. Trading only leaves out deposits and payouts, so you see what your trading itself did.']},
   'v13.2.2':{nl:['Menubalk links: de knoppen zijn iets minder dik, zodat er meer in beeld past.'],en:['Left menu: the buttons are slightly less tall, so more fits on screen.']},
@@ -8445,7 +8446,7 @@ function pgOverview(){
   const pts=equitySeries(A), days=RANGES[S.range], from=days?Date.now()-days*86400000:pts[0].t, span=Date.now()-from;
   const step=STEP[S.range]||(span<=31*86400000?H1:span<=366*86400000?24*H1:7*24*H1), inR=sampleSeries(pts,from,step);
   const allFl=flowEvents(A), startV=(pts.filter(p=>p.t<from).pop()||inR[0]||{v:bal}).v, flows=allFl.filter(f=>f.t>=from&&f.t<=Date.now()), fIn=flows.reduce((s,f)=>s+f.delta,0), chg=bal-startV-fIn; /* v12.10: resultaat zonder stortingen/opnames */
-  const eqM=allFl.length&&S.eqMode==='trade'?'trade':'bal', eqPts=eqM==='trade'?inR.map(p=>({t:p.t,v:p.v-allFl.reduce((s,f)=>f.t<=p.t?s+f.delta:s,0)})):flowSteps(inR,pts,flows);
+  const eqM=allFl.length&&S.eqMode==='trade'?'trade':'bal', evR=[{t:from,v:startV},...pts.filter(p=>p.t>from&&p.t<=Date.now()),{t:Date.now(),v:bal}], /* v13.3.1: lijn van trade naar trade, niet per uur/dag in trapjes */ eqPts=eqM==='trade'?evR.map(p=>({t:p.t,v:p.v-allFl.reduce((s,f)=>f.t<=p.t?s+f.delta:s,0)})):flowSteps(evR,pts,flows);
   const last=tr.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);
   const fine=SETTINGS.boeteEnabled&&A.kind==='live'?(tr.filter(t=>!t.hadPlan).length*(SETTINGS.boeteBedrag||0)):0;
   return head(`${greet()}, ${esc((SETTINGS.name||'Trader').split(' ')[0])}`,`<span style="font-style:italic">${esc(quote())}</span>`,`<button class="btn btn-g" data-wr="${isoWk(dKey(new Date()))}">${ic('bars',16)} ${L('Weekrapport','Weekly report')}</button>`+addBtn())+
@@ -8453,7 +8454,7 @@ function pgOverview(){
   `<div class="jgrid">${orionCard(A)}${guardCard(A)}${coachCard(A)}
     <div class="box hero2 c12"><div class="hl"><div><div class="lab">${A.kind==='live'?ic('plug',15):ic(A.fwd?'rocket':'chart',15)} ${esc(A.name)} · ${L('Saldo','Balance')} <button class="ib" data-act="blur" style="width:28px;height:28px" title="${L('Verbergen','Hide')}">${ic(S.blur?'eyeoff':'eye',15)}</button></div>
       <div class="bal mono ${S.blur?'blur':''}">${fmtM(bal,A.ccy)}</div>
-      <div class="chg"><span class="chip ${chg>=0?'pos':'neg'}">${fmtM(chg,A.ccy,{sign:1})} · ${S.range==='All'?L('totaal','total'):S.range}</span>${flows.length?`<span class="chip" title="${L('Stortingen en opnames tellen niet mee in je resultaat','Deposits and withdrawals do not count in your result')}">${ic('wallet',13)} ${S.blur?'••••':fmtM(fIn,A.ccy,{sign:1})} ${fIn>=0?L('gestort','deposited'):L('opgenomen','withdrawn')}</span>`:''}<span class="chip">${(STEPLBL[step]||(()=>''))()}</span><span class="chip ${ret>=0?'pos':'neg'}">${fmtPct(ret)} ${L('rendement','return')}</span></div></div>
+      <div class="chg"><span class="chip ${chg>=0?'pos':'neg'}">${fmtM(chg,A.ccy,{sign:1})} · ${S.range==='All'?L('totaal','total'):S.range}</span>${flows.length?`<span class="chip" title="${L('Stortingen en opnames tellen niet mee in je resultaat','Deposits and withdrawals do not count in your result')}">${ic('wallet',13)} ${S.blur?'••••':fmtM(fIn,A.ccy,{sign:1})} ${fIn>=0?L('gestort','deposited'):L('opgenomen','withdrawn')}</span>`:''}<span class="chip ${ret>=0?'pos':'neg'}">${fmtPct(ret)} ${L('rendement','return')}</span></div></div>
       <div class="ranges" id="rgs">${Object.keys(RANGES).map(k=>`<button data-rg="${k}" class="${S.range===k?'on':''}">${k}</button>`).join('')}</div></div>
       <div class="eqwrap" id="eqw">${eqSvg(eqPts,A,step,eqM==='trade'?[]:flows,chg>=0)}</div>${allFl.length?`<div class="eqfoot">${eqM==='bal'?`<div class="eqleg"><span><i class="in"></i>${L('Storting','Deposit')}</span><span><i class="out"></i>${L('Opname / payout','Withdrawal / payout')}</span>${flows.length?'':`<span class="muted">${L('geen in deze periode','none in this period')}</span>`}</div>`:`<div class="eqleg muted">${L('Zonder stortingen, opnames en payouts: alleen wat je trading opleverde.','Without deposits, withdrawals and payouts: only what your trading made.')}</div>`}<div class="eqmode"><button data-eqm="bal" class="${eqM==='bal'?'on':''}">${L('Saldo','Balance')}</button><button data-eqm="trade" class="${eqM==='trade'?'on':''}">${L('Alleen trading','Trading only')}</button></div></div>`:''}</div>
     <div class="c12"><div class="kgrid">
@@ -8469,12 +8470,18 @@ function pgOverview(){
 }
 function kc(l,v,cls,sub,icn,barPct){ return `<div class="kc"><div class="kl">${ic(icn,15)} ${l}</div><div class="kv mono ${cls||''}">${v}</div><div class="ks">${sub||''}</div>${barPct!=null?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,barPct))}%;background:${barPct>=60?'var(--pos)':barPct>=40?'var(--amber)':'var(--neg)'}"></i></div>`:''}</div>` }
 function emptyTrades(){ const A=acct(); return `<div class="empty"><div class="ei">${ic('list',24)}</div><h4>${L('Nog geen trades','No trades yet')}</h4><div>${A.kind==='live'?L('Koppel MT5 of voeg zelf een trade toe.','Connect MT5 or add a trade yourself.'):L('Deze backtest-sessie heeft nog geen trades.','This backtest session has no trades yet.')}</div>${A.kind==='live'?`<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center"><button class="btn btn-p" data-act="add">${ic('plus',16)} ${L('Trade toevoegen','Add trade')}</button><button class="btn btn-g" data-go="mt5">${ic('plug',16)} MT5</button></div>`:''}</div>` }
+/* v13.3.1: vloeiende lijn (monotone curve: schiet nooit voorbij een echte waarde, treden blijven recht) */
+function smoothPath(P){ const n=P.length; if(n<3) return P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const dx=[],m=[],t=[]; for(let i=0;i<n-1;i++){ dx[i]=P[i+1][0]-P[i][0]; m[i]=dx[i]>0.01?(P[i+1][1]-P[i][1])/dx[i]:0 }
+  t[0]=m[0]; t[n-1]=m[n-2]; for(let i=1;i<n-1;i++) t[i]=(m[i-1]*m[i]<=0||dx[i-1]<=0.01||dx[i]<=0.01)?0:3*(dx[i-1]+dx[i])/((2*dx[i]+dx[i-1])/m[i-1]+(dx[i]+2*dx[i-1])/m[i]);
+  let d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1); for(let i=0;i<n-1;i++){ const h=dx[i]; if(h<=0.01){ d+=' L'+P[i+1][0].toFixed(1)+' '+P[i+1][1].toFixed(1); continue }
+    d+=` C${(P[i][0]+h/3).toFixed(1)} ${(P[i][1]+t[i]*h/3).toFixed(1)} ${(P[i+1][0]-h/3).toFixed(1)} ${(P[i+1][1]-t[i+1]*h/3).toFixed(1)} ${P[i+1][0].toFixed(1)} ${P[i+1][1].toFixed(1)}` } return d }
 function eqSvg(pts,A,step,flows,upTr){
   if(!pts||pts.length<2) return `<div class="empty" style="height:100%">${L('Nog te weinig data voor een grafiek.','Not enough data for a chart yet.')}</div>`;
   const W=1000,H=230,pad=6, vs=pts.map(p=>p.v), mn=Math.min(...vs), mx=Math.max(...vs), rg=(mx-mn)||Math.max(1,Math.abs(mx)*0.02), t0=pts[0].t, t1=pts[pts.length-1].t||t0+1;
   const X=t=>pad+(W-2*pad)*((t-t0)/((t1-t0)||1)), Y=v=>H-pad-(H-2*pad)*((v-mn+rg*0.08)/(rg*1.16));
   const up=upTr!=null?upTr:pts[pts.length-1].v>=pts[0].v, col=up?'#2fbf71':'#e5534b';
-  const d=pts.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+  const d=smoothPath(pts.map(p=>[X(p.t),Y(p.v)]));
   const fl=(flows||[]).filter(f=>f.t>=t0&&f.t<=t1+60000), vAt=t=>{ let v=pts[0].v; for(const p of pts){ if(p.t<=t) v=p.v; else break } return v };
   const fm=fl.map(f=>{ const x=Math.min(W-pad,X(f.t)); return {...f,x,y:Y(vAt(f.t))} });
   /* dicht bij elkaar = één markering met het totaal; labels boven in de grafiek, om en om op twee rijen als ze botsen */
