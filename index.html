@@ -4319,7 +4319,7 @@ async function chGet(id){ if(!DB.sb) return DB.get('jchat',id)||null; const {dat
 async function chPut(d){ if(!DB.sb) return DB.put('jchat',d); const {error}=await DB.sb.from('bt_items').upsert({user_id:DB.uid,kind:'jchat',id:d.id,data:d,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(error) throw error }
 async function chDel(id){ if(!DB.sb) return DB.del('jchat',id); const {error}=await DB.sb.from('bt_items').delete().eq('user_id',DB.uid).eq('kind','jchat').eq('id',id); if(error) throw error }
 async function chFind(q){ q=q.toLowerCase(); if(!DB.sb) return DB.list('jchat').filter(d=>(d.msgs||[]).some(m=>m.c.toLowerCase().includes(q))).map(d=>d.id);
-  const {data,error}=await DB.sb.from('bt_items').select('id').eq('user_id',DB.uid).eq('kind','jchat').ilike('data->>msgs','%'+q.replace(/[%_\\"*]/g,'_')+'%').limit(1000); if(error) throw error; return (data||[]).map(d=>d.id) }
+  const {data,error}=await DB.sb.from('bt_items').select('id').eq('user_id',DB.uid).eq('kind','jchat').ilike('data->>msgs','%'+q.replace(/[%_*]/g,'_').replace(/[\\"]/g,'%')+'%').limit(1000); if(error) throw error; return (data||[]).map(d=>d.id) }
 /* alle schrijfacties na elkaar, zodat een oudere versie nooit een nieuwere overschrijft */
 function chQueue(fn){ const u=DB.uid, p=(AI.sq||Promise.resolve()).then(()=>{ if(DB.uid!==u||!u) throw new Error('uid'); return fn() }); AI.sq=p.catch(()=>{}); return p }
 function chListPut(d){ const x=chMeta(d); AI.list=[x,...(AI.list||[]).filter(c=>c.id!==d.id)]; chPaint() }
