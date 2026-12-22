@@ -1730,9 +1730,6 @@ body.theme-light .hrow3>div,body.theme-light .hdy{background:var(--panel2)}
   .prof{flex-direction:row;gap:10px;padding:12px 6px 12px;justify-content:flex-start}
   .prof .avatar{width:36px!important;height:36px!important;font-size:15px!important}.prof .avatar .badge{display:none}
   .prof .nm{margin-top:0!important;font-size:14px;text-align:left}
-  .nav button{height:34px!important;font-size:13.5px!important}
-  .side .nav .grp{padding:9px 12px 2px}
-  .side .bottom{padding:8px 14px}
 }
 
 
@@ -2034,13 +2031,25 @@ body.ai-on .ov{z-index:220}
 /* v12.1.15: altijd precies de zichtbare hoogte gebruiken */
 html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #app,#login,#session,#updScr{bottom:auto!important;height:var(--vvh,100%)!important}
-/* v12.1.16: zijbalk past zich aan de schermhoogte aan, versie altijd zichtbaar */
-body.side-tight .side .nav button{height:30px!important;min-height:0!important}
-body.side-tight .side .nav .grp{padding-top:6px!important;padding-bottom:1px!important}
-body.side-tight .side .prof{padding-top:8px!important;padding-bottom:8px!important}
-body.side-tighter .side .nav button{height:27px!important;font-size:13px}
-body.side-tighter .side .nav .grp{padding-top:4px!important;margin-top:2px!important}
-body.side-tighter .side .bottom{padding-top:4px!important;padding-bottom:4px!important}
+/* v13.2.1: menubalk links: dikke tegels, alleen de lijst scrollt; profiel en instellingen blijven staan */
+@media (min-width:901px){
+  .side{overflow:hidden}
+  .side .prof,.side .bottom{flex:none}
+  #nav{scroll-padding:12px 0 28px;flex:1 1 0;min-height:0;overflow:hidden auto;overscroll-behavior:contain;gap:6px;padding:12px 8px 20px 14px}
+  .side .nav button{flex:none;height:max(46px,calc(38px/var(--uiz,1)));padding:0 14px;border-radius:12px;font-size:15px;background:color-mix(in srgb,var(--panel2) 50%,transparent);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .15s,color .15s}
+  .side .nav button:hover{background:var(--panel2)}
+  .side .nav button.on{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2),inset 3px 0 0 var(--accent)}
+  .side .nav .grp{flex:none;padding:12px 12px 2px}
+  .side .bottom{position:relative;margin-top:0;padding:10px 14px;border-top:1px solid var(--line)}
+  .side .bottom::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(to top,var(--bg),transparent);pointer-events:none}
+  body.theme-light .side .bottom::before{background:linear-gradient(to top,var(--panel),transparent)}
+  #nav::-webkit-scrollbar{width:6px}
+  #nav::-webkit-scrollbar-thumb{background:transparent;border:0}
+  #nav:hover::-webkit-scrollbar-thumb{background:var(--line2)}
+  body.side-collapsed .side .nav button{padding:0}
+  body.side-collapsed #nav{padding-left:10px;padding-right:4px}
+  body.side-collapsed .side .bottom{padding:10px}
+}
 /* v12.1.17: eigen scrollbalken in TWF-stijl + juiste kleurmodus voor Safari */
 html,body{color-scheme:dark}
 body.theme-light{color-scheme:light}
@@ -2334,11 +2343,12 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
       <button data-go="strategies"><span data-ic="compass"></span><span class="lbl" data-t="nav.strategies">Strategieën</span></button>
       <button data-go="prop"><span data-ic="trophy"></span><span class="lbl" data-t="nav.prop">Prop firms</span></button>
       <button data-go="start"><span data-ic="rocket"></span><span class="lbl" data-t="nav.start">Aan de slag</span></button>
-    </nav>
-    <div class="bottom nav">
+      <div class="grp">Data</div>
       <button data-go="markets"><span data-ic="globe"></span><span class="lbl" data-t="nav.markets">Markten</span></button>
       <button data-go="data"><span data-ic="layers"></span><span class="lbl" data-t="nav.data">Marktdata</span></button>
       <button data-go="admin" class="adm-only"><span data-ic="shield"></span><span class="lbl">Admin</span></button>
+    </nav>
+    <div class="bottom nav">
       <button data-go="settings"><span data-ic="gear"></span><span class="lbl" data-t="nav.settings">Accountinstellingen</span></button>
       <div class="ver" id="sideVer">Versie · TWF</div>
     </div>
@@ -2400,7 +2410,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v13.2', BUILD: '2026-12-22'
+  VERSION: 'v13.2.1', BUILD: '2026-12-22'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2893,6 +2903,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v13.2.1':{nl:['Menubalk links: dikkere knoppen die niet meer worden samengeperst als je venster kleiner is.','Alleen de lijst scrollt nu, zonder te verspringen als je klikt. Je profiel en Accountinstellingen blijven altijd staan.','Markten en Marktdata staan nu onderaan in de lijst, onder Data.'],en:['Left menu: bigger buttons that no longer get squeezed when your window is smaller.','Only the list scrolls now, without jumping when you click. Your profile and Account settings always stay in place.','Markets and Market data are now at the end of the list, under Data.']},
   'v13.2':{nl:['Forwardtest met een foto: zet een screenshot van je trade erin en Orion leest pair, instap, stop loss, take profits, datum, tijd en uitslag af.','Orion legt de foto naast je tradingplan en zegt per regel of hij hem ziet, niet ziet of dat het niet klopt. Jij kunt alles nog aanpassen voor je opslaat.','TWF rekent de RR en je resultaat in R zelf na, en kijkt in de nieuwskalender of er die dag groot nieuws was.','Loopt je trade nog? Voeg later een foto van het resultaat toe.'],en:['Forward test with a photo: add a screenshot of your trade and Orion reads pair, entry, stop loss, take profits, date, time and outcome.','Orion compares the photo with your trading plan and says per rule whether it is there, not visible or not right. You can change everything before saving.','TWF calculates the RR and your result in R itself, and checks the news calendar for high-impact news that day.','Trade still running? Add a photo of the result later.']},
   'v13.1':{nl:['Orion vraagt of je vandaag nog een goede forward-trade hebt gemaakt, in de app en als melding. Je logt hem in een paar tikken, of zegt dat er geen goede setup was.','Nieuw: Forwardtest. Je forward-trades in R, met je vorm over de laatste 20: gemiddelde, plan gevolgd en geen te grote verliezen. Je kunt ze ook afspelen in het Trade Lab.','Orion komt zelf met ideeën uit je eigen cijfers, zoals een minimale RR of een harde stop. Met één tik test je het in het Lab of maak je er je regel van.','Orion zoekt nu zelf in je trades en test regels voordat hij antwoordt. Je ziet welke stappen hij zette.','Nieuw: teamoverleg. Een risicomanager, forward-coach en Lab-onderzoeker kijken elk naar je cijfers, daarna maakt Orion er één plan van.','Trade Lab laat zien welke RR je nodig hebt bij jouw winrate.'],en:['Orion asks whether you made a good forward trade today, in the app and as a notification. Log it in a few taps, or say there was no good setup.','New: Forward test. Your forward trades in R, with your form over the last 20: average, plan followed and no oversized losses. You can also replay them in the Trade Lab.','Orion brings ideas from your own numbers, such as a minimum RR or a hard stop. One tap tests it in the Lab or makes it your rule.','Orion now searches your trades and tests rules before answering. You can see which steps it took.','New: team meeting. A risk manager, forward coach and Lab researcher each look at your numbers, then Orion turns it into one plan.','Trade Lab shows which RR you need at your win rate.']},
   'v13.0.2':{nl:['Inloggen met passkey: TWF vergeet je passkey niet meer als er even geen internet is, bijvoorbeeld net na het openen van je Mac.','Is je sessie echt verlopen? Dan log je één keer in met je wachtwoord en werkt je passkey daarna vanzelf weer.','iPhone: je blijft ook ingelogd als je TWF opent zonder verbinding.'],en:['Passkey sign-in: TWF no longer forgets your passkey when there is no internet for a moment, for example right after opening your Mac.','Session really expired? Sign in once with your password and your passkey works again by itself.','iPhone: you also stay signed in when you open TWF without a connection.']},
@@ -3286,7 +3297,7 @@ function uiScalePref(){ try{ return localStorage.getItem('twf_uiscale')||'auto' 
 function applyUiScale(){ const v=uiScalePref(); let z=1;
   if(v==='auto'){ const w=innerWidth, h=innerHeight, touch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches; if(w>900&&!touch) z=Math.max(.7,Math.min(1.05,w/1560,h/940)); else if(w>900&&touch) z=Math.max(.8,Math.min(1,h/880)); z=Math.min(1.04,Math.floor(z*50)/50) }
   else z=Math.max(.5,Math.min(2,parseFloat(v)||1));
-  document.documentElement.style.setProperty('--uiz',z); setTimeout(()=>{ try{ window.fitSide&&fitSide() }catch(e){} },60) }
+  document.documentElement.style.setProperty('--uiz',z); }
 addEventListener('resize',()=>{ clearTimeout(window._uizT); window._uizT=setTimeout(applyUiScale,120) });
 try{ applyUiScale() }catch(e){}
 function applyColors(){ applyFx(); const th=curTheme(), own=((prefsSafe().colors)||{})[th], st=document.body.style;
@@ -9946,13 +9957,13 @@ window.TWFJ={ planInfo:()=>{ const T=r=>r.map(x=>x.t), rules={}; if((D.plan.rule
 })();
 </script>
 <script>
-/* v12.1.16: zijbalk compacter maken als hij niet in het scherm past */
-(function(){ function fit(){ var s=document.querySelector('.side'); if(!s||!s.offsetParent) return; var b=document.body; b.classList.remove('side-tight','side-tighter');
-    if(s.scrollHeight>s.clientHeight+1){ b.classList.add('side-tight'); if(s.scrollHeight>s.clientHeight+1) b.classList.add('side-tighter') } }
-  window.fitSide=fit; addEventListener('resize',function(){ clearTimeout(window._fsT); window._fsT=setTimeout(fit,80) });
-  var s=document.querySelector('.side'); if(s&&window.ResizeObserver) new ResizeObserver(function(){ clearTimeout(window._fsT); window._fsT=setTimeout(fit,30) }).observe(s);
-  var n=document.querySelector('#nav'); if(n) new MutationObserver(function(){ setTimeout(fit,30) }).observe(n,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
-  setTimeout(fit,300) })();
+/* v13.2.1: gekozen knop in de menubalk rustig in beeld schuiven als hij buiten beeld staat */
+(function(){ var n=document.querySelector('#nav'), last=null, tm; if(!n) return;
+  function show(){ var b=n.querySelector('button.on'); if(!b||!n.clientHeight||b===last) return; var first=!last; last=b;
+    var r=b.getBoundingClientRect(), v=n.getBoundingClientRect(); if(r.top>=v.top+8&&r.bottom<=v.bottom-24) return;
+    b.scrollIntoView({block:first?'center':'nearest',behavior:first||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}) }
+  new MutationObserver(function(){ clearTimeout(tm); tm=setTimeout(show,30) }).observe(n,{subtree:true,attributes:true,attributeFilter:['class']});
+  setTimeout(show,300) })();
 </script>
 </body>
 </html>
