@@ -2035,8 +2035,8 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
 @media (min-width:901px){
   .side{overflow:hidden}
   .side .prof,.side .bottom{flex:none}
-  #nav{scroll-padding:12px 0 28px;flex:1 1 0;min-height:0;overflow:hidden auto;overscroll-behavior:contain;gap:6px;padding:12px 8px 20px 14px}
-  .side .nav button{flex:none;height:max(46px,calc(38px/var(--uiz,1)));padding:0 14px;border-radius:12px;font-size:15px;background:color-mix(in srgb,var(--panel2) 50%,transparent);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .15s,color .15s}
+  #nav{scroll-padding:12px 0 28px;flex:1 1 0;min-height:0;overflow:hidden auto;overscroll-behavior:contain;gap:5px;padding:12px 8px 20px 14px}
+  .side .nav button{flex:none;height:max(39px,calc(33px/var(--uiz,1)));padding:0 14px;border-radius:11px;font-size:14.5px;background:color-mix(in srgb,var(--panel2) 50%,transparent);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .15s,color .15s}
   .side .nav button:hover{background:var(--panel2)}
   .side .nav button.on{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2),inset 3px 0 0 var(--accent)}
   .side .nav .grp{flex:none;padding:12px 12px 2px}
@@ -2410,7 +2410,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v13.2.1', BUILD: '2026-12-22'
+  VERSION: 'v13.2.2', BUILD: '2026-12-22'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2903,6 +2903,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v13.2.2':{nl:['Menubalk links: de knoppen zijn iets minder dik, zodat er meer in beeld past.'],en:['Left menu: the buttons are slightly less tall, so more fits on screen.']},
   'v13.2.1':{nl:['Menubalk links: dikkere knoppen die niet meer worden samengeperst als je venster kleiner is.','Alleen de lijst scrollt nu, zonder te verspringen als je klikt. Je profiel en Accountinstellingen blijven altijd staan.','Markten en Marktdata staan nu onderaan in de lijst, onder Data.'],en:['Left menu: bigger buttons that no longer get squeezed when your window is smaller.','Only the list scrolls now, without jumping when you click. Your profile and Account settings always stay in place.','Markets and Market data are now at the end of the list, under Data.']},
   'v13.2':{nl:['Forwardtest met een foto: zet een screenshot van je trade erin en Orion leest pair, instap, stop loss, take profits, datum, tijd en uitslag af.','Orion legt de foto naast je tradingplan en zegt per regel of hij hem ziet, niet ziet of dat het niet klopt. Jij kunt alles nog aanpassen voor je opslaat.','TWF rekent de RR en je resultaat in R zelf na, en kijkt in de nieuwskalender of er die dag groot nieuws was.','Loopt je trade nog? Voeg later een foto van het resultaat toe.'],en:['Forward test with a photo: add a screenshot of your trade and Orion reads pair, entry, stop loss, take profits, date, time and outcome.','Orion compares the photo with your trading plan and says per rule whether it is there, not visible or not right. You can change everything before saving.','TWF calculates the RR and your result in R itself, and checks the news calendar for high-impact news that day.','Trade still running? Add a photo of the result later.']},
   'v13.1':{nl:['Orion vraagt of je vandaag nog een goede forward-trade hebt gemaakt, in de app en als melding. Je logt hem in een paar tikken, of zegt dat er geen goede setup was.','Nieuw: Forwardtest. Je forward-trades in R, met je vorm over de laatste 20: gemiddelde, plan gevolgd en geen te grote verliezen. Je kunt ze ook afspelen in het Trade Lab.','Orion komt zelf met ideeën uit je eigen cijfers, zoals een minimale RR of een harde stop. Met één tik test je het in het Lab of maak je er je regel van.','Orion zoekt nu zelf in je trades en test regels voordat hij antwoordt. Je ziet welke stappen hij zette.','Nieuw: teamoverleg. Een risicomanager, forward-coach en Lab-onderzoeker kijken elk naar je cijfers, daarna maakt Orion er één plan van.','Trade Lab laat zien welke RR je nodig hebt bij jouw winrate.'],en:['Orion asks whether you made a good forward trade today, in the app and as a notification. Log it in a few taps, or say there was no good setup.','New: Forward test. Your forward trades in R, with your form over the last 20: average, plan followed and no oversized losses. You can also replay them in the Trade Lab.','Orion brings ideas from your own numbers, such as a minimum RR or a hard stop. One tap tests it in the Lab or makes it your rule.','Orion now searches your trades and tests rules before answering. You can see which steps it took.','New: team meeting. A risk manager, forward coach and Lab researcher each look at your numbers, then Orion turns it into one plan.','Trade Lab shows which RR you need at your win rate.']},
