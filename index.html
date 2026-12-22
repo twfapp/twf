@@ -2442,7 +2442,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v13.4', BUILD: '2026-12-22'
+  VERSION: 'v13.4.1', BUILD: '2026-12-22'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2935,6 +2935,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v13.4.1':{nl:['Balansgrafiek: weer een punt per uur, dag of week, dus je ziet je saldo weer als je met de muis over de grafiek gaat. De lijn blijft vloeiend; 3M is nu per dag in plaats van per uur.'],en:['Balance chart: one point per hour, day or week again, so you see your balance again when you hover over the chart. The line stays smooth; 3M is now daily instead of hourly.']},
   'v13.4':{nl:['Orion bewaart nu al je chats. Je vindt ze in een lijst, met zoeken, vastzetten en een eigen naam, op je Mac en je iPhone.','Een antwoord van Orion lees je rustig van boven af: het scherm springt niet meer naar beneden. Met het pijltje ga je zelf naar het einde.','Orion herhaalt je cijfers en verbeterpunten niet meer bij elke vraag in dezelfde chat.'],en:['Orion now saves all your chats. Find them in a list with search, pinning and your own names, on your Mac and iPhone.','Read an answer from Orion calmly from the top: the screen no longer jumps down. Use the arrow to go to the end yourself.','Orion no longer repeats your numbers and improvement points with every question in the same chat.']},
   'v13.3.2':{nl:['Balansgrafiek: plusje en minnetje staan netjes midden in het bolletje. Het bedrag van een storting of payout zie je pas als je met je muis over het bolletje gaat, dus geen tekst meer over elkaar heen.'],en:['Balance chart: plus and minus sit neatly in the middle of the dot. The amount of a deposit or payout only shows when you hover over the dot, so no more overlapping text.']},
   'v13.3.1':{nl:['Balansgrafiek minder blokkerig: de lijn loopt nu vloeiend van trade naar trade in plaats van in trapjes per uur of per dag. Stortingen en payouts blijven een duidelijke trede.'],en:['Smoother balance chart: the line now runs from trade to trade instead of in hourly or daily steps. Deposits and payouts stay a clear step.']},
@@ -8539,7 +8540,7 @@ function quote(){ const q=LANG==='en'?QUOTES_EN:QUOTES_NL; return q[new Date().g
 
 /* ---------- Overzicht ---------- */
 const RANGES={'1D':1,'1W':7,'1M':30,'3M':91,'6M':182,'1Y':365,'5Y':1826,'All':0};
-const H1=3600000, STEP={'1D':H1,'1W':H1,'1M':6*H1,'3M':H1,'6M':12*H1,'1Y':24*H1,'5Y':7*24*H1};
+const H1=3600000, STEP={'1D':H1,'1W':H1,'1M':6*H1,'3M':24*H1,'6M':24*H1,'1Y':24*H1,'5Y':7*24*H1};
 const STEPLBL={[H1]:()=>L('per uur','hourly'),[6*H1]:()=>L('per 6 uur','every 6h'),[12*H1]:()=>L('per 12 uur','every 12h'),[24*H1]:()=>L('per dag','daily'),[7*24*H1]:()=>L('per week','weekly')};
 function sampleSeries(pts,from,step){ const now=Date.now(); if(!pts.length) return []; let t=Math.floor(from/step)*step+step, i=0, v=pts[0].v; const out=[]; while(i<pts.length&&pts[i].t<=from){ v=pts[i].v; i++ } out.push({t:from,v});
   while(t<now){ while(i<pts.length&&pts[i].t<=t){ v=pts[i].v; i++ } out.push({t,v}); t+=step } while(i<pts.length){ v=pts[i].v; i++ } out.push({t:now,v}); return out }
@@ -8554,7 +8555,7 @@ function pgOverview(){
   const pts=equitySeries(A), days=RANGES[S.range], from=days?Date.now()-days*86400000:pts[0].t, span=Date.now()-from;
   const step=STEP[S.range]||(span<=31*86400000?H1:span<=366*86400000?24*H1:7*24*H1), inR=sampleSeries(pts,from,step);
   const allFl=flowEvents(A), startV=(pts.filter(p=>p.t<from).pop()||inR[0]||{v:bal}).v, flows=allFl.filter(f=>f.t>=from&&f.t<=Date.now()), fIn=flows.reduce((s,f)=>s+f.delta,0), chg=bal-startV-fIn; /* v12.10: resultaat zonder stortingen/opnames */
-  const eqM=allFl.length&&S.eqMode==='trade'?'trade':'bal', evR=[{t:from,v:startV},...pts.filter(p=>p.t>from&&p.t<=Date.now()),{t:Date.now(),v:bal}], /* v13.3.1: lijn van trade naar trade, niet per uur/dag in trapjes */ eqPts=eqM==='trade'?evR.map(p=>({t:p.t,v:p.v-allFl.reduce((s,f)=>f.t<=p.t?s+f.delta:s,0)})):flowSteps(evR,pts,flows);
+  const eqM=allFl.length&&S.eqMode==='trade'?'trade':'bal', /* v13.4.1: weer een punt per uur/dag/week (zoals vóór v13.3.1), maar vloeiend getekend */ eqPts=eqM==='trade'?inR.map(p=>({t:p.t,v:p.v-allFl.reduce((s,f)=>f.t<=p.t?s+f.delta:s,0)})):flowSteps(inR,pts,flows);
   const last=tr.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);
   const fine=SETTINGS.boeteEnabled&&A.kind==='live'?(tr.filter(t=>!t.hadPlan).length*(SETTINGS.boeteBedrag||0)):0;
   return head(`${greet()}, ${esc((SETTINGS.name||'Trader').split(' ')[0])}`,`<span style="font-style:italic">${esc(quote())}</span>`,`<button class="btn btn-g" data-wr="${isoWk(dKey(new Date()))}">${ic('bars',16)} ${L('Weekrapport','Weekly report')}</button>`+addBtn())+
@@ -8562,7 +8563,7 @@ function pgOverview(){
   `<div class="jgrid">${orionCard(A)}${guardCard(A)}${coachCard(A)}
     <div class="box hero2 c12"><div class="hl"><div><div class="lab">${A.kind==='live'?ic('plug',15):ic(A.fwd?'rocket':'chart',15)} ${esc(A.name)} · ${L('Saldo','Balance')} <button class="ib" data-act="blur" style="width:28px;height:28px" title="${L('Verbergen','Hide')}">${ic(S.blur?'eyeoff':'eye',15)}</button></div>
       <div class="bal mono ${S.blur?'blur':''}">${fmtM(bal,A.ccy)}</div>
-      <div class="chg"><span class="chip ${chg>=0?'pos':'neg'}">${fmtM(chg,A.ccy,{sign:1})} · ${S.range==='All'?L('totaal','total'):S.range}</span>${flows.length?`<span class="chip" title="${L('Stortingen en opnames tellen niet mee in je resultaat','Deposits and withdrawals do not count in your result')}">${ic('wallet',13)} ${S.blur?'••••':fmtM(fIn,A.ccy,{sign:1})} ${fIn>=0?L('gestort','deposited'):L('opgenomen','withdrawn')}</span>`:''}<span class="chip ${ret>=0?'pos':'neg'}">${fmtPct(ret)} ${L('rendement','return')}</span></div></div>
+      <div class="chg"><span class="chip ${chg>=0?'pos':'neg'}">${fmtM(chg,A.ccy,{sign:1})} · ${S.range==='All'?L('totaal','total'):S.range}</span><span class="chip">${(STEPLBL[step]||(()=>''))()}</span>${flows.length?`<span class="chip" title="${L('Stortingen en opnames tellen niet mee in je resultaat','Deposits and withdrawals do not count in your result')}">${ic('wallet',13)} ${S.blur?'••••':fmtM(fIn,A.ccy,{sign:1})} ${fIn>=0?L('gestort','deposited'):L('opgenomen','withdrawn')}</span>`:''}<span class="chip ${ret>=0?'pos':'neg'}">${fmtPct(ret)} ${L('rendement','return')}</span></div></div>
       <div class="ranges" id="rgs">${Object.keys(RANGES).map(k=>`<button data-rg="${k}" class="${S.range===k?'on':''}">${k}</button>`).join('')}</div></div>
       <div class="eqwrap" id="eqw">${eqSvg(eqPts,A,step,eqM==='trade'?[]:flows,chg>=0)}</div>${allFl.length?`<div class="eqfoot">${eqM==='bal'?`<div class="eqleg"><span><i class="in"></i>${L('Storting','Deposit')}</span><span><i class="out"></i>${L('Opname / payout','Withdrawal / payout')}</span>${flows.length?'':`<span class="muted">${L('geen in deze periode','none in this period')}</span>`}</div>`:`<div class="eqleg muted">${L('Zonder stortingen, opnames en payouts: alleen wat je trading opleverde.','Without deposits, withdrawals and payouts: only what your trading made.')}</div>`}<div class="eqmode"><button data-eqm="bal" class="${eqM==='bal'?'on':''}">${L('Saldo','Balance')}</button><button data-eqm="trade" class="${eqM==='trade'?'on':''}">${L('Alleen trading','Trading only')}</button></div></div>`:''}</div>
     <div class="c12"><div class="kgrid">
