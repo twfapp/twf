@@ -2184,6 +2184,35 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 /* v14.2.1 sneeuw aan/uit */
 .ai-h [data-aixm]{display:none}.ai-main.nomsg.wint .ai-h [data-aixm]{display:grid}.ai-h [data-aixm][aria-pressed=true]{color:#7db8ff}body.theme-light .ai-h [data-aixm][aria-pressed=true]{color:#2f6fd6}.ai-tg+.ai-tg{margin-top:12px}.ai-main:not(.wint) .ai-sn{display:none}.ai-main:not(.wint) .ai-sn+.ai-tg{margin-top:0}
 @media (min-width:900px){.aipanel.big .ai-hello b{font-size:32px}}
+/* v14.4 plan en doelen */
+:where(.jpage,.jx) .glper{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+:where(.jpage,.jx) .glnote{display:flex;align-items:center;gap:9px;margin:0 0 16px;color:var(--ink3);font-size:13.5px;line-height:1.45}
+:where(.jpage,.jx) .glnote .i{flex:none}
+:where(.jpage,.jx) .glh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+:where(.jpage,.jx) .glh h3{margin:0}
+:where(.jpage,.jx) .glh>span{display:flex;align-items:center;gap:8px}
+:where(.jpage,.jx) .glpv{height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line2);background:none;color:var(--ink3);font:inherit;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex:none;white-space:nowrap}
+:where(.jpage,.jx) .glpv:hover{color:var(--ink);border-color:var(--ink3)}
+:where(.jpage,.jx) .glpv.pub{color:var(--accent);border-color:var(--accent)}
+:where(.jpage,.jx) .glr{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+:where(.jpage,.jx) .glh+.glr{border-top:0;padding-top:4px}
+:where(.jpage,.jx) .glc{width:26px;height:26px;margin-top:1px;border-radius:50%;border:2px solid var(--line2);background:none;color:transparent;display:grid;place-items:center;flex:none;padding:0;cursor:pointer}
+:where(.jpage,.jx) .glc:hover{border-color:var(--pos)}
+:where(.jpage,.jx) .glr.done .glc{background:var(--pos);border-color:var(--pos);color:#fff}
+.jpage .glr:not(.done) .glc.num{cursor:default;border-color:transparent;color:var(--ink3)}
+.jx .seg2[data-glseg] button.on{background:var(--accent);color:#fff}
+:where(.jpage,.jx) .glt{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+:where(.jpage,.jx) .glt b{display:block;font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
+:where(.jpage,.jx) .glt small{display:block;color:var(--ink3);font-size:13.5px;line-height:1.5;margin-top:3px;white-space:pre-line;overflow-wrap:anywhere}
+:where(.jpage,.jx) .glr.done .glt b{color:var(--ink3)}
+:where(.jpage,.jx) .glb{display:block;height:7px;border-radius:4px;background:var(--panel2);margin-top:10px;overflow:hidden}
+:where(.jpage,.jx) .glb i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+:where(.jpage,.jx) .glr.done .glb i{background:var(--pos)}
+:where(.jpage,.jx) .gln{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2);margin-top:6px}
+:where(.jpage,.jx) .gln b{display:inline;white-space:nowrap}
+:where(.jpage,.jx) .gl2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+:where(.jpage,.jx) .gl2[hidden]{display:none}
+:where(.jpage,.jx) .glhint{margin:7px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink3)}
 /* v14.3 terug naar TWF + chat vast aan de rechterkant */
 .ai-home{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:40px;padding:0 10px 0 6px;border-radius:12px;color:var(--ink2)}.ai-home:hover{background:var(--panel2);color:var(--ink)}.ai-home .i{flex:none}.ai-home b{font-size:16px;font-weight:800;letter-spacing:.08em;color:var(--ink)}.ai-home .lgtile.lgcur{width:28px;height:28px}
 .ai-side .ai-home{display:none;margin:10px 10px 0;align-self:flex-start}.ai-h .ai-home{padding:0 4px 0 0;gap:4px;margin-left:-6px}.ai-h .ai-home b{display:none}.ai-h .ai-home+.ai-lb{margin-left:0}
@@ -2433,6 +2462,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
       <button data-go="journal" data-jp="overview"><span data-ic="grid"></span><span class="lbl" data-t="nav.j.overview">Overzicht</span></button>
       <button data-go="journal" data-jp="trades"><span data-ic="list"></span><span class="lbl" data-t="nav.j.trades">Trades</span></button>
       <button data-go="journal" data-jp="plan"><span data-ic="check"></span><span class="lbl" data-t="nav.j.plan">Plan</span></button>
+      <button data-go="journal" data-jp="goals"><span data-ic="flag"></span><span class="lbl" data-t="nav.j.goals">Doelen</span></button>
       <button data-go="journal" data-jp="lab"><span data-ic="flask"></span><span class="lbl">Trade Lab</span></button><button data-go="journal" data-jp="fwd"><span data-ic="rocket"></span><span class="lbl">Forwardtest</span></button>
       <button data-go="journal" data-jp="calendar"><span data-ic="calendar"></span><span class="lbl" data-t="nav.j.calendar">Kalender</span></button>
       <button data-go="journal" data-jp="stats"><span data-ic="bars"></span><span class="lbl" data-t="nav.j.stats">Statistieken</span></button>
@@ -2481,6 +2511,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
     <button data-go="start"><span data-ic="rocket"></span><span data-t="nav.start">Aan de slag</span></button>
     <div class="msh-grp">Journal</div>
     <button data-go="journal" data-jp="plan"><span data-ic="check"></span><span data-t="nav.j.plan">Plan</span></button>
+    <button data-go="journal" data-jp="goals"><span data-ic="flag"></span><span data-t="nav.j.goals">Doelen</span></button>
     <button data-go="journal" data-jp="lab"><span data-ic="flask"></span><span>Trade Lab</span></button><button data-go="journal" data-jp="fwd"><span data-ic="rocket"></span><span>Forwardtest</span></button>
     <button data-go="journal" data-jp="capital"><span data-ic="coins"></span><span data-t="nav.j.capital">Kapitaal</span></button>
     <button data-go="journal" data-jp="certs"><span data-ic="trophy"></span><span data-t="nav.j.certs">Certificaten</span></button>
@@ -2515,7 +2546,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.3', BUILD: '2026-12-24'
+  VERSION: 'v14.4', BUILD: '2026-12-24'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2652,7 +2683,7 @@ const T = {
   'login.welcome':'Welkom terug','login.sub':'Log in op je TWF-account.','login.btn':'Inloggen','login.noacc':'Nog geen account?','login.make':'Account maken',
   'reg.title':'Account maken','reg.sub':'Eén account voor je journal, backtests en dagboek.','reg.btn':'Account maken','reg.have':'Al een account?',
   'f.login':'Inlognaam','f.password':'Wachtwoord','f.username':'Gebruikersnaam (getoond)','f.loginfull':'Inlognaam (volledige naam of e-mail)',
-  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overzicht','nav.j.trades':'Trades','nav.j.calendar':'Kalender','nav.j.stats':'Statistieken','nav.j.diary':'Dagboek','nav.j.capital':'Kapitaal','nav.j.certs':'Certificaten','nav.j.plan':'Plan','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal-instellingen',
+  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overzicht','nav.j.trades':'Trades','nav.j.calendar':'Kalender','nav.j.stats':'Statistieken','nav.j.diary':'Dagboek','nav.j.capital':'Kapitaal','nav.j.certs':'Certificaten','nav.j.goals':'Doelen','nav.j.plan':'Plan','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal-instellingen',
   'nav.start':'Aan de slag','nav.testing':'Backtesten','nav.relive':'Trades herbeleven','nav.accounts':'Handelsrekeningen','nav.strategies':'Strategieën','nav.settings':'Accountinstellingen','tag.soon':'Binnenkort',
   'tab.dash':'Overzicht','tab.sessions':'Sessies','tab.trades':'Trades','tab.analytics':'Statistieken',
   'streak':'dagen streak','streak1':'dag streak','hello.morning':'Goedemorgen','hello.afternoon':'Goedemiddag','hello.evening':'Goedenavond','hello.night':'Goedenacht',
@@ -2749,7 +2780,7 @@ const T = {
   'login.welcome':'Welcome back','login.sub':'Sign in to your TWF account.','login.btn':'Log in','login.noacc':'No account yet?','login.make':'Create account',
   'reg.title':'Create account','reg.sub':'One account for your journal, backtests and diary.','reg.btn':'Create account','reg.have':'Already have an account?',
   'f.login':'Login name','f.password':'Password','f.username':'Username (shown)','f.loginfull':'Login name (full name or email)',
-  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overview','nav.j.trades':'Trades','nav.j.calendar':'Calendar','nav.j.stats':'Statistics','nav.j.diary':'Diary','nav.j.capital':'Capital','nav.j.certs':'Certificates','nav.j.plan':'Plan','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal settings',
+  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overview','nav.j.trades':'Trades','nav.j.calendar':'Calendar','nav.j.stats':'Statistics','nav.j.diary':'Diary','nav.j.capital':'Capital','nav.j.certs':'Certificates','nav.j.goals':'Goals','nav.j.plan':'Plan','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal settings',
   'nav.start':'Get started','nav.testing':'Testing','nav.relive':'Relive trades','nav.accounts':'Trading accounts','nav.strategies':'Strategies','nav.settings':'Account settings','tag.soon':'Soon',
   'tab.dash':'Dashboard','tab.sessions':'Sessions','tab.trades':'Trades','tab.analytics':'Analytics',
   'streak':'day streak','streak1':'day streak','hello.morning':'Good morning','hello.afternoon':'Good afternoon','hello.evening':'Good evening','hello.night':'Good night',
@@ -2981,7 +3012,7 @@ const SupaBackend={
   get(kind,id){return (this.cache[kind]||{})[id]},
   async put(kind,obj){(this.cache[kind]=this.cache[kind]||{})[obj.id]=obj;const {error}=await this.sb.from('bt_items').upsert({user_id:this.uid,kind,id:obj.id,data:obj,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'});if(error){toast(t('toast.saved'),error.message,'bad');}return obj},
   async del(kind,id){if(this.cache[kind]) delete this.cache[kind][id];await this.sb.from('bt_items').delete().eq('user_id',this.uid).eq('kind',kind).eq('id',id)},
-  async wipe(){await picWipe();await this.sb.from('bt_items').delete().eq('user_id',this.uid).not('kind','in','(profile,diary,jgroups)');const p=this.cache.profile,dy=this.cache.diary,jg=this.cache.jgroups;this.cache={profile:p,diary:dy||{},jgroups:jg||{}}}
+  async wipe(){await picWipe();await this.sb.from('bt_items').delete().eq('user_id',this.uid).not('kind','in','(profile,diary,jgroups,jgoals)');const p=this.cache.profile,dy=this.cache.diary,jg=this.cache.jgroups,gl=this.cache.jgoals;this.cache={profile:p,diary:dy||{},jgroups:jg||{},jgoals:gl||{}}}
 };
 const DB = CFG.SUPABASE_ANON_KEY ? SupaBackend : LocalBackend;
 
@@ -3009,6 +3040,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.4':{nl:['Nieuw in je Journal: Doelen. Leg je plan en je doelen vast per jaar, of onder Altijd voor wat elk jaar geldt. Vink een doel af of houd een getal bij met een voortgangsbalk.','Privé of openbaar: per plan en per doel kies je of Orion het mag lezen. Alles begint op privé.'],en:['New in your Journal: Goals. Write down your plan and goals per year, or under Always for what applies every year. Tick off a goal or track a number with a progress bar.','Private or public: for each plan and goal you choose whether Orion may read it. Everything starts as private.']},
   'v14.3':{nl:['Orion naast je data: met de knop bovenin staat de chat vast aan de rechterkant. De rest van TWF schuift op en blijft gewoon werken, zodat je tijdens het chatten door je trades en statistieken kunt bladeren.','Linksboven in de chat staan nu het TWF-logo en een pijltje terug naar je dashboard.'],en:['Orion next to your data: the button at the top docks the chat on the right. The rest of TWF moves over and keeps working, so you can browse your trades and statistics while you chat.','The TWF logo and an arrow back to your dashboard are now at the top left of the chat.']},
   'v14.2.2':{nl:['In de chat met Orion sneeuwt het alleen in de winter. De andere achtergronden, zoals bloesem en herfstblaadjes, komen niet meer.'],en:['In the chat with Orion it only snows in winter. The other backgrounds, such as blossom and autumn leaves, are gone.']},
   'v14.2.1':{nl:['Sneeuw aan of uit: met het sneeuwvlokje bovenin de chat met Orion. Uit = een rustige achtergrond en gewone begroetingen.','De kerstlampjes, de kerstmuts en de aparte kerstschakelaar zijn weg.'],en:['Snow on or off: with the snowflake at the top of the chat with Orion. Off = a calm background and regular greetings.','The Christmas lights, Santa hat and separate Christmas switch are gone.']},
@@ -4496,7 +4528,7 @@ async function chClick(e){ const b=e.target.closest('button'); if(!b) return; co
 async function aiTeam(){ const L=(nl,en)=>LANG==='en'?en:nl, J=window.TWFJ; if(AI.busy) aiStop(); if(AI.msgs.length||!AI.open){ AI.boot=true; aiNew() } if(!AI.open) aiOpen(); if(!J||!J.ready()){ toast('Orion',L('Je journal laadt nog.','Your journal is still loading.'),'info'); return }
   const id=AI.req=(AI.req||0)+1, ctl=AI.ctl=new AbortController(), T=(n,a)=>{ try{ return J.tool(n,a) }catch(e){ return {error:'mislukt'} } }, q=L('Teamoverleg: hoe sta ik ervoor en waar moet ik me nu op richten?','Team meeting: how am I doing and what should I focus on now?');
   aiChat(L('Teamoverleg','Team meeting')); AI.msgs.push({role:'user',content:q,at:new Date().toISOString()}); AI.busy=true; AI.toQ=true; AI.t0=Date.now(); aiRender(); aiSave(); await new Promise(r=>setTimeout(r,40));
-  const base=aiContext({q}), team=[], live={source:'live'};
+  await aiGoals(); if(id!==AI.req) return; const base=aiContext({q}), team=[], live={source:'live'};
   const ask=async(who,role,extra)=>{ const out={role:'assistant',content:'',streaming:true,who}; let pend=0; AI.t0=Date.now(); AI.msgs.push(out); aiRender();
     try{ await aiStream({mode:'chat',live:1,messages:[{role:'user',content:q}],context:{...base,agent:0,role,...extra},onMeta:m=>{ out.model=m; AI.lastModel=m },onThink:h=>{ if(id!==AI.req) return; out.th=(out.th||'')+h; if(!pend) pend=setTimeout(()=>{ pend=0; if(id===AI.req) aiPatch() },80) }},t=>{ if(id!==AI.req) return; if(!out.sec) out.sec=aiSec(); out.content+=t; if(!pend) pend=setTimeout(()=>{ pend=0; if(id===AI.req) aiPatch() },80) },ctl) }
     catch(e){ if(id!==AI.req) return null; if(!out.content){ out.err=true; out.setup=!!e.setup; out.content=L('Kon nu niet meedenken: ','Could not join now: ')+(e.message||e) } }
@@ -4529,10 +4561,14 @@ function aiInsights(tr){ if(!tr||tr.length<3) return null;
     byMarket:grp(t=>t.pair||t.sym), byDirection:grp(t=>t.dir||t.side), bySetup:grp(t=>t.setup||t.strategy), withPlan:st(tr.filter(t=>t.plan)), withoutPlan:st(tr.filter(t=>t.plan===false)),
     tradeAfterLoss:st(afterLoss), daysWith3PlusTrades:st(busy.flat()), daysWithFewerTrades:st(calm.flat()),
     last14days:st(rec), before:st(old), biggestLosses:big } }
+/* eerst ophalen wat nu privé of openbaar is, ook als je dat net op een ander apparaat wijzigde */
+async function aiGoals(){ try{ const J=window.TWFJ; if(J&&J.ready()&&J.goalsSync) await Promise.race([J.goalsSync(),new Promise(r=>setTimeout(r,4000))]) }catch(e){} }
 function aiContext(opts={}){ const L=(nl,en)=>LANG==='en'?en:nl, ctx={app:'TWF',version:CFG.VERSION,lang:LANG,now:new Date().toISOString(),page:S.page,user:{name:profile().name||''}};
   try{ const J=window.TWFJ; if(J&&J.ready()){ const sm=J.summary(); ctx.journal={account:sm.name,ccy:sm.ccy,balance:Math.round(sm.balance),returnPct:+(sm.ret||0).toFixed(2),todayPnl:sm.today,monthPnl:sm.month,trades:sm.n,winrate:Math.round(sm.wr||0),planPct:Math.round(sm.planPct||0),profitFactor:+(sm.pf||0).toFixed(2),avgR:sm.avgR,greenDaysPct:Math.round(sm.greenDays||0),maxDD:Math.round(sm.mdd||0),fineOpen:sm.fine,mt5:sm.mt5&&sm.mt5.k};
       if(J.recentTrades) ctx.journal.recentTrades=J.recentTrades(40); if(J.allTrades) ctx.journal.insights=aiInsights(J.allTrades()) } }catch(e){}
   try{ const J=window.TWFJ; if(J&&J.ready()&&J.planInfo){ const pi=J.planInfo(); if(Object.keys(pi.rules).length) ctx.tradingPlan=pi } }catch(e){}
+  /* v14.4: alleen plannen en doelen die op Openbaar staan */
+  try{ const J=window.TWFJ; if(J&&J.ready()&&J.goalsInfo){ const g=J.goalsInfo(); if(g) ctx.goals=g } }catch(e){}
   try{ const J=window.TWFJ; if(J&&J.ready()&&J.allTrades){ const tr=J.allTrades(), by={}; tr.forEach(t=>{ const d=String(t.date).slice(0,10); (by[d]=by[d]||[]).push(t.pnl) }); const days=Object.values(by), dp=days.map(a=>a.reduce((x,y)=>x+y,0)), ls=tr.filter(t=>t.pnl<0).map(t=>t.pnl); let streak=0, mx=0; tr.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(t=>{ streak=t.pnl<0?streak+1:0; mx=Math.max(mx,streak) });
     let peak=0, eq=0, dd=0; Object.keys(by).sort().forEach(d=>{ eq+=by[d].reduce((x,y)=>x+y,0); peak=Math.max(peak,eq); dd=Math.min(dd,eq-peak) });
     if(tr.length) ctx.riskProfile={tradingDays:days.length,avgTradesPerDay:+(tr.length/Math.max(1,days.length)).toFixed(1),worstDay:Math.round(Math.min(0,...dp)),bestDay:Math.round(Math.max(0,...dp)),avgLoss:ls.length?Math.round(ls.reduce((a,b)=>a+b,0)/ls.length):0,biggestLoss:ls.length?Math.round(Math.min(...ls)):0,maxLosingStreak:mx,maxDrawdown:Math.round(dd),bestDayShareOfProfit:dp.reduce((a,b)=>a+b,0)>0?Math.round(Math.max(...dp)/dp.reduce((a,b)=>a+b,0)*100):null,note:'Bedragen in de valuta van het live account (journal.ccy), journal.balance is de huidige balans.'} } }catch(e){}
@@ -4754,11 +4790,11 @@ async function aiNews(a){ a=a||{}; const L=aiL, d0=new Date(); d0.setHours(0,0,0
   const cc=(Array.isArray(a.ccy)?a.ccy:a.ccy?[a.ccy]:[]).map(x=>String(x).toUpperCase()); return {source:'ForexFactory',calendarUntil:end.toLocaleDateString('en-CA'),events:(data||[]).filter(e=>imp.includes(e.impact)&&(!cc.length||cc.includes(e.ccy))).slice(0,60).map(e=>({when:new Date(e.ts).toLocaleString(locale(),{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),ccy:e.ccy,title:e.title,impact:e.impact,forecast:e.forecast,previous:e.previous}))} }
 async function aiRunTool(c){ if(c.tool==='news') return aiNews(c.args); if(c.tool==='web'){ const d=await aiCall({mode:'web',lang:LANG,q:String((c.args||{}).q||'')}); return d&&d.result||{error:aiL('Zoeken lukte niet.','Search failed.')} } return window.TWFJ.tool(c.tool,c.args) }
 /* past de vraag niet bij je eigen cijfers, dan gaan die ook niet mee: een bedankje of een vraag over het nieuws heeft ze niet nodig */
-const AI_OWN=/mijn|m'n|\bmy\b|trade|trading|winst|winrate|profit|verlies|verlor|loss|result|cijfer|statist|\bplan|regel|\brules?\b|sessie|session|balans|balance|account|rekening|risico|risk|\brr\b|drawdown|\blek|leak|setup|journal|dagboek|diary|forward|backtest|prop|funded|challenge|coach|analys|verbeter|improve|discipline|focus/i, AI_HI=/^\W*(dank|bedankt|thanks|thank you|thx|merci|hoi|hey|hallo|hello|hi\b|goede(morgen|middag|navond|nacht)|goeie|good (morning|afternoon|evening|night)|doei|bye|tot (morgen|straks|later|ziens)|slaap lekker|welterusten|fijne)/i, AI_NEWS=/nieuws|\bnews\b|kalender|calendar|online|internet|google|\bcpi\b|\bnfp\b|fomc/i;
+const AI_OWN=/mijn|m'n|\bmy\b|trade|trading|winst|winrate|profit|verlies|verlor|loss|result|cijfer|statist|\bplan|regel|\brules?\b|sessie|session|balans|balance|account|rekening|risico|risk|\brr\b|drawdown|\blek|leak|setup|journal|dagboek|diary|forward|backtest|prop|funded|challenge|coach|analys|verbeter|improve|discipline|focus|\bdoel|\bgoals?\b/i, AI_HI=/^\W*(dank|bedankt|thanks|thank you|thx|merci|hoi|hey|hallo|hello|hi\b|goede(morgen|middag|navond|nacht)|goeie|good (morning|afternoon|evening|night)|doei|bye|tot (morgen|straks|later|ziens)|slaap lekker|welterusten|fijne)/i, AI_NEWS=/nieuws|\bnews\b|kalender|calendar|online|internet|google|\bcpi\b|\bnfp\b|fomc/i;
 const aiKind=(t,pic)=>pic?'foto':AI_OWN.test(t)?'own':AI_HI.test(t)&&t.length<90&&!t.includes('?')&&!AI_NEWS.test(t)?'hi':AI_NEWS.test(t)?'news':'other';
-function aiSlim(c,k){ if(k==='hi'||k==='news') ['journal','riskProfile','backtest','backtestInsights','forwardTest','rr','ideas','diary','propOptions','propNote',...(k==='hi'?['tradingPlan','liveSession']:[])].forEach(x=>delete c[x]); if(c.agent&&DB.sb) c.web=1; c.localNow=new Date().toLocaleString('sv-SE'); return c }
+function aiSlim(c,k){ if(k==='hi'||k==='news') ['journal','riskProfile','backtest','backtestInsights','forwardTest','rr','ideas','diary','goals','propOptions','propNote',...(k==='hi'?['tradingPlan','liveSession']:[])].forEach(x=>delete c[x]); if(c.agent&&DB.sb) c.web=1; c.localNow=new Date().toLocaleString('sv-SE'); return c }
 /* wat er bij een vraag is meegestuurd, en wat een zoekactie opleverde: dit zijn de echte gegevens, geen sfeertekst */
-function aiLook(c,n){ const L=aiL, o=[], j=c.journal, f=c.forwardTest||{}; if(n) o.push(n===1?L('je foto','your photo'):L(`${n} foto's`,`${n} photos`)); if(j&&j.trades) o.push(L(`je cijfers van ${j.trades} trades`,`your stats of ${j.trades} trades`)); if(c.tradingPlan) o.push(L('je tradingplan','your trading plan')); if((f.closedTrades||0)+((f.openTrades||[]).length)) o.push(L('je forwardtest','your forward test')); if((c.backtest||[]).length) o.push(L(`${c.backtest.length} backtest-sessie${c.backtest.length>1?'s':''}`,`${c.backtest.length} backtest session${c.backtest.length>1?'s':''}`)); if(c.liveSession) o.push(L('je open sessie','your open session')); if((c.propOptions||[]).length) o.push(L('prop firms','prop firms')); if((c.diary||[]).length) o.push(L('je dagboek','your diary')); return o.length?L('Erbij gepakt: ','Looked at: ')+o.join(', '):'' }
+function aiLook(c,n){ const L=aiL, o=[], j=c.journal, f=c.forwardTest||{}; if(n) o.push(n===1?L('je foto','your photo'):L(`${n} foto's`,`${n} photos`)); if(j&&j.trades) o.push(L(`je cijfers van ${j.trades} trades`,`your stats of ${j.trades} trades`)); if(c.tradingPlan) o.push(L('je tradingplan','your trading plan')); if(c.goals&&(c.goals.plans.length||c.goals.goals.length)) o.push(L('je plan en doelen','your plan and goals')); if((f.closedTrades||0)+((f.openTrades||[]).length)) o.push(L('je forwardtest','your forward test')); if((c.backtest||[]).length) o.push(L(`${c.backtest.length} backtest-sessie${c.backtest.length>1?'s':''}`,`${c.backtest.length} backtest session${c.backtest.length>1?'s':''}`)); if(c.liveSession) o.push(L('je open sessie','your open session')); if((c.propOptions||[]).length) o.push(L('prop firms','prop firms')); if((c.diary||[]).length) o.push(L('je dagboek','your diary')); return o.length?L('Erbij gepakt: ','Looked at: ')+o.join(', '):'' }
 function aiToolInfo(r){ const L=aiL, R=r.result||{}, N=(v,d=2)=>Number(v).toLocaleString(locale(),{maximumFractionDigits:d}), S=s=>`${s.trades} trades, ${L('resultaat','result')} ${N(s.net)}, winrate ${N(s.winrate,0)}%`; try{
   if(R.error) return [String(R.error)];
   if(r.tool==='web') return [R.sources.length+L(' bronnen gebruikt:',' sources used:')];
@@ -4798,7 +4834,7 @@ async function aiSend(text,opts={}){ const p=aiPanel(), q=p.querySelector('#aiQ'
   AI.tok=(AI.tok||0)+1; AI.loading=false; aiSide(false); aiChat(opts.title||(auto?aiPicTitle():text)); AI.msgs.push(msg); let out={role:'assistant',content:'',streaming:true,pic:imgs.length>0}; AI.msgs.push(out); AI.busy=true; AI.toQ=true; AI.t0=Date.now(); aiRender(); aiSave(); if(att.length&&DB.sb) picUp(msg,att);
   await new Promise(r=>setTimeout(r,40)); // eerst het scherm tekenen
   let pend=0; const flush=()=>{ pend=0; if(id===AI.req) aiPatch() }, soon=()=>{ if(!pend) pend=setTimeout(flush,80) };
-  try{ const kind=aiKind(text,imgs.length>0), ctx=aiSlim(aiContext({...AI.opts,...opts,q:text}),kind); let lbl=''; if(id!==AI.req) return; out.look=aiLook(ctx,imgs.length); out.own=kind==='own'||kind==='foto'; aiPatch();
+  try{ await aiGoals(); const kind=aiKind(text,imgs.length>0), ctx=aiSlim(aiContext({...AI.opts,...opts,q:text}),kind); let lbl=''; if(id!==AI.req) return; out.look=aiLook(ctx,imgs.length); out.own=kind==='own'||kind==='foto'; aiPatch();
     for(let step=0;;step++){ if(step){ out={role:'assistant',content:'',streaming:true,lbl}; AI.msgs.push(out); AI.t0=Date.now(); aiRender() } const cur=out, H=await aiHistPics(aiHist()); if(id!==AI.req) return;
       await aiStream({mode:'chat',live:1,messages:H,context:ctx,onMeta:m=>{ cur.model=m; AI.lastModel=m },onThink:h=>{ if(id!==AI.req) return; cur.th=(cur.th||'')+h; soon() }},t=>{ if(id!==AI.req) return; if(!cur.content) cur.sec=aiSec(); cur.content+=t; soon() },ctl);
       if(id!==AI.req) return; if(!out.content) throw new Error(aiL('Er kwam geen antwoord. Probeer het nog een keer.','No answer came back. Please try again.'));
@@ -9207,6 +9243,78 @@ function bindPlan(m){ const P=D.plan, again=()=>{ render() };
   m.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=async()=>{ const k=b.dataset.pdel; if(!(await askConfirm(L(k+' en de regels ervan uit je plan halen? Afgevinkte trades houden hun uitslag.','Remove '+k+' and its rules from your plan? Checked trades keep their result.'),L('Verwijderen','Remove')))) return;
     P.order=P.order.filter(x=>x!==k); delete P.rules[k]; await savePlan(); _chkV++; S.planSel=P.order[0]||null; again() }) }
 
+/* ---------- v14.4: plan en doelen ----------
+   Eén rij per onderdeel in bt_items (kind 'jgoals'): plan = {id:'p-2027',k:'plan',per,t,pub}, doel = {id,k:'goal',per,t,why,type:'check'|'num',cur,target,unit,done,pub}.
+   per = 'always' of een jaar. pub = Orion mag het lezen; ontbreekt pub, dan is het privé. */
+IC.lockc='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
+let _glV=0, _glAt=0, _glBusy=0;
+const glAll=()=>{ try{ return DB.list('jgoals') }catch(e){ return [] } };
+const glName=p=>p==='always'?L('Altijd','Always'):p;
+const glDone=g=>g.type==='num'?g.target>0&&(+g.cur||0)>=g.target:!!g.done;
+const glSig=l=>l.map(x=>x.id+':'+x.up).sort().join('|');
+function glPers(){ const y=new Date().getFullYear(); return ['always',...[...new Set([String(y),String(y+1),...glAll().map(x=>x.per).filter(p=>/^\d{4}$/.test(p))])].sort()] }
+/* in november en december staat het nieuwe jaar klaar */
+function glPer(){ const n=new Date(), P=glPers(); return P.includes(S.glPer)?S.glPer:String(n.getFullYear()+(n.getMonth()>=10?1:0)) }
+/* opslaan of verwijderen; lukt het niet, dan blijft de oude stand staan */
+async function glWrite(id,o){ const C=DB.cache.jgoals=DB.cache.jgoals||{}, old=C[id]; _glV++; _glBusy++; if(o){ o={...o,up:new Date().toISOString()}; C[id]=o } else delete C[id];
+  try{ if(!DB.sb){ if(o) await DB.put('jgoals',o); else await DB.del('jgoals',id); return true }
+    const T=DB.sb.from('bt_items'), {error}=o?await T.upsert({user_id:DB.uid,kind:'jgoals',id,data:o,updated_at:o.up},{onConflict:'user_id,kind,id'}):await T.delete().eq('user_id',DB.uid).eq('kind','jgoals').eq('id',id); if(error) throw error; return true }
+  catch(e){ if(old) C[id]=old; else delete C[id]; toast(L('Opslaan mislukt','Save failed'),e.message||String(e),'bad'); return false }
+  finally{ _glV++; _glBusy-- } }
+/* laatste stand van al je apparaten */
+async function glSync(){ if(!DB.sb||!DB.uid){ _glAt=Date.now(); return } const v=_glV, u=DB.uid; const {data,error}=await DB.sb.from('bt_items').select('id,data').eq('user_id',u).eq('kind','jgoals'); if(error||u!==DB.uid||!DB.cache) return;
+  _glAt=Date.now(); if(v!==_glV||_glBusy) return; const nw={}; (data||[]).forEach(r=>{ if(r.data) nw[r.id]=r.data }); if(glSig(Object.values(nw))===glSig(glAll())) return;
+  DB.cache.jgoals=nw; if($('#main .glper')&&!$('.ov,.tvsheet')) render() }
+/* wat Orion krijgt: alleen openbaar, en alleen als net is nagekeken of dat nog zo is */
+function goalsInfo(){ if(Date.now()-_glAt>30000) return null; const A=glAll().filter(x=>x.pub===true), per=x=>x.per==='always'?'altijd':x.per;
+  return { note:'Eigen plan en doelen van de gebruiker, alleen wat op Openbaar staat. Houd er rekening mee als het bij de vraag past. Vraagt de gebruiker naar een plan of doel dat hier niet staat, zeg dan dat je alleen leest wat bij Journal > Doelen op Openbaar staat.',
+    plans:A.filter(x=>x.k==='plan'&&x.t).map(x=>({period:per(x),text:x.t.slice(0,6000)})),
+    goals:A.filter(x=>x.k==='goal').slice(0,100).map(x=>({period:per(x),goal:x.t,...(x.why?{why:x.why.slice(0,600)}:{}),...(x.type==='num'?{now:+x.cur||0,target:x.target,unit:x.unit||''}:{}),reached:glDone(x)})) } }
+const glNum=(v,u)=>{ const c=/^[€$£]$/.test(u||''), n=(+v||0).toLocaleString(locale(),{minimumFractionDigits:c&&(+v||0)%1?2:0,maximumFractionDigits:2}); return c&&S.blur?'••••':c?u+'\u00a0'+n:n+(u?(u==='%'?'':'\u00a0')+u:'') };
+const glPv=x=>`<button class="glpv ${x.pub?'pub':''}" data-glpv="${esc(x.id)}" aria-pressed="${!!x.pub}" title="${x.pub?L('Orion mag dit lezen. Tik om het privé te maken.','Orion may read this. Tap to make it private.'):L('Alleen jij ziet dit. Tik om het openbaar te maken voor Orion.','Only you see this. Tap to make it public for Orion.')}">${ic(x.pub?'eye':'lockc',14)} ${x.pub?L('Openbaar','Public'):L('Privé','Private')}</button>`;
+function pgGoals(){ const per=glPer(), all=glAll().filter(x=>x.per===per), plan=all.find(x=>x.k==='plan'&&x.t), G=all.filter(x=>x.k==='goal').sort((a,b)=>glDone(a)-glDone(b)||String(a.at||'').localeCompare(String(b.at||''))), nd=G.filter(glDone).length;
+  if(Date.now()-_glAt>15000) setTimeout(()=>glSync().catch(()=>{}),0);
+  const row=g=>{ const d=glDone(g), num=g.type==='num', pct=num&&g.target>0?Math.max(0,Math.min(100,(+g.cur||0)/g.target*100)):0;
+    return `<div class="glr ${d?'done':''}">${num?`<span class="glc num" aria-hidden="true">${ic(d?'check':'bars',d?14:18)}</span>`:`<button class="glc" data-glck="${esc(g.id)}" aria-pressed="${d}" aria-label="${d?L('Weer openzetten','Reopen'):L('Gehaald','Reached')}: ${esc(g.t)}">${ic('check',14)}</button>`}
+     <button class="glt" data-gled="${esc(g.id)}"><b>${esc(g.t)}</b>${g.why?`<small>${esc(g.why)}</small>`:''}${num?`<span class="glb"><i style="width:${pct.toFixed(1)}%"></i></span><span class="gln"><span class="mono">${esc(glNum(g.cur,g.unit))} ${L('van','of')} ${esc(glNum(g.target,g.unit))}</span><b class="mono" style="font-size:13px">${Math.floor(pct)}%</b></span>`:''}</button>${glPv(g)}</div>` };
+  return head(L('Plan & doelen','Plan & goals'),L('Waar werk je naartoe en hoe ga je dat doen? Per jaar, plus wat altijd geldt.','What are you working towards and how will you get there? Per year, plus what always applies.'),`<button class="btn btn-p" data-glnew>${ic('plus',16)} ${L('Nieuw doel','New goal')}</button>`)+
+   `<div class="glper">${glPers().map(p=>`<button class="chip ${p===per?'on':''}" data-glper="${p}" aria-pressed="${p===per}">${glName(p)}</button>`).join('')}</div>
+   <p class="glnote">${ic('lockc',15)}<span>${L('Alles begint op privé. Alleen wat jij op Openbaar zet, kan Orion lezen.','Everything starts as private. Orion can only read what you set to Public.')}</span></p>
+   <div class="jgrid"><div class="box c6"><div class="glh"><h3>${per==='always'?L('Mijn plan','My plan'):L('Mijn plan voor ','My plan for ')+per}</h3>${plan?`<span>${glPv(plan)}<button class="btn btn-g" data-glplan>${ic('edit',15)} ${L('Bewerken','Edit')}</button></span>`:''}</div>
+     ${plan?`<div class="dbody">${mdLite(plan.t).replace(/(<\/h\d>)(<br>)+/g,'$1').replace(/(<br>)+(<h\d>)/g,'$2')}</div>`:`<div class="empty"><div class="ei">${ic('edit',22)}</div><h4>${L('Nog geen plan','No plan yet')}</h4><div>${L('Schrijf op wat je wilt bereiken en hoe je dat gaat doen.','Write down what you want to achieve and how you will do it.')}</div><button class="btn btn-g" data-glplan>${L('Plan schrijven','Write plan')}</button></div>`}</div>
+    <div class="box c6"><div class="glh"><h3>${per==='always'?L('Mijn doelen','My goals'):L('Mijn doelen voor ','My goals for ')+per}</h3>${G.length?`<span class="muted" style="font-size:13.5px">${nd} ${L('van','of')} ${G.length} ${L('gehaald','reached')}</span>`:''}</div>
+     ${G.map(row).join('')||`<div class="empty"><div class="ei">${ic('flag',22)}</div><h4>${L('Nog geen doelen','No goals yet')}</h4><div>${L('Zet je eerste doel erin. Je kunt het afvinken of er een getal bij bijhouden.','Add your first goal. You can tick it off or track a number.')}</div><button class="btn btn-g" data-glnew>${L('Doel toevoegen','Add goal')}</button></div>`}</div></div>` }
+const glSeg=pub=>`<div class="field"><label>${L('Wie mag dit lezen?','Who may read this?')}</label><div class="seg2" data-glseg="pub"><button type="button" data-v="" class="${pub?'':'on'}">${ic('lockc',15)} ${L('Privé','Private')}</button><button type="button" data-v="1" class="${pub?'on':''}">${ic('eye',15)} ${L('Openbaar','Public')}</button></div><p class="glhint" data-glph></p></div>`;
+function glBind(p,st){ const hint=()=>{ const h=p.querySelector('[data-glph]'); if(h) h.textContent=st.pub?L('Orion leest dit mee als je hem iets vraagt.','Orion reads this when you ask him something.'):L('Alleen jij ziet dit. Orion krijgt het niet.','Only you see this. Orion does not get it.') }; hint();
+  p.querySelectorAll('[data-glseg]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{ s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); if(s.dataset.glseg==='pub') st.pub=!!b.dataset.v; else { st.type=b.dataset.v; p.querySelector('[data-glnum]').hidden=st.type!=='num' } haptic(); hint() }));
+  p.querySelector('[data-x2]').onclick=()=>p.close() }
+function editGlPlan(){ const per=glPer(), id='p-'+per, o=DB.get('jgoals',id), st={pub:!!(o&&o.pub)};
+  const p=panel(per==='always'?L('Mijn plan','My plan'):L('Mijn plan voor ','My plan for ')+per,`<div class="field"><label for="glP">${L('Plan','Plan')}</label><textarea class="inp" id="glP" style="min-height:240px" maxlength="6000" placeholder="${L('Wat wil ik bereiken?\nHoe ga ik dat doen?\nWat doe ik niet meer?','What do I want to achieve?\nHow will I do it?\nWhat will I stop doing?')}">${esc(o?o.t:'')}</textarea></div>${glSeg(st.pub)}`,
+   `<button class="btn btn-g" data-x2>${L('Annuleren','Cancel')}</button><button class="btn btn-p" data-ok>${L('Opslaan','Save')}</button>`);
+  glBind(p,st); const ok=p.querySelector('[data-ok]'), ta=p.querySelector('#glP');
+  ok.onclick=async()=>{ const t=ta.value.trim(); if(!t&&!o){ p.close(); return } if(!t&&!(await askConfirm(L('Dit plan verwijderen?','Delete this plan?')))) return; ok.disabled=true;
+    if(await glWrite(id,t?{id,k:'plan',per,t,pub:st.pub}:null)){ p.close(); render(); haptic('ok'); toast(t?L('Opgeslagen','Saved'):L('Verwijderd','Deleted'),'','ok',1500) } else ok.disabled=false };
+  if(!isPhone()) setTimeout(()=>ta.focus(),60) }
+function editGoal(g){ const st={pub:!!(g&&g.pub),type:g&&g.type==='num'?'num':'check'}, per=g?g.per:glPer(), nv=v=>v==null?'':(+v).toLocaleString(locale(),{maximumFractionDigits:2,useGrouping:false});
+  const p=panel(g?L('Doel bewerken','Edit goal'):L('Nieuw doel','New goal'),`<div class="field"><label for="glT">${L('Doel','Goal')}</label><input class="inp" id="glT" maxlength="200" value="${esc(g?g.t:'')}" placeholder="${L('bijv. Elke trade volgens mijn plan','e.g. Every trade by my plan')}"></div>
+   <div class="field"><label for="glW">${L('Waarom of hoe (mag leeg)','Why or how (optional)')}</label><textarea class="inp" id="glW" maxlength="600" style="min-height:76px">${esc(g?g.why||'':'')}</textarea></div>
+   <div class="field"><label for="glY">${L('Voor','For')}</label><select class="inp" id="glY">${glPers().map(x=>`<option value="${x}" ${x===per?'selected':''}>${glName(x)}</option>`).join('')}</select></div>
+   <div class="field"><label>${L('Hoe houd je het bij?','How do you track it?')}</label><div class="seg2" data-glseg="type"><button type="button" data-v="check" class="${st.type==='check'?'on':''}">${ic('check',15)} ${L('Afvinken','Tick off')}</button><button type="button" data-v="num" class="${st.type==='num'?'on':''}">${ic('bars',15)} ${L('Getal','Number')}</button></div></div>
+   <div class="gl2" data-glnum ${st.type==='num'?'':'hidden'}><div class="field"><label for="glC">${L('Nu','Now')}</label><input class="inp mono" id="glC" inputmode="decimal" value="${nv(g&&g.cur)}" placeholder="0"></div><div class="field"><label for="glG">${L('Doel','Target')}</label><input class="inp mono" id="glG" inputmode="decimal" value="${nv(g&&g.target)}" placeholder="100"></div><div class="field"><label for="glU">${L('Eenheid','Unit')}</label><input class="inp" id="glU" maxlength="12" value="${esc(g?g.unit||'':'')}" placeholder="€, %, trades"></div></div>${glSeg(st.pub)}`,
+   `${g?`<button class="btn btn-danger" data-del aria-label="${L('Verwijderen','Delete')}">${ic('trash',16)}</button>`:''}<button class="btn btn-g" data-x2>${L('Annuleren','Cancel')}</button><button class="btn btn-p" data-ok>${L('Opslaan','Save')}</button>`);
+  glBind(p,st); const q=x=>p.querySelector(x), ok=q('[data-ok]'), num=v=>{ v=amtIn(String(v).replace('%','')); return v==null?null:+v.toFixed(2) };
+  ok.onclick=async()=>{ const t=q('#glT').value.trim(); if(!t){ toast(L('Nog geen doel','No goal yet'),L('Schrijf eerst je doel op.','Write down your goal first.'),'bad'); q('#glT').focus(); return }
+    const o={id:g?g.id:'g'+prid(),k:'goal',per:q('#glY').value,t,why:q('#glW').value.trim(),type:st.type,done:!!(g&&g.done),pub:st.pub,at:g?g.at:new Date().toISOString()};
+    if(st.type==='num'){ const c=q('#glC').value.trim(), cur=c?num(c):0, tg=num(q('#glG').value); if(cur==null||!(tg>0)){ toast(L('Controleer de getallen','Check the numbers'),L('Vul bij Doel een getal boven 0 in.','Enter a target above 0.'),'bad'); return } Object.assign(o,{cur,target:tg,unit:q('#glU').value.trim()}) }
+    ok.disabled=true; const was=g&&glDone(g); if(await glWrite(o.id,o)){ p.close(); S.glPer=o.per; render(); haptic('ok'); toast(!was&&glDone(o)?L('Doel gehaald!','Goal reached!'):L('Opgeslagen','Saved'),'','ok',1500) } else ok.disabled=false };
+  if(g) q('[data-del]').onclick=async()=>{ if(!(await askConfirm(L('Dit doel verwijderen?','Delete this goal?')))) return; if(await glWrite(g.id,null)){ p.close(); render(); toast(L('Verwijderd','Deleted'),'','ok',1500) } };
+  if(!g&&!isPhone()) setTimeout(()=>q('#glT').focus(),60) }
+function bindGoals(m){ m.querySelectorAll('[data-glper]').forEach(b=>b.onclick=()=>{ S.glPer=b.dataset.glper; render() });
+  m.querySelectorAll('[data-glnew]').forEach(b=>b.onclick=()=>editGoal()); m.querySelectorAll('[data-glplan]').forEach(b=>b.onclick=editGlPlan);
+  m.querySelectorAll('[data-gled]').forEach(b=>b.onclick=()=>{ const g=DB.get('jgoals',b.dataset.gled); if(g) editGoal(g) });
+  m.querySelectorAll('[data-glck]').forEach(b=>b.onclick=async()=>{ const g=DB.get('jgoals',b.dataset.glck); if(!g) return; haptic('ok'); const w=glWrite(g.id,{...g,done:!g.done}); render(); if(!(await w)) render() });
+  m.querySelectorAll('[data-glpv]').forEach(b=>b.onclick=async()=>{ const x=DB.get('jgoals',b.dataset.glpv); if(!x) return; const pub=!x.pub; haptic(); const w=glWrite(x.id,{...x,pub}); render(); if(!(await w)){ render(); return } toast(pub?L('Openbaar','Public'):L('Privé','Private'),pub?L('Orion mag dit nu lezen.','Orion may read this now.'):L('Orion krijgt dit niet meer.','Orion no longer gets this.'),'ok',2200) }) }
+
 /* ---------- Discipline ---------- */
 function ring(pct,col){ const r=62,c=2*Math.PI*r; return `<div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--panel2)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.max(0,Math.min(100,pct))/100)}"/></svg><div class="rv"><div><b>${Math.round(pct)}%</b><small>${L('plan gevolgd','plan followed')}</small></div></div></div>` }
 function planStreak(tr){ const days={}; tr.forEach(t=>{ const k=dKey(t.date); days[k]=days[k]===false?false:(days[k]??true)&&t.hadPlan }); const ks=Object.keys(days).sort().reverse(); let n=0; for(const k of ks){ if(days[k]) n++; else break } return n }
@@ -10192,19 +10300,19 @@ function computeBt(){ const bt={sessions:[],accounts:{},loaded:true};
   D.bt=bt; if(S.acct.startsWith('bt:')&&!bt.sessions.some(s=>'bt:'+s.id===S.acct)) S.acct='live' }
 async function fetchBt(){ computeBt() }
 
-const JPAGES=[['overview','grid',()=>L('Overzicht','Overview')],['trades','list',()=>'Trades'],['plan','check',()=>'Plan'],['lab','flask',()=>'Trade Lab'],['fwd','rocket',()=>'Forwardtest'],['calendar','calendar',()=>L('Kalender','Calendar')],['stats','bars',()=>L('Statistieken','Statistics')],['diary','book',()=>L('Dagboek','Diary')],
+const JPAGES=[['overview','grid',()=>L('Overzicht','Overview')],['trades','list',()=>'Trades'],['plan','check',()=>'Plan'],['goals','flag',()=>L('Doelen','Goals')],['lab','flask',()=>'Trade Lab'],['fwd','rocket',()=>'Forwardtest'],['calendar','calendar',()=>L('Kalender','Calendar')],['stats','bars',()=>L('Statistieken','Statistics')],['diary','book',()=>L('Dagboek','Diary')],
   ['capital','coins',()=>L('Kapitaal','Capital')],['certs','trophy',()=>L('Certificaten','Certificates')],['discipline','target',()=>'Discipline'],['mt5','plug',()=>'MT5'],['settings','gear',()=>L('Instellingen','Settings')]];
 function go(p){ if(p==='backtest'){ openBacktest(); return } S.page=p; lsSet('twfj_page',p); window.TWF.go('journal') }
 function subnav(){ return `<div class="jsub">${acctSwitch()}${m5Pill()}<div class="jtabs">${JPAGES.map(([k,i,l])=>`<button data-jp="${k}" class="${S.page===k?'on':''}">${ic(i,16)}<span>${l()}</span></button>`).join('')}</div></div>` }
 function render(){ const m=$('#main'); if(!m) return;
   if(!ME){ m.innerHTML=`<div class="jpage"><div class="box empty"><div class="ei">${ic('book',24)}</div><h4>Journal</h4><div>${L('De Journal laadt…','Loading the Journal…')}</div></div></div>`; return }
   computeBt(); if(!JPAGES.some(p=>p[0]===S.page)) S.page='overview'; pageAcct(); $$('.acctpop').forEach(x=>x._close());
-  const pages={overview:pgOverview,trades:pgTrades,plan:pgPlan,lab:pgLab,fwd:pgFwd,calendar:pgCalendar,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
+  const pages={overview:pgOverview,trades:pgTrades,plan:pgPlan,goals:pgGoals,lab:pgLab,fwd:pgFwd,calendar:pgCalendar,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
   m.innerHTML=`<div class="jpage">${subnav()}${(pages[S.page]||pgOverview)()}</div>`;
   m.querySelectorAll('[data-asw]').forEach(b=>b.onclick=()=>b.id==='acctBtn'?openAcctPicker(b):switchAcct(b.dataset.asw)); m.querySelectorAll('.jpage [data-fwbal]').forEach(b=>b.onclick=editFwdBal);
   m.querySelectorAll('[data-jp]').forEach(b=>b.onclick=()=>{ S.page=b.dataset.jp; lsSet('twfj_page',S.page); render(); m.scrollTop=0 });
   const jt=m.querySelector('.jtabs'), on=jt&&jt.querySelector('.on'); if(on) jt.scrollLeft=Math.max(0,on.offsetLeft-(jt.clientWidth-on.offsetWidth)/2);
-  bindPage(m); bindDiary(m); if(S.page==='plan'){ bindPlan(m); bindGuard(m) } if(S.page==='lab') bindLab(m); bindOrion(m); if(S.page==='fwd') bindFwdPage(m);
+  bindPage(m); bindDiary(m); if(S.page==='plan'){ bindPlan(m); bindGuard(m) } if(S.page==='goals') bindGoals(m); if(S.page==='lab') bindLab(m); bindOrion(m); if(S.page==='fwd') bindFwdPage(m);
   /* v12.9: weekblokken, weekrapport, filters wissen, MT5-lampje */
   m.querySelectorAll('[data-wk]').forEach(h=>{ const tg=()=>{ const w=h.dataset.wk, open=h.parentElement.classList.contains('open'); S.wkO[w]=!open; render() }; h.onclick=e=>{ if(e.target.closest('[data-wr]')) return; tg() }; h.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg() } } });
   m.querySelectorAll('[data-wr]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openWeekReport(b.dataset.wr) });
@@ -10345,7 +10453,7 @@ function summary(){ if(!ME) return null; computeBt(); const s0=S.acct; S.acct='l
   return { name:A.name, uname:SETTINGS.name, ccy:A.ccy, balance:balanceOf(A), ret:retPct(A), today:tday.reduce((s,t)=>s+t.pnl,0), todayN:tday.length, month:tmo.reduce((s,t)=>s+t.pnl,0), monthN:tmo.length,
     planPct:m.planPct, n:m.n, wr:m.wr, pf:m.pf, planDots:tr.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,20).reverse().map(t=>t.hadPlan), accts:['live',...D.live.map(la=>'live:'+la.id)].map(k=>{ const s1=S.acct; S.acct=k; const B=acct(); S.acct=s1; const td=B.trades.filter(t=>dKey(t.date)===dKey(new Date())).reduce((a,t)=>a+t.pnl,0); return {key:k,name:B.name,sub:B.sub,bal:balanceOf(B),today:td,n:B.trades.length,f:(v,o)=>fmtM(v,B.ccy,o)} }), avgR:m.avgR, best:m.best, worst:m.worst, wins:m.wins, losses:m.losses, days:m.days, greenDays:m.greenDays, mdd:m.mdd, fine:SETTINGS.boeteEnabled?tr.filter(t=>!t.hadPlan).length*(SETTINGS.boeteBedrag||0):0, goal:SETTINGS.goedDoel, streak:planStreak(tr),
     last:tr.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,4), diary:diaryList().find(d=>!isEmptyEntry(d))||null, spark:pts, mt5:mt5Status(), liveCount:D.live.length+1, fmt:(v,o)=>fmtM(v,A.ccy,o), quote:quote(), greet:greet() } }
-window.TWFJ={ planInfo:()=>{ const T=r=>r.map(x=>x.t), rules={}; if((D.plan.rules['*']||[]).length) rules['Altijd']=T(D.plan.rules['*']); D.plan.order.forEach(k=>{ if((D.plan.rules[k]||[]).length) rules[k]=T(D.plan.rules[k]) });
+window.TWFJ={ goalsInfo, goalsSync:glSync, planInfo:()=>{ const T=r=>r.map(x=>x.t), rules={}; if((D.plan.rules['*']||[]).length) rules['Altijd']=T(D.plan.rules['*']); D.plan.order.forEach(k=>{ if((D.plan.rules[k]||[]).length) rules[k]=T(D.plan.rules[k]) });
     const byId={}; Object.entries(D.plan.rules).forEach(([k,v])=>v.forEach(r=>byId[r.id]=(k==='*'?'Altijd':k)+': '+r.t)); const miss={}, cs=Object.entries(D.chk); let full=0, man=0;
     cs.forEach(([k,c])=>{ if(c.man) man++; if(c.ok) full++; const p=pnorm(c.pair||''), ids=[...(D.plan.rules['*']||[]),...D.plan.order.filter(o=>p===o||p.startsWith(o)).flatMap(o=>D.plan.rules[o]||[])].map(r=>r.id); ids.forEach(id=>{ if(!(c.c||[]).includes(id)&&byId[id]) miss[byId[id]]=(miss[byId[id]]||0)+1 }) });
     const s0=S.acct; S.acct='live'; let PC=null; try{ PC=planCost(acct().trades) }finally{ S.acct=s0 }
