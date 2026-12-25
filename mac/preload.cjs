@@ -11,7 +11,7 @@ if (location.origin === 'https://twfapp.github.io') {
   contextBridge.exposeInMainWorld('twfTouch', { prompt: (kind) => ipcRenderer.invoke('twf:touchid', String(kind || 'get')) });
 }
 
-// Wekelijkse back-up ook als bestand op deze Mac (map ~/TWF back-ups)
+// Wekelijkse back-up ook als bestand op deze Mac (map ~/twf/TWF back-ups)
 if (location.origin === 'https://twfapp.github.io') {
   contextBridge.exposeInMainWorld('twfBackup', {
     list: () => ipcRenderer.invoke('twf:backup-list'),

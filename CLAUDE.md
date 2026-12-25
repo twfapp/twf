@@ -10,7 +10,7 @@ Data en login via Supabase (online). Geen eigen server.
 - Nieuwe soorten in `bt_items` gaan vanzelf mee. Een nieuwe tabel met gegevens van de gebruiker moet je zelf toevoegen
   aan `private.backup_collect` en `private.backup_apply`.
 - Terugzetten verwijdert nooit iets en overschrijft rekeningen/instellingen van de MT5-koppeling niet. Foto's zitten er niet in.
-- De Mac-app (vanaf 1.1.0, `window.twfBackup`) bewaart de laatste automatische back-up ook in `~/TWF back-ups`; `bkMac` regelt dat.
+- De Mac-app (vanaf 1.1.0, `window.twfBackup`) bewaart de laatste automatische back-up ook in `~/twf/TWF back-ups`; `bkMac` regelt dat.
 
 ## Mac-app (TWF.app)
 
