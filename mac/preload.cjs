@@ -11,6 +11,15 @@ if (location.origin === 'https://twfapp.github.io') {
   contextBridge.exposeInMainWorld('twfTouch', { prompt: (kind) => ipcRenderer.invoke('twf:touchid', String(kind || 'get')) });
 }
 
+// Wekelijkse back-up ook als bestand op deze Mac (map ~/TWF back-ups)
+if (location.origin === 'https://twfapp.github.io') {
+  contextBridge.exposeInMainWorld('twfBackup', {
+    list: () => ipcRenderer.invoke('twf:backup-list'),
+    save: (day, id, text) => ipcRenderer.invoke('twf:backup-save', String(day), String(id), String(text)),
+    show: () => ipcRenderer.invoke('twf:backup-show'),
+  });
+}
+
 if (location.origin === 'https://twfapp.github.io') {
   // Schaal: de site schaalt zich standaard automatisch naar de venstergrootte. In de app gaf dat een te klein beeld
   // en haperen bij groter/kleiner maken. Eenmalig vast 100% (eigen keuze via TWF-instellingen blijft daarna gelden).
