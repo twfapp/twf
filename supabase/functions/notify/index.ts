@@ -1,6 +1,6 @@
 // Supabase Edge Function: notify
-// TWF-meldingen. Draait elke 15 minuten (pg_cron) en kijkt per gebruiker wat er te melden is:
-// nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekrapport, mijlpaal, funded-coach, Orion (TWF AI), MT5-wachter,
+// TWF-meldingen. Draait elke minuut (pg_cron) en kijkt per gebruiker wat er te melden is:
+// nieuwe trade, journal-herinnering, payout klaar, dagverlies, weekrapport, mijlpaal, funded-coach, Orion (TWF AI), MT5-wachter, dagbewaker (eigen regels uit jplan.guard),
 // de vraag naar je forward-trade en ideeën uit je eigen cijfers (berekend in de app, kind 'jorion').
 // iPhone/browsers krijgen een pushmelding (Web Push); de TWF Mac-app haalt ze op zolang hij openstaat (action 'pull').
 // Instellingen staan in bt_items (kind 'jnotif', id 'prefs'), apparaten in bt_items (kind 'jpush').
@@ -42,7 +42,7 @@ function isoWeek(day: string) {
 const money = (v: number, sym: string, sign = false) => (sign && v > 0 ? "+" : v < 0 ? "−" : "") + sym + new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(v));
 
 // ---------- versturen ----------
-async function deliver(uid: string, key: string, title: string, body: string, silent: boolean, url?: string) {
+async function deliver(uid: string, key: string, title: string, body: string, silent: boolean, url?: string, push: Any = {}) {
   const { error } = await admin.from("notif_log").insert({ user_id: uid, key, title, body, sent: !silent, mac_seen: silent });
   if (error) return false; // al eerder gemeld (unieke sleutel)
   if (silent) return true;
@@ -51,7 +51,7 @@ async function deliver(uid: string, key: string, title: string, body: string, si
   for (const s of subs || []) {
     const sub = s.data || {};
     if (sub.kind !== "web" || !sub.sub) continue;
-    try { await webpush.sendNotification(sub.sub, JSON.stringify({ title, body, tag: key.split(":")[0], ...(url ? { url } : {}) }), { TTL: 86400 }); }
+    try { await webpush.sendNotification(sub.sub, JSON.stringify({ title, body, tag: key.split(":")[0], ...(url ? { url } : {}) }), { TTL: 86400, ...push }); }
     catch (e: any) { if (e && (e.statusCode === 404 || e.statusCode === 410)) await admin.from("bt_items").delete().eq("user_id", uid).eq("kind", "jpush").eq("id", s.id); }
   }
   return true;
@@ -74,6 +74,31 @@ async function journaledToday(uid: string, tz: string, day: string, fwd: Any[]) 
   return { any, trades };
 }
 
+// ---------- dagbewaker: welke eigen grenzen zijn vandaag bereikt? ----------
+// Zelfde telling als guardState in index.html: trades die vandaag open of dicht gingen, samengevoegde trades tellen als één.
+// Pas je hier iets aan, doe het daar dan ook. De harde stop per trade is geen reden om te stoppen en geeft dus geen melding.
+function guardStops(trades: Any[], groups: Any[], g: Any, tz: string, day: string, sym: string, T: (nl: string, e: string) => string) {
+  const on = (d: unknown) => !!d && !isNaN(+new Date(String(d))) && local(new Date(String(d)), tz).day === day;
+  const byId = new Map(trades.map((t) => [String(t.id), t])), used = new Set<string>(), list: Any[] = [];
+  for (const G of groups) {
+    const m = (G.ids || []).map((i: unknown) => byId.get(String(i))).filter(Boolean).sort((a: Any, b: Any) => +new Date(a.date) - +new Date(b.date));
+    if (m.length < 2) continue;
+    m.forEach((t: Any) => used.add(String(t.id)));
+    list.push({ pnl: m.reduce((s: number, t: Any) => s + t.pnl, 0), date: m[m.length - 1].date, open_time: m[0].open_time || m[0].date });
+  }
+  trades.forEach((t) => { if (!used.has(String(t.id))) list.push(t); });
+  const td = list.filter((t) => on(t.open_time || t.date) || on(t.date)).sort((a, b) => +new Date(a.date) - +new Date(b.date));
+  // afronden op centen, anders mist 19,999999 de grens van 20
+  const n = td.length, net = Math.round(td.reduce((s, t) => s + t.pnl, 0) * 100) / 100;
+  let streak = 0; for (let i = n - 1; i >= 0 && td[i].pnl < 0; i--) streak++;
+  const out: { k: string; t: string }[] = [];
+  if (!n) return out;
+  if (+g.dayLoss > 0 && -net >= +g.dayLoss) out.push({ k: "loss:" + +g.dayLoss, t: T(`Je staat vandaag op ${money(net, sym)}, je grens is ${money(+g.dayLoss, sym)}.`, `You are at ${money(net, sym)} today, your limit is ${money(+g.dayLoss, sym)}.`) });
+  if (+g.streak > 0 && streak >= +g.streak) out.push({ k: "streak:" + +g.streak, t: streak === 1 ? T("Je laatste trade was verlies en dat is je grens.", "Your last trade was a loss and that is your limit.") : T(`${streak} verliezen op rij, je grens is ${+g.streak}.`, `${streak} losses in a row, your limit is ${+g.streak}.`) });
+  if (+g.maxTrades > 0 && n >= +g.maxTrades) out.push({ k: "n:" + +g.maxTrades, t: T(`${n} ${n === 1 ? "trade" : "trades"} gedaan, je maximum is ${+g.maxTrades}.`, `${n} ${n === 1 ? "trade" : "trades"} done, your maximum is ${+g.maxTrades}.`) });
+  return out;
+}
+
 // ---------- alle controles voor één gebruiker ----------
 async function runUser(uid: string, P: Any) {
   const tz = P.tz || "Europe/Amsterdam", en = P.lang === "en", T = (nl: string, e: string) => (en ? e : nl);
@@ -81,15 +106,17 @@ async function runUser(uid: string, P: Any) {
   const silent = !init; // eerste keer: alles wat al zo is stil vastleggen, alleen nieuwe dingen melden
   const send = (key: string, title: string, body: string, url?: string) => deliver(uid, key, title, body, silent, url);
 
-  const [{ data: st }, { data: las }, { data: trades }, { data: pays }, { data: fc }, { data: syr }, { data: fwd }, { data: idr }] = await Promise.all([
+  const [{ data: st }, { data: las }, { data: trades }, { data: pays }, { data: fc }, { data: syr }, { data: fwd }, { data: idr }, { data: plr }, { data: grr }] = await Promise.all([
     admin.from("settings").select("currency,capital").eq("user_id", uid).maybeSingle(),
     admin.from("live_accounts").select("id,name,currency,capital").eq("user_id", uid),
-    admin.from("trades").select("id,pair,dir,pnl,rr,date,note,setup,had_plan,account_id,created_at,raw").eq("user_id", uid).order("date", { ascending: true }),
+    admin.from("trades").select("id,pair,dir,pnl,rr,date,note,setup,had_plan,account_id,created_at,open_time,raw").eq("user_id", uid).order("date", { ascending: true }),
     admin.from("payouts").select("id,amount,date,account_id").eq("user_id", uid).order("date", { ascending: true }),
     admin.from("bt_items").select("id,data").eq("user_id", uid).eq("kind", "jfunded"),
     admin.from("bt_items").select("data").eq("user_id", uid).eq("kind", "jsync").eq("id", "mac").maybeSingle(),
     admin.from("bt_items").select("id,data,updated_at").eq("user_id", uid).eq("kind", "jfwd"),
     admin.from("bt_items").select("data").eq("user_id", uid).eq("kind", "jorion").eq("id", "ideas").maybeSingle(),
+    admin.from("bt_items").select("data").eq("user_id", uid).eq("kind", "jplan").eq("id", "main").maybeSingle(),
+    admin.from("bt_items").select("data").eq("user_id", uid).eq("kind", "jgroups"),
   ]);
   const fcfg: Any = {}; (fc || []).forEach((r: Any) => (fcfg[r.id] = r.data || {}));
   const accts = [{ key: "live", id: null as string | null, name: "Live", sym: st?.currency || "€", capital: +(st?.capital || 0) },
@@ -106,6 +133,24 @@ async function runUser(uid: string, P: Any) {
       const a = accts.find((x) => x.id === (t.account_id || null)) || accts[0];
       const rr = t.rr != null ? ` · ${t.raw?.rr_source === "mae" ? "≈" : ""}${(+t.rr).toFixed(2)}R` : "";
       await send("trade:" + t.id, T("Nieuwe trade binnen", "New trade synced"), `${t.pair} ${t.dir} ${money(t.pnl, a.sym, true)}${rr}${multi ? " · " + a.name : ""}`);
+    }
+  }
+
+  // 12. dagbewaker: je eigen grens voor vandaag is bereikt (na de losse trademeldingen, zodat deze bovenaan staat)
+  const guard: Any = plr?.data?.guard || null;
+  if (P.guard?.on !== false && guard) {
+    for (const a of accts) {
+      const groups = (grr || []).map((r: Any) => r.data || {}).filter((g: Any) => g.acct === (a.id ? "live:" + a.id : "live"));
+      const stops = guardStops(TR.filter((t: Any) => (t.account_id || null) === a.id), groups, guard, tz, L.day, a.sym, T);
+      if (!stops.length) continue;
+      // elke grens één keer per dag; meerdere tegelijk worden samen één melding
+      const pre = `guard:${a.key}:${L.day}:`;
+      const { data: had, error } = await admin.from("notif_log").select("key").eq("user_id", uid).like("key", pre + "%");
+      if (error) continue;
+      const seen = new Set((had || []).map((x: Any) => x.key)), fresh = stops.filter((x) => !seen.has(pre + x.k));
+      if (!fresh.length) continue;
+      const ok = await deliver(uid, pre + fresh[0].k, T("Stop voor vandaag ✋", "Stop for today ✋"), fresh.map((x) => x.t).join(" ") + (multi ? ` (${a.name})` : ""), silent, undefined, { TTL: 4 * 3600, urgency: "high" });
+      if (ok) for (const x of fresh.slice(1)) await deliver(uid, pre + x.k, "", "", true);
     }
   }
 
@@ -292,7 +337,7 @@ Deno.serve(async (req) => {
     if (url.searchParams.get("action") === "pubkey") return json({ pub: (await keys()).pub });
     const body: Any = req.method === "POST" ? await req.json().catch(() => ({})) : {};
 
-    // elke 15 minuten vanuit pg_cron
+    // elke minuut vanuit pg_cron
     const cronHdr = req.headers.get("x-cron");
     if (cronHdr) { if (cronHdr !== (await keys()).cron) return json({ error: "nee" }, 401); return json({ ok: true, users: await runAll() }); }
 
