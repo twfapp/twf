@@ -2184,6 +2184,39 @@ body.theme-light ::-webkit-scrollbar-thumb{background:rgba(30,40,60,.22);backgro
 /* v14.2.1 sneeuw aan/uit */
 .ai-h [data-aixm]{display:none}.ai-main.nomsg.wint .ai-h [data-aixm]{display:grid}.ai-h [data-aixm][aria-pressed=true]{color:#7db8ff}body.theme-light .ai-h [data-aixm][aria-pressed=true]{color:#2f6fd6}.ai-tg+.ai-tg{margin-top:12px}.ai-main:not(.wint) .ai-sn{display:none}.ai-main:not(.wint) .ai-sn+.ai-tg{margin-top:0}
 @media (min-width:900px){.aipanel.big .ai-hello b{font-size:32px}}
+/* v14.7 jaaroverzicht */
+:where(.jpage,.jx) .yrlead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 32px;flex-wrap:wrap}
+:where(.jpage,.jx) .yrlead h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.01em;max-width:24em;text-wrap:balance}
+:where(.jpage,.jx) .yrlead p{margin:8px 0 0;color:var(--ink2);line-height:1.55;max-width:62ch}
+:where(.jpage,.jx) .yrnet{font-size:38px;font-weight:800;line-height:1.1;white-space:nowrap}
+:where(.jpage,.jx) .yrnet small{display:block;font-size:13px;font-weight:600;color:var(--ink3);margin-bottom:4px;font-family:inherit}
+:where(.jpage,.jx) .yrbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-top:6px}
+:where(.jpage,.jx) .yrb{background:none;border:0;padding:6px 0;border-radius:10px;font:inherit;color:var(--ink3);text-align:center;cursor:pointer;min-width:0}
+:where(.jpage,.jx) .yrb:disabled{cursor:default}
+:where(.jpage,.jx) .yrb:not(:disabled):hover{background:var(--panel2)}
+:where(.jpage,.jx) .yrbx{position:relative;display:block;height:150px}
+:where(.jpage,.jx) .yrbx::before{content:'';position:absolute;left:-4px;right:-4px;top:var(--z);border-top:1px solid var(--line2)}
+:where(.jpage,.jx) .yrbx i{position:absolute;left:18%;right:18%;border-radius:4px}
+:where(.jpage,.jx) .yrbx i.p{background:var(--pos)}
+:where(.jpage,.jx) .yrbx i.n{background:var(--neg)}
+:where(.jpage,.jx) .yrb b{display:block;font-size:12.5px;margin-top:8px;white-space:nowrap}
+:where(.jpage,.jx) .yrb small{display:block;font-size:12px;margin-top:2px}
+:where(.jpage,.jx) .yrb.best small{color:var(--ink);font-weight:700}
+:where(.jpage,.jx) .yrbig{font-size:26px;font-weight:800;margin:0 0 6px;overflow-wrap:anywhere;line-height:1.2}
+:where(.jpage,.jx) .yrtx{margin:0;color:var(--ink2);line-height:1.55;font-size:14.5px}
+:where(.jpage,.jx) .yrtx+.yrtx,:where(.jpage,.jx) .yrtx+.tlist,:where(.jpage,.jx) .yrtx+.yrrows,:where(.jpage,.jx) .yrtx+.btn{margin-top:12px}
+:where(.jpage,.jx) .yrr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+:where(.jpage,.jx) .yrr:first-child{border-top:0}
+:where(.jpage,.jx) .yrr>span{min-width:0}
+:where(.jpage,.jx) .yrr>span b{display:block;font-size:14.5px}
+:where(.jpage,.jx) .yrr small{display:block;color:var(--ink3);font-size:13px;line-height:1.45;margin-top:2px}
+:where(.jpage,.jx) .yrr>b{white-space:nowrap}
+:where(.jpage,.jx) .yrg2{padding:16px 0}
+:where(.jpage,.jx) .yrg2 .btn,:where(.jpage,.jx) .yrg2 .yrin{flex:none}
+:where(.jpage,.jx) .yrg2>span b{font-size:15.5px;line-height:1.4}
+:where(.jpage,.jx) .yrg2 small{font-size:13.5px;max-width:78ch}
+:where(.jpage,.jx) .yrin{display:inline-flex;align-items:center;gap:6px;color:var(--pos);font-weight:700;font-size:13.5px}
+@media (max-width:600px){:where(.jpage,.jx) .yrlead h2{font-size:21px}:where(.jpage,.jx) .yrnet{font-size:32px}:where(.jpage,.jx) .yrbars{gap:2px}:where(.jpage,.jx) .yrbx{height:120px}:where(.jpage,.jx) .yrb b{font-size:10.5px;letter-spacing:-.03em}:where(.jpage,.jx) .yrb small{font-size:11px}:where(.jpage,.jx) .yrg2{flex-direction:column;align-items:stretch}}
 /* v14.4 plan en doelen */
 :where(.jpage,.jx) .glper{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 :where(.jpage,.jx) .glnote{display:flex;align-items:center;gap:9px;margin:0 0 16px;color:var(--ink3);font-size:13.5px;line-height:1.45}
@@ -2469,6 +2502,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
       <button data-go="journal" data-jp="goals"><span data-ic="flag"></span><span class="lbl" data-t="nav.j.goals">Doelen</span></button>
       <button data-go="journal" data-jp="lab"><span data-ic="flask"></span><span class="lbl">Trade Lab</span></button><button data-go="journal" data-jp="fwd"><span data-ic="rocket"></span><span class="lbl">Forwardtest</span></button>
       <button data-go="journal" data-jp="calendar"><span data-ic="calendar"></span><span class="lbl" data-t="nav.j.calendar">Kalender</span></button>
+      <button data-go="journal" data-jp="year"><span data-ic="star"></span><span class="lbl" data-t="nav.j.year">Jaaroverzicht</span></button>
       <button data-go="journal" data-jp="stats"><span data-ic="bars"></span><span class="lbl" data-t="nav.j.stats">Statistieken</span></button>
       <button data-go="journal" data-jp="diary"><span data-ic="book"></span><span class="lbl" data-t="nav.j.diary">Dagboek</span></button>
       <button data-go="journal" data-jp="capital"><span data-ic="coins"></span><span class="lbl" data-t="nav.j.capital">Kapitaal</span></button>
@@ -2516,6 +2550,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
     <div class="msh-grp">Journal</div>
     <button data-go="journal" data-jp="plan"><span data-ic="check"></span><span data-t="nav.j.plan">Plan</span></button>
     <button data-go="journal" data-jp="goals"><span data-ic="flag"></span><span data-t="nav.j.goals">Doelen</span></button>
+    <button data-go="journal" data-jp="year"><span data-ic="star"></span><span data-t="nav.j.year">Jaaroverzicht</span></button>
     <button data-go="journal" data-jp="lab"><span data-ic="flask"></span><span>Trade Lab</span></button><button data-go="journal" data-jp="fwd"><span data-ic="rocket"></span><span>Forwardtest</span></button>
     <button data-go="journal" data-jp="capital"><span data-ic="coins"></span><span data-t="nav.j.capital">Kapitaal</span></button>
     <button data-go="journal" data-jp="certs"><span data-ic="trophy"></span><span data-t="nav.j.certs">Certificaten</span></button>
@@ -2550,7 +2585,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.6', BUILD: '2026-12-25'
+  VERSION: 'v14.7', BUILD: '2026-12-25'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2687,7 +2722,7 @@ const T = {
   'login.welcome':'Welkom terug','login.sub':'Log in op je TWF-account.','login.btn':'Inloggen','login.noacc':'Nog geen account?','login.make':'Account maken',
   'reg.title':'Account maken','reg.sub':'Eén account voor je journal, backtests en dagboek.','reg.btn':'Account maken','reg.have':'Al een account?',
   'f.login':'Inlognaam','f.password':'Wachtwoord','f.username':'Gebruikersnaam (getoond)','f.loginfull':'Inlognaam (volledige naam of e-mail)',
-  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overzicht','nav.j.trades':'Trades','nav.j.calendar':'Kalender','nav.j.stats':'Statistieken','nav.j.diary':'Dagboek','nav.j.capital':'Kapitaal','nav.j.certs':'Certificaten','nav.j.goals':'Doelen','nav.j.plan':'Plan','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal-instellingen',
+  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overzicht','nav.j.trades':'Trades','nav.j.calendar':'Kalender','nav.j.year':'Jaaroverzicht','nav.j.stats':'Statistieken','nav.j.diary':'Dagboek','nav.j.capital':'Kapitaal','nav.j.certs':'Certificaten','nav.j.goals':'Doelen','nav.j.plan':'Plan','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal-instellingen',
   'nav.start':'Aan de slag','nav.testing':'Backtesten','nav.relive':'Trades herbeleven','nav.accounts':'Handelsrekeningen','nav.strategies':'Strategieën','nav.settings':'Accountinstellingen','tag.soon':'Binnenkort',
   'tab.dash':'Overzicht','tab.sessions':'Sessies','tab.trades':'Trades','tab.analytics':'Statistieken',
   'streak':'dagen streak','streak1':'dag streak','hello.morning':'Goedemorgen','hello.afternoon':'Goedemiddag','hello.evening':'Goedenavond','hello.night':'Goedenacht',
@@ -2784,7 +2819,7 @@ const T = {
   'login.welcome':'Welcome back','login.sub':'Sign in to your TWF account.','login.btn':'Log in','login.noacc':'No account yet?','login.make':'Create account',
   'reg.title':'Create account','reg.sub':'One account for your journal, backtests and diary.','reg.btn':'Create account','reg.have':'Already have an account?',
   'f.login':'Login name','f.password':'Password','f.username':'Username (shown)','f.loginfull':'Login name (full name or email)',
-  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overview','nav.j.trades':'Trades','nav.j.calendar':'Calendar','nav.j.stats':'Statistics','nav.j.diary':'Diary','nav.j.capital':'Capital','nav.j.certs':'Certificates','nav.j.goals':'Goals','nav.j.plan':'Plan','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal settings',
+  'nav.home':'Home','nav.journal':'Journal','nav.j.overview':'Overview','nav.j.trades':'Trades','nav.j.calendar':'Calendar','nav.j.year':'Year in review','nav.j.stats':'Statistics','nav.j.diary':'Diary','nav.j.capital':'Capital','nav.j.certs':'Certificates','nav.j.goals':'Goals','nav.j.plan':'Plan','nav.j.discipline':'Discipline','nav.j.mt5':'MT5','nav.j.settings':'Journal settings',
   'nav.start':'Get started','nav.testing':'Testing','nav.relive':'Relive trades','nav.accounts':'Trading accounts','nav.strategies':'Strategies','nav.settings':'Account settings','tag.soon':'Soon',
   'tab.dash':'Dashboard','tab.sessions':'Sessions','tab.trades':'Trades','tab.analytics':'Analytics',
   'streak':'day streak','streak1':'day streak','hello.morning':'Good morning','hello.afternoon':'Good afternoon','hello.evening':'Good evening','hello.night':'Good night',
@@ -3044,6 +3079,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.7':{nl:['Nieuw in je Journal: Jaaroverzicht. Je beste maand, je duurste fout, je beste setup en je forwardtest van dit jaar op één pagina.','Onderaan staat een voorstel voor je doelen voor volgend jaar, berekend uit je eigen trades. Met één tik zet je een doel erbij; het begint op privé.','Waar gegevens ontbreken zie je dat ook, met een knop om je grootste trades eerst aan te vullen.'],en:['New in your Journal: Year in review. Your best month, costliest mistake, best setup and forward test of this year on one page.','At the bottom are suggested goals for next year, based on your own trades. Add a goal with one tap; it starts as private.','Where data is missing you can see that too, with a button to complete your largest trades first.']},
   'v14.6':{nl:['De dagbewaker stuurt nu een melding naar je iPhone als je een eigen grens bereikt: verlies per dag, verliezen op rij of aantal trades. Ook als TWF dicht is.','Hij kijkt elke minuut naar je binnengekomen MT5-trades en meldt elke grens één keer per dag. Uitzetten kan bij Instellingen → Meldingen.'],en:['The day guard now sends a notification to your iPhone when you reach one of your own limits: loss per day, losses in a row or number of trades. Even when TWF is closed.','It checks your incoming MT5 trades every minute and reports each limit once a day. Turn it off in Settings → Notifications.']},
   'v14.5':{nl:['Doelen lopen nu vanzelf mee met je trades. Kies bij een doel voor Automatisch en dan winst, saldo, uitbetaald, trades volgens plan, winrate of gemiddelde R. Je kiest ook welke rekening telt.','Zelf een getal bijhouden of afvinken kan nog steeds.'],en:['Goals now follow your trades automatically. Choose Automatic for a goal and then profit, balance, paid out, trades by plan, win rate or average R. You also choose which account counts.','You can still track a number yourself or tick a goal off.']},
   'v14.4':{nl:['Nieuw in je Journal: Doelen. Leg je plan en je doelen vast per jaar, of onder Altijd voor wat elk jaar geldt. Vink een doel af of houd een getal bij met een voortgangsbalk.','Privé of openbaar: per plan en per doel kies je of Orion het mag lezen. Alles begint op privé.'],en:['New in your Journal: Goals. Write down your plan and goals per year, or under Always for what applies every year. Tick off a goal or track a number with a progress bar.','Private or public: for each plan and goal you choose whether Orion may read it. Everything starts as private.']},
@@ -8857,7 +8893,7 @@ function pgOverview(){
   const fine=SETTINGS.boeteEnabled&&A.kind==='live'?(tr.filter(t=>!t.hadPlan).length*(SETTINGS.boeteBedrag||0)):0;
   return head(`${greet()}, ${esc((SETTINGS.name||'Trader').split(' ')[0])}`,`<span style="font-style:italic">${esc(quote())}</span>`,`<button class="btn btn-g" data-wr="${isoWk(dKey(new Date()))}">${ic('bars',16)} ${L('Weekrapport','Weekly report')}</button>`+addBtn())+
   (fine>0?`<div class="box finebar" style="display:flex;align-items:center;gap:14px;margin-bottom:18px;border-color:rgba(224,163,58,.4)"><span class="chip amber">${ic('target',14)} ${L('Boete','Fine')}</span><div style="flex:1">${fmtM(fine,A.ccy)} ${L('open','open')}${SETTINGS.goedDoel?` ${L('voor','for')} <b>${esc(SETTINGS.goedDoel)}</b>`:''} · ${tr.filter(t=>!t.hadPlan).length} ${L('trade(s) zonder plan','trade(s) without a plan')}</div><button class="btn btn-g" data-go="discipline">${L('Bekijk','View')}</button></div>`:'')+
-  `<div class="jgrid">${A.fwd?fwdNcBox():''}${orionCard(A)}${guardCard(A)}${coachCard(A)}
+  `<div class="jgrid">${A.fwd?fwdNcBox():''}${yrBanner(A)}${orionCard(A)}${guardCard(A)}${coachCard(A)}
     <div class="box hero2 c12"><div class="hl"><div><div class="lab">${A.kind==='live'?ic('plug',15):ic(A.fwd?'rocket':'chart',15)} ${esc(A.name)} · ${L('Saldo','Balance')} <button class="ib" data-act="blur" style="width:28px;height:28px" title="${L('Verbergen','Hide')}">${ic(S.blur?'eyeoff':'eye',15)}</button></div>
       <div class="bal mono ${S.blur?'blur':''}">${fmtM(bal,A.ccy)}</div>${A.fwd?`<button class="fbed" data-fwbal>${ic('edit',14)} ${L('Startbalans instellen','Set starting balance')}</button>`:''}
       <div class="chg"><span class="chip ${chg>=0?'pos':'neg'}">${fmtM(chg,A.ccy,{sign:1})} · ${S.range==='All'?L('totaal','total'):S.range}</span><span class="chip">${(STEPLBL[step]||(()=>''))()}</span>${flows.length?`<span class="chip" title="${L('Stortingen en opnames tellen niet mee in je resultaat','Deposits and withdrawals do not count in your result')}">${ic('wallet',13)} ${S.blur?'••••':fmtM(fIn,A.ccy,{sign:1})} ${fIn>=0?L('gestort','deposited'):L('opgenomen','withdrawn')}</span>`:''}<span class="chip ${ret>=0?'pos':'neg'}">${fmtPct(ret)} ${L('rendement','return')}</span></div></div>
@@ -9304,7 +9340,7 @@ function pgGoals(){ const per=glPer(), all=glAll().filter(x=>x.per===per), plan=
   const row=g=>{ const c=g.type==='auto'?glCalc(g):null, d=c?c.done:glDone(g), num=g.type==='num'||!!c, pct=c?c.pct:num&&g.target>0?Math.max(0,Math.min(100,(+g.cur||0)/g.target*100)):0;
     return `<div class="glr ${d?'done':''}">${num?`<span class="glc num" aria-hidden="true">${ic(d?'check':'bars',d?14:18)}</span>`:`<button class="glc" data-glck="${esc(g.id)}" aria-pressed="${d}" aria-label="${d?L('Weer openzetten','Reopen'):L('Gehaald','Reached')}: ${esc(g.t)}">${ic('check',14)}</button>`}
      <button class="glt" data-gled="${esc(g.id)}"><b>${esc(g.t)}</b>${g.why?`<small>${esc(g.why)}</small>`:''}${num?`<span class="glb"><i style="width:${pct.toFixed(1)}%"></i></span>${c?glLine(g,c):`<span class="gln"><span class="mono">${esc(glNum(g.cur,g.unit))} ${L('van','of')} ${esc(glNum(g.target,g.unit))}</span><b class="mono" style="font-size:13px">${Math.floor(pct)}%</b></span>`}`:''}</button>${glPv(g)}</div>` };
-  return head(L('Plan & doelen','Plan & goals'),L('Waar werk je naartoe en hoe ga je dat doen? Per jaar, plus wat altijd geldt.','What are you working towards and how will you get there? Per year, plus what always applies.'),`<button class="btn btn-p" data-glnew>${ic('plus',16)} ${L('Nieuw doel','New goal')}</button>`)+
+  return head(L('Plan & doelen','Plan & goals'),L('Waar werk je naartoe en hoe ga je dat doen? Per jaar, plus wat altijd geldt.','What are you working towards and how will you get there? Per year, plus what always applies.'),`${per===String(yrDef()+1)&&acct().kind==='live'&&yrTrades(acct(),yrDef()).length?`<button class="btn btn-g" data-yrgo>${ic('star',16)} ${L('Voorstel uit','Suggestions from')} ${yrDef()}</button>`:''}<button class="btn btn-p" data-glnew>${ic('plus',16)} ${L('Nieuw doel','New goal')}</button>`)+
    `<div class="glper">${glPers().map(p=>`<button class="chip ${p===per?'on':''}" data-glper="${p}" aria-pressed="${p===per}">${glName(p)}</button>`).join('')}</div>
    <p class="glnote">${ic('lockc',15)}<span>${L('Alles begint op privé. Alleen wat jij op Openbaar zet, kan Orion lezen.','Everything starts as private. Orion can only read what you set to Public.')}</span></p>
    <div class="jgrid"><div class="box c6"><div class="glh"><h3>${per==='always'?L('Mijn plan','My plan'):L('Mijn plan voor ','My plan for ')+per}</h3>${plan?`<span>${glPv(plan)}<button class="btn btn-g" data-glplan>${ic('edit',15)} ${L('Bewerken','Edit')}</button></span>`:''}</div>
@@ -9347,6 +9383,90 @@ function bindGoals(m){ m.querySelectorAll('[data-glper]').forEach(b=>b.onclick=(
   m.querySelectorAll('[data-gled]').forEach(b=>b.onclick=()=>{ const g=DB.get('jgoals',b.dataset.gled); if(g) editGoal(g) });
   m.querySelectorAll('[data-glck]').forEach(b=>b.onclick=async()=>{ const g=DB.get('jgoals',b.dataset.glck); if(!g) return; haptic('ok'); const w=glWrite(g.id,{...g,done:!g.done}); render(); if(!(await w)) render() });
   m.querySelectorAll('[data-glpv]').forEach(b=>b.onclick=async()=>{ const x=DB.get('jgoals',b.dataset.glpv); if(!x) return; const pub=!x.pub; haptic(); const w=glWrite(x.id,{...x,pub}); render(); if(!(await w)){ render(); return } toast(pub?L('Openbaar','Public'):L('Privé','Private'),pub?L('Orion mag dit nu lezen.','Orion may read this now.'):L('Orion krijgt dit niet meer.','Orion no longer gets this.'),'ok',2200) }) }
+
+/* ---------- v14.7: jaaroverzicht ----------
+   Telt op de rekening die bovenin gekozen is. Wat niet is ingevuld telt als onbekend en nooit als "nee";
+   de pagina laat zien hoeveel er ontbreekt. Er wordt niets opgeslagen en er gaat niets naar Orion. */
+const yrOf=d=>new Date(d).getFullYear(), yrTrades=(A,y)=>A.trades.filter(t=>isFinite(t.pnl)&&t.date&&yrOf(t.date)===y);
+/* in januari t/m maart kijk je terug op het vorige jaar */
+const yrDef=()=>{ const n=new Date(); return n.getFullYear()-(n.getMonth()<3?1:0) };
+function yrList(A){ const n=new Date().getFullYear(); return [...new Set([yrDef(),n,...A.trades.map(t=>yrOf(t.date))])].filter(y=>y===yrDef()||A.trades.some(t=>yrOf(t.date)===y)).sort() }
+/* ja, nee of onbekend (null): MT5 stuurt altijd "geen plan" mee, dus zonder jouw antwoord weten we het niet */
+function planKnown(t){ if(t.pchk) return planAns(t.pchk); if(t.hadPlan) return true; if(t.fwd){ const x=fwdAll().find(z=>z.id===t.fwd); return x&&x.plan===false?false:null } if(t.bt) return false;
+  if(t.gid){ const g=D.groups.find(x=>x.id===t.gid); return g&&g.plan===false?false:null } return t.mt5?null:false }
+const median=a=>{ const b=a.slice().sort((x,y)=>x-y), n=b.length; return n?(b[Math.floor((n-1)/2)]+b[Math.floor(n/2)])/2:0 };
+function yrCalc(A,y){ const tr=yrTrades(A,y).slice().sort((a,b)=>new Date(a.date)-new Date(b.date)), g=grp(tr), m=stats(tr,A), pos=a=>a.reduce((s,t)=>s+(t.layers?t.layers.length:1),0);
+  const months=Array.from({length:12},(_,i)=>{ const x=tr.filter(t=>new Date(t.date).getMonth()===i); return {i,...grp(x),pos:pos(x)} }), act=months.filter(x=>x.n), best=act.length?act.reduce((a,b)=>b.net>a.net?b:a):null;
+  const by=f=>{ const o={}; tr.forEach(t=>{ const k=f(t); if(k) (o[k]=o[k]||[]).push(t) }); return Object.entries(o).map(([k,x])=>({k,x,...grp(x)})).sort((a,b)=>b.net-a.net) };
+  const setups=by(setupOf), noSetup=tr.filter(t=>!setupOf(t)).length, solid=setups.filter(s=>s.n>=5&&s.net>0), setup=solid[0]||setups.find(s=>s.net>0)||null;
+  /* uitschieters: verliezen van minstens 3x je normale (mediaan) verlies */
+  const los=tr.filter(t=>t.pnl<0).sort((a,b)=>a.pnl-b.pnl), typ=los.length>=4?median(los.map(t=>-t.pnl)):0, out=typ?los.filter(t=>-t.pnl>=typ*3):[], top=out[0]||null;
+  let bal=null; if(top){ const at=new Date(top.date).getTime(), before=d=>new Date(d).getTime()<at; bal=capAt(A,at-1)+A.trades.filter(t=>t.id!==top.id&&before(t.date)).reduce((s,t)=>s+t.pnl,0)-A.payouts.filter(p=>before(p.date)).reduce((s,p)=>s+p.amount,0) }
+  const kn=tr.map(t=>[t,planKnown(t)]), yes=grp(kn.filter(k=>k[1]===true).map(k=>k[0])), no=grp(kn.filter(k=>k[1]===false).map(k=>k[0])), planCostY=yes.n>=3&&no.n>=3?Math.max(0,(yes.avg-no.avg)*no.n):0;
+  const topCost=top?-top.pnl-typ:0, mistake=top&&topCost>=planCostY?'loss':planCostY>0?'plan':null;
+  const F=fwdClosed().filter(x=>yrOf(x.endAt&&new Date(x.endAt)>=new Date(x.date)?x.endAt:x.date)===y);
+  return {y,tr,g,m,pos:pos(tr),months,act,best,setups,setup,noSetup,by,typ,out,top,bal,yes,no,unk:tr.length-yes.n-no.n,planCostY,mistake,los,F,
+    payout:A.payouts.filter(p=>yrOf(p.date)===y).reduce((s,p)=>s+p.amount,0),todo:tr.filter(t=>!setupOf(t)||planKnown(t)==null).sort((a,b)=>Math.abs(b.pnl)-Math.abs(a.pnl)),running:y===new Date().getFullYear()} }
+/* voorstel voor het jaar erna: gedrag dat je zelf in de hand hebt, geen geldbedragen */
+function yrGoals(A,R,M){ const y=R.y+1, id=k=>'gy'+y+'-'+k+(S.acct==='live'?'':'-'+S.acct.replace(/\W/g,'')), cap0=D.plan.guard&&+D.plan.guard.cap>0?+D.plan.guard.cap:null, G=[], kn=R.yes.n+R.no.n, pp=kn?R.yes.n/kn*100:0, rr=planMinRR()||2;
+  const cap=cap0||(R.typ?moneySteps(R.typ*3).find(v=>v>=R.typ*1.5)||null:null);
+  if(cap) G.push({k:'cap',type:'check',t:L(`Geen enkel verlies groter dan ${fmtM(cap,A.ccy,{dp:cap%1?2:0})}`,`No single loss above ${fmtM(cap,A.ccy,{dp:cap%1?2:0})}`),
+    why:(R.top?L(`Je grootste verlies in ${R.y} was ${M(-R.top.pnl)}. Een normaal verlies was ${M(R.typ)}.`,`Your largest loss in ${R.y} was ${M(-R.top.pnl)}. A normal loss was ${M(R.typ)}.`):L(`Een normaal verlies was ${M(R.typ)} in ${R.y}.`,`A normal loss was ${M(R.typ)} in ${R.y}.`))+(cap0?L(' Dit is de grens die je al in je dagbewaker hebt staan.',' This is the limit already set in your day guard.'):'')});
+  const pt=kn>=10?Math.max(80,Math.min(95,Math.round((pp+5)/5)*5)):80;
+  G.push({k:'plan',type:'auto',m:'plan',target:pt,t:L(`Minstens ${pt}% van mijn trades volgens plan`,`At least ${pt}% of my trades by the plan`),
+    why:kn<10?L(`In ${R.y} is het maar bij ${kn} van ${R.g.n} trades bekend. Een trade zonder antwoord telt als niet volgens plan, dus vul bij elke trade Ja of Nee in.`,`In ${R.y} this is known for only ${kn} of ${R.g.n} trades. A trade without an answer counts as not by plan, so answer Yes or No on every trade.`):L(`In ${R.y} zat je op ${Math.round(pp)}% van de ${kn} trades waarbij je het invulde.`,`In ${R.y} you were at ${Math.round(pp)}% of the ${kn} trades where you filled it in.`)});
+  const er=+Math.max(.2,Math.min(.5,.45*rr-.55)).toFixed(2);
+  G.push({k:'r',type:'auto',m:'r',target:er,t:L(`Gemiddeld minstens ${f1n(er,2)}R per trade`,`At least ${f1n(er,2)}R per trade on average`),
+    why:L(`Haalbaar met trades van 1:${f1n(rr)}: win je er 45%, dan kom je uit op ongeveer ${f1n(.45*rr-.55,2)}R per trade. Alles boven 0R is winst.`,`Realistic with 1:${f1n(rr)} trades: winning 45% of them gives about ${f1n(.45*rr-.55,2)}R per trade. Anything above 0R is a profit.`)});
+  if(R.g.n&&R.noSetup/R.g.n>.2) G.push({k:'setup',type:'check',t:L('Bij elke trade mijn setup invullen','Fill in my setup on every trade'),why:L(`In ${R.y} ontbreekt de setup bij ${R.noSetup} van ${R.g.n} trades. Pas als die er staat, zie je welke setup je geld oplevert.`,`In ${R.y} the setup is missing on ${R.noSetup} of ${R.g.n} trades. Only when it is there can you see which setup makes you money.`)});
+  const have=glAll().filter(x=>x.k==='goal'&&x.per===String(y)); return G.map(g=>({...g,id:id(g.k),have:have.find(x=>x.id===id(g.k)||(g.type==='auto'&&x.type==='auto'&&x.m===g.m&&x.acct===S.acct))||null})) }
+function yrBanner(A){ const n=new Date(), y=yrDef(); if(A.kind!=='live'||!((n.getMonth()===11&&n.getDate()>=20)||n.getMonth()===0)||lsGet('twfj_yrb')===String(y)||!yrTrades(A,y).length) return '';
+  return `<div class="box fhint c12"><span class="fhi">${ic('star',19)}</span><div style="flex:1;min-width:0"><b>${L(`Je jaaroverzicht ${y} staat klaar`,`Your ${y} in review is ready`)}</b><small>${L(`Je beste maand, je duurste fout en een voorstel voor je doelen in ${y+1}.`,`Your best month, your costliest mistake and suggested goals for ${y+1}.`)}</small></div><button class="btn btn-p" data-yrgo>${L('Bekijken','View')}</button><button class="ib" data-yrhide="${y}" aria-label="${L('Verbergen','Hide')}">${ic('x',15)}</button></div>` }
+function pgReview(){ const A=acct(), Y=yrList(A), y=Y.includes(S.yr)?S.yr:yrDef(), R=yrCalc(A,y), M=(v,o)=>S.blur?'••••':fmtM(v,A.ccy,o), F=v=>M(v,{sign:1}), n=R.g.n, T=k=>k+' '+(k===1?'trade':'trades'), col=v=>v>0?'pos':v<0?'neg':'', mn=i=>new Date(y,i,1).toLocaleDateString(locale(),{month:'long'}), live=A.kind==='live', dl=d=>fmtDate(d,{day:'numeric',month:'long'});
+  const H=head(L('Jaaroverzicht ','Year in review ')+y,R.running?L('Tot en met vandaag. Loopt mee tot 31 december.','Up to today. Keeps updating until 31 December.'):L('Het hele jaar op een rij.','The whole year at a glance.'),Y.length>1?`<div class="glper" style="margin:0">${Y.map(v=>`<button class="chip ${v===y?'on':''}" data-yr="${v}" aria-pressed="${v===y}">${v}</button>`).join('')}</div>`:'');
+  if(!n) return H+`<div class="box empty"><div class="ei">${ic('star',22)}</div><h4>${L(`Geen trades in ${y}`,`No trades in ${y}`)}</h4><div>${L('Kies bovenin een andere rekening of een ander jaar.','Choose another account at the top or another year.')}</div></div>`;
+  /* kop: wat dit jaar bepaalde */
+  const flip=R.top&&R.g.net<0&&R.g.net-R.top.pnl>0, lead=flip?L('Zonder één trade was dit een winstjaar geweest','Without one trade this would have been a winning year'):R.g.net>0?(R.running?L(`Je staat in ${y} op winst`,`You are in profit in ${y}`):L(`Je sluit ${y} af met winst`,`You finish ${y} with a profit`)):R.g.net<0?L(`${y} kostte je geld, en dit is waarom`,`${y} cost you money, and this is why`):L(`${y} eindigt op nul`,`${y} ends at zero`);
+  const need=R.m.aw&&R.m.al?(100-R.m.wr)/Math.max(1,R.m.wr):0, sub=L(`Je won ${R.m.wins} van je ${T(n)}. `,`You won ${R.m.wins} of your ${T(n)}. `)+(R.m.aw&&R.m.al?L(`Gemiddeld pakte je ${M(R.m.aw)} per winst en verloor je ${M(R.m.al)} per verlies.`,`On average you made ${M(R.m.aw)} per win and lost ${M(R.m.al)} per loss.`)+(R.g.net<0&&R.m.aw/R.m.al<need?L(' Je verliezen waren dus te groot voor je winrate.',' So your losses were too large for your win rate.'):''):'');
+  const hero=`<div class="box c12"><div class="yrlead"><div style="flex:1 1 340px;min-width:0"><h2>${lead}</h2><p>${sub}</p></div><div class="yrnet mono ${col(R.g.net)}"><small>${L('Resultaat','Result')} ${y}</small>${F(R.g.net)}</div></div></div>`;
+  const kp=`<div class="c12"><div class="kgrid">${kc('Trades',n,'',R.pos>n?`${R.pos} ${L('posities in MT5','positions in MT5')}`:'','list')}${kc('Winrate',Math.round(R.g.wr)+'%','',`${R.m.wins} ${L('winst','won')} · ${R.m.losses} ${L('verlies','lost')}`,'target')}${kc(L('Groene maanden','Green months'),R.act.filter(x=>x.net>0).length+' / '+R.act.length,'',L('van je handelsmaanden','of your trading months'),'calendar')}${kc(L('Groene dagen','Green days'),Math.round(R.m.greenDays)+'%','',Object.keys(R.m.days).length+' '+L('handelsdagen','trading days'),'chart')}${kc(L('Uitbetaald','Paid out'),live?M(R.payout):'—','',L('payouts bij Kapitaal','payouts under Capital'),'coins')}</div></div>`;
+  /* maanden */
+  const hi=Math.max(0,...R.act.map(x=>x.net)), lo=Math.max(0,...R.act.map(x=>-x.net)), tot=hi+lo||1, z=hi/tot*100, b=R.best;
+  const bars=`<div class="box c12"><div class="boxh"><h3>${L('Beste maand: ','Best month: ')}${mn(b.i)}</h3><span class="mono ${col(b.net)}" style="font-weight:800">${F(b.net)}</span></div>
+    <p class="yrtx">${b.net>0?L(`${T(b.n)}, waarvan ${b.wins} met winst.`,`${T(b.n)}, ${b.wins} of them won.`):L('Geen enkele maand sloot met winst. Dit was de maand met het kleinste verlies.','No month closed with a profit. This was the month with the smallest loss.')}${b.net>0&&b.n<10?' '+L('Dat zijn weinig trades, dus zegt het nog niet zoveel.','That is a small number of trades, so it does not say much yet.'):''}</p>
+    <div class="yrbars" style="margin-top:16px">${R.months.map(x=>`<button class="yrb ${x.i===b.i?'best':''}" data-yrm2="${x.i}" ${x.n?'':'disabled'} aria-label="${mn(x.i)}: ${x.n?F(x.net)+', '+T(x.n):L('geen trades','no trades')}" title="${x.n?mn(x.i)+' · '+T(x.n):''}"><span class="yrbx" style="--z:${z.toFixed(1)}%">${x.n?`<i class="${x.net>=0?'p':'n'}" style="${x.net>=0?`bottom:${(100-z).toFixed(1)}%`:`top:${z.toFixed(1)}%`};height:${Math.max(1.5,Math.abs(x.net)/tot*100).toFixed(1)}%"></i>`:''}</span><b class="mono ${x.n?col(x.net):''}">${x.n?(S.blur?'••':shortN(x.net)):'–'}</b><small>${new Date(y,x.i,1).toLocaleDateString(locale(),{month:'short'}).replace('.','')}</small></button>`).join('')}</div></div>`;
+  /* duurste fout */
+  const rest=R.top?R.g.net-R.top.pnl:0, pc=R.top&&R.bal>0?Math.round(-R.top.pnl/R.bal*100):0, nx=R.out[1];
+  const mist=`<div class="box c6"><div class="boxh"><h3>${L('Duurste fout','Costliest mistake')}</h3></div>${R.mistake==='loss'?`<div class="yrbig">${L('Eén verlies van ','One loss of ')}<span class="mono neg">${M(-R.top.pnl)}</span></div>
+      <p class="yrtx">${L(`Op ${dl(R.top.date)} verloor je ${Math.round(-R.top.pnl/R.typ)}× zoveel als bij een normaal verlies (${M(R.typ)}).`,`On ${dl(R.top.date)} you lost ${Math.round(-R.top.pnl/R.typ)}× as much as on a normal loss (${M(R.typ)}).`)}${pc>=20&&pc<=100?' '+L(`Dat was ${pc}% van je saldo op dat moment.`,`That was ${pc}% of your balance at that moment.`):''} ${L(`Zonder deze trade was je jaar ${F(rest)}.`,`Without this trade your year was ${F(rest)}.`)}</p>${R.top.sl==null&&!R.top.layers?`<p class="yrtx">${L('Er is geen stoploss bekend bij deze trade.','No stop loss is known for this trade.')}</p>`:''}
+      <div class="tlist">${tRow(R.top)}${nx?tRow(nx):''}</div>`
+     :R.mistake==='plan'?`<div class="yrbig">${L('Je plan loslaten','Letting go of your plan')}</div><p class="yrtx">${L(`${T(R.no.n)} buiten je plan leverden gemiddeld ${F(R.no.avg)} op, tegen ${F(R.yes.avg)} volgens plan. Dat verschil kostte je ongeveer ${M(R.planCostY)}.`,`${T(R.no.n)} outside your plan averaged ${F(R.no.avg)}, against ${F(R.yes.avg)} by the plan. That difference cost you about ${M(R.planCostY)}.`)}</p><button class="btn btn-g" data-jp="discipline">${L('Bekijk per regel','View per rule')}</button>`
+     :`<div class="yrbig">${L('Geen grote uitschieter','No big outlier')}</div><p class="yrtx">${R.los.length?L(`Je grootste verlies was ${M(-R.los[0].pnl)}.`,`Your largest loss was ${M(-R.los[0].pnl)}.`)+' '+(R.typ?L('Dat past bij je andere verliezen.','That is in line with your other losses.'):L('Er zijn te weinig verliezen om een patroon te zien.','There are too few losses to see a pattern.')):L('Je had dit jaar geen verlies.','You had no losses this year.')}</p>${R.los.length?`<div class="tlist">${tRow(R.los[0])}</div>`:''}`}${R.mistake!=='plan'&&(R.yes.n<3||R.no.n<3)&&R.unk?`<p class="yrtx" style="margin-top:12px">${L(`Wat het breken van je plan kostte, is nog niet te zeggen: bij ${R.unk} van ${T(n)} is niet ingevuld of je je eraan hield.`,`What breaking your plan cost cannot be said yet: on ${R.unk} of ${T(n)} it is not filled in whether you followed it.`)}</p>`:''}</div>`;
+  /* beste setup, of wat er zonder setups wel te zien is */
+  const row=(nm,g,s)=>`<div class="yrr"><span><b>${esc(nm)}</b><small>${T(g.n)} · ${Math.round(g.wr)}% winrate${s||''}</small></span><b class="mono ${col(g.net)}">${F(g.net)}</b></div>`, wo=g=>R.top&&g.n>1&&g.x.includes(R.top)?' · '+L('zonder je grootste verlies ','without your largest loss ')+F(g.net-R.top.pnl):'';
+  const sess=R.by(sessOf).map(g=>row((SESS.find(s=>s[0]===g.k)||['',()=>g.k])[1](),g,wo(g))).join(''), dir=R.by(t=>t.dir).map(g=>row(g.k==='long'?'Long':'Short',g,wo(g))).join('');
+  const setB=`<div class="box c6"><div class="boxh"><h3>${L('Beste setup','Best setup')}</h3></div>${R.setup?`<div class="yrbig">${esc(R.setup.k)}</div><p class="yrtx">${L(`${T(R.setup.n)}, ${Math.round(R.setup.wr)}% winrate, samen ${F(R.setup.net)}.`,`${T(R.setup.n)}, ${Math.round(R.setup.wr)}% win rate, ${F(R.setup.net)} in total.`)}${R.setup.n<10?' '+L('Nog weinig trades, dus een voorzichtige uitkomst.','Still few trades, so treat this with care.'):''}${R.noSetup?' '+L(`Bij ${T(R.noSetup)} ontbreekt de setup.`,`The setup is missing on ${T(R.noSetup)}.`):''}</p>${R.setups.length>1?`<div class="yrrows">${R.setups.filter(s=>s!==R.setup).slice(0,4).map(s=>row(s.k,s)).join('')}</div>`:''}`
+     :R.setups.length?`<div class="yrbig">${L('Nog geen setup met winst','No profitable setup yet')}</div><p class="yrtx">${R.noSetup?L(`Bij ${T(R.noSetup)} ontbreekt de setup nog.`,`The setup is still missing on ${T(R.noSetup)}.`):''}</p><div class="yrrows">${R.setups.slice(0,4).map(s=>row(s.k,s)).join('')}</div>`
+     :`<div class="yrbig">${L('Nog niet te zeggen','Cannot be said yet')}</div><p class="yrtx">${L(`Bij geen van je ${T(n)} is een setup ingevuld. Dit is wat er wel bekend is:`,`None of your ${T(n)} has a setup filled in. This is what is known:`)}</p><div class="yrrows">${sess}${dir}</div>${R.tr.some(t=>!t.openTime)?`<p class="yrtx" style="margin-top:8px;font-size:13px;color:var(--ink3)">${L('Waar de openingstijd ontbreekt, telt de sluitingstijd voor de sessie.','Where the opening time is missing, the closing time counts for the session.')}</p>`:''}`}</div>`;
+  /* wat ontbreekt */
+  const miss=[[L('Setup','Setup'),n-R.noSetup],[L('Volgens plan: ja of nee','By the plan: yes or no'),n-R.unk],...(live?[[L('Stoploss','Stop loss'),R.tr.filter(t=>(t.layers||[t]).some(x=>x.sl!=null)).length]]:[])];
+  const mb=R.todo.length?`<div class="box ${live?'c6':'c12'}"><div class="boxh"><h3>${L('Hier ontbreken gegevens','Data is missing here')}</h3></div><div class="yrrows">${miss.map(([k,v])=>`<div class="yrr"><span><b>${k}</b></span><b class="mono">${v} ${L('van','of')} ${n}</b></div>`).join('')}</div>${live?`<p class="yrtx" style="margin-top:8px">${L('Je hoeft niet alles aan te vullen. Begin met de grootste trades, die bepalen het beeld.','You do not have to complete everything. Start with the largest trades, they shape the picture.')}</p><button class="btn btn-g" data-yrtodo>${ic('edit',16)} ${L('Grootste eerst aanvullen','Complete largest first')}</button>`:''}</div>`:'';
+  const fr=R.F.reduce((s,x)=>s+ +x.r,0), fp=R.F.filter(x=>x.plan===true).length, fwB=live?`<div class="box ${R.todo.length?'c6':'c12'}"><div class="boxh"><h3>${L('Je forwardtest','Your forward test')}</h3></div>${R.F.length?`<div class="yrbig mono ${col(fr)}">${fR(fr,2)}</div><p class="yrtx">${L(`${T(R.F.length)}, ${R.F.filter(x=>x.r>0).length} met winst en ${fp} volgens plan.`,`${T(R.F.length)}, ${R.F.filter(x=>x.r>0).length} won and ${fp} by the plan.`)}${R.F.length<FWD_N?' '+L(`Een goed begin, maar pas na ongeveer ${FWD_N} trades weet je of het geen geluk is.`,`A good start, but only after about ${FWD_N} trades do you know it is not luck.`):''}</p>`:`<p class="yrtx">${L('Geen afgeronde forward-trades in dit jaar.','No completed forward trades this year.')}</p>`}<button class="btn btn-g" data-jp="fwd">${L('Naar je forwardtest','Go to your forward test')}</button></div>`:'';
+  /* voorstel */
+  const show=live&&y+1>=new Date().getFullYear(), GP=show?yrGoals(A,R,M):[], money=show?glAll().filter(x=>x.k==='goal'&&x.per===String(y+1)&&x.type==='auto'&&glMoney(x.m)).length:0;
+  const gb=show?`<div class="box c12"><div class="boxh"><h3>${L('Voorstel voor je doelen in ','Suggested goals for ')}${y+1}</h3><button class="link" data-yrgoals="${y+1}">${L('Naar je doelen','Go to your goals')} ›</button></div>
+    <p class="yrtx">${money?L(`Je hebt al ${money} ${money===1?'gelddoel':'gelddoelen'} voor ${y+1}. Deze doelen gaan over hoe je handelt, want dat heb je zelf in de hand.`,`You already have ${money} money ${money===1?'goal':'goals'} for ${y+1}. These goals are about how you trade, because that is what you control.`):L('Deze doelen gaan over hoe je handelt, want dat heb je zelf in de hand.','These goals are about how you trade, because that is what you control.')} ${L('Wat je toevoegt begint op privé en kun je daarna aanpassen.','What you add starts as private and can be changed afterwards.')}</p>
+    <div class="yrrows">${GP.map(g=>`<div class="yrr yrg2"><span><b>${esc(g.t)}</b><small>${esc(g.why)}</small></span>${g.have?`<span class="yrin">${ic('check',15)} ${L('Staat bij je doelen','In your goals')}</span>`:`<button class="btn btn-g" data-yradd="${g.k}">${ic('plus',15)} ${L('Toevoegen','Add')}</button>`}</div>`).join('')}</div></div>`:'';
+  return H+`<div class="jgrid">${hero}${kp}${bars}${mist}${setB}${mb}${fwB}${gb}</div>` }
+function bindReview(m){ m.querySelectorAll('[data-yrgo]').forEach(b=>b.onclick=()=>{ S.yr=yrDef(); S.page='year'; lsSet('twfj_page','year'); render(); m.scrollTop=0 });
+  m.querySelectorAll('[data-yrhide]').forEach(b=>b.onclick=()=>{ lsSet('twfj_yrb',b.dataset.yrhide); render() }); if(S.page!=='year') return;
+  const y=()=>{ const Y=yrList(acct()); return Y.includes(S.yr)?S.yr:yrDef() }; if(Date.now()-_glAt>15000) setTimeout(()=>glSync().then(()=>{ if(S.page==='year'&&$('#main [data-yradd]')&&!$('.ov,.tvsheet')){ const G=yrGoals(acct(),yrCalc(acct(),y()),v=>v); if([...document.querySelectorAll('#main [data-yradd]')].length!==G.filter(g=>!g.have).length) render() } }).catch(()=>{}),0);
+  m.querySelectorAll('[data-yr]').forEach(b=>b.onclick=()=>{ S.yr=+b.dataset.yr; render() });
+  m.querySelectorAll('[data-yrm2]').forEach(b=>b.onclick=()=>{ S.cal=new Date(y(),+b.dataset.yrm2,1); S.calY=false; S.page='calendar'; lsSet('twfj_page','calendar'); render(); m.scrollTop=0 });
+  m.querySelectorAll('[data-yrgoals]').forEach(b=>b.onclick=()=>{ S.glPer=b.dataset.yrgoals; S.page='goals'; lsSet('twfj_page','goals'); render(); m.scrollTop=0 });
+  m.querySelectorAll('[data-yrtodo]').forEach(b=>b.onclick=()=>{ const q=yrCalc(acct(),y()).todo.map(t=>String(t.id)); if(q.length) openTrade(q[0],q) });
+  m.querySelectorAll('[data-yradd]').forEach(b=>b.onclick=async()=>{ const A=acct(), k=S.acct, R=yrCalc(A,y()), g=yrGoals(A,R,(v,o)=>fmtM(v,A.ccy,o)).find(x=>x.k===b.dataset.yradd); if(!g||g.have) return; b.disabled=true;
+    const ok=await glWrite(g.id,{id:g.id,k:'goal',per:String(R.y+1),t:g.t,why:g.why,type:g.type,done:false,pub:false,at:new Date().toISOString(),...(g.type==='auto'?{m:g.m,acct:k,target:g.target}:{})}); if(ok){ haptic('ok'); toast(L('Toegevoegd aan je doelen','Added to your goals'),g.t,'ok',2200) } const st=m.scrollTop; if(S.page==='year'){ render(); m.scrollTop=st } }) }
 
 /* ---------- Discipline ---------- */
 function ring(pct,col){ const r=62,c=2*Math.PI*r; return `<div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--panel2)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.max(0,Math.min(100,pct))/100)}"/></svg><div class="rv"><div><b>${Math.round(pct)}%</b><small>${L('plan gevolgd','plan followed')}</small></div></div></div>` }
@@ -10333,19 +10453,19 @@ function computeBt(){ const bt={sessions:[],accounts:{},loaded:true};
   D.bt=bt; if(S.acct.startsWith('bt:')&&!bt.sessions.some(s=>'bt:'+s.id===S.acct)) S.acct='live' }
 async function fetchBt(){ computeBt() }
 
-const JPAGES=[['overview','grid',()=>L('Overzicht','Overview')],['trades','list',()=>'Trades'],['plan','check',()=>'Plan'],['goals','flag',()=>L('Doelen','Goals')],['lab','flask',()=>'Trade Lab'],['fwd','rocket',()=>'Forwardtest'],['calendar','calendar',()=>L('Kalender','Calendar')],['stats','bars',()=>L('Statistieken','Statistics')],['diary','book',()=>L('Dagboek','Diary')],
+const JPAGES=[['overview','grid',()=>L('Overzicht','Overview')],['trades','list',()=>'Trades'],['plan','check',()=>'Plan'],['goals','flag',()=>L('Doelen','Goals')],['lab','flask',()=>'Trade Lab'],['fwd','rocket',()=>'Forwardtest'],['calendar','calendar',()=>L('Kalender','Calendar')],['year','star',()=>L('Jaaroverzicht','Year in review')],['stats','bars',()=>L('Statistieken','Statistics')],['diary','book',()=>L('Dagboek','Diary')],
   ['capital','coins',()=>L('Kapitaal','Capital')],['certs','trophy',()=>L('Certificaten','Certificates')],['discipline','target',()=>'Discipline'],['mt5','plug',()=>'MT5'],['settings','gear',()=>L('Instellingen','Settings')]];
 function go(p){ if(p==='backtest'){ openBacktest(); return } S.page=p; lsSet('twfj_page',p); window.TWF.go('journal') }
 function subnav(){ return `<div class="jsub">${acctSwitch()}${m5Pill()}<div class="jtabs">${JPAGES.map(([k,i,l])=>`<button data-jp="${k}" class="${S.page===k?'on':''}">${ic(i,16)}<span>${l()}</span></button>`).join('')}</div></div>` }
 function render(){ const m=$('#main'); if(!m) return;
   if(!ME){ m.innerHTML=`<div class="jpage"><div class="box empty"><div class="ei">${ic('book',24)}</div><h4>Journal</h4><div>${L('De Journal laadt…','Loading the Journal…')}</div></div></div>`; return }
   computeBt(); if(!JPAGES.some(p=>p[0]===S.page)) S.page='overview'; pageAcct(); $$('.acctpop').forEach(x=>x._close());
-  const pages={overview:pgOverview,trades:pgTrades,plan:pgPlan,goals:pgGoals,lab:pgLab,fwd:pgFwd,calendar:pgCalendar,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
+  const pages={overview:pgOverview,trades:pgTrades,plan:pgPlan,goals:pgGoals,lab:pgLab,fwd:pgFwd,calendar:pgCalendar,year:pgReview,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
   m.innerHTML=`<div class="jpage">${subnav()}${(pages[S.page]||pgOverview)()}</div>`;
   m.querySelectorAll('[data-asw]').forEach(b=>b.onclick=()=>b.id==='acctBtn'?openAcctPicker(b):switchAcct(b.dataset.asw)); m.querySelectorAll('.jpage [data-fwbal]').forEach(b=>b.onclick=editFwdBal);
   m.querySelectorAll('[data-jp]').forEach(b=>b.onclick=()=>{ S.page=b.dataset.jp; lsSet('twfj_page',S.page); render(); m.scrollTop=0 });
   const jt=m.querySelector('.jtabs'), on=jt&&jt.querySelector('.on'); if(on) jt.scrollLeft=Math.max(0,on.offsetLeft-(jt.clientWidth-on.offsetWidth)/2);
-  bindPage(m); bindDiary(m); if(S.page==='plan'){ bindPlan(m); bindGuard(m) } if(S.page==='goals') bindGoals(m); if(S.page==='lab') bindLab(m); bindOrion(m); if(S.page==='fwd') bindFwdPage(m);
+  bindPage(m); bindDiary(m); if(S.page==='plan'){ bindPlan(m); bindGuard(m) } if(S.page==='goals') bindGoals(m); bindReview(m); if(S.page==='lab') bindLab(m); bindOrion(m); if(S.page==='fwd') bindFwdPage(m);
   /* v12.9: weekblokken, weekrapport, filters wissen, MT5-lampje */
   m.querySelectorAll('[data-wk]').forEach(h=>{ const tg=()=>{ const w=h.dataset.wk, open=h.parentElement.classList.contains('open'); S.wkO[w]=!open; render() }; h.onclick=e=>{ if(e.target.closest('[data-wr]')) return; tg() }; h.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg() } } });
   m.querySelectorAll('[data-wr]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openWeekReport(b.dataset.wr) });
