@@ -2575,7 +2575,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.6', BUILD: '2026-12-25'
+  VERSION: 'v14.7', BUILD: '2026-12-25'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3070,6 +3070,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.7':{nl:['Nieuw in je Journal: Klaar voor live? Je forwardtest staat naast je live trades, in R. Kies zelf je eisen, zoals het aantal trades, je gemiddelde R of het deel volgens plan, en zie welke je hebt gehaald.','Orion kent je eisen, zodat zijn antwoord past bij wat jij hebt gekozen.'],en:['New in your Journal: Ready for live? Your forward test next to your live trades, in R. Choose your own requirements, such as number of trades, average R or share by the plan, and see which ones you have met.','Orion knows your requirements, so his answer matches what you chose.']},
   'v14.6':{nl:['De dagbewaker stuurt nu een melding naar je iPhone als je een eigen grens bereikt: verlies per dag, verliezen op rij of aantal trades. Ook als TWF dicht is.','Hij kijkt elke minuut naar je binnengekomen MT5-trades en meldt elke grens één keer per dag. Uitzetten kan bij Instellingen → Meldingen.'],en:['The day guard now sends a notification to your iPhone when you reach one of your own limits: loss per day, losses in a row or number of trades. Even when TWF is closed.','It checks your incoming MT5 trades every minute and reports each limit once a day. Turn it off in Settings → Notifications.']},
   'v14.5':{nl:['Doelen lopen nu vanzelf mee met je trades. Kies bij een doel voor Automatisch en dan winst, saldo, uitbetaald, trades volgens plan, winrate of gemiddelde R. Je kiest ook welke rekening telt.','Zelf een getal bijhouden of afvinken kan nog steeds.'],en:['Goals now follow your trades automatically. Choose Automatic for a goal and then profit, balance, paid out, trades by plan, win rate or average R. You also choose which account counts.','You can still track a number yourself or tick a goal off.']},
   'v14.4':{nl:['Nieuw in je Journal: Doelen. Leg je plan en je doelen vast per jaar, of onder Altijd voor wat elk jaar geldt. Vink een doel af of houd een getal bij met een voortgangsbalk.','Privé of openbaar: per plan en per doel kies je of Orion het mag lezen. Alles begint op privé.'],en:['New in your Journal: Goals. Write down your plan and goals per year, or under Always for what applies every year. Tick off a goal or track a number with a progress bar.','Private or public: for each plan and goal you choose whether Orion may read it. Everything starts as private.']},
