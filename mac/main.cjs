@@ -139,6 +139,27 @@ ipcMain.on('twf:bg', (e, c) => {
 });
 const bringFront = () => { if (main && !main.isDestroyed()) { if (main.isMinimized()) main.restore(); main.show(); main.focus(); } else createMain(); };
 
+// ---------------------------------------------------------------- kopie van de back-up op deze Mac
+// De site geeft de wekelijkse back-up door; de app bewaart hem in ~/TWF back-ups (thuismap: daar vraagt macOS geen toestemming voor).
+// De app bepaalt zelf de map en de naam, overschrijft alleen dezelfde back-up en gooit nooit iets weg.
+const BACKUPS = () => path.join(app.getPath('home'), 'TWF back-ups');
+const backupFiles = () => { try { return fs.readdirSync(BACKUPS()).filter((f) => /^twf-backup-\d{4}-\d{2}-\d{2}-\d+\.json$/.test(f)).sort(); } catch (_) { return []; } };
+const ownPage = (e) => { if (!e.senderFrame || !isOwn(e.senderFrame.url)) throw new Error('niet toegestaan'); };
+ipcMain.handle('twf:backup-list', (e) => { ownPage(e); return backupFiles(); });
+ipcMain.handle('twf:backup-save', (e, day, id, text) => {
+  ownPage(e);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !/^\d{1,15}$/.test(id) || typeof text !== 'string' || text.length > 100e6 || JSON.parse(text).app !== 'TWF') throw new Error('geen geldige back-up');
+  const name = `twf-backup-${day}-${id}.json`, file = path.join(BACKUPS(), name);
+  fs.mkdirSync(BACKUPS(), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(file + '.tmp', text, { mode: 0o600 }); fs.renameSync(file + '.tmp', file); // nooit een half bestand
+  return name;
+});
+ipcMain.handle('twf:backup-show', (e) => {
+  ownPage(e); const f = backupFiles().pop();
+  if (f) shell.showItemInFolder(path.join(BACKUPS(), f));
+  return !!f;
+});
+
 // ---------------------------------------------------------------- toestemmingen (meldingen, klembord, volledig scherm)
 function permissions() {
   // toestemming geldt per site (origin = https://twfapp.github.io, zonder /twf/)
