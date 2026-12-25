@@ -140,9 +140,9 @@ ipcMain.on('twf:bg', (e, c) => {
 const bringFront = () => { if (main && !main.isDestroyed()) { if (main.isMinimized()) main.restore(); main.show(); main.focus(); } else createMain(); };
 
 // ---------------------------------------------------------------- kopie van de back-up op deze Mac
-// De site geeft de wekelijkse back-up door; de app bewaart hem in ~/TWF back-ups (thuismap: daar vraagt macOS geen toestemming voor).
+// De site geeft de wekelijkse back-up door; de app bewaart hem in ~/twf/TWF back-ups (gekozen door Floris; buiten Documenten vraagt macOS geen toestemming).
 // De app bepaalt zelf de map en de naam, overschrijft alleen dezelfde back-up en gooit nooit iets weg.
-const BACKUPS = () => path.join(app.getPath('home'), 'TWF back-ups');
+const BACKUPS = () => path.join(app.getPath('home'), 'twf', 'TWF back-ups');
 const backupFiles = () => { try { return fs.readdirSync(BACKUPS()).filter((f) => /^twf-backup-\d{4}-\d{2}-\d{2}-\d+\.json$/.test(f)).sort(); } catch (_) { return []; } };
 const ownPage = (e) => { if (!e.senderFrame || !isOwn(e.senderFrame.url)) throw new Error('niet toegestaan'); };
 ipcMain.handle('twf:backup-list', (e) => { ownPage(e); return backupFiles(); });
