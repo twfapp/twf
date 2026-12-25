@@ -296,7 +296,7 @@ async function readChart(key, body, deadline) {
   throw last;
 }
 // Kies automatisch de beste beschikbare (gratis) Flash-modellen; lijst wordt per instantie 6 uur bewaard.
-// v14.6: zoeken op internet via zoekdiensten die zonder sleutel of account mogen: Parallel, met Keenable als reserve.
+// v14.7.1: zoeken op internet via zoekdiensten die zonder sleutel of account mogen: Parallel, met Keenable als reserve.
 // Zoeken met Google zit niet meer in de gratis Gemini-versie (2.5 = 404 voor nieuwe sleutels, 3.x = 429).
 // Alleen de zoekvraag gaat naar buiten: geen gebruiker, geen tradedata.
 const clean = (v, n)=>String(v ?? "").replace(/`/g, "'").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim().slice(0, n);
