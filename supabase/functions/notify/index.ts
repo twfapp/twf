@@ -74,8 +74,29 @@ async function journaledToday(uid: string, tz: string, day: string, fwd: Any[]) 
   return { any, trades };
 }
 
+// ---------- dagbewaker: posities op hetzelfde idee ----------
+// Zelfde paar en richting, geopend én gesloten binnen 5 minuten na elkaar, en geopend terwijl de vorige nog liep.
+// Wie na een verlies meteen opnieuw instapt, doet dus een nieuwe trade. Gelijk aan sameIdea in index.html.
+const IDEA_MS = 5 * 60000;
+function sameIdea(list: Any[]) {
+  const out: Any[] = [], open: Any[] = [];
+  const rows = list.map((t) => ({ t, o: t.open_time && !t.grouped ? +new Date(t.open_time) : NaN, c: +new Date(t.date) }));
+  rows.filter((r) => isNaN(r.o)).forEach((r) => out.push(r.t));
+  for (const r of rows.filter((x) => !isNaN(x.o)).sort((a, b) => a.o - b.o || a.c - b.c)) {
+    const key = r.t.pair + "|" + (/short|sell/i.test(r.t.dir || "") ? "short" : "long");
+    const g = open.find((x) => x.key === key && r.o - x.o <= IDEA_MS && r.o < Math.min(...x.c) && x.c.some((c: number) => Math.abs(c - r.c) <= IDEA_MS));
+    if (g) { g.o = r.o; g.c.push(r.c); g.m.push(r.t); } else open.push({ key, o: r.o, c: [r.c], m: [r.t] });
+  }
+  for (const g of open) {
+    const last = g.m.reduce((a: Any, b: Any) => (+new Date(b.date) > +new Date(a.date) ? b : a));
+    out.push(g.m.length < 2 ? g.m[0] : { ...last, pnl: g.m.reduce((s: number, t: Any) => s + t.pnl, 0), open_time: g.m[0].open_time });
+  }
+  return out;
+}
+
 // ---------- dagbewaker: welke eigen grenzen zijn vandaag bereikt? ----------
-// Zelfde telling als guardState in index.html: trades die vandaag open of dicht gingen, samengevoegde trades tellen als één.
+// Zelfde telling als guardState in index.html: trades die vandaag open of dicht gingen, samengevoegde trades en
+// posities op hetzelfde idee (sameIdea) tellen als één.
 // Pas je hier iets aan, doe het daar dan ook. De harde stop per trade is geen reden om te stoppen en geeft dus geen melding.
 function guardStops(trades: Any[], groups: Any[], g: Any, tz: string, day: string, sym: string, T: (nl: string, e: string) => string) {
   const on = (d: unknown) => !!d && !isNaN(+new Date(String(d))) && local(new Date(String(d)), tz).day === day;
@@ -84,10 +105,10 @@ function guardStops(trades: Any[], groups: Any[], g: Any, tz: string, day: strin
     const m = (G.ids || []).map((i: unknown) => byId.get(String(i))).filter(Boolean).sort((a: Any, b: Any) => +new Date(a.date) - +new Date(b.date));
     if (m.length < 2) continue;
     m.forEach((t: Any) => used.add(String(t.id)));
-    list.push({ pnl: m.reduce((s: number, t: Any) => s + t.pnl, 0), date: m[m.length - 1].date, open_time: m[0].open_time || m[0].date });
+    list.push({ pnl: m.reduce((s: number, t: Any) => s + t.pnl, 0), date: m[m.length - 1].date, open_time: m[0].open_time || m[0].date, grouped: true });
   }
   trades.forEach((t) => { if (!used.has(String(t.id))) list.push(t); });
-  const td = list.filter((t) => on(t.open_time || t.date) || on(t.date)).sort((a, b) => +new Date(a.date) - +new Date(b.date));
+  const td = sameIdea(list).filter((t) => on(t.open_time || t.date) || on(t.date)).sort((a, b) => +new Date(a.date) - +new Date(b.date));
   // afronden op centen, anders mist 19,999999 de grens van 20
   const n = td.length, net = Math.round(td.reduce((s, t) => s + t.pnl, 0) * 100) / 100;
   let streak = 0; for (let i = n - 1; i >= 0 && td[i].pnl < 0; i--) streak++;
