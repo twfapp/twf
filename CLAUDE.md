@@ -3,6 +3,14 @@
 Statische web-app: `index.html` + `sw.js` (service worker) + `manifest.webmanifest` + iconen. Live op https://twfapp.github.io/twf/.
 Data en login via Supabase (online). Geen eigen server.
 
+## Back-up
+
+- Elke zondag 02:30 UTC maakt pg_cron (`twf-backup`) per gebruiker een kopie in `public.backups`; bron:
+  `supabase/migrations/20261225_automatische_backup.sql`. Scherm: Instellingen > Back-up (`bk...` in `index.html`).
+- Nieuwe soorten in `bt_items` gaan vanzelf mee. Een nieuwe tabel met gegevens van de gebruiker moet je zelf toevoegen
+  aan `private.backup_collect` en `private.backup_apply`.
+- Terugzetten verwijdert nooit iets en overschrijft rekeningen/instellingen van de MT5-koppeling niet. Foto's zitten er niet in.
+
 ## Mac-app (TWF.app)
 
 - `TWF.app` = echte Mac-app (Electron 38.8.6, net als ShowCue en RigView; sinds 13-12-2026). Alleen voor de eigen Mac (Intel, x64),
