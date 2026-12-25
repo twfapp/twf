@@ -2610,7 +2610,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.10.2', BUILD: '2026-12-25'
+  VERSION: 'v14.10.3', BUILD: '2026-12-25'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3105,6 +3105,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.10.3':{nl:['De menubalk links gaat nu altijd mee als je via een knop naar een andere pagina gaat, zoals Naar je doelen of een maand in het jaaroverzicht.'],en:['The left menu now always follows when a button takes you to another page, such as Go to your goals or a month in the year in review.']},
   'v14.10.2':{nl:['De wekelijkse kopie van je back-up op de Mac komt in je twf-map, in TWF back-ups.'],en:['The weekly copy of your backup on the Mac goes into your twf folder, in TWF back-ups.']},
   'v14.10.1':{nl:['De dagbewaker telt posities op hetzelfde idee nu als één trade: zelfde paar en richting, en binnen 5 minuten na elkaar geopend én gesloten. Stap je na een verlies opnieuw in, dan telt dat als een nieuwe trade.'],en:['The day guard now counts positions on the same idea as one trade: same pair and direction, opened and closed within 5 minutes of each other. Getting back in after a loss counts as a new trade.']},
   'v14.10':{nl:['De TWF-app op je Mac bewaart nu elke week ook een kopie van je back-up, in je twf-map, in TWF back-ups. Je vindt hem via Instellingen > Back-up.'],en:['The TWF app on your Mac now also keeps a copy of your weekly backup, in your twf folder, in TWF back-ups. Find it under Settings > Backup.']},
@@ -3562,6 +3563,10 @@ function renderSide(){
   const p=profile(); $('#profName').textContent=p.name||'—';
   $('#avatar').firstChild.nodeValue=p.photo?'':(p.name||'?').trim().charAt(0).toUpperCase(); $('#avatar').style.backgroundImage=p.photo?`url(${p.photo})`:''; $('#avatar').classList.toggle('ph',!!p.photo); applyAccent(); applyColors();
   const b=$('#tierBadge'); b.textContent=p.tier==='elite'?'Elite':'Institute'; b.classList.toggle('elite',p.tier==='elite');
+  markNav();
+}
+/* v14.10.3: gekozen knop in de menubalk; de Journal roept dit ook aan als hij zelf van pagina wisselt */
+function markNav(){
   const jp=S.page==='journal'&&JX()?JX().page():null, ar=areaOf(S.page);
   document.querySelectorAll('#app [data-go]').forEach(x=>x.classList.toggle('on',x.dataset.go===S.page&&(!x.dataset.jp||x.dataset.jp===jp)));
   document.querySelectorAll('#tabbar [data-go]').forEach(x=>x.classList.toggle('on',x.dataset.go==='testing'?ar==='backtest':x.dataset.go===S.page));
@@ -3595,7 +3600,7 @@ let _jLoading=null;
 function journalLoad(force){ const J=JX(); if(!J) return Promise.resolve(false); if(_jLoading&&!force) return _jLoading;
   _jLoading=J.load().catch(e=>{ console.warn('journal',e); return false }).then(ok=>{ if(['home','journal','relive'].includes(S.page)&&!SX&&!document.querySelector('.ov,.tvsheet')) render(); return ok }); return _jLoading }
 function go(p,jp){ closeSheet(); if(p==='backtest') p='testing'; if(p==='journal'&&jp&&JX()) JX().setPage(jp); S.page=p; S._rk=''; render(); }
-window.TWF={ go:p=>{ go(p) }, render:()=>render(), ai:(q,o)=>aiOpen(q,o), aiTeam:()=>aiTeam() };
+window.TWF={ go:p=>{ go(p) }, render:()=>render(), markNav:()=>markNav(), ai:(q,o)=>aiOpen(q,o), aiTeam:()=>aiTeam() };
 
 /* ----- Home ----- */
 function sparkSvg(pts,col){ if(!pts||pts.length<2) return ''; const W=300,H=64, xs=pts.map(p=>p.t), ys=pts.map(p=>p.v), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
@@ -10636,7 +10641,7 @@ function go(p){ if(p==='backtest'){ openBacktest(); return } S.page=p; lsSet('tw
 function subnav(){ return `<div class="jsub">${acctSwitch()}${m5Pill()}<div class="jtabs">${JPAGES.map(([k,i,l])=>`<button data-jp="${k}" class="${S.page===k?'on':''}">${ic(i,16)}<span>${l()}</span></button>`).join('')}</div></div>` }
 function render(){ const m=$('#main'); if(!m) return;
   if(!ME){ m.innerHTML=`<div class="jpage"><div class="box empty"><div class="ei">${ic('book',24)}</div><h4>Journal</h4><div>${L('De Journal laadt…','Loading the Journal…')}</div></div></div>`; return }
-  computeBt(); if(!JPAGES.some(p=>p[0]===S.page)) S.page='overview'; pageAcct(); $$('.acctpop').forEach(x=>x._close());
+  computeBt(); if(!JPAGES.some(p=>p[0]===S.page)) S.page='overview'; pageAcct(); window.TWF.markNav(); $$('.acctpop').forEach(x=>x._close());
   const pages={overview:pgOverview,trades:pgTrades,plan:pgPlan,goals:pgGoals,lab:pgLab,fwd:pgFwd,ready:pgReady,calendar:pgCalendar,year:pgReview,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
   m.innerHTML=`<div class="jpage">${subnav()}${(pages[S.page]||pgOverview)()}</div>`;
   m.querySelectorAll('[data-asw]').forEach(b=>b.onclick=()=>b.id==='acctBtn'?openAcctPicker(b):switchAcct(b.dataset.asw)); m.querySelectorAll('.jpage [data-fwbal]').forEach(b=>b.onclick=editFwdBal);
@@ -10826,7 +10831,7 @@ window.TWFJ={ goalsInfo, goalsSync:glSync, planInfo:()=>{ const T=r=>r.map(x=>x.
 <script>
 /* v13.2.1: gekozen knop in de menubalk rustig in beeld schuiven als hij buiten beeld staat */
 (function(){ var n=document.querySelector('#nav'), last=null, tm; if(!n) return;
-  function show(){ var b=n.querySelector('button.on'); if(!b||!n.clientHeight||b===last) return; var first=!last; last=b;
+  function show(){ var b=n.querySelector('button.on'); if(!b){ if(last) last=0; return } if(!n.clientHeight||b===last) return; var first=last===null; last=b;
     var r=b.getBoundingClientRect(), v=n.getBoundingClientRect(); if(r.top>=v.top+8&&r.bottom<=v.bottom-24) return;
     b.scrollIntoView({block:first?'center':'nearest',behavior:first||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}) }
   new MutationObserver(function(){ clearTimeout(tm); tm=setTimeout(show,30) }).observe(n,{subtree:true,attributes:true,attributeFilter:['class']});
