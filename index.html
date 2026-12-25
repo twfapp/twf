@@ -2610,7 +2610,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.10.1', BUILD: '2026-12-25'
+  VERSION: 'v14.10.2', BUILD: '2026-12-25'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3105,8 +3105,9 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.10.2':{nl:['De wekelijkse kopie van je back-up op de Mac komt in je twf-map, in TWF back-ups.'],en:['The weekly copy of your backup on the Mac goes into your twf folder, in TWF back-ups.']},
   'v14.10.1':{nl:['De dagbewaker telt posities op hetzelfde idee nu als één trade: zelfde paar en richting, en binnen 5 minuten na elkaar geopend én gesloten. Stap je na een verlies opnieuw in, dan telt dat als een nieuwe trade.'],en:['The day guard now counts positions on the same idea as one trade: same pair and direction, opened and closed within 5 minutes of each other. Getting back in after a loss counts as a new trade.']},
-  'v14.10':{nl:['De TWF-app op je Mac bewaart nu elke week ook een kopie van je back-up, in de map TWF back-ups in je thuismap. Je vindt hem via Instellingen > Back-up.'],en:['The TWF app on your Mac now also keeps a copy of your weekly backup, in the folder TWF back-ups in your home folder. Find it under Settings > Backup.']},
+  'v14.10':{nl:['De TWF-app op je Mac bewaart nu elke week ook een kopie van je back-up, in je twf-map, in TWF back-ups. Je vindt hem via Instellingen > Back-up.'],en:['The TWF app on your Mac now also keeps a copy of your weekly backup, in your twf folder, in TWF back-ups. Find it under Settings > Backup.']},
   'v14.9':{nl:['Nieuw in je Journal: Jaaroverzicht. Je beste maand, je duurste fout, je beste setup en je forwardtest van dit jaar op één pagina.','Onderaan staat een voorstel voor je doelen voor volgend jaar, berekend uit je eigen trades. Met één tik zet je een doel erbij; het begint op privé.','Waar gegevens ontbreken zie je dat ook, met een knop om je grootste trades eerst aan te vullen.'],en:['New in your Journal: Year in review. Your best month, costliest mistake, best setup and forward test of this year on one page.','At the bottom are suggested goals for next year, based on your own trades. Add a goal with one tap; it starts as private.','Where data is missing you can see that too, with a button to complete your largest trades first.']},
   'v14.8.1':{nl:['Orion kan weer op internet zoeken. Vraag bijvoorbeeld naar het goudnieuws van vandaag; je krijgt een antwoord met links naar de bronnen.','Alleen de zoekvraag gaat naar de zoekdienst, niet de rest van je chat.'],en:['Orion can search the web again. Ask for today\'s gold news, for example; you get an answer with links to the sources.','Only the search question goes to the search service, not the rest of your chat.']},
   'v14.8':{nl:['TWF maakt nu elke week vanzelf een back-up van je trades, dagboek, doelen, plan, forwardtest, backtests en Orion-chats, ook als de app dicht is. Je vindt ze bij Instellingen > Back-up.','Iets kwijt of per ongeluk veranderd? Kies een back-up en je ziet eerst wat er mist of anders is. Terugzetten verwijdert nooit iets.','De download bevat nu ook je trades, dagboek en doelen. Die zaten er eerst niet in.'],en:['TWF now makes a weekly backup of your trades, diary, goals, plan, forward test, backtests and Orion chats by itself, even when the app is closed. Find them under Settings > Backup.','Lost something or changed it by accident? Pick a backup and you first see what is missing or different. Restoring never deletes anything.','The download now also contains your trades, diary and goals. Those were not included before.']},
@@ -5223,7 +5224,7 @@ function bkHtml(ROW){ const L=bkL, file=ROW(L('Terugzetten uit een bestand','Res
 /* inhoud van een back-upbestand; de MT5-sleutel en je pincode horen niet in een los bestand */
 async function bkFile(r){ const {data,error}=await DB.sb.from('backups').select('data').eq('id',r.id).single(); if(error) throw error; const d=data.data;
   (d.live_accounts||[]).forEach(x=>delete x.api_key); (d.settings||[]).forEach(x=>{ delete x.api_key; delete x.lock_pin }); return {app:'TWF',format:2,version:CFG.VERSION,exported:r.created_at,data:d} }
-/* Mac-app (vanaf 1.1.0): de laatste automatische back-up ook als bestand op de Mac, in ~/TWF back-ups. Kijkt bij het inloggen en daarna elk uur. */
+/* Mac-app (vanaf 1.1.0): de laatste automatische back-up ook als bestand op de Mac, in ~/twf/TWF back-ups. Kijkt bij het inloggen en daarna elk uur. */
 let _bkMac=false;
 async function bkMac(){ const M=window.twfBackup; if(!M||!DB.sb||!DB.uid||_bkMac) return; _bkMac=true; const u=DB.uid;
   try{ const {data,error}=await DB.sb.from('backups').select('id,created_at').eq('user_id',u).eq('reason','auto').order('created_at',{ascending:false}).limit(1); if(error) throw error; const r=data[0];
@@ -5231,7 +5232,7 @@ async function bkMac(){ const M=window.twfBackup; if(!M||!DB.sb||!DB.uid||_bkMac
   catch(e){ console.warn('back-up op de Mac',e) } finally{ _bkMac=false } }
 if(window.twfBackup) setInterval(bkMac,36e5);
 async function bkMacRow(m){ const L=bkL, el=m.querySelector('#bkMacT'); if(!el) return; await bkMac(); let f=[]; try{ f=await window.twfBackup.list() }catch(e){}
-  const d=f.length?f[f.length-1].slice(11,21):''; el.textContent=d?L(`Elke week vanzelf, in de map TWF back-ups in je thuismap. Laatste: ${new Date(d+'T12:00:00').toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'})}.`,`Every week by itself, in the folder TWF back-ups in your home folder. Last: ${new Date(d+'T12:00:00').toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'})}.`):L('Er staat nog geen kopie op deze Mac.','There is no copy on this Mac yet.');
+  const d=f.length?f[f.length-1].slice(11,21):''; el.textContent=d?L(`Elke week vanzelf, in je twf-map, in TWF back-ups. Laatste: ${new Date(d+'T12:00:00').toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'})}.`,`Every week by itself, in your twf folder, in TWF back-ups. Last: ${new Date(d+'T12:00:00').toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'})}.`):L('Er staat nog geen kopie op deze Mac.','There is no copy on this Mac yet.');
   const b=m.querySelector('#bkMacB'); b.disabled=!d; b.onclick=()=>window.twfBackup.show().catch(bkErr) }
 function bkSave(name,obj){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),10000) }
 const bkErr=e=>toast(bkL('Dat is niet gelukt','That did not work'),(e&&e.message)||String(e),'bad');
