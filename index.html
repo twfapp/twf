@@ -2274,8 +2274,15 @@ body .ov.stv.on{opacity:1}
 :where(.jpage,.jx) .gln .ok{color:var(--pos)}
 :where(.jpage,.jx) .gl2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 :where(.jpage,.jx) .glam{grid-template-columns:1fr 1fr}
+:where(.jpage,.jx) .glgrid{align-items:start}
 :where(.jpage,.jx) .glcol{display:flex;flex-direction:column;gap:18px}
-:where(.jpage,.jx) .glcol .glh{flex-wrap:nowrap}
+@media(max-width:1180px){ /* onder elkaar: plan, tradingdoelen, algemene doelen */
+  .jpage .glgrid .glcol{display:contents}
+  .jpage .glgrid .box{grid-column:1/-1}
+  .jpage .glgrid [data-glbox=""]{order:1}
+  .jpage .glgrid [data-glbox="life"]{order:2}
+}
+:where(.jpage,.jx) .glcol [data-glbox] .glh{flex-wrap:nowrap}
 :where(.jpage,.jx) .glcol .glh .muted{white-space:nowrap}
 :where(.jpage,.jx) .glmore{display:none}
 @media(max-width:900px){
@@ -2650,7 +2657,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.12', BUILD: '2026-12-26'
+  VERSION: 'v14.12.1', BUILD: '2026-12-26'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3145,6 +3152,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.12.1':{nl:['Doelen: je plan is nu zo hoog als je eigen tekst. Je algemene doelen staan er meteen onder.'],en:['Goals: your plan is now as tall as your own text. Your general goals sit right below it.']},
   'v14.12':{nl:['Tijdelijke overzichten ruimen zichzelf op: het Jaaroverzicht is er tot en met 7 januari en verdwijnt daarna. Je gegevens blijven gewoon staan.','Nieuw: na elk kwartaal staat er een week lang een kwartaaloverzicht klaar. Met Afspelen bekijk je het als een filmpje.','En af en toe ligt er iets voor je klaar. Wat en wanneer, dat merk je vanzelf. Uitzetten kan bij Instellingen > Weergave.'],en:['Temporary reviews clean up after themselves: the Year in review is there until 7 January and then disappears. Your data stays.','New: after every quarter a quarterly review is ready for one week. Press Play to watch it as a short film.','And now and then something will be waiting for you. What and when, you will find out. Turn it off under Settings > Appearance.']},
   'v14.11.1':{nl:['Doelen op je iPhone: per vak zie je één doel, met daaronder Toon alle doelen.'],en:['Goals on your iPhone: each box shows one goal, with Show all goals below it.']},
   'v14.11':{nl:['Bij Doelen staat nu een apart vak voor algemene doelen: alles wat niet met traden te maken heeft, zoals iets kopen, leren of bereiken. Ook hier kies je per doel privé of openbaar voor Orion.'],en:['Goals now has a separate box for general goals: anything that is not about trading, such as something to buy, learn or achieve. Here too you choose private or public for Orion per goal.']},
@@ -9495,14 +9503,15 @@ function pgGoals(){ const per=glPer(), all=glAll().filter(x=>x.per===per), plan=
   const row=g=>{ const c=g.type==='auto'?glCalc(g):null, d=c?c.done:glDone(g), num=g.type==='num'||!!c, pct=c?c.pct:num&&g.target>0?Math.max(0,Math.min(100,(+g.cur||0)/g.target*100)):0;
     return `<div class="glr ${d?'done':''}">${num?`<span class="glc num" aria-hidden="true">${ic(d?'check':'bars',d?14:18)}</span>`:`<button class="glc" data-glck="${esc(g.id)}" aria-pressed="${d}" aria-label="${d?L('Weer openzetten','Reopen'):L('Gehaald','Reached')}: ${esc(g.t)}">${ic('check',14)}</button>`}
      <button class="glt" data-gled="${esc(g.id)}"><b>${esc(g.t)}</b>${g.why?`<small>${esc(g.why)}</small>`:''}${num?`<span class="glb"><i style="width:${pct.toFixed(1)}%"></i></span>${c?glLine(g,c):`<span class="gln"><span class="mono">${esc(glNum(g.cur,g.unit))} ${L('van','of')} ${esc(glNum(g.target,g.unit))}</span><b class="mono" style="font-size:13px">${Math.floor(pct)}%</b></span>`}`:''}</button>${glPv(g)}</div>` };
-  const box=(A,cat,title,icn,e1,e2)=>`<div class="box ${(S.glO||{})[cat]?'glopen':''}"><div class="glh"><h3>${title}</h3><span>${A.length?`<span class="muted" style="font-size:13.5px">${A.filter(glDone).length} ${L('van','of')} ${A.length} ${L('gehaald','reached')}</span><button class="ib" data-glnew="${cat}" title="${L('Doel toevoegen','Add goal')}" aria-label="${L('Doel toevoegen','Add goal')}: ${title}">${ic('plus',16)}</button>`:''}</span></div>
+  const box=(A,cat,title,icn,e1,e2)=>`<div class="box ${(S.glO||{})[cat]?'glopen':''}" data-glbox="${cat}"><div class="glh"><h3>${title}</h3><span>${A.length?`<span class="muted" style="font-size:13.5px">${A.filter(glDone).length} ${L('van','of')} ${A.length} ${L('gehaald','reached')}</span><button class="ib" data-glnew="${cat}" title="${L('Doel toevoegen','Add goal')}" aria-label="${L('Doel toevoegen','Add goal')}: ${title}">${ic('plus',16)}</button>`:''}</span></div>
      ${A.map(row).join('')||`<div class="empty glemp"><div class="ei">${ic(icn,22)}</div><h4>${e1}</h4><div>${e2}</div><button class="btn btn-g" data-glnew="${cat}">${L('Doel toevoegen','Add goal')}</button></div>`}${A.length>1?`<button class="glmore" data-glmore="${cat}" data-n="${A.length}" aria-expanded="${!!(S.glO||{})[cat]}">${glMoreT((S.glO||{})[cat],A.length)}</button>`:''}</div>`;
   return head(L('Plan & doelen','Plan & goals'),L('Waar werk je naartoe en hoe ga je dat doen? Per jaar, plus wat altijd geldt.','What are you working towards and how will you get there? Per year, plus what always applies.'),`${per===String(yrDef()+1)&&acct().kind==='live'&&yrTrades(acct(),yrDef()).length?`<button class="btn btn-g" data-yrgo>${ic('star',16)} ${L('Voorstel uit','Suggestions from')} ${yrDef()}</button>`:''}<button class="btn btn-p" data-glnew="">${ic('plus',16)} ${L('Nieuw doel','New goal')}</button>`)+
    `<div class="glper">${glPers().map(p=>`<button class="chip ${p===per?'on':''}" data-glper="${p}" aria-pressed="${p===per}">${glName(p)}</button>`).join('')}</div>
    <p class="glnote">${ic('lockc',15)}<span>${L('Alles begint op privé. Alleen wat jij op Openbaar zet, kan Orion lezen.','Everything starts as private. Orion can only read what you set to Public.')}</span></p>
-   <div class="jgrid"><div class="box c6"><div class="glh"><h3>${per==='always'?L('Mijn plan','My plan'):L('Mijn plan voor ','My plan for ')+per}</h3>${plan?`<span>${glPv(plan)}<button class="btn btn-g" data-glplan>${ic('edit',15)} ${L('Bewerken','Edit')}</button></span>`:''}</div>
+   <div class="jgrid glgrid"><div class="c6 glcol"><div class="box"><div class="glh"><h3>${per==='always'?L('Mijn plan','My plan'):L('Mijn plan voor ','My plan for ')+per}</h3>${plan?`<span>${glPv(plan)}<button class="btn btn-g" data-glplan>${ic('edit',15)} ${L('Bewerken','Edit')}</button></span>`:''}</div>
      ${plan?`<div class="dbody">${mdLite(plan.t).replace(/(<\/h\d>)(<br>)+/g,'$1').replace(/(<br>)+(<h\d>)/g,'$2')}</div>`:`<div class="empty"><div class="ei">${ic('edit',22)}</div><h4>${L('Nog geen plan','No plan yet')}</h4><div>${L('Schrijf op wat je wilt bereiken en hoe je dat gaat doen.','Write down what you want to achieve and how you will do it.')}</div><button class="btn btn-g" data-glplan>${L('Plan schrijven','Write plan')}</button></div>`}</div>
-    <div class="c6 glcol">${box(G.filter(g=>g.cat!=='life'),'',L('Tradingdoelen','Trading goals'),'flag',L('Nog geen tradingdoelen','No trading goals yet'),L('Vink ze af, houd zelf een getal bij of laat ze meelopen met je trades.','Tick them off, track a number or let them follow your trades.'))}${box(G.filter(g=>g.cat==='life'),'life',L('Algemene doelen','General goals'),'star',L('Nog geen algemene doelen','No general goals yet'),L('Alles buiten het traden, bijvoorbeeld iets wat je wilt kopen, leren of bereiken.','Anything outside trading, such as something you want to buy, learn or achieve.'))}</div></div>` }
+     ${box(G.filter(g=>g.cat==='life'),'life',L('Algemene doelen','General goals'),'star',L('Nog geen algemene doelen','No general goals yet'),L('Alles buiten het traden, bijvoorbeeld iets wat je wilt kopen, leren of bereiken.','Anything outside trading, such as something you want to buy, learn or achieve.'))}</div>
+    <div class="c6 glcol">${box(G.filter(g=>g.cat!=='life'),'',L('Tradingdoelen','Trading goals'),'flag',L('Nog geen tradingdoelen','No trading goals yet'),L('Vink ze af, houd zelf een getal bij of laat ze meelopen met je trades.','Tick them off, track a number or let them follow your trades.'))}</div></div>` }
 const glSeg=pub=>`<div class="field"><label>${L('Wie mag dit lezen?','Who may read this?')}</label><div class="seg2" data-glseg="pub"><button type="button" data-v="" class="${pub?'':'on'}">${ic('lockc',15)} ${L('Privé','Private')}</button><button type="button" data-v="1" class="${pub?'on':''}">${ic('eye',15)} ${L('Openbaar','Public')}</button></div><p class="glhint" data-glph></p></div>`;
 function glBind(p,st){ const hint=()=>{ const h=p.querySelector('[data-glph]'); if(h) h.textContent=st.pub?L('Orion leest dit mee als je hem iets vraagt.','Orion reads this when you ask him something.'):L('Alleen jij ziet dit. Orion krijgt het niet.','Only you see this. Orion does not get it.') }; hint();
   p.querySelectorAll('[data-glseg]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{ s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); if(s.dataset.glseg==='pub') st.pub=!!b.dataset.v; else if(s.dataset.glseg==='cat'){ st.cat=b.dataset.v; st.onCat() } else { st.type=b.dataset.v; p.querySelector('[data-glnum]').hidden=st.type!=='num'; p.querySelector('[data-glauto]').hidden=st.type!=='auto' } haptic(); hint() }));
