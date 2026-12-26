@@ -2311,7 +2311,7 @@ body .ov.stv.on{opacity:1}
 .jpage .tlm em{font-style:normal;color:var(--ink3)}
 .jpage .tlm.late em{color:var(--amber);font-weight:600}
 .jpage .tlk{display:inline-flex;align-items:center;gap:6px}
-.jpage .tlk::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+.jpage .tlk::before{content:"";width:9px;height:9px;border-radius:2.5px;background:var(--k)}
 .jpage .tln{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .jpage .tln>div{min-width:0}
 .jpage .tln small{display:block;color:var(--ink3);font-size:13px;margin-bottom:3px}
@@ -2320,28 +2320,30 @@ body .ov.stv.on{opacity:1}
 .jpage .tln div>span{display:block;color:var(--ink2);font-size:14px;margin-top:3px}
 .jpage .tln>b{font-size:20px;white-space:nowrap;color:var(--accent)}
 .jpage .tlw{margin:8px 0 0;font-size:13.5px;color:var(--amber)}
-.jpage .tlax{position:relative;margin:18px 8px 0;border-bottom:2px solid var(--line2)}
-.jpage .tld{position:absolute;width:15px;height:15px;margin:0 0 4px -7.5px;padding:0;border-radius:50%;border:0;background:var(--k);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.jpage .tlax{position:relative;margin:18px 8px 0;border-bottom:2px dashed color-mix(in srgb,var(--ink3) 65%,transparent)}
+.jpage .tld{position:absolute;width:15px;height:15px;margin:0 0 4px -7.5px;padding:0;border-radius:4px;border:0;background:var(--k);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s}
 .jpage .tld:hover{transform:scale(1.3);z-index:2}
 .jpage .tld::after{content:"";position:absolute;inset:-6px}
+.jpage .tld::before{content:"";position:absolute;left:calc(50% - 1px);top:100%;height:var(--h,0);border-left:2px dashed color-mix(in srgb,var(--ink3) 65%,transparent)}
 .jpage .tld.done{background:var(--pos)}
 .jpage .tld.late{background:var(--panel);border:3px solid var(--amber)}
-.jpage .tlnow{position:absolute;top:0;bottom:-2px;width:2px;margin-left:-1px;background:var(--ink3);border-radius:2px}
+.jpage .tlnow{position:absolute;top:0;bottom:0;margin-left:-1px;border-left:2px dashed var(--accent)}
 .jpage .tlmo{display:grid;grid-template-columns:repeat(12,1fr);margin:7px 8px 0;font-size:12.5px;color:var(--ink3);text-align:center}
 .jpage .tlmo .on{color:var(--ink);font-weight:700}
 .jpage .tll>*{position:relative;padding-left:0}
-.jpage .tll>*::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--line2)}
+.jpage .tll>*::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(color-mix(in srgb,var(--ink3) 65%,transparent) 0 5px,transparent 5px 10px)}
 .jpage .tll>:first-child::before{top:50%}
 .jpage .tll>:last-child::before{bottom:auto;height:22px}
 .jpage .tll .tlh{padding:16px 0 6px 38px;font-size:14px;font-weight:700;color:var(--ink)}
 .jpage .tll .tlh::first-letter{text-transform:uppercase}
 .jpage .tll .tlh:first-child{padding-top:4px}
 .jpage .tll .tli{border-top:0;padding:10px 0 12px}
+.jpage .gltl .glc{border-radius:8px}
 .jpage .tll .tli .glc{position:relative;background:var(--panel)}
 .jpage .tll .tli:not(.done) .glc.num{border-color:var(--line2)}
 .jpage .tll .tli.done .glc{background:var(--pos)}
 .jpage .tltd{padding:10px 0 10px 38px;font-size:13.5px;font-weight:600;color:var(--accent)}
-.jpage .tltd i{position:absolute;left:7px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--panel)}
+.jpage .tltd i{position:absolute;left:7px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:3.5px;background:var(--accent);box-shadow:0 0 0 4px var(--panel)}
 .jpage .tli.hit .glt{animation:tlhit 1.6s ease-out}
 @keyframes tlhit{0%,40%{background:var(--accentSoft);box-shadow:0 0 0 8px var(--accentSoft)}}
 @media(max-width:1180px){ .jpage .gltl [data-glbox="tl"]{order:1} .jpage .gltl [data-glbox="und"]{order:2} .jpage .gltl .glcol>.box:not([data-glbox]){order:3} }
@@ -2713,7 +2715,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.13', BUILD: '2026-12-26'
+  VERSION: 'v14.13.1', BUILD: '2026-12-26'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3208,6 +3210,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.13.1':{nl:['De tijdlijn bij Doelen heeft nu blokjes en stippellijntjes in plaats van rondjes.'],en:['The Goals timeline now uses blocks and dotted lines instead of circles.']},
   'v14.13':{nl:['Doelen heeft nu een tijdlijn. Bovenaan de pagina wissel je tussen Vakken en Tijdlijn, en op de tijdlijn kies je Alles, Doelen of Plan.','Je kunt elk doel een streefdatum geven en stappen uit je plan toevoegen. Je ziet meteen wat er als eerste aankomt en hoe lang je nog hebt.'],en:['Goals now has a timeline. Switch between Boxes and Timeline at the top of the page, and choose All, Goals or Plan on the timeline.','You can give every goal a target date and add steps from your plan. You see right away what comes first and how much time is left.']},
   'v14.12.1':{nl:['Doelen: je plan is nu zo hoog als je eigen tekst. Je algemene doelen staan er meteen onder.'],en:['Goals: your plan is now as tall as your own text. Your general goals sit right below it.']},
   'v14.12':{nl:['Tijdelijke overzichten ruimen zichzelf op: het Jaaroverzicht is er tot en met 7 januari en verdwijnt daarna. Je gegevens blijven gewoon staan.','Nieuw: na elk kwartaal staat er een week lang een kwartaaloverzicht klaar. Met Afspelen bekijk je het als een filmpje.','En af en toe ligt er iets voor je klaar. Wat en wanneer, dat merk je vanzelf. Uitzetten kan bij Instellingen > Weergave.'],en:['Temporary reviews clean up after themselves: the Year in review is there until 7 January and then disappears. Your data stays.','New: after every quarter a quarterly review is ready for one week. Press Play to watch it as a short film.','And now and then something will be waiting for you. What and when, you will find out. Turn it off under Settings > Appearance.']},
@@ -9574,7 +9577,7 @@ function glRow(g,tl,x=''){ const c=g.type==='auto'?glCalc(g):null, d=c?c.done:gl
 function glTime(per,G,plan,planBox){ const F=S.glF||'', A=G.filter(g=>!F||(F==='plan')===(g.k==='step')).map(g=>{ const d=glDone(g); return {g,d,w:glWhen(g,d)} }), T=A.filter(x=>x.w).sort((a,b)=>a.w.localeCompare(b.w)), U=A.filter(x=>!x.w).sort((a,b)=>a.d-b.d), td=dKey(new Date()), open=T.filter(x=>!x.d), nx=open.find(x=>x.w>=td), late=open.filter(x=>x.w<td).length, yr=per==='always'?0:+per;
   /* bolletjes die vlak bij elkaar vallen komen boven elkaar te staan */
   const pos=s=>{ const y0=Date.UTC(yr,0,1), y1=Date.UTC(yr+1,0,1); return (Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))+432e5-y0)/(y1-y0)*100 }, ln=[], gap=isPhone()?6:2;
-  const dots=yr?T.filter(x=>x.w.slice(0,4)===per).map(x=>{ const p=pos(x.w); let l=ln.findIndex(v=>p-v>=gap); if(l<0) l=ln.length<4?ln.push(0)-1:3; ln[l]=p; return `<button class="tld ${x.d?'done':x.w<td?'late':''}" data-tlgo="${esc(x.g.id)}" data-k="${glKind(x.g)}" style="left:${p.toFixed(2)}%;bottom:${l*19}px" title="${esc(x.g.t)} · ${glDate(x.w)}" aria-label="${esc(x.g.t)}, ${glDate(x.w)}">${x.d?ic('check',9):''}</button>` }).join(''):'';
+  const dots=yr?T.filter(x=>x.w.slice(0,4)===per).map(x=>{ const p=pos(x.w); let l=ln.findIndex(v=>p-v>=gap); if(l<0) l=ln.length<4?ln.push(0)-1:3; ln[l]=p; return `<button class="tld ${x.d?'done':x.w<td?'late':''}" data-tlgo="${esc(x.g.id)}" data-k="${glKind(x.g)}" style="left:${p.toFixed(2)}%;bottom:${l*19}px;--h:${l?4:0}px" title="${esc(x.g.t)} · ${glDate(x.w)}" aria-label="${esc(x.g.t)}, ${glDate(x.w)}">${x.d?ic('check',9):''}</button>` }).join(''):'';
   const strip=`<div class="box c12"><div class="tln">${nx?`<div><small>${L('Als eerste aan de beurt','Up next')}</small><button data-tlgo="${esc(nx.g.id)}">${esc(nx.g.t)}</button><span>${glDate(nx.w)}</span></div><b class="mono">${glLeft(nx.w)}</b>`:`<div><small>${glName(per)}</small><h3>${T.length&&!open.length?L('Alles op je tijdlijn is gehaald','Everything on your timeline is reached'):T.length?L('Er komt niets meer aan','Nothing else coming up'):L('Je tijdlijn is nog leeg','Your timeline is still empty')}</h3></div>`}</div>${late?`<p class="tlw">${late===1?L('Van 1 punt is de datum voorbij.','1 item is past its date.'):L(`Van ${late} punten is de datum voorbij.`,`${late} items are past their date.`)}</p>`:''}
     ${yr?`<div class="tlax" style="height:${Math.max(1,ln.length)*19+8}px">${td.slice(0,4)===per?`<i class="tlnow" style="left:${pos(td).toFixed(2)}%"></i>`:''}${dots}</div><div class="tlmo">${Array.from({length:12},(_,i)=>`<span class="${td.slice(0,7)===per+'-'+String(i+1).padStart(2,'0')?'on':''}">${new Date(yr,i,1).toLocaleDateString(locale(),{month:'short'}).replace('.','')}</span>`).join('')}</div>`:''}</div>`;
   /* op de telefoon eerst alleen wat nu telt; de rest zit achter de knop */
