@@ -244,13 +244,11 @@ body.theme-light .ov{background:rgba(20,26,40,.35)}
 .rules .rl .inp{height:40px}
 
 /* ---------- Toasts ---------- */
-/* v14.17: meldingen bovenaan, net onder de bovenbalk, boven elk venster en schuifpaneel */
-#toasts{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px*var(--uiz,1) + 12px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:240;width:max-content;max-width:min(480px,calc(100vw - 24px));pointer-events:none}
+/* v14.17: meldingen bovenaan, boven elk venster en schuifpaneel; v14.17.1: Mac in de hoek rechtsboven, telefoon over de bovenbalk (logo) heen */
+#toasts{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 12px);display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:240;width:max-content;max-width:min(480px,calc(100vw - 24px));pointer-events:none}
 #toasts>*{pointer-events:auto;max-width:100%}
-body.in-sx #toasts{top:calc(env(safe-area-inset-top) + 60px)}
-body.ai-dock #toasts{left:calc((100% - var(--dock))/2)}
 body:has(#ipLock) #toasts{display:none}
-@media(max-width:900px){#toasts,body.in-sx #toasts{top:calc(env(safe-area-inset-top) + 62px);left:12px;right:12px;width:auto;max-width:none;transform:none;align-items:stretch}}
+@media(max-width:900px){#toasts{top:max(6px,calc(env(safe-area-inset-top) - 6px));left:8px;right:8px;width:auto;max-width:none;align-items:stretch}}
 .toast{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:18px 18px;min-width:min(340px,calc(100vw - 24px));box-shadow:0 0 0 1px var(--line2),0 18px 50px rgba(0,0,0,.45);animation:tin .22s ease}
 @keyframes tin{from{transform:translateY(-14px);opacity:0}}
 .toast .ti{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;position:relative;color:var(--lgfg,#fff);background:linear-gradient(145deg,var(--lg1,#6d8dff),var(--lg2,#2f57e6));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
@@ -1252,8 +1250,6 @@ body.theme-light .tvsheet .plist button{background:rgba(0,0,0,.035);border-color
 .drow .dd b{font-size:18px;line-height:1.1}.drow .dd small{font-size:10.5px;color:var(--ink3);font-weight:700;text-transform:uppercase}
 .drow .dt{flex:1;min-width:0}.drow .dt b{display:flex;align-items:center;gap:6px;font-size:15px}.drow .dt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink3);font-size:13px;line-height:1.45;margin-top:3px}
 .dbody{line-height:1.65;font-size:15px;color:var(--ink2);word-wrap:break-word}.dbody h3,.dbody h4,.dbody h5{color:var(--ink);margin:14px 0 6px}
-.moods{display:flex;gap:8px}.moods button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-size:22px;filter:grayscale(.6);opacity:.75}
-.moods button.on{filter:none;opacity:1;border-color:var(--accent);box-shadow:0 0 0 3px var(--accentSoft)}
 
 .msh{max-height:calc(100dvh - 24px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain}
 .jtabs{position:relative}
@@ -2744,7 +2740,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.17', BUILD: '2026-12-31'
+  VERSION: 'v14.17.1', BUILD: '2026-12-31'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3239,6 +3235,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.17.1':{nl:['Meldingen komen op je iPhone nu over de bovenbalk met het TWF-logo heen, en op je Mac in de hoek rechtsboven.','De smileys in het dagboek zijn weg.'],en:['On your iPhone, notifications now slide over the top bar with the TWF logo; on your Mac they appear in the top right corner.','The smileys in the diary are gone.']},
   'v14.17':{nl:['Meldingen in de app staan nu bovenaan en zijn groter en dikker, op je iPhone en je Mac. Veeg ze omhoog om ze weg te halen.','Dagboek op je iPhone: het tekstvak groeit mee en blijft boven het toetsenbord, dus je ziet altijd wat je typt.','Elke pagina begint nu bovenaan.','Scrollen hapert niet meer als je de app net opent: verversen op de achtergrond wacht tot je klaar bent met scrollen.'],en:['In-app notifications now appear at the top and are bigger and bolder, on your iPhone and Mac. Swipe up to dismiss them.','Diary on your iPhone: the text box grows along and stays above the keyboard, so you always see what you type.','Every page now starts at the top.','Scrolling no longer stutters right after opening the app: background refreshes wait until you are done scrolling.']},
   'v14.16':{nl:['Orion kan nu zelf teksten in je forwardtest aanpassen: de uitleg onder een planregel, je notitie en de feedback. Zeg gewoon wat er moet staan. Je ziet in de chat wat er stond en wat er nu staat, en met "zet het terug" draai je het om.','Orion onthoudt wat de tekens op je chart betekenen, zoals X voor liquiditeit, en gebruikt dat ook bij het lezen van je volgende foto.'],en:['Orion can now change texts in your forward test: the explanation under a plan rule, your note and the feedback. Just say what it should be. The chat shows what it was and what it is now, and "put it back" reverses it.','Orion remembers what the marks on your chart mean, such as X for liquidity, and also uses that when reading your next photo.']},
   'v14.15':{nl:['Het TWF-logo blijft tijdens elke animatie rechtsboven staan.','Elke animatie kun je delen, als foto of als video. Je ziet eerst precies wat je deelt, en bedragen en eigen teksten zijn standaard verborgen.'],en:['The TWF logo stays at the top right during every animation.','Every animation can be shared, as a photo or a video. You first see exactly what you share, and amounts and personal texts are hidden by default.']},
@@ -10916,7 +10913,6 @@ function pgJSettings(){ return head(L('Journal-instellingen','Journal settings')
 
 /* ================= DAGBOEK (+ import uit Notion) ================= */
 const diaryList=()=>{ try{ return DB.list('diary').slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.created||'').localeCompare(String(a.created||''))) }catch(e){ return [] } };
-const MOODS=[['great','🤩'],['good','🙂'],['ok','😐'],['bad','😕'],['awful','😣']];
 function snippet(t,n=160){ t=String(t||'').replace(/[#*_>`\[\]]/g,'').replace(/\s+/g,' ').trim(); return t.length>n?t.slice(0,n)+'…':t }
 function mdLite(t){ return esc(t||'').replace(/^### (.*)$/gm,'<h5>$1</h5>').replace(/^## (.*)$/gm,'<h4>$1</h4>').replace(/^# (.*)$/gm,'<h3>$1</h3>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^\s*[-*] (.*)$/gm,'• $1').replace(/\n/g,'<br>') }
 /* v10.5: dagboek als maandkalender; lege Notion-pagina's tellen niet mee */
@@ -10940,11 +10936,11 @@ function pgDiary(){ const all=diaryList(), list=all.filter(d=>!isEmptyEntry(d)),
   const pnl={}; acct().trades.forEach(t=>{ const k=dKey(t.date); if(k.startsWith(mk)) pnl[k]=(pnl[k]||0)+t.pnl });
   const wd=LANG==='en'?(ph?['M','T','W','T','F','S','S']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']):(ph?['M','D','W','D','V','Z','Z']:['Ma','Di','Wo','Do','Vr','Za','Zo']);
   let g=wd.map(x=>`<div class="dwd">${x}</div>`).join(''); for(let i=0;i<lead;i++) g+='<div class="dcd out"></div>';
-  for(let d=1;d<=nd;d++){ const k=`${mk}-${String(d).padStart(2,'0')}`, es=byDay[k]||[], e=es[0], mo2=e&&MOODS.find(m=>m[0]===e.mood), pv=pnl[k];
+  for(let d=1;d<=nd;d++){ const k=`${mk}-${String(d).padStart(2,'0')}`, es=byDay[k]||[], e=es[0], pv=pnl[k];
     g+=`<button class="dcd${es.length?' has':''}${k===tdy?' td':''}${k>tdy?' fut':''}" data-dday="${k}"><span class="dcn">${d}${pv!=null?`<i class="${pv>=0?'pos':'neg'}">${pv>=0?'+':'−'}${Math.abs(pv)>=1000?shortN(Math.abs(pv)).replace(/^[+−]/,''):Math.round(Math.abs(pv))}</i>`:''}</span>
-      ${e?`<span class="dct">${mo2?mo2[1]+' ':''}${esc(e.title&&!dateOnlyTitle(e.title)?e.title:snippet(plainBody(e.body)||e.title,60))}</span>${!ph&&realBody(e.body)&&e.title&&!dateOnlyTitle(e.title)?`<span class="dcs">${esc(snippet(plainBody(e.body),90))}</span>`:''}${es.length>1?`<span class="dcm">+${es.length-1}</span>`:''}`:`<span class="dcadd">${ic('plus',14)}</span>`}</button>` }
+      ${e?`<span class="dct">${esc(e.title&&!dateOnlyTitle(e.title)?e.title:snippet(plainBody(e.body)||e.title,60)||L('Notitie','Entry'))}</span>${!ph&&realBody(e.body)&&e.title&&!dateOnlyTitle(e.title)?`<span class="dcs">${esc(snippet(plainBody(e.body),90))}</span>`:''}${es.length>1?`<span class="dcm">+${es.length-1}</span>`:''}`:`<span class="dcadd">${ic('plus',14)}</span>`}</button>` }
   const monthList=list.filter(d=>String(d.date).startsWith(mk)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  const rowH=d=>{ const mo2=MOODS.find(m=>m[0]===d.mood); return `<button class="drow" data-dy="${esc(d.id)}"><span class="dd"><b>${new Date(d.date+'T12:00:00').getDate()}</b><small>${new Date(d.date+'T12:00:00').toLocaleDateString(locale(),{month:'short'})}</small></span><span class="dt"><b>${mo2?mo2[1]+' ':''}${esc(d.title||L('Zonder titel','Untitled'))}${d.source==='notion'?' <span class="chip" style="padding:1px 7px;font-size:10.5px">Notion</span>':''}</b><small>${esc(snippet(plainBody(d.body)))}</small></span></button>` };
+  const rowH=d=>{ return `<button class="drow" data-dy="${esc(d.id)}"><span class="dd"><b>${new Date(d.date+'T12:00:00').getDate()}</b><small>${new Date(d.date+'T12:00:00').toLocaleDateString(locale(),{month:'short'})}</small></span><span class="dt"><b>${esc(d.title||L('Zonder titel','Untitled'))}${d.source==='notion'?' <span class="chip" style="padding:1px 7px;font-size:10.5px">Notion</span>':''}</b><small>${esc(snippet(plainBody(d.body)))}</small></span></button>` };
   const found=q?list.filter(d=>(d.title+' '+d.body).toLowerCase().includes(q)):null;
   return head(L('Dagboek','Diary'),L('Je gedachten, lessen en mindset per dag. Tik op een dag om iets te schrijven.','Your thoughts, lessons and mindset per day. Tap a day to write.'),`<button class="btn btn-g" data-act="dimport">${ic('download',16)} ${L('Importeer uit Notion','Import from Notion')}</button><button class="btn btn-p" data-act="dnew">${ic('plus',16)} ${L('Nieuwe notitie','New entry')}</button>`)+
    (empties?`<div class="box dclean"><span>${ic('info',16)} ${empties} ${L('lege Notion-pagina\'s (alleen een datum, geen tekst) worden verborgen.','empty Notion pages (just a date, no text) are hidden.')}</span><button class="btn btn-g" data-act="dclean">${ic('trash',15)} ${L('Opruimen','Clean up')}</button></div>`:'')+
@@ -10965,10 +10961,10 @@ function bindDiary(m){ m.querySelectorAll('[data-dy]').forEach(b=>b.onclick=()=>
   m.querySelectorAll('[data-act="dimport"]').forEach(b=>b.onclick=()=>importNotion());
   m.querySelectorAll('[data-act="twfset"]').forEach(b=>b.onclick=()=>window.TWF.go('settings'));
   const dq=m.querySelector('[data-dq]'); if(dq) dq.oninput=()=>{ S.dq=dq.value; const pos=dq.selectionStart; render(); const n=$('#main [data-dq]'); if(n){ n.focus(); try{n.setSelectionRange(pos,pos)}catch(e){} } } }
-function openDiary(d){ if(!d) return; const mo=MOODS.find(m=>m[0]===d.mood);
+function openDiary(d){ if(!d) return; 
   const dayTr=acct().trades.filter(t=>dKey(t.date)===d.date), net=dayTr.reduce((s,t)=>s+t.pnl,0);
   const p=panel(new Date(d.date+'T12:00:00').toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}),
-    `<h3 style="margin:0 0 10px">${mo?mo[1]+' ':''}${esc(d.title||L('Zonder titel','Untitled'))}</h3><div class="dbody">${mdLite(d.body)}</div>${dayTr.length?`<div class="pchh" style="margin:18px 0 8px"><h4>${L('Trades van deze dag','Trades this day')}</h4><span class="chip ${net>=0?'pos':'neg'}">${dayTr.length} · ${fmtM(net,acct().ccy,{sign:1})}</span></div><div class="tlist">${dayTr.map(tRow).join('')}</div>`:''}`,
+    `<h3 style="margin:0 0 10px">${esc(d.title||L('Zonder titel','Untitled'))}</h3><div class="dbody">${mdLite(d.body)}</div>${dayTr.length?`<div class="pchh" style="margin:18px 0 8px"><h4>${L('Trades van deze dag','Trades this day')}</h4><span class="chip ${net>=0?'pos':'neg'}">${dayTr.length} · ${fmtM(net,acct().ccy,{sign:1})}</span></div><div class="tlist">${dayTr.map(tRow).join('')}</div>`:''}`,
     `<button class="btn btn-danger" data-del>${ic('trash',16)}</button><button class="btn btn-g" data-x2>${L('Sluiten','Close')}</button><button class="btn btn-p" data-ed>${ic('edit',16)} ${L('Bewerken','Edit')}</button>`);
   p.querySelector('[data-x2]').onclick=()=>p.close(); p.querySelector('[data-ed]').onclick=()=>{ p.close(); setTimeout(()=>editDiary(d),isPhone()?240:0) };
   p.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ p.close(); setTimeout(()=>openTrade(b.dataset.tr),isPhone()?240:0) });
@@ -10976,10 +10972,8 @@ function openDiary(d){ if(!d) return; const mo=MOODS.find(m=>m[0]===d.mood);
 function editDiary(d,dateKey){ const st={mood:d?d.mood:''};
   const p=panel(d?L('Notitie bewerken','Edit entry'):L('Nieuwe notitie','New entry'),`<div class="field"><label>${L('Datum','Date')}</label><input class="inp" id="dyD" type="date" value="${d?d.date:dateKey?dateKey:dKey(new Date())}"></div>
     <div class="field"><label>${L('Titel','Title')}</label><input class="inp" id="dyT" value="${esc(d?d.title:'')}" placeholder="${L('bijv. Rustige dag, geduld beloond','e.g. Calm day, patience paid off')}"></div>
-    <div class="field"><label>${L('Gevoel','Mood')}</label><div class="moods">${MOODS.map(([k,e])=>`<button data-mood="${k}" class="${st.mood===k?'on':''}">${e}</button>`).join('')}</div></div>
     <div class="field"><label>${L('Notitie','Entry')}</label><textarea class="inp" id="dyB" style="min-height:200px" placeholder="${L('Hoe ging het vandaag? Wat heb je geleerd? Wat doe je morgen anders?','How did today go? What did you learn? What will you do differently tomorrow?')}">${esc(d?d.body:'')}</textarea></div>`,
     `<button class="btn btn-g" data-x2>${L('Annuleren','Cancel')}</button><button class="btn btn-p" data-ok>${L('Opslaan','Save')}</button>`);
-  p.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{ st.mood=st.mood===b.dataset.mood?'':b.dataset.mood; p.querySelectorAll('[data-mood]').forEach(x=>x.classList.toggle('on',x.dataset.mood===st.mood)); haptic() });
   p.querySelector('[data-x2]').onclick=()=>p.close();
   p.querySelector('[data-ok]').onclick=async()=>{ const o={...(d||{}),id:d?d.id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:p.querySelector('#dyD').value||dKey(new Date()),title:p.querySelector('#dyT').value.trim(),body:p.querySelector('#dyB').value,mood:st.mood,source:d?d.source||'manual':'manual',created:d?d.created:new Date().toISOString(),updated:new Date().toISOString()};
     if(!o.title&&!o.body.trim()){ toast(L('Leeg','Empty'),L('Schrijf eerst iets.','Write something first.'),'bad'); return }
