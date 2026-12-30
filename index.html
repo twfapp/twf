@@ -244,18 +244,23 @@ body.theme-light .ov{background:rgba(20,26,40,.35)}
 .rules .rl .inp{height:40px}
 
 /* ---------- Toasts ---------- */
-body.in-sx #toasts{bottom:112px;left:66px}
-#toasts{position:fixed;left:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;z-index:80;max-width:min(440px,calc(100vw - 40px))}
-.toast{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);animation:tin .2s ease}
-@keyframes tin{from{transform:translateY(10px);opacity:0}}
-.toast .ti{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;position:relative;color:var(--lgfg,#fff);background:linear-gradient(145deg,var(--lg1,#6d8dff),var(--lg2,#2f57e6));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.toast .ti svg{width:22px;height:22px;stroke:none}
+/* v14.17: meldingen bovenaan, net onder de bovenbalk, boven elk venster en schuifpaneel */
+#toasts{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px*var(--uiz,1) + 12px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:240;width:max-content;max-width:min(480px,calc(100vw - 24px));pointer-events:none}
+#toasts>*{pointer-events:auto;max-width:100%}
+body.in-sx #toasts{top:calc(env(safe-area-inset-top) + 60px)}
+body.ai-dock #toasts{left:calc((100% - var(--dock))/2)}
+body:has(#ipLock) #toasts{display:none}
+@media(max-width:900px){#toasts,body.in-sx #toasts{top:calc(env(safe-area-inset-top) + 62px);left:12px;right:12px;width:auto;max-width:none;transform:none;align-items:stretch}}
+.toast{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:18px 18px;min-width:min(340px,calc(100vw - 24px));box-shadow:0 0 0 1px var(--line2),0 18px 50px rgba(0,0,0,.45);animation:tin .22s ease}
+@keyframes tin{from{transform:translateY(-14px);opacity:0}}
+.toast .ti{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;position:relative;color:var(--lgfg,#fff);background:linear-gradient(145deg,var(--lg1,#6d8dff),var(--lg2,#2f57e6));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.toast .ti svg{width:29px;height:29px;stroke:none}
 .toast .ti i{position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;border:2px solid var(--panel)}
 .toast.ok .ti i{background:var(--pos)}.toast.bad .ti i{background:var(--neg)}
-.toast b{display:block;margin-bottom:3px}
-.toast span{display:block;color:var(--ink2);font-size:13px;line-height:1.45}
-.toast>div:nth-child(2){flex:1;min-width:0}
-.toast .x{margin-left:auto;color:var(--ink3)}
+.toast b{display:block;font-size:16px;font-weight:800;line-height:1.3;margin-bottom:3px}.toast b:last-child{margin:0}
+.toast span{display:block;color:var(--ink2);font-size:14.5px;font-weight:500;line-height:1.45}
+.toast>div:nth-child(2){flex:1;min-width:0;align-self:center}
+.toast .x{margin:-8px -10px -8px auto;width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--ink3)}
 .notif{position:absolute;right:120px;top:58px;width:340px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);z-index:60;padding:8px}
 .notif .nh{padding:10px 12px;font-weight:800;display:flex;justify-content:space-between}
 .notif .ni{padding:10px 12px;border-top:1px solid var(--line);font-size:13px}
@@ -676,7 +681,7 @@ body.theme-light .favbar{background:#fff;border-color:#e0e3eb}
 .ssel{max-width:220px;height:38px}
 input[type=range]{accent-color:var(--accent)}
 #main{padding-bottom:96px}
-@media(max-width:640px){.srow{flex-wrap:wrap;row-gap:10px}.srow>.stx{flex:1 1 150px}#toasts{left:12px;right:12px;bottom:12px;max-width:none}}
+@media(max-width:640px){.srow{flex-wrap:wrap;row-gap:10px}.srow>.stx{flex:1 1 150px}}
 .accs{display:flex;gap:8px}.accsw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px rgba(128,128,128,.3)}.accsw.on{border-color:var(--ink)}
 @media(max-width:820px){.setgrid{grid-template-columns:1fr}.sprof{flex-direction:column;align-items:flex-start}.csw{grid-template-columns:1fr}.csnav{flex-direction:row;overflow:auto}.csnav button span{display:none}.csbody .tvrow{grid-template-columns:1fr}}
 
@@ -866,7 +871,7 @@ button,a,.btn,.ib{touch-action:manipulation}
   html.iphone.iphone .tabbar{padding-bottom:max(4px,calc(env(safe-area-inset-bottom) - 18px))!important}
   html.iphone.iphone .tabbar button{min-height:50px}
   html.iphone.iphone #main{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
-  html.iphone.iphone .fab,html.iphone.iphone body.in-app:not(.in-sx) #toasts{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+  html.iphone.iphone .fab{bottom:calc(66px + env(safe-area-inset-bottom))!important}
   html.iphone.iphone .topbar{padding-top:max(0px,calc(env(safe-area-inset-top) - 12px))!important}
   html.iphone.iphone .msh{top:0;bottom:0;max-height:none!important;height:100%;border-radius:0;border-top:0;padding-top:calc(env(safe-area-inset-top) + 4px);overflow-y:auto}
   html.iphone.iphone .msh-grip{visibility:hidden}
@@ -903,7 +908,7 @@ button,a,.btn,.ib{touch-action:manipulation}
   .tabbar button.on{color:var(--accent)}.tabbar button.on svg.i{stroke-width:2.1}
   .tabbar button:active{background:var(--panel2)}
   .msheet{display:block;position:fixed;inset:0;z-index:90}
-  .msheet.hide{display:none}
+  .msheet.hide{display:none}.msheet:not(.open){pointer-events:none}
   .msh-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
   .msh{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-radius:22px 22px 0 0;border-top:1px solid var(--line2);padding:8px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.4)}
   .msheet.open .msh{transform:none}.msheet.open .msh-bg{opacity:1}
@@ -926,7 +931,6 @@ button,a,.btn,.ib{touch-action:manipulation}
   .topbar #appLang,.topbar [data-for="appLang"]{display:none!important}
   #main{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
   .fab{bottom:calc(84px + env(safe-area-inset-bottom));right:16px;width:50px;height:50px}
-  body.in-app:not(.in-sx) #toasts{bottom:calc(84px + env(safe-area-inset-bottom))}
   .topbar .ib{width:42px;height:42px}
 }
 @media (max-width:640px){
@@ -1901,12 +1905,12 @@ html.updating #updScr.hide{display:grid!important}
 .updsteps li.on{color:#fff}.updsteps li.on i{border-color:#5b80ff;border-top-color:transparent;animation:updspin .8s linear infinite}
 .updsteps li.done{color:#cfe9db}.updsteps li.done i{background:#2fbf71;border-color:#2fbf71}.updsteps li.done i::after{content:'';width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 @keyframes updspin{to{transform:rotate(360deg)}}
-.updcard{position:fixed;right:18px;bottom:18px;z-index:120;width:340px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow);padding:16px;transform:translateY(20px);opacity:0;transition:.25s}
+.updcard{position:fixed;right:18px;top:calc(env(safe-area-inset-top) + 64px*var(--uiz,1) + 12px);z-index:120;width:340px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow);padding:16px;transform:translateY(-20px);opacity:0;transition:.25s}
 .updcard.on{transform:none;opacity:1}
 .uch{display:flex;gap:12px;align-items:center}.uch .lgtile{width:38px!important;height:38px!important}.uch b{display:block}.uch small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px;line-height:1.4}
 .updcard ul{margin:12px 0 0;padding-left:18px;color:var(--ink2);font-size:13px;line-height:1.5}
 .uca{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-@media (max-width:900px){ .updcard{left:12px;right:12px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom))} }
+@media (max-width:900px){ .updcard{left:12px;right:12px;width:auto;top:calc(env(safe-area-inset-top) + 62px)} }
 .wnl{margin:0;padding-left:18px;line-height:1.7}
 
 /* v11.2: telefoon — vensters schermvullend, één scrollgebied, compacte tabs en kaarten */
@@ -2046,6 +2050,17 @@ body.ai-on .ov{z-index:220}
 /* v12.1.15: altijd precies de zichtbare hoogte gebruiken */
 html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #app,#login,#session,#updScr{bottom:auto!important;height:var(--vvh,100%)!important}
+/* v14.17: alleen de pagina zelf scrollt; zonder dit pakt iOS soms het (lege) document erachter en lijkt scrollen vast te zitten */
+@media screen{ html,body{overflow:hidden;overscroll-behavior:none} #main{overflow-y:auto;overscroll-behavior-y:contain} }
+@media (hover:none){ :where(.jpage,.jx) button.cd:hover,.dcd:not(.out):hover,.mkcard:hover,.lv:hover{transform:none} }
+/* v14.17: toetsenbord open = paneel of venster past precies in het zichtbare stuk (--kbt boven, --kbh hoogte), zie kbFit */
+html.kb .tvsheet.on{top:calc(var(--kbt) + var(--kbh) - 6px);bottom:auto;transform:translateY(-100%);transition:none;max-height:calc(var(--kbh) - 12px - max(0px,calc(env(safe-area-inset-top) - var(--kbt))));padding-bottom:0}
+html.kb body #toasts{top:calc(var(--kbt) + max(8px,calc(env(safe-area-inset-top) - var(--kbt))))}
+html.kb .tvsheet .tvs-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+html.kb .tvsheet.jx .tvs-foot{padding:8px 16px 10px}html.kb .tvsheet.jx .tvs-foot .btn{height:44px}
+html.kb .tvsheet .tvs-head{padding-top:0;padding-bottom:4px}
+html.kb .ov:not(.stv){top:var(--kbt);bottom:auto;height:var(--kbh)}
+html.kb .ov:not(.stv)>.modal,html.kb .ov:not(.stv)>.modal:not(.sm){height:auto;max-height:100%!important}
 /* v13.2.1: menubalk links: dikke tegels, alleen de lijst scrollt; profiel en instellingen blijven staan */
 @media (min-width:901px){
   .side{overflow:hidden}
@@ -2566,7 +2581,7 @@ body:not(.theme-light) .labsl input{color-scheme:dark}
 .thm>span{display:flex;align-items:flex-end;gap:4px;height:38px;border-radius:9px;padding:7px}
 .thm>span i{flex:1;border-radius:3px}
 .thm b{font-size:13px;margin-top:9px}
-body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -8%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--pos) 8%,transparent),transparent 70%);background-attachment:fixed}
+body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -8%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--pos) 8%,transparent),transparent 70%)}
 </style>
 </head>
 <body class="">
@@ -2729,7 +2744,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.16', BUILD: '2026-12-27'
+  VERSION: 'v14.17', BUILD: '2026-12-31'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3224,6 +3239,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.17':{nl:['Meldingen in de app staan nu bovenaan en zijn groter en dikker, op je iPhone en je Mac. Veeg ze omhoog om ze weg te halen.','Dagboek op je iPhone: het tekstvak groeit mee en blijft boven het toetsenbord, dus je ziet altijd wat je typt.','Elke pagina begint nu bovenaan.','Scrollen hapert niet meer als je de app net opent: verversen op de achtergrond wacht tot je klaar bent met scrollen.'],en:['In-app notifications now appear at the top and are bigger and bolder, on your iPhone and Mac. Swipe up to dismiss them.','Diary on your iPhone: the text box grows along and stays above the keyboard, so you always see what you type.','Every page now starts at the top.','Scrolling no longer stutters right after opening the app: background refreshes wait until you are done scrolling.']},
   'v14.16':{nl:['Orion kan nu zelf teksten in je forwardtest aanpassen: de uitleg onder een planregel, je notitie en de feedback. Zeg gewoon wat er moet staan. Je ziet in de chat wat er stond en wat er nu staat, en met "zet het terug" draai je het om.','Orion onthoudt wat de tekens op je chart betekenen, zoals X voor liquiditeit, en gebruikt dat ook bij het lezen van je volgende foto.'],en:['Orion can now change texts in your forward test: the explanation under a plan rule, your note and the feedback. Just say what it should be. The chat shows what it was and what it is now, and "put it back" reverses it.','Orion remembers what the marks on your chart mean, such as X for liquidity, and also uses that when reading your next photo.']},
   'v14.15':{nl:['Het TWF-logo blijft tijdens elke animatie rechtsboven staan.','Elke animatie kun je delen, als foto of als video. Je ziet eerst precies wat je deelt, en bedragen en eigen teksten zijn standaard verborgen.'],en:['The TWF logo stays at the top right during every animation.','Every animation can be shared, as a photo or a video. You first see exactly what you share, and amounts and personal texts are hidden by default.']},
   'v14.14':{nl:['Afspelen in je Jaaroverzicht begint nu met het TWF-logo, dat zichzelf in goud tekent. Ook de andere animaties in de app openen met het logo. Tikken slaat het over.'],en:['Play in your Year in review now opens with the TWF logo drawing itself in gold. The other animations in the app open with the logo too. Tap to skip it.']},
@@ -3493,6 +3509,7 @@ function toast(title,msg,kind='info',ms=4200,action){
   const el=document.createElement('div');el.className='toast '+(kind==='ok'?'ok':kind==='bad'?'bad':'');
   el.innerHTML=`<div class="ti">${TWF_MARK}${kind==='ok'||kind==='bad'?'<i></i>':''}</div><div><b>${esc(title)}</b>${msg?`<span>${esc(msg)}</span>`:''}${action?`<button class="btn btn-g tact">${esc(action.label)}</button>`:''}</div><button class="x">${ic('x',14)}</button>`;
   el.querySelector('.x').onclick=()=>el.remove(); if(action) el.querySelector('.tact').onclick=()=>{action.fn();el.remove()};
+  { let y0=null; el.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY },{passive:true}); el.addEventListener('touchend',e=>{ if(y0!=null&&y0-e.changedTouches[0].clientY>24) el.remove(); y0=null },{passive:true}) } /* omhoog vegen = weg */
   const tb=$('#toasts'); tb.appendChild(el); while(tb.children.length>3) tb.firstChild.remove(); setTimeout(()=>el.remove(),ms);
   S.notifs.unshift({title,msg,at:new Date()}); S.notifs=S.notifs.slice(0,20);
   $('#btnBell').innerHTML=ic('bell')+'<span class="dot"></span>';
@@ -3562,7 +3579,7 @@ function enterApp(resumed){
   $('#login').classList.add('hide');$('#app').classList.remove('hide');document.body.classList.add('in-app');try{applyLogoTheme();applyAppIcon()}catch(e){}$('#fab').classList.remove('hide');
   $('#lgPass').value='';$('#rgPass').value='';
   { const pf=profile(); const ob=!!pf.onboarded||DB.list('sessions').length>0; document.body.classList.toggle('onboarded',ob); if(!pf.onboarded&&DB.uid) Promise.resolve().then(()=>DB.put('profile',{...pf,id:'me',onboarded:new Date().toISOString()})).catch(()=>{}) }
-  S.page='home';S.tab='dash';render(); setTimeout(bkMac,8000); journalLoad(true); setTimeout(()=>{ newsSync(); loadRuleOverrides() },1500); Promise.all([MD.loadManifest(),MK.load(),checkAdmin()]).then(()=>{ if(!SX&&S.page!=='journal') render() });
+  S.page='home';S.tab='dash';render(); setTimeout(bkMac,8000); journalLoad(true); setTimeout(()=>{ newsSync(); loadRuleOverrides() },1500); Promise.all([MD.loadManifest(),MK.load(),checkAdmin()]).then(()=>{ if(S.page!=='journal') bgRender() });
   if(!resumed) toast(t('toast.welcome')+', '+(profile().name||''),'', 'ok',2500);
   updatedToast(); startUpdateWatch(); markUpdate(); if(!resumed||lsGet('twfbt_pkno')) pkOffer(); /* pkno = had al eens een passkey: ook na een update weer aanbieden als hij weg is */ setTimeout(()=>instOffer(),9000);
 }
@@ -3610,7 +3627,7 @@ const FX={ r:{USD:1,EUR:0.92,GBP:0.79,CHF:0.88,JPY:150,AUD:1.52,CAD:1.37}, at:0,
     try{ for(const u of ['https://api.frankfurter.dev/v1/latest?base=USD','https://api.frankfurter.app/latest?from=USD']){
       try{ const r=await fetch(u,{cache:'no-store'}); if(!r.ok) continue; const j=await r.json(); if(!j||!j.rates) continue;
         this.r={...this.r,...j.rates,USD:1}; this.at=Date.now(); this.date=j.date||null; lsSet('twfbt_fx',JSON.stringify({r:this.r,at:this.at,date:this.date}));
-        try{ if(!SX&&!$('#app').classList.contains('hide')&&!document.querySelector('.ov')) render() }catch(e){}
+        try{ if(!$('#app').classList.contains('hide')) bgRender() }catch(e){}
         return true }catch(e){} } return false } finally{ this.busy=false } },
   rate(from,to){ from=from||'USD'; to=to||'USD'; if(from===to) return 1; const a=this.r[from], b=this.r[to]; return a&&b?b/a:1 },
   conv(v,from,to){ return (+v||0)*this.rate(from,to) }
@@ -3714,7 +3731,7 @@ function render(){
   const pages={home:pageHome,start:pageStart,testing:pageTesting,relive:pageRelive,admin:pageAdmin,accounts:pageAccounts,strategies:pageStrategies,settings:pageSettings,data:pageData,markets:pageMarkets,prop:pageProp};
   /* v13.0.1: instellingen opnieuw tekenen na een keuze = blijven staan waar je was; ander tabblad = bovenaan */
   const rk=S.page==='settings'?'settings|'+(S.setTab||'profile')+'|'+(S.lookTab||'theme'):'', keep=rk&&rk===S._rk?m.scrollTop:0; S._rk=rk;
-  m.innerHTML=(pages[S.page]||pageHome)(); m.scrollTop=keep;
+  const st=_bg?m.scrollTop:keep; m.innerHTML=(pages[S.page]||pageHome)(); m._jp=null; if(st) m.scrollTop=st; else mainTop();
   wrapTables(m); bindPage(); if(S.page==='home') bindHome(m); if(S.page==='relive') bindRelive(m); if(S.page==='admin'&&IS_ADMIN) bindAdmin(m);
 }
 
@@ -3730,9 +3747,19 @@ const JX=()=>window.TWFJ;
 function areaOf(p){ return p==='home'?'home':p==='journal'?'journal':BT_PAGES.includes(p)?'backtest':'other' }
 let _jLoading=null;
 function journalLoad(force){ const J=JX(); if(!J) return Promise.resolve(false); if(_jLoading&&!force) return _jLoading;
-  _jLoading=J.load().catch(e=>{ console.warn('journal',e); return false }).then(ok=>{ if(['home','journal','relive'].includes(S.page)&&!SX&&!document.querySelector('.ov,.tvsheet')) render(); return ok }); return _jLoading }
-function go(p,jp){ closeSheet(); if(p==='backtest') p='testing'; if(p==='journal'&&jp&&JX()) JX().setPage(jp); S.page=p; S._rk=''; render(); }
-window.TWF={ go:p=>{ go(p) }, render:()=>render(), markNav:()=>markNav(), ai:(q,o)=>aiOpen(q,o), aiTeam:()=>aiTeam() };
+  _jLoading=J.load().catch(e=>{ console.warn('journal',e); return false }).then(ok=>{ if(['home','journal','relive'].includes(S.page)) bgRender(); return ok }); return _jLoading }
+function go(p,jp){ closeSheet(); if(p==='backtest') p='testing'; if(p==='journal'&&jp&&JX()) JX().setPage(jp); S.page=p; S._rk=''; _navN++; render(); mainTop(); }
+/* v14.17: elke pagina begint bovenaan. overflow even dicht stopt ook het natrillen (momentum) van de vorige pagina op iOS */
+function mainTop(){ const m=$('#main'); if(!m) return; m.style.overflowY='hidden'; m.scrollTop=0; void m.offsetHeight; m.style.overflowY=''; m.scrollTop=0 }
+/* v14.17: verversen op de achtergrond (trades, koersen, markten geladen) mag nooit onder je vinger gebeuren: dan breekt iOS het scrollen af.
+   Wacht tot je klaar bent met aanraken, scrollen of typen, en blijft staan waar je was. */
+let _navN=0,_bg=false,_bgT=0,_tch=false,_tchAt=0,_scAt=0;
+{ const o={passive:true,capture:true}, on=()=>{ _tch=true; _tchAt=Date.now() }, off=e=>{ _tch=e.touches.length>0; _tchAt=Date.now() };
+  document.addEventListener('touchstart',on,o); document.addEventListener('touchmove',on,o); document.addEventListener('touchend',off,o); document.addEventListener('touchcancel',off,o);
+  document.addEventListener('scroll',e=>{ if(e.target&&e.target.id==='main') _scAt=Date.now() },o) }
+const uiBusy=()=>{ const n=Date.now(), a=document.activeElement; return (_tch&&n-_tchAt<3000)||n-_tchAt<250||n-_scAt<300||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.ov,.tvsheet,.msheet.open') };
+function bgRender(){ clearTimeout(_bgT); const n=_navN, f=()=>{ if(n!==_navN||$('#app').classList.contains('hide')) return; if(SX||uiBusy()){ _bgT=setTimeout(f,200); return } _bg=true; try{ render() }finally{ _bg=false } }; f() }
+window.TWF={ go:p=>{ go(p) }, render:()=>render(), bg:()=>bgRender(), top:()=>mainTop(), markNav:()=>markNav(), ai:(q,o)=>aiOpen(q,o), aiTeam:()=>aiTeam() };
 
 /* ----- Home ----- */
 function sparkSvg(pts,col){ if(!pts||pts.length<2) return ''; const W=300,H=64, xs=pts.map(p=>p.t), ys=pts.map(p=>p.v), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
@@ -8248,9 +8275,9 @@ function mSheet(title,html,cls=''){
   const bg=document.createElement('div'); bg.className='tvsheet-bg'; const sh=document.createElement('div'); sh.className='tvsheet '+cls;
   sh.innerHTML=`<div class="tvs-grip"></div><div class="tvs-head"><span></span><b>${esc(title)}</b><button class="tvs-x" aria-label="Close">${ic('x',20)}</button></div><div class="tvs-body">${html}</div>`;
   document.body.append(bg,sh); requestAnimationFrame(()=>{bg.classList.add('on');sh.classList.add('on')});
-  const close=()=>{ bg.classList.remove('on'); sh.classList.remove('on'); setTimeout(()=>{bg.remove();sh.remove()},220) };
+  const close=()=>{ bg.classList.remove('on'); sh.classList.remove('on'); bg.style.pointerEvents=sh.style.pointerEvents='none'; setTimeout(()=>{bg.remove();sh.remove()},220) };
   bg.onclick=close; sh.querySelector('.tvs-x').onclick=close;
-  let y0=null; sh.addEventListener('touchstart',e=>{ if(sh.querySelector('.tvs-body').scrollTop<=0) y0=e.touches[0].clientY },{passive:true}); sh.addEventListener('touchend',e=>{ if(y0!=null&&e.changedTouches[0].clientY-y0>70) close(); y0=null },{passive:true});
+  let y0=null; sh.addEventListener('touchstart',e=>{ y0=null; if(sh.querySelector('.tvs-body').scrollTop<=0&&!e.target.closest('input,textarea,select')&&!document.documentElement.classList.contains('kb')) y0=e.touches[0].clientY },{passive:true}); sh.addEventListener('touchend',e=>{ if(y0!=null&&e.changedTouches[0].clientY-y0>70) close(); y0=null },{passive:true});
   sh.addEventListener('pointerdown',e=>e.stopPropagation()); sh.close=close; return sh;
 }
 const TFLONG=k=>{ const m=tfMinutes(k), en=LANG==='en'; if(k==='D') return en?'1 day':'1 dag'; if(k==='W') return en?'1 week':'1 week'; if(k==='M') return en?'1 month':'1 maand'; if(m>=60){ const h=m/60; return h+(en?(h===1?' hour':' hours'):' uur') } return m+(en?(m===1?' minute':' minutes'):(m===1?' minuut':' minuten')) };
@@ -10027,7 +10054,7 @@ function guardAlerts(fire){ if(!rulesOn(D.plan.guard)) return; liveKeys().forEac
 let _tNew=null, _tBusy=false;
 async function pollTrades(){ if(!ME||!D.ready||_tBusy) return; _tBusy=true; try{ const {data,error}=await sb.from('trades').select('id').eq('user_id',ME.id).order('created_at',{ascending:false}).limit(1); if(error) return; const id=data&&data[0]?String(data[0].id):'';
     const known=!id||D.trades.some(t=>String(t.id)===id); if(known||_tNew===id) return; _tNew=id; const n0=D.trades.length; await fetchTrades(); const n=D.trades.length-n0; if(n>0) toast(n===1?L('Nieuwe trade binnen','New trade in'):n+L(' nieuwe trades binnen',' new trades in'),L('Je journal is bijgewerkt.','Your journal is up to date.'),'ok',3000);
-    const ae=document.activeElement, typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName); if($('#main .jpage')&&!typing&&!SEL.on&&!document.querySelector('.ov,.tvsheet')) render(); runCoach() }catch(e){} finally{ _tBusy=false } }
+    if($('#main .jpage')&&!SEL.on) window.TWF.bg(); runCoach() }catch(e){} finally{ _tBusy=false } }
 setInterval(()=>{ if(!document.hidden||window.twfApp) pollTrades() },60000);
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') pollTrades() });
 
@@ -10863,6 +10890,7 @@ function render(){ const m=$('#main'); if(!m) return;
   if(!ME){ m.innerHTML=`<div class="jpage"><div class="box empty"><div class="ei">${ic('book',24)}</div><h4>Journal</h4><div>${L('De Journal laadt…','Loading the Journal…')}</div></div></div>`; return }
   computeBt(); if(!jpOn().some(p=>p[0]===S.page)) S.page='overview'; pageAcct(); window.TWF.markNav(); $$('.acctpop').forEach(x=>x._close());
   const pages={overview:pgOverview,trades:pgTrades,plan:pgPlan,goals:pgGoals,lab:pgLab,fwd:pgFwd,ready:pgReady,calendar:pgCalendar,year:pgReview,period:pgPeriod,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
+  const same=m._jp===S.page, st=same?m.scrollTop:0; m._jp=S.page;
   m.innerHTML=`<div class="jpage">${subnav()}${(pages[S.page]||pgOverview)()}</div>`;
   m.querySelectorAll('[data-asw]').forEach(b=>b.onclick=()=>b.id==='acctBtn'?openAcctPicker(b):switchAcct(b.dataset.asw)); m.querySelectorAll('.jpage [data-fwbal]').forEach(b=>b.onclick=editFwdBal);
   m.querySelectorAll('[data-jp]').forEach(b=>b.onclick=()=>{ S.page=b.dataset.jp; lsSet('twfj_page',S.page); render(); m.scrollTop=0 });
@@ -10872,6 +10900,7 @@ function render(){ const m=$('#main'); if(!m) return;
   m.querySelectorAll('[data-wk]').forEach(h=>{ const tg=()=>{ const w=h.dataset.wk, open=h.parentElement.classList.contains('open'); S.wkO[w]=!open; render() }; h.onclick=e=>{ if(e.target.closest('[data-wr]')) return; tg() }; h.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg() } } });
   m.querySelectorAll('[data-wr]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openWeekReport(b.dataset.wr) });
   const cl=m.querySelector('[data-tfclr]'); if(cl) cl.onclick=()=>{ S.tf={q:'',res:'',dir:'',pair:'',sess:'',setup:'',per:''}; render() };
+  if(!same) window.TWF.top(); else if(m.scrollTop!==st) m.scrollTop=st;
   paintM5() }
 
 /* ---------- Journal-instellingen (rest staat in TWF-instellingen) ---------- */
@@ -11222,7 +11251,7 @@ async function spCheck(){ if(_spB||!ME||!D.ready||!D.trOk||!DB.uid) return; _spB
     else { const c=caps().find(x=>!x.done&&new Date(x.open)<=now); if(c) pend={k:c.id,at:iso(now)}; else if(!next||new Date(next)<=now){ if(spPool(seen).length) pend={k:'?',at:iso(now)}; next=iso(now+rnd(8,17)*SPD) } }
     if(pend||s.pend||next!==s.next){ await spSave({seen,pend,next}); spPaint() } }catch(e){ console.warn('verrassing',e) }finally{ _spB=0 } }
 const spPool=seen=>{ const f=spFinds(), old=x=>!seen[x.k]||Date.now()-new Date(seen[x.k])>150*SPD, a=f.filter(old); return a.sort(()=>Math.random()-.5) };
-function spPaint(){ if($('.ov,.tvsheet')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return; const h=$('#main .hpage'); if(h||($('#main .jpage')&&S.page==='overview')) window.TWF.render() }
+function spPaint(){ if($('.ov,.tvsheet')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return; const h=$('#main .hpage'); if(h||($('#main .jpage')&&S.page==='overview')) window.TWF.bg() }
 function spCard(){ const p=spOn()&&spGet().pend; if(!p||Date.now()-new Date(p.at)>7*SPD) return ''; const d=Math.max(1,Math.ceil(7-(Date.now()-new Date(p.at))/SPD));
   return `<div class="box spk c12"><span class="spi">${ic('orion',24)}</span><div style="flex:1;min-width:0"><b>${p.ach?L('Je hebt iets bereikt','You achieved something'):L('Er ligt iets voor je klaar','Something is waiting for you')}</b><small>${d===1?L('Nog vandaag te openen','Open it today'):L(`Nog ${d} dagen te openen`,`${d} days left to open`)}</small></div><button class="btn btn-p" data-spgo>${L('Openen','Open')}</button></div>` }
 async function spOpen(){ const s=spGet(), p=s.pend; if(!p) return; const now=new Date().toISOString(), end=k=>{ const z=spGet(), seen={...(z.seen||{})}; if(k) seen[k]=now; spSave({pend:null,seen}).then(spPaint) };
@@ -11276,14 +11305,42 @@ window.TWFJ={ evNav, homeTop:()=>spCard()+evBanner(), goalsInfo, goalsSync:glSyn
   var vm=document.querySelector('meta[name=viewport]'), base='width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover';
   function resetZoom(){ try{ var sc=window.visualViewport?visualViewport.scale:1; if(sc&&Math.abs(sc-1)>0.01){ vm.setAttribute('content',base+', user-scalable=no'); setTimeout(function(){ vm.setAttribute('content',base) },300) } if(window.scrollY||window.scrollX) window.scrollTo(0,0) }catch(e){} }
   function fitH(){ try{ var ae=document.activeElement; if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return; var vv=window.visualViewport, h=Math.round(vv&&vv.scale<=1.01?vv.height:window.innerHeight); if(h>200) document.documentElement.style.setProperty('--vvh',h+'px') }catch(e){} }
-  // pinch-zoom van de pagina blokkeren (chart-zoom blijft werken: die gebruikt eigen touch-events)
-  ['gesturestart','gesturechange'].forEach(function(t){ document.addEventListener(t,function(e){ e.preventDefault() },{passive:false}) });
-  document.addEventListener('touchmove',function(e){ if(e.scale&&e.scale!==1&&!(e.target.closest&&e.target.closest('.sxchartwrap'))) e.preventDefault() },{passive:false});
+  /* pinch-zoom van de pagina blokkeren: de pagina zelf via touch-action (html). Alleen de chart krijgt nog luisteraars die mogen blokkeren:
+     op het hele document laten ze iOS bij elke veeg wachten tot de app klaar is met rekenen, en dan hapert het scrollen net na het openen */
+  var ses=document.getElementById('session');
+  ['gesturestart','gesturechange'].forEach(function(t){ ses.addEventListener(t,function(e){ e.preventDefault() },{passive:false}) });
+  ses.addEventListener('touchmove',function(e){ if(e.scale&&e.scale!==1&&!(e.target.closest&&e.target.closest('.sxchartwrap'))) e.preventDefault() },{passive:false});
   var go=function(){ resetZoom(); fitH() };
   addEventListener('load',go); addEventListener('resize',fitH); addEventListener('orientationchange',function(){ setTimeout(go,300) });
   if(window.visualViewport){ visualViewport.addEventListener('resize',function(){ fitH(); if(visualViewport.scale>1.01) clearTimeout(window._zt), window._zt=setTimeout(resetZoom,1500) }) }
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') setTimeout(go,100) });
   go();
+})();
+</script>
+<script>
+/* v14.17: typen in een paneel of venster: het veld groeit mee en blijft boven het toetsenbord */
+(function(){
+  var de=document.documentElement, vv=window.visualViewport, full={}, tm;
+  function field(){ var a=document.activeElement; return a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(checkbox|radio|range|button|file|color)$/.test(a.type)&&a.closest('.tvsheet,.ov:not(.stv)')?a:null }
+  function box(a){ return a.closest('.tvs-body,.mcont') }
+  function show(a){ var b=box(a); if(!b) return; var r=a.getBoundingClientRect(), v=b.getBoundingClientRect();
+    if(r.bottom>v.bottom-10) b.scrollTop+=r.bottom-v.bottom+10; else if(r.top<v.top+6) b.scrollTop-=v.top+6-r.top }
+  function grow(a){ if(a.tagName!=='TEXTAREA') return; var b=box(a); if(!b) return; var kb=de.classList.contains('kb'), bt=b.scrollTop, at=a.scrollTop, h0=a.offsetHeight;
+    if(a._mh==null) a._mh=a.style.minHeight; a.style.minHeight=kb?'0px':a._mh; a.style.height='auto';
+    var room=kb?Math.max(90,b.clientHeight-20):Math.round(innerHeight*.5), need=a.scrollHeight+a.offsetHeight-a.clientHeight;
+    var h=kb?Math.min(room,Math.max(need,120)):Math.max(h0,Math.min(room,need)); a.style.height=h+'px'; b.scrollTop=bt; a.scrollTop=at;
+    if(a.selectionEnd===a.value.length) a.scrollTop=a.scrollHeight }
+  function fit(){ var a=field(), w=innerWidth;
+    if(vv&&vv.scale<=1.01){ full[w]=Math.max(full[w]||0,vv.height,a?0:innerHeight);
+      if(a&&matchMedia('(pointer:coarse)').matches&&vv.height<full[w]-120){ de.style.setProperty('--kbt',Math.max(0,Math.round(vv.offsetTop))+'px'); de.style.setProperty('--kbh',Math.round(vv.height)+'px'); de.classList.add('kb'); grow(a); show(a); return } }
+    if(de.classList.contains('kb')){ de.classList.remove('kb'); document.querySelectorAll('.tvsheet textarea,.ov textarea').forEach(function(t){ if(t._mh!=null){ t.style.minHeight=t._mh; t.style.height='auto'; var n=t.scrollHeight+t.offsetHeight-t.clientHeight; t.style.height=Math.min(n,Math.round(innerHeight*.5))+'px' } }) } }
+  /* na het typen kan iOS het scherm verschoven laten staan: dan tik je naast de knoppen */
+  function done(){ if(field()) return; fit(); var a=document.activeElement; if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&(window.scrollY||window.scrollX||(vv&&vv.offsetTop>0&&vv.scale<=1.01))) window.scrollTo(0,0) }
+  document.addEventListener('input',function(e){ var a=field(); if(a&&a===e.target){ grow(a); show(a) } });
+  document.addEventListener('focusin',function(){ clearTimeout(tm); var a=field(); if(a){ fit(); setTimeout(fit,350) } });
+  document.addEventListener('focusout',function(){ clearTimeout(tm); tm=setTimeout(done,120); setTimeout(done,450) });
+  if(vv){ vv.addEventListener('resize',fit); vv.addEventListener('scroll',fit) }
+  fit();
 })();
 </script>
 <script>
