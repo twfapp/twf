@@ -54,3 +54,7 @@ Data en login via Supabase (online). Geen eigen server.
 - Telefoon (`stPh`, v14.19): `SCN` loopt daar NIET per beeld. `stPhone` maakt elke scène uit blokjes en vaste plaatjes die alleen met transform en
   opacity bewegen. Een nieuwe scène hoort dus in allebei. Delen (foto/video) gebruikt overal `SCN`.
 - Knoppen in een kaart die op Home én in de Journal staat (zoals `yrBanner`): via de gedeelde klik-luisteraar, niet in `bind...` van één pagina.
+- Op de telefoon in `stPlay`: geen `haptic`, geen `focus()` en geen stilstaande versie bij Verminder beweging (Floris wil altijd beweging).
+  `stLog` legt elke keer vast wat er gebeurde: `select data from bt_items where kind='jdiag'`. Kijk daar EERST bij een melding over vastlopen.
+- Echte iOS-Safari testen kan gratis met een tijdelijke GitHub Actions-workflow op `macos-26` (iPhone-simulator, iOS 26.5): pagina zichzelf laten
+  bedienen en laten loggen naar een lokale server; `safaridriver` maakt daar geen verbinding. Haal de workflow daarna weer weg.
