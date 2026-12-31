@@ -44,3 +44,10 @@ Data en login via Supabase (online). Geen eigen server.
 - Geen luisteraars met `passive:false` voor touch of gesture op `document`; alleen op `#session` (de chart).
 - Toetsenbord open op de telefoon = `html.kb` met `--kbt` en `--kbh`; geldt voor `.tvsheet` en `.ov`.
 - Meldingen (`#toasts`): op de telefoon over de bovenbalk heen, op de Mac in de hoek rechtsboven.
+
+## Animaties op volledig scherm (vanaf v14.18)
+
+- Alles in `SCN` en `stPlay` tekent elk beeld opnieuw, ook op de iPhone. Dus per beeld geen `shadowBlur`, geen nieuw verloop over het hele
+  scherm en geen CSS-stijl aanpassen. Gebruik `stGlow`/`stDraw` (gloed), `stHalo` (gloed om een lijn) en `stLay` (wat stilstaat).
+- De tijd komt uit `stClock` (een hapering zet hem stil, hij verspringt nooit). Het canvas alleen opnieuw instellen bij een echt andere maat.
+- Testen in de motor van Safari kan met `webkit2gtk-driver` (apt); dat is geen echte iPhone, dus snelheid daar niet uit afleiden.
