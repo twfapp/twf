@@ -61,8 +61,12 @@ Data en login via Supabase (online). Geen eigen server.
 
 ## Muziek bij de animaties (vanaf v14.21)
 
-- `snd/*.mp3` komt uit `scripts/maak-muziek.py` (numpy + ffmpeg, alles zelf berekend, geen rechten van anderen). Nooit losse korte piepjes toevoegen.
-- `stSnd` loopt mee met `stPlay`, nooit andersom: niets in de animatie wacht op geluid, en elke fout blijft binnen `stSnd`. `stSndPre()` laadt de
+- Opening (`rise`, `hit`, `whoosh`) komt uit `scripts/maak-muziek.py`; die vond Floris "prima", dus niet aanpassen zonder vraag.
+- Daarna per soort animatie een eigen thema uit `scripts/maak-themas.py` (jaar, periode, prestatie, ontdekking, persoonlijk): echte opgenomen
+  instrumenten uit VSCO 2 Community Edition (CC0, github.com/sgossner/VSCO-2-CE, 2,5 GB, staat niet in deze repo). `stPlay(...,{mus:'...'})` kiest het
+  thema, `ST_MUS` bevat de lengtes: verander je een thema, pas die dan ook aan. Nooit opgewekte klanken als melodie: dat klonk "kinderlijk" en "onprofessioneel".
+- `snd/bed-a`, `bed-b` en `card` zijn van v14.24 en worden niet meer gebruikt.
+- `stSnd` loopt mee met `stPlay`, nooit andersom: niets in de animatie wacht op geluid, en elke fout blijft binnen `stSnd`. `stSndPre(thema)` laadt de
   bestanden alvast zodra er iets af te spelen is. Uit/aan = `twfj_stsnd` (per apparaat). `stLog` legt "geluid" vast (ms, of "niet geladen").
 - De klap van het logo valt op 1,25 s (`SCN.logo` en `stPhone`); verschuift die, pas dan ook `stSnd` en `rise` aan.
 - Vast TWF-motief: drie zware lage noten D - A - D op 1,25 / 1,58 / 1,92 s, gelijk met de letters T, W en F; 90 bpm. Smaak van Floris: groots en
