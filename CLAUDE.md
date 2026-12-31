@@ -91,5 +91,4 @@ Data en login via Supabase (online). Geen eigen server.
 - Feestdagen (`mtH`) lopen tot en met 2027. Vul ze elk jaar in december aan vanaf de officiële beurskalenders en pas `MT_END` aan.
 - MT5-servertijd is hier New York + 7 uur (wens van Floris). Keuzes staan in `profile.prefs.mtimes`.
 - Tijdlijn (v14.30): dag of week (`twfj_mtw` per apparaat), gekozen dag in `S.mtDay`. Bladeren kan alleen binnen `MT_D0`..`MT_END`, omdat daarbuiten de feestdagen ontbreken.
-- `srvOff` in `index.html` volgt de New Yorkse zomertijd (via `mtOff`). `srvOff` in `notify` gebruikt nog de Europese datums zolang die functie niet opnieuw is geplaatst;
-  dat scheelt een uur tussen beide zomertijdwissels (eerstvolgend 14 t/m 28 maart 2027).
+- `srvOff` in `index.html` en in `notify` (v14) volgen allebei de New Yorkse zomertijd. Altijd samen aanpassen.
