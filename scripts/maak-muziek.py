@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Maakt de soundtrack van de animaties op volledig scherm (map snd/). Alles is hier zelf berekend: geen samples, geen rechten van anderen.
+"""Maakt de opening (het TWF-logo) van de animaties op volledig scherm (map snd/). Alles is hier zelf berekend: geen samples, geen rechten van anderen.
 Nodig: numpy en ffmpeg. Gebruik: python3 scripts/maak-muziek.py
   rise  1,25 s aanloop met drie trommels (kaarsen van het logo), hit = de klap als het logo af is, whoosh = logo vliegt weg
-  card  korte klap bij een nieuwe kaart, bed-a / bed-b = twee lagen van 21,33 s die samen lopen (a rustig, b met trommels, strijkers en koper)
-Het TWF-motief: drie zware lage noten, D - A - D, één per letter (T, W, F). Zit in hit, bed-a en bed-b. 90 slagen per minuut.
+De muziek na het logo (per soort animatie) komt uit scripts/maak-themas.py.
+Het TWF-motief: drie zware lage noten, D - A - D, één per letter (T, W, F). Dit is de vaste TWF-opening.
 Wens van Floris: groots en stoer. v14.21 (d-klein, glijtonen, hartslag) was "een soort horror movie", v14.23 (D-groot, belletjes, klappen) was
 "meer kinderachtig". Dus: open kwinten, laag koper, grote trommels, lange strijkers; geen belletjes, handgeklap, glijtonen of hartslag.
 """
@@ -96,34 +96,4 @@ save('hit',fade(master(rev(b,HALL,.45),.93,1.45),.0005,1.2),'144k')
 d=1.0; t=T(d); e=np.exp(-((t-.5)/.17)**2); a=filt(rng.standard_normal(len(t)),300,1400); c=filt(rng.standard_normal(len(t)),1200,6500); p=np.clip((t-.5)*3,-1,1); an=(p+1)*np.pi/4
 b=np.stack([np.cos(an),np.sin(an)],1)*((a*.9+c*.5)*e)[:,None]; save('whoosh',fade(master(rev(b,ROOM,.3)[:len(t)],.5),.02,.1),'112k')
 
-# ---- nieuwe kaart: trommel en koper op een open kwint, past boven elk akkoord
-d=3.2; t=T(d); b=np.zeros((len(t),2)); add(b,boom(2.4),0,.38); add(b,taiko(68,1.3,1.4),0,.6); add(b,taiko(130,.9,1.4),.01,.46); add(b,taiko(190,.5,1.2),.018,.18)
-for nt,g in((38,.7),(50,1),(57,.7),(62,.5)): add(b,koper(nt,.55,1.05),0,g*.55)
-b+=filt(rng.standard_normal((len(t),2)),4000,12000)*(np.exp(-t*4)*.07)[:,None]; save('card',fade(master(rev(b,HALL,.36),.85,1.2),.0005,.7),'128k')
-
-# ---- het bed: 8 maten, D (open) - F - C - G, twee maten per akkoord: groots en hoopvol, niet mineur en niet zoet
-beat=BEAT; bar=4*beat; N=int(round(8*bar*SR)); A=np.zeros((N,2)); B=np.zeros((N,2))
-CH=[(38,(50,57,62,69)),(41,(53,57,60,69)),(36,(52,55,60,67)),(43,(50,55,59,67))]
-for i,(r,ns) in enumerate(CH):
-    o=i*2*bar; L=2*bar
-    for nt in ns: add(A,strijk(nt,L,1000,.7),o,.27,True); add(B,strijk(nt+12,L,1900,.5),o,.11,True)
-    add(A,strijk(r+12,L,600,.5),o,.30,True); d=L+.6; t=T(d); s=(np.sin(2*np.pi*hz(r)*t)+.6*np.sin(4*np.pi*hz(r)*t)+.35*np.sin(6*np.pi*hz(r)*t))*np.minimum(1,t/.4)*np.minimum(1,(d-t)/.6); add(A,s,o,.17,True)
-    for k,j in enumerate((0,1,2,1,3,2,1,2)): add(A,pan(piano(ns[j]),[-.35,-.1,.15,.35][j]),o+k*beat,.30 if k%4==0 else .20,True)
-    # strijkers in achtsten: vaart, laag gehouden
-    for k in range(16):
-        nt=(ns[0],ns[0],ns[1],ns[0],ns[2],ns[0],ns[1],ns[0])[k%8]; s=T(.42); add(B,ens(hz(nt),s,2300*np.exp(-s*6)+500,5,8)*(np.minimum(1,s*150)*np.exp(-s*7))[:,None],o+k*beat/2,.62 if k%4==0 else .42,True)
-        s=T(.40); add(B,ens(hz(r+12),s,1000*np.exp(-s*7)+260,4,7)*(np.minimum(1,s*130)*np.exp(-s*8))[:,None],o+k*beat/2,.46 if k%2==0 else .28,True)
-# koper: eerst letterlijk T - W - F, daarna een brede lijn; bed-a speelt hetzelfde motief zacht op piano
-LIED=((0,.5,50),(.5,.5,57),(1,5,62),(6,2,60),(8,4,57),(12,2,60),(14,2,65),(16,5,64),(21,3,60),(24,4,59),(28,4,62))
-for at,ln,nt in LIED: add(B,koper(nt,ln*beat-.05,.95),at*beat,.62,True); add(A,piano(nt,3.4),at*beat,.34,True)
-# grote trommels, met ruimte ertussen
-for m in range(8):
-    for at,g,f in((0,1,60),(1.5,.5,74),(2,.8,64),(3.5,.55,80)): add(B,taiko(f,1.1,1.2),(m*4+at)*beat,g*.66,True); add(B,taiko(f*2,.5,1.1),(m*4+at)*beat+.006,g*.2,True)
-    if m%4==3:
-        for k in range(4): add(B,taiko(72+k*8,.6,1.2),(m*4+3+k/4)*beat,.26+.09*k,True)
-    if m%2==0: x=filt(rng.standard_normal((int(1.8*SR),2)),3500,11000)*np.exp(-T(1.8)*2.4)[:,None]; add(B,x,m*bar,.09,True)
-A=filt(rev(A,HALL,.45,True),45); B=filt(rev(B,HALL,.30,True),45)
-# begin en eind lopen door, zodat de herhaling geen tik of gat geeft (de app herhaalt van 0,5 s tot 0,5 s + 21,333 s)
-P=int(.5*SR)
-for nm,x,pk in(('bed-a',A,.7),('bed-b',B,.85)): x=master(x,pk,1.1); save(nm,np.concatenate([x[-P:],x,x[:P]]),'128k')
 print('klaar')
