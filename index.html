@@ -1222,7 +1222,7 @@ button.hcard{cursor:pointer;transition:border-color .15s,transform .15s}button.h
 body.theme-light .tvsheet .plist button{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.06)}
 /* journal-subnav */
 .jsub{display:flex;align-items:center;gap:12px;margin:-6px 0 18px;flex-wrap:wrap}
-.jtabs{display:none}
+.jtabs,.jtw{display:none}
 /* v12.9: MT5-lampje */
 .m5pill{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:800;font-size:13px;color:var(--ink2,inherit)}
 .m5pill i,.m5d{width:9px;height:9px;border-radius:50%;background:var(--ink3);flex:none;display:inline-block}
@@ -1232,15 +1232,18 @@ body.theme-light .tvsheet .plist button{background:rgba(0,0,0,.035);border-color
 .m5pill.bad i,.m5d.bad{background:var(--neg);animation:m5blink 1.4s ease-in-out infinite}
 .m5pill.bad{border-color:rgba(229,83,75,.45);color:var(--neg)}
 @keyframes m5blink{50%{opacity:.35}}
-@media (max-width:900px){.jsub:has(.m5pill){grid-template-columns:minmax(0,1fr) auto}.jsub .jtabs{grid-column:1/-1}}
+@media (max-width:900px){.jsub:has(.m5pill){grid-template-columns:minmax(0,1fr) auto}}
 @media (max-width:900px){
   .jsub{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:-4px 0 14px}
-  .jtabs{min-width:0}
+  .jtw{display:block}
   .jsub .acctbtn{max-width:none;width:100%}
-  .jtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;-webkit-overflow-scrolling:touch}
+  /* v14.22: één stevige balk zoals de rekeningkiezer; tabs aan de rand lossen op en krimpen (jtEdge) in plaats van hard afgeknipt te worden */
+  .jtw{grid-column:1/-1;min-width:0;padding:3px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
+  .jtabs{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:12px;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent)}
   .jtabs::-webkit-scrollbar{display:none}
-  .jtabs button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);font-weight:700;font-size:13px;color:var(--ink2);white-space:nowrap;flex:none}
-  .jtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .jtabs button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 16px;border:0;border-radius:12px;background:none;font-weight:800;font-size:15px;letter-spacing:-.01em;color:var(--ink2);white-space:nowrap;flex:1 0 auto}
+  .jtabs button svg{width:19px;height:19px;stroke-width:2.3}
+  .jtabs button.on{background:var(--accent);color:#fff}
 }
 /* dagboek */
 .dlist{display:flex;flex-direction:column;gap:8px}
@@ -2743,7 +2746,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.21', BUILD: '2026-12-31'
+  VERSION: 'v14.22', BUILD: '2026-12-31'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3238,6 +3241,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.22':{nl:['De tabbalk in de Journal op de iPhone is steviger: grotere tekst en iconen in één balk.','Tabs die niet meer passen lossen zacht op aan de rand. De gekozen tab schuift vanzelf naar het midden.'],en:['The Journal tab bar on iPhone is bolder: larger text and icons in one bar.','Tabs that no longer fit fade softly at the edge. The selected tab slides to the middle by itself.']},
   'v14.21':{nl:['Alle animaties hebben nu een eigen soundtrack: een opbouw, een zware klap bij het logo en muziek die per kaart groeit.','Geluid uit of aan: het luidsprekertje naast het kruisje. De app onthoudt je keuze.'],en:['Every animation now has its own soundtrack: a build-up, a heavy hit on the logo and music that grows with each card.','Sound off or on: the speaker next to the close button. The app remembers your choice.']},
   'v14.20':{nl:['Animaties spelen op de iPhone nu ook als Verminder beweging aanstaat. Eerst stonden ze dan stil.','Loopt een animatie toch vast, dan legt de app zelf vast waar het misging. Alleen techniek, geen bedragen of teksten.'],en:['Animations now play on iPhone even with Reduce Motion on. Before, they stood still.','If an animation still gets stuck, the app records where it went wrong. Technical details only, no amounts or texts.']},
   'v14.19':{nl:['De knop Bekijken bij je jaaroverzicht op Home werkt nu.','Animaties op de iPhone zijn opnieuw gemaakt, zodat ze soepel lopen en je er altijd weer uit kunt.'],en:['The View button for your year in review on Home now works.','Animations on iPhone were rebuilt so they run smoothly and you can always get out again.']},
@@ -10888,16 +10892,26 @@ async function fetchBt(){ computeBt() }
 const JPAGES=[['overview','grid',()=>L('Overzicht','Overview')],['trades','list',()=>'Trades'],['plan','check',()=>'Plan'],['goals','flag',()=>L('Doelen','Goals')],['lab','flask',()=>'Trade Lab'],['fwd','rocket',()=>'Forwardtest'],['ready','shield',()=>L('Klaar voor live?','Ready for live?')],['calendar','calendar',()=>L('Kalender','Calendar')],['year','star',()=>L('Jaaroverzicht','Year in review')],['period','star',()=>{ const e=evOn(); return e?evNav1(e):'' }],['stats','bars',()=>L('Statistieken','Statistics')],['diary','book',()=>L('Dagboek','Diary')],
   ['capital','coins',()=>L('Kapitaal','Capital')],['certs','trophy',()=>L('Certificaten','Certificates')],['discipline','target',()=>'Discipline'],['mt5','plug',()=>'MT5'],['settings','gear',()=>L('Instellingen','Settings')]];
 function go(p){ if(p==='backtest'){ openBacktest(); return } S.page=p; lsSet('twfj_page',p); window.TWF.go('journal') }
-function subnav(){ return `<div class="jsub">${acctSwitch()}${m5Pill()}<div class="jtabs">${jpOn().map(([k,i,l])=>`<button data-jp="${k}" class="${S.page===k?'on':''}">${ic(i,16)}<span>${l()}</span></button>`).join('')}</div></div>` }
+function subnav(){ return `<div class="jsub">${acctSwitch()}${m5Pill()}<div class="jtw"><div class="jtabs">${jpOn().map(([k,i,l])=>`<button data-jp="${k}" class="${S.page===k?'on':''}">${ic(i,16)}<span>${l()}</span></button>`).join('')}</div></div></div>` }
+/* v14.22: tabbalk op de telefoon. Een tab die over de rand gaat krimpt en vervaagt mee; de verloop-rand is er alleen als daar nog tabs zitten. */
+function jtEdge(jt){ const w=jt.clientWidth; if(!w) return; const x=jt.scrollLeft, max=jt.scrollWidth-w, bs=[...jt.children].map(b=>[b,b.offsetLeft,b.offsetWidth]);
+  jt.style.setProperty('--fl',Math.max(0,Math.min(44,x))+'px'); jt.style.setProperty('--fr',Math.max(0,Math.min(44,max-x))+'px');
+  bs.forEach(([b,l,n])=>{ const a=Math.max(0,x-l), z=Math.max(0,l+n-x-w), f=max<2?0:Math.min(1,Math.max(a,z)/n);
+    b.style.transform=f?`scale(${(1-.22*f).toFixed(3)})`:''; b.style.opacity=f?(1-.7*f).toFixed(3):''; b.style.transformOrigin=a>z?'100% 50%':'0 50%' }) }
+/* zelfde pagina opnieuw getekend = balk blijft staan waar je hem liet; andere tab = hij schuift rustig naar het midden */
+function jtBind(jt,was,same){ const on=jt.querySelector('.on'), to=on?Math.max(0,on.offsetLeft-(jt.clientWidth-on.offsetWidth)/2):0;
+  jt.scrollLeft=was==null?to:was; jt.addEventListener('scroll',()=>jtEdge(jt),{passive:true}); jtEdge(jt);
+  if(was!=null&&!same) jt.scrollTo({left:to,behavior:'smooth'}) }
+window.addEventListener('resize',()=>{ const jt=document.querySelector('.jtabs'); if(jt) jtEdge(jt) });
 function render(){ const m=$('#main'); if(!m) return;
   if(!ME){ m.innerHTML=`<div class="jpage"><div class="box empty"><div class="ei">${ic('book',24)}</div><h4>Journal</h4><div>${L('De Journal laadt…','Loading the Journal…')}</div></div></div>`; return }
   computeBt(); if(!jpOn().some(p=>p[0]===S.page)) S.page='overview'; pageAcct(); window.TWF.markNav(); $$('.acctpop').forEach(x=>x._close());
   const pages={overview:pgOverview,trades:pgTrades,plan:pgPlan,goals:pgGoals,lab:pgLab,fwd:pgFwd,ready:pgReady,calendar:pgCalendar,year:pgReview,period:pgPeriod,stats:pgStats,diary:pgDiary,capital:pgCapital,certs:pgCerts,discipline:pgDiscipline,mt5:pgMt5,settings:pgJSettings};
-  const same=m._jp===S.page, st=same?m.scrollTop:0; m._jp=S.page;
+  const same=m._jp===S.page, st=same?m.scrollTop:0; m._jp=S.page; const jt0=m.querySelector('.jtabs'), jx=jt0?jt0.scrollLeft:null;
   m.innerHTML=`<div class="jpage">${subnav()}${(pages[S.page]||pgOverview)()}</div>`;
   m.querySelectorAll('[data-asw]').forEach(b=>b.onclick=()=>b.id==='acctBtn'?openAcctPicker(b):switchAcct(b.dataset.asw)); m.querySelectorAll('.jpage [data-fwbal]').forEach(b=>b.onclick=editFwdBal);
   m.querySelectorAll('[data-jp]').forEach(b=>b.onclick=()=>{ S.page=b.dataset.jp; lsSet('twfj_page',S.page); render(); m.scrollTop=0 });
-  const jt=m.querySelector('.jtabs'), on=jt&&jt.querySelector('.on'); if(on) jt.scrollLeft=Math.max(0,on.offsetLeft-(jt.clientWidth-on.offsetWidth)/2);
+  const jt=m.querySelector('.jtabs'); if(jt) jtBind(jt,jx,same);
   bindPage(m); bindDiary(m); if(S.page==='plan'){ bindPlan(m); bindGuard(m) } if(S.page==='goals') bindGoals(m); bindReview(m); if(S.page==='lab') bindLab(m); bindOrion(m); if(S.page==='fwd') bindFwdPage(m); m.querySelectorAll('[data-rded]').forEach(b=>b.onclick=editReady); m.querySelectorAll('[data-rdgo]').forEach(b=>b.onclick=()=>go('ready'));
   /* v12.9: weekblokken, weekrapport, filters wissen, MT5-lampje */
   m.querySelectorAll('[data-wk]').forEach(h=>{ const tg=()=>{ const w=h.dataset.wk, open=h.parentElement.classList.contains('open'); S.wkO[w]=!open; render() }; h.onclick=e=>{ if(e.target.closest('[data-wr]')) return; tg() }; h.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg() } } });
