@@ -58,3 +58,11 @@ Data en login via Supabase (online). Geen eigen server.
   `stLog` legt elke keer vast wat er gebeurde: `select data from bt_items where kind='jdiag'`. Kijk daar EERST bij een melding over vastlopen.
 - Echte iOS-Safari testen kan gratis met een tijdelijke GitHub Actions-workflow op `macos-26` (iPhone-simulator, iOS 26.5): pagina zichzelf laten
   bedienen en laten loggen naar een lokale server; `safaridriver` maakt daar geen verbinding. Haal de workflow daarna weer weg.
+
+## Muziek bij de animaties (vanaf v14.21)
+
+- `snd/*.mp3` komt uit `scripts/maak-muziek.py` (numpy + ffmpeg, alles zelf berekend, geen rechten van anderen). Nooit losse korte piepjes toevoegen.
+- `stSnd` loopt mee met `stPlay`, nooit andersom: niets in de animatie wacht op geluid, en elke fout blijft binnen `stSnd`. `stSndPre()` laadt de
+  bestanden alvast zodra er iets af te spelen is. Uit/aan = `twfj_stsnd` (per apparaat). `stLog` legt "geluid" vast (ms, of "niet geladen").
+- De klap van het logo valt op 1,25 s (`SCN.logo` en `stPhone`); verschuift die, pas dan ook `stSnd` en `rise` aan.
+- Gedeelde foto's en video's hebben geen geluid. De stilteknop van de iPhone zet de muziek ook uit.
