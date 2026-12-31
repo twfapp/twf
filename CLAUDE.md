@@ -83,3 +83,10 @@ Data en login via Supabase (online). Geen eigen server.
 - `trades.date` en `trades.open_time` van MT5-trades zijn BROKERTIJD (GMT+2, zomer +3 = Nederland + 1 uur) met een Z erachter. Nooit in de database
   omzetten: de koppeling herkent dubbele trades aan die exacte datum. Omrekenen gebeurt bij het lezen (`srvUtc` in `index.html` en in `notify`)
   en terug bij het opslaan (`utcSrv`). Handmatige trades (zonder EA) staan wel in echte UTC.
+
+## Markttijden (vanaf v14.29)
+
+- Pagina `times` (`mt...` in `index.html`). Tijden staan in `MT_S` in de tijdzone van de beurs; tonen gaat altijd via `mtOff`/`mtZoned` (Intl). Nooit een vast
+  verschil met Nederland gebruiken: in maart en eind oktober is het verschil met New York een paar weken 5 uur.
+- Feestdagen (`mtH`) lopen tot en met 2027. Vul ze elk jaar in december aan vanaf de officiële beurskalenders en pas `MT_END` aan.
+- MT5-servertijd is hier New York + 7 uur (wens van Floris). Keuzes staan in `profile.prefs.mtimes`.
