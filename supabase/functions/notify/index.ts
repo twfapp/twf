@@ -41,11 +41,11 @@ function isoWeek(day: string) {
 }
 const money = (v: number, sym: string, sign = false) => (sign && v > 0 ? "+" : v < 0 ? "−" : "") + sym + new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(v));
 
-// De EA stuurt brokertijd (GMT+2, zomer +3) met een Z erachter; zo staat het ook in de database (nodig om dubbele trades te herkennen).
-// Hier omrekenen naar echte tijd. Gelijk aan srvUtc/isSrv in index.html.
+// De EA stuurt brokertijd (New York + 7 uur, dus GMT+2 en zomer +3) met een Z erachter; zo staat het ook in de database (nodig om dubbele trades te herkennen).
+// Hier omrekenen naar echte tijd. Gelijk aan srvUtc/isSrv in index.html. Zomertijd VS: 2e zondag van maart 07:00 UTC t/m 1e zondag van november 06:00 UTC.
 const srvOff = (u: number) => {
-  const y = new Date(u).getUTCFullYear(), ls = (m: number) => { const d = new Date(Date.UTC(y, m + 1, 0, 1)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return +d; };
-  return (u >= ls(2) && u < ls(9) ? 3 : 2) * 3600000;
+  const y = new Date(u).getUTCFullYear(), sun = (m: number, n: number, h: number) => Date.UTC(y, m, 1 + (7 - new Date(Date.UTC(y, m, 1)).getUTCDay()) % 7 + 7 * (n - 1), h);
+  return (u >= sun(2, 2, 7) && u < sun(10, 1, 6) ? 3 : 2) * 3600000;
 };
 const srvUtc = (s: string) => { const w = +new Date(s); return new Date(w - srvOff(w - 3 * 3600000)).toISOString(); };
 const isSrv = (t: Any) => t.setup === "MT5 auto-sync" || !!(t.raw && (t.raw.ea || t.raw.srv));

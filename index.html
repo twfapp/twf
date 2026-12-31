@@ -9211,8 +9211,8 @@ async function fetchSettings(){ const {data,error}=await sb.from('settings').sel
   SETTINGS={ name:data.name||'Trader', login:data.login||'', broker:data.broker||'', server:data.server||'', capital:Number(data.capital)||0, currency:data.currency||'€',
     boeteEnabled:!!data.boete_enabled, boeteBedrag:Number(data.boete_bedrag)||0, goedDoel:data.goed_doel||'', apiKey:data.api_key||'', lockEnabled:data.lock_enabled!==false, lockPin:data.lock_pin||'0000' } }
 /* v14.28: de EA stuurt brokertijd (New York + 7 uur, dus GMT+2 en zomer +3) met een Z erachter alsof het UTC is. In de database blijft dat zo staan, want daar herkent de
-   koppeling dubbele trades aan. Alleen hier omrekenen: srvUtc bij lezen, utcSrv bij opslaan. Hoort gelijk te zijn aan srvUtc in
-   supabase/functions/notify (die wisselt nog op de Europese datum: alleen anders tussen de zomertijdwissel van de VS en Europa). */
+   koppeling dubbele trades aan. Alleen hier omrekenen: srvUtc bij lezen, utcSrv bij opslaan. Gelijk aan srvUtc in
+   supabase/functions/notify. */
 const srvOff=u=>mtOff(u,'mt5');
 const srvUtc=s=>{ const w=+new Date(s); return s&&!isNaN(w)?new Date(w-srvOff(w-3*36e5)).toISOString():s }, utcSrv=d=>new Date(+new Date(d)+srvOff(+new Date(d))).toISOString();
 const isSrv=r=>(r.setup||'')==='MT5 auto-sync'||!!(r.raw&&(r.raw.ea||r.raw.srv));
