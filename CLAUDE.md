@@ -66,3 +66,8 @@ Data en login via Supabase (online). Geen eigen server.
   bestanden alvast zodra er iets af te spelen is. Uit/aan = `twfj_stsnd` (per apparaat). `stLog` legt "geluid" vast (ms, of "niet geladen").
 - De klap van het logo valt op 1,25 s (`SCN.logo` en `stPhone`); verschuift die, pas dan ook `stSnd` en `rise` aan.
 - Gedeelde foto's en video's hebben geen geluid. De stilteknop van de iPhone zet de muziek ook uit.
+
+## Tabbalk van de Journal op de telefoon (vanaf v14.22)
+
+- `.jtw` (balk) met `.jtabs` (scrollt). `jtEdge` laat tabs aan de rand krimpen en vervagen, `jtBind` bewaart de stand bij opnieuw tekenen en schuift
+  een gekozen tab naar het midden. Tabs nooit hard laten afkappen en niet samenpersen om alles te laten passen.
