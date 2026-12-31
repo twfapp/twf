@@ -51,3 +51,6 @@ Data en login via Supabase (online). Geen eigen server.
   scherm en geen CSS-stijl aanpassen. Gebruik `stGlow`/`stDraw` (gloed), `stHalo` (gloed om een lijn) en `stLay` (wat stilstaat).
 - De tijd komt uit `stClock` (een hapering zet hem stil, hij verspringt nooit). Het canvas alleen opnieuw instellen bij een echt andere maat.
 - Testen in de motor van Safari kan met `webkit2gtk-driver` (apt); dat is geen echte iPhone, dus snelheid daar niet uit afleiden.
+- Telefoon (`stPh`, v14.19): `SCN` loopt daar NIET per beeld. `stPhone` maakt elke scène uit blokjes en vaste plaatjes die alleen met transform en
+  opacity bewegen. Een nieuwe scène hoort dus in allebei. Delen (foto/video) gebruikt overal `SCN`.
+- Knoppen in een kaart die op Home én in de Journal staat (zoals `yrBanner`): via de gedeelde klik-luisteraar, niet in `bind...` van één pagina.
