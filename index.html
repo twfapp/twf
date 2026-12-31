@@ -2081,6 +2081,44 @@ html.kb .ov:not(.stv)>.modal,html.kb .ov:not(.stv)>.modal:not(.sm){height:auto;m
   body.side-collapsed #nav{padding-left:10px;padding-right:4px}
   body.side-collapsed .side .bottom{padding:10px}
 }
+/* ===== Markttijden ===== */
+.navblk{flex:none;margin:7px 0 3px;padding:5px;border-radius:15px;border:1px solid var(--line2);background:var(--accentSoft)}
+.navblk button{width:100%}
+body.side-collapsed .side .navblk{padding:3px}
+.mtclock{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:26px 28px;margin-bottom:18px;background:radial-gradient(620px 260px at 0% 0%,var(--glow),transparent 70%),var(--panel)}
+.mtclock time{display:block;font-size:clamp(50px,8vw,92px);font-weight:800;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mtclock time i{font-style:normal;color:var(--accent)}
+.mtclock p{margin:12px 0 0;font-size:17px;font-weight:600;color:var(--ink2)}.mtclock p::first-letter{text-transform:uppercase}
+.mttz{width:290px;max-width:100%;margin:0}.mttz small{color:var(--ink3);font-size:12.5px;line-height:1.4}.mttz small:empty{display:none}
+.mtp h2{margin:0;font-size:20px;letter-spacing:-.01em}
+.mtbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 4px}.mtbar h2{margin-right:auto}
+.mtbar .search{position:relative;width:250px}.mtbar .search svg{position:absolute;left:12px;top:13px;color:var(--ink3);pointer-events:none}.mtbar .search .inp{padding-left:38px}
+.mtg{margin:20px 0 10px}.mtg h3{margin:0;font-size:15px}.mtg p{margin:3px 0 0;color:var(--ink3);font-size:13px;line-height:1.45}
+.mtgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.mtc{padding:0;min-width:0}.mtc.off .mtb,.mtc.off .mth>.mtx{opacity:.55}
+.mth{display:flex;align-items:center;padding:0 14px 0 0}.mtx{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:15px 6px 10px 16px;text-align:left}.mtx .sym{width:34px;height:34px}.mtx>span:last-child{flex:1;min-width:0}.mtx b{display:block;font-size:16px}.mtx small{display:block;color:var(--ink3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtfav{width:40px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--ink3);flex:none}.mtfav:hover{color:var(--ink)}.mtfav.on{color:var(--amber)}.mtfav.on svg{fill:currentColor}
+.mtb{display:block;width:100%;text-align:left;padding:4px 16px 14px;font-size:13.5px}
+.mtst{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px}.mtst i{width:9px;height:9px;border-radius:50%;background:var(--mk,var(--ink3));flex:none}.mtst.open{color:var(--pos)}.mtst.open i{background:var(--pos)}.mtst b{margin-left:auto;color:var(--ink);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mtw{display:block;margin-top:5px;color:var(--ink2);line-height:1.45}.mtw em{font-style:normal;color:var(--ink3);display:block;font-size:12.5px;margin-top:3px}
+.mtmore{display:flex;align-items:center;gap:5px;margin-top:10px;color:var(--accent);font-weight:700;font-size:13px}.mtmore svg{width:15px;height:15px;transform:rotate(90deg);transition:transform .15s}.mtc.exp .mtmore svg{transform:rotate(-90deg)}
+.mtwk{border-top:1px solid var(--line);padding:6px 16px 14px;font-size:13px}.mtd{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.mtd>b{width:92px;flex:none;font-weight:600;color:var(--ink2)}.mtd>div{flex:1;min-width:0}.mtd p{margin:0;display:flex;justify-content:space-between;gap:8px;line-height:1.55;font-variant-numeric:tabular-nums}.mtd p span{color:var(--ink3)}.mtd em{font-style:normal;color:var(--amber);display:block;line-height:1.5}.mtd.now>b{color:var(--accent)}.mtwk>small{display:block;margin-top:11px;color:var(--ink3);line-height:1.5}
+.mtc.hascol{box-shadow:inset 4px 0 0 var(--mc)}
+.mtpk{height:38px;padding:0 13px;font-size:13px}.mtpick p{margin:0 0 12px;color:var(--ink3);font-size:13.5px;line-height:1.5}.mtpa{display:flex;flex-wrap:wrap;gap:8px}.mtpa .btn{height:36px;padding:0 12px;font-size:13px}
+.mtpick h4{margin:20px 0 6px;font-size:14px}.mtpg{border:1px solid var(--line);border-radius:12px;overflow:hidden}.mtpr{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 12px 4px 6px}.mtpr+.mtpr{border-top:1px solid var(--line)}.mtpr>span{flex:1;min-width:0}.mtpr b{display:block;font-size:14px}.mtpr small{display:block;color:var(--ink3);font-size:12px}
+.mtcol{position:relative;width:44px;height:44px;display:grid;place-items:center;flex:none;cursor:pointer}.mtcol i{width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}.mtcol input{position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important;opacity:0;border:0;padding:0;cursor:pointer}.mtcol input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+.k-open{--mk:var(--accent)}.k-pre{--mk:var(--amber)}.k-post{--mk:#9a78f2}.k-ov{--mk:#4f9aa8}.k-pause{--mk:var(--amber)}
+.mttl{padding:18px 20px 16px}.mttl .mttlh{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-bottom:12px}.mttlh small{color:var(--ink3);font-size:13px}
+.mtt{position:relative;--lb:118px}
+.mta,.mtrow{display:flex;align-items:center}.mta>span:first-child,.mtrow>span:first-child{width:var(--lb);flex:none;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+.mta>div,.mtrow>div{position:relative;flex:1;min-width:0}.mta>div{height:20px}.mta i{position:absolute;top:2px;transform:translateX(-50%);font-style:normal;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.mtrow{height:25px}.mtrow>div{height:15px;border-radius:5px;background:var(--panel2);overflow:hidden}.mtrow>div i{position:absolute;top:0;bottom:0;background:var(--mk,var(--accent));border-radius:3px;box-shadow:inset 1px 0 0 var(--panel)}
+.mtrow.ses>div{height:19px}.mtrow.ses{height:27px}.mtrow.ses i{opacity:.62;background:var(--ink3)}.mtrow.lap i{opacity:1;background:var(--amber)}.mtsep{height:1px;background:var(--line);margin:9px 0}
+.mtov{position:absolute;left:var(--lb);right:0;top:0;bottom:0;pointer-events:none}.mtov s{position:absolute;top:22px;bottom:0;background:var(--amber);opacity:.09}.mtov u{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--ink2);text-decoration:none;opacity:.75}
+.mtov b{position:absolute;top:22px;bottom:0;width:2px;margin-left:-1px;background:var(--neg);border-radius:2px}.mtov b::before{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--neg)}
+.mtmk{position:relative;height:35px;margin-left:var(--lb)}.mtmk span{position:absolute;font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap;line-height:15px;font-variant-numeric:tabular-nums}
+.mtlg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;color:var(--ink3);font-size:12.5px}.mtlg span{display:inline-flex;align-items:center;gap:6px}.mtlg i{width:11px;height:11px;border-radius:3px;background:var(--mk)}.mtlg i.ln{width:2px;height:13px;background:var(--neg)}
+@media (max-width:900px){ .mtclock{padding:20px 18px;margin-bottom:14px} .mtclock>div:first-child,.mttz{width:100%} .mtclock time{font-size:min(17.5vw,92px)} .mtclock p{font-size:15.5px;margin-top:9px} .mtbar h2{flex:1 0 100%} .mtbar .search{flex:1 0 100%;width:auto} .mtbar .seg{width:100%}.mtbar .seg button{flex:1;padding:9px 4px} .mtgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px} .mttl{padding:16px 14px} .mtt{--lb:82px} .mta>span:first-child,.mtrow>span:first-child{font-size:12px;padding-right:6px} .mta i.o{display:none} }
 /* v12.1.17: eigen scrollbalken in TWF-stijl + juiste kleurmodus voor Safari */
 html,body{color-scheme:dark}
 body.theme-light{color-scheme:light}
@@ -2654,6 +2692,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
     <div class="prof"><div class="avatar" id="avatar">F<span class="badge" id="tierBadge">Institute</span></div><div class="nm" id="profName">—</div></div>
     <nav class="nav" id="nav">
       <button data-go="home"><span data-ic="home"></span><span class="lbl" data-t="nav.home">Home</span></button>
+      <div class="navblk"><button data-go="times"><span data-ic="clock"></span><span class="lbl" data-t="nav.times">Markttijden</span></button></div>
       <div class="grp" data-t="nav.journal">Journal</div>
       <button data-go="journal" data-jp="overview"><span data-ic="grid"></span><span class="lbl" data-t="nav.j.overview">Overzicht</span></button>
       <button data-go="journal" data-jp="trades"><span data-ic="list"></span><span class="lbl" data-t="nav.j.trades">Trades</span></button>
@@ -2702,6 +2741,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
   <button class="msh-x" id="mshX" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="msh-prof" id="mshProf"></div>
   <div class="msh-list">
+    <div class="navblk"><button data-go="times"><span data-ic="clock"></span><span data-t="nav.times">Markttijden</span></button></div>
     <div class="msh-grp">Backtest</div>
     <button data-go="relive"><span data-ic="refresh"></span><span data-t="nav.relive">Trades herbeleven</span></button>
     <button data-go="accounts"><span data-ic="wallet"></span><span data-t="nav.accounts">Handelsrekeningen</span></button>
@@ -2748,7 +2788,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.28', BUILD: '2026-12-31'
+  VERSION: 'v14.29', BUILD: '2027-01-01'
 };
 
 /* ---------------- Icons ---------------- */
@@ -2975,7 +3015,7 @@ const T = {
   'ds.border':'Rand','ds.endl':'Linker uiteinde','ds.endr':'Rechter uiteinde','ds.normal':'Normaal','ds.arrow':'Pijl','ds.midline':'Middellijn','ds.midpoint':'Middelpunt','ds.timelbl':'Tijdlabel',
   'ds.st.pr':'Prijsbereik','ds.st.pct':'Procentuele verandering','ds.st.pips':'Verandering in pips','ds.st.bars':'Barbereik','ds.st.dt':'Datum-/tijdbereik','ds.st.dist':'Afstand','ds.st.ang':'Hoek','ds.statpos':'Positie statistieken',
   'ds.acct':'Accountgrootte','ds.qty':'Hoeveelheid','ds.entry':'Instapprijs','ds.profitlvl':'Winstniveau','ds.stoplvl':'Stopniveau','ds.ticks':'Ticks','ds.textalign':'Tekstuitlijning','ds.pricebar':'prijs, bar','ds.amount':'Bedrag','ds.long':'Long','ds.short':'Short','ds.rr':'R:R',
-  'nav.prop':'Prop firms','nav.markets':'Markten',
+  'nav.prop':'Prop firms','nav.markets':'Markten','nav.times':'Markttijden',
   'h':'u','min':'min','y':'j','mo':'mnd','d':'d'
  },
  en:{
@@ -3072,7 +3112,7 @@ const T = {
   'ds.border':'Border','ds.endl':'Left end','ds.endr':'Right end','ds.normal':'Normal','ds.arrow':'Arrow','ds.midline':'Middle line','ds.midpoint':'Middle point','ds.timelbl':'Time label',
   'ds.st.pr':'Price range','ds.st.pct':'Percent change','ds.st.pips':'Change in pips','ds.st.bars':'Bars range','ds.st.dt':'Date/time range','ds.st.dist':'Distance','ds.st.ang':'Angle','ds.statpos':'Stats position',
   'ds.acct':'Account size','ds.qty':'Quantity','ds.entry':'Entry price','ds.profitlvl':'Profit level','ds.stoplvl':'Stop level','ds.ticks':'Ticks','ds.textalign':'Text alignment','ds.pricebar':'price, bar','ds.amount':'Amount','ds.long':'Long','ds.short':'Short','ds.rr':'R:R',
-  'nav.prop':'Prop firms','nav.markets':'Markets',
+  'nav.prop':'Prop firms','nav.markets':'Markets','nav.times':'Market hours',
   'h':'h','min':'min','y':'y','mo':'mo','d':'d'
  }
 };
@@ -3243,6 +3283,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.29':{nl:['Nieuw in het menu: Markttijden. Een grote klok in de tijdzone die jij kiest, ook in MT5-servertijd, met per markt of hij open is en hoelang nog.','Op de tijdlijn zie je de sessies, de overlap van Londen en New York, het Amerikaanse nieuws en de opening van New York. Zomertijd en feestdagen van 2027 zitten erin.','Met Kiezen en kleuren bepaal je zelf welke markten, losse valutaparen en sessies je ziet, en in welke kleur.'],en:['New in the menu: Market hours. A large clock in the time zone you choose, including MT5 server time, with for each market whether it is open and for how long.','The timeline shows the sessions, the London and New York overlap, US news and the New York open. Daylight saving time and the 2027 holidays are included.','With Choose and colours you decide which markets, single currency pairs and sessions you see, and in which colour.']},
   'v14.28':{nl:['De tijden van je MT5-trades kloppen nu. MT5 stuurt de tijd van je broker, die een uur voorloopt op Nederland, en TWF las die verkeerd. De sessies, uren en je regel over tijden rekenen nu ook met de juiste tijd.'],en:['The times of your MT5 trades are now correct. MT5 sends your broker time, which is an hour ahead of the Netherlands, and TWF read it wrongly. Sessions, hours and your time rule now use the right time too.']},
   'v14.27':{nl:['TWF controleert een tijdregel in je plan, zoals "Trade tussen 9-17", nu zelf aan de hand van je openingstijd. Hoelang de trade daarna loopt, maakt niet uit.'],en:['TWF now checks a time rule in your plan, such as "Trade between 9-17", using your opening time. How long the trade runs after that does not matter.']},
   'v14.26':{nl:['Bij elke trade zie je nu de openingstijd en de sluitingstijd, in de lijst en als je hem opent. Daar staat ook hoelang hij liep.','Bij een forward-trade kun je de sluitingstijd invullen, bij een live trade de openingstijd.'],en:['Every trade now shows its opening and closing time, in the list and when you open it. You also see how long it ran.','You can enter the closing time of a forward trade and the opening time of a live trade.']},
@@ -3735,7 +3776,7 @@ function markNav(){ try{ JX()&&JX().evNav&&JX().evNav() }catch(e){}
   const jp=S.page==='journal'&&JX()?JX().page():null, ar=areaOf(S.page);
   document.querySelectorAll('#app [data-go]').forEach(x=>x.classList.toggle('on',x.dataset.go===S.page&&(!x.dataset.jp||x.dataset.jp===jp)));
   document.querySelectorAll('#tabbar [data-go]').forEach(x=>x.classList.toggle('on',x.dataset.go==='testing'?ar==='backtest':x.dataset.go===S.page));
-  const more=$('#tbMore'); if(more) more.classList.toggle('on',['markets','data','settings'].includes(S.page));
+  const more=$('#tbMore'); if(more) more.classList.toggle('on',['times','markets','data','settings'].includes(S.page));
   const as=$('#areaSub'); if(as) as.textContent=ar==='journal'?'Journal':ar==='backtest'?'Backtest':'';
 }
 function wrapTables(root){ (root||document).querySelectorAll('table.tbl').forEach(t=>{ if(t.parentElement&&t.parentElement.classList.contains('tscroll')) return; const w=document.createElement('div'); w.className='tscroll'+(t.classList.contains('mini')?' mini':''); t.replaceWith(w); w.appendChild(t) }) }
@@ -3744,11 +3785,11 @@ function render(){
   const m=$('#main');
   document.body.dataset.area=areaOf(S.page);
   if(S.page==='journal'&&JX()){ if(!JX().ready()) journalLoad(); JX().render(); return }
-  const pages={home:pageHome,start:pageStart,testing:pageTesting,relive:pageRelive,admin:pageAdmin,accounts:pageAccounts,strategies:pageStrategies,settings:pageSettings,data:pageData,markets:pageMarkets,prop:pageProp};
+  const pages={home:pageHome,start:pageStart,testing:pageTesting,relive:pageRelive,admin:pageAdmin,accounts:pageAccounts,strategies:pageStrategies,settings:pageSettings,data:pageData,markets:pageMarkets,times:pageTimes,prop:pageProp};
   /* v13.0.1: instellingen opnieuw tekenen na een keuze = blijven staan waar je was; ander tabblad = bovenaan */
   const rk=S.page==='settings'?'settings|'+(S.setTab||'profile')+'|'+(S.lookTab||'theme'):'', keep=rk&&rk===S._rk?m.scrollTop:0; S._rk=rk;
   const st=_bg?m.scrollTop:keep; m.innerHTML=(pages[S.page]||pageHome)(); m._jp=null; if(st) m.scrollTop=st; else mainTop();
-  wrapTables(m); bindPage(); if(S.page==='home') bindHome(m); if(S.page==='relive') bindRelive(m); if(S.page==='admin'&&IS_ADMIN) bindAdmin(m);
+  wrapTables(m); bindPage(); if(S.page==='home') bindHome(m); if(S.page==='times') bindTimes(m); if(S.page==='relive') bindRelive(m); if(S.page==='admin'&&IS_ADMIN) bindAdmin(m);
 }
 
 /* =========================================================
@@ -5195,6 +5236,150 @@ const BUILTIN_INFO={XAUUSD:{exchange:'OTC (spot)',hours:'Zo 23:00 – Vr 22:00 U
   MNQ:{exchange:'CME Globex',hours:'Zo 23:00 – Vr 22:00 UTC',desc:'Micro E-mini Nasdaq-100: zelfde koers als NQ, maar 1/10 van de contractgrootte.'},
   BTCUSD:{exchange:'Crypto (24/7)',hours:'24/7',desc:'Bitcoin tegen de Amerikaanse dollar — dag en nacht verhandelbaar, ook in het weekend.'}};
 function mkInfo(sym){ return {...(BUILTIN_INFO[sym]||{}),...(MARKETS[sym]||{})} }
+/* ===== Markttijden =====
+   Tijden staan per markt in de tijdzone van de beurs zelf (MT_S) en worden pas bij het tonen omgerekend met Intl, zo klopt zomer- en wintertijd vanzelf.
+   Een handelsdag D (ma t/m vr) heeft fases [begin, eind, soort] in minuten vanaf middernacht van D; negatief = de avond ervoor.
+   Soorten: open, pre, post (after-hours), ov (overnight). Pauze = een gat van hooguit 2 uur.
+   Feestdagen (mtH): 'JJMMDD naam waarde': 0 = dicht, getal = sluit eerder (minuten), h = de halve dag uit s.half.
+   Bronnen, gecontroleerd 31-12-2026: NYSE/ICE, CME, Eurex, Deutsche Börse, Euronext, LSE, JPX, HKEX, ASX. Elk jaar aanvullen, en MT_END aanpassen. */
+const MT_END='2027', MT_NY='America/New_York', MT_LN='Europe/London', MT_DE='Europe/Berlin';
+const mtH=s=>Object.fromEntries(s.trim().split(/\s*,\s*/).map(x=>{ const [d,n,v]=x.split(' '); return [`20${d.slice(0,2)}-${d.slice(2,4)}-${d.slice(4)}`,{n,v:v==='h'?'h':+v}] }));
+const MT_N={ny:['Nieuwjaarsdag',"New Year's Day"],nye:['Oudejaarsdag',"New Year's Eve"],mlk:['Martin Luther King Day','Martin Luther King Day'],pres:["Presidents' Day","Presidents' Day"],gf:['Goede Vrijdag','Good Friday'],em:['Tweede Paasdag','Easter Monday'],mem:['Memorial Day','Memorial Day'],jun:['Juneteenth','Juneteenth'],ind:['Independence Day','Independence Day'],lab:['Labor Day','Labor Day'],tg:['Thanksgiving','Thanksgiving'],bf:['Dag na Thanksgiving','Day after Thanksgiving'],xe:['Kerstavond','Christmas Eve'],xo:['Kerst (vervangende dag)','Christmas (observed)'],bo:['Tweede Kerstdag (vervangende dag)','Boxing Day (observed)'],
+  may:['Early May Bank Holiday','Early May Bank Holiday'],spr:['Spring Bank Holiday','Spring Bank Holiday'],sum:['Summer Bank Holiday','Summer Bank Holiday'],age:['Dag van de volwassenheid','Coming of Age Day'],fnd:['Stichtingsdag','National Foundation Day'],emp:['Verjaardag van de keizer',"Emperor's Birthday"],ver:['Lente-equinox','Vernal Equinox'],sho:['Showa-dag','Showa Day'],con:['Dag van de Grondwet','Constitution Memorial Day'],grn:['Dag van het Groen','Greenery Day'],chi:['Kinderdag',"Children's Day"],mar:['Dag van de Zee','Marine Day'],mou:['Dag van de Berg','Mountain Day'],old:['Dag van de Ouderen','Respect for the Aged Day'],aut:['Herfst-equinox','Autumnal Equinox'],spo:['Sportdag','Sports Day'],cul:['Dag van de Cultuur','Culture Day'],wrk:['Dag van de Arbeid (Japan)','Labor Thanksgiving Day'],
+  lny0:['Avond voor Chinees Nieuwjaar','Lunar New Year Eve'],lny:['Chinees Nieuwjaar','Lunar New Year'],cm:['Ching Ming','Ching Ming Festival'],bud:['Verjaardag van Boeddha','Birthday of the Buddha'],tn:['Drakenbootfeest','Tuen Ng Festival'],hk:['Dag van Hongkong','HKSAR Establishment Day'],mid:['Dag na het Midherfstfeest','Day after Mid-Autumn Festival'],nat:['Nationale feestdag China','National Day'],cy:['Chung Yeung','Chung Yeung Festival'],au:['Australia Day','Australia Day'],kb:['Koningsdag (Australië)',"King's Birthday"]};
+const mtUsH=(m,j,b)=>mtH(`270101 ny 0,270118 mlk ${m},270215 pres ${m},270326 gf 0,270531 mem ${m},270618 jun ${j},270705 ind ${m},270906 lab ${m},271125 tg ${m},271126 bf ${b},271224 xo 0`);
+const mtUkH=h=>mtH(`261231 nye ${h},270101 ny 0,270326 gf 0,270329 em 0,270503 may 0,270531 spr 0,270830 sum 0,271224 xe ${h},271227 xo 0,271228 bo 0,271231 nye ${h}`);
+const MT_DEH=mtH('261231 nye 0,270101 ny 0,270326 gf 0,270329 em 0,271224 xe 0,271231 nye 0');
+const MT_S={
+  comm:{tz:MT_NY,ph:[[-360,1020,'open']],hol:mtUsH(870,780,885)}, usx:{tz:MT_NY,ph:[[-360,1020,'open']],hol:mtUsH(780,780,795)},
+  fx:{tz:MT_NY,ph:[[-420,1020,'open']],hol:mtH('270101 ny 0')},
+  us:{tz:MT_NY,ph:[[-180,240,'ov'],[240,570,'pre'],[570,960,'open'],[960,1200,'post']],half:[[-180,240,'ov'],[240,570,'pre'],[570,780,'open'],[780,1020,'post']],hol:mtUsH(0,0,'h')},
+  dax:{tz:MT_DE,ph:[[70,1320,'open']],sum:[[130,1320,'open']],hol:MT_DEH}, ftse:{tz:MT_LN,ph:[[60,1260,'open']],hol:mtUkH(770)},
+  xetra:{tz:MT_DE,ph:[[540,1050,'open']],hol:MT_DEH}, ams:{tz:'Europe/Amsterdam',ph:[[540,1050,'open']],hol:mtH('261231 nye 845,270101 ny 0,270326 gf 0,270329 em 0,271224 xe 845,271231 nye 845')},
+  lse:{tz:MT_LN,ph:[[480,990,'open']],hol:mtUkH(750)},
+  tse:{tz:'Asia/Tokyo',ph:[[540,690,'open'],[750,930,'open']],hol:mtH('261231 nye 0,270101 ny 0,270111 age 0,270211 fnd 0,270223 emp 0,270322 ver 0,270429 sho 0,270503 con 0,270504 grn 0,270505 chi 0,270719 mar 0,270811 mou 0,270920 old 0,270923 aut 0,271011 spo 0,271103 cul 0,271123 wrk 0,271231 nye 0')},
+  hkex:{tz:'Asia/Hong_Kong',ph:[[570,720,'open'],[780,960,'open']],hol:mtH('261231 nye 720,270101 ny 0,270205 lny0 720,270208 lny 0,270209 lny 0,270326 gf 0,270329 em 0,270405 cm 0,270513 bud 0,270609 tn 0,270701 hk 0,270916 mid 0,271001 nat 0,271008 cy 0,271224 xe 720,271227 xo 0,271231 nye 720')},
+  asx:{tz:'Australia/Sydney',ph:[[600,960,'open']],hol:mtH('261231 nye 850,270101 ny 0,270126 au 0,270326 gf 0,270329 em 0,270614 kb 0,271224 xe 850,271227 xo 0,271228 bo 0,271231 nye 850')},
+  c24:{tz:'UTC',ph:[],hol:{},all:1},
+  /* sessies: kantooruren in de stad zelf */
+  sAs:{tz:'Asia/Tokyo',ph:[[540,1080,'open']],hol:{}}, sLd:{tz:MT_LN,ph:[[480,1020,'open']],hol:{}}, sNy:{tz:MT_NY,ph:[[480,1020,'open']],hol:{}} };
+/* [symbool, naam, name, tijden, groep, extra zoekwoorden, logo of [letters, kleur]] */
+const MT_M=[['XAUUSD','Goud','Gold','comm','cfd','xau metaal metal'],['XAGUSD','Zilver','Silver','comm','cfd','xag metaal metal'],['USOIL','Olie (WTI)','Oil (WTI)','comm','cfd','crude energie energy cl olie'],
+  ['Forex','Alle valutaparen','All currency pairs','fx','cfd','valuta currency eurusd gbpusd usdjpy usdchf usdcad audusd nzdusd eurgbp eurjpy gbpjpy','EURUSD'],
+  ['NAS100','Nasdaq 100','Nasdaq 100','usx','cfd','us100 ustec nq index amerika'],['US500','S&P 500','S&P 500','usx','cfd','spx sp500 es index amerika'],['US30','Dow Jones 30','Dow Jones 30','usx','cfd','dj30 ym index amerika'],['GER40','DAX 40','DAX 40','dax','cfd','de40 dax index duitsland germany'],['UK100','FTSE 100','FTSE 100','ftse','cfd','index engeland uk'],
+  ['US stocks','Nasdaq en NYSE','Nasdaq and NYSE','us','ex','aandelen amerika new york arca premarket after hours overnight',['US','#2f57e6']],['Euronext','Amsterdam','Amsterdam','ams','ex','aandelen aex nederland beurs',['EN','#0b7a75']],['Xetra','Frankfurt','Frankfurt','xetra','ex','aandelen duitsland germany beurs',['XE','#3a4a63']],
+  ['Londen','London Stock Exchange','London Stock Exchange','lse','ex','london lse aandelen engeland uk',['LSE','#1f4f9e'],'London'],['Tokio','Tokyo Stock Exchange','Tokyo Stock Exchange','tse','ex','tokyo jpx japan nikkei aandelen',['TSE','#b3303c'],'Tokyo'],['Hongkong','HKEX','HKEX','hkex','ex','hong kong china hang seng aandelen',['HK','#a8322a'],'Hong Kong'],['Sydney','ASX','ASX','asx','ex','australie australia aandelen',['ASX','#146b8c']],
+  ...[['EURUSD','Euro / dollar','Euro / dollar'],['GBPUSD','Pond / dollar','Pound / dollar'],['USDJPY','Dollar / yen','Dollar / yen'],['USDCHF','Dollar / frank','Dollar / franc'],['USDCAD','Dollar / Canadese dollar','Dollar / Canadian dollar'],['AUDUSD','Australische dollar / dollar','Australian dollar / dollar'],['NZDUSD','Nieuw-Zeelandse dollar / dollar','New Zealand dollar / dollar'],['EURGBP','Euro / pond','Euro / pound'],['EURJPY','Euro / yen','Euro / yen'],['GBPJPY','Pond / yen','Pound / yen'],['EURCHF','Euro / frank','Euro / franc'],['EURAUD','Euro / Australische dollar','Euro / Australian dollar'],['AUDJPY','Australische dollar / yen','Australian dollar / yen'],['GBPAUD','Pond / Australische dollar','Pound / Australian dollar']].map(x=>[...x,'fx','fx','forex valuta currency']),
+  ['BTCUSD','Bitcoin','Bitcoin','c24','cr','btc crypto'],['ETHUSD','Ethereum','Ethereum','c24','cr','eth crypto']];
+/* losse valutaparen staan eerst uit; Forex dekt ze allemaal. Sessies in de tijdlijn: sleutel, naam, name, tijden */
+const MT_OFF=MT_M.filter(x=>x[4]==='fx').map(x=>x[0]), MT_SES=[['s:as','Azië','Asia','sAs'],['s:ld','Londen','London','sLd'],['s:ny','New York','New York','sNy'],['s:ov','Overlap Londen en New York','London and New York overlap']];
+const MT_GR=[['cfd',"CFD's","CFDs"],['fx','Losse valutaparen','Single currency pairs'],['ex','Aandelenbeurzen','Stock exchanges'],['cr','Crypto','Crypto']];
+const MT_TZ=[['Europe/Amsterdam','Amsterdam'],[MT_LN,'Londen','London'],[MT_NY,'New York'],['America/Chicago','Chicago'],['Asia/Dubai','Dubai'],['Asia/Hong_Kong','Hongkong','Hong Kong'],['Asia/Tokyo','Tokio','Tokyo'],['Australia/Sydney','Sydney'],['UTC','UTC'],['mt5','MT5-servertijd','MT5 server time']];
+const mtL=(nl,en)=>LANG==='en'?en:nl, _mtF={}, _mtO=new Map(), MT_D=864e5;
+/* verschil met UTC in ms; MT5-servertijd = New York + 7 uur. Onthouden per kwartier: zomertijd wisselt altijd op een heel kwartier */
+function mtOff(ts,tz){ if(tz==='mt5') return mtOff(ts,MT_NY)+7*36e5; if(tz==='UTC') return 0;
+  const q=Math.floor(ts/9e5), key=tz+q, c=_mtO.get(key); if(c!=null) return c;
+  const f=_mtF[tz]||(_mtF[tz]=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'})), p={}; f.formatToParts(q*9e5).forEach(x=>p[x.type]=+x.value);
+  const o=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-q*9e5; if(_mtO.size>6000) _mtO.clear(); _mtO.set(key,o); return o }
+/* day = middernacht van de datum als UTC, min = minuten op de klok van die plaats */
+const mtZoned=(day,min,tz)=>{ const w=day+min*6e4, a=w-mtOff(w,tz); return w-mtOff(a,tz) };
+const mtDay=(ts,tz)=>Math.floor((ts+mtOff(ts,tz))/MT_D)*MT_D, mtIso=d=>new Date(d).toISOString().slice(0,10);
+const mtFmt=(ts,tz,o)=>new Date(ts+mtOff(ts,tz)).toLocaleString(locale(),{timeZone:'UTC',...o}), mtHM=(ts,tz)=>mtFmt(ts,tz,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+/* fases die [from,to] raken; wat op elkaar aansluit en gelijk is (forex) wordt één */
+function mtPh(k,from,to){ const s=MT_S[k], R=[]; if(s.all) return [{a:-Infinity,b:Infinity,k:'open'}];
+  for(let D=mtDay(from,s.tz)-6*MT_D, e=mtDay(to,s.tz)+2*MT_D;D<=e;D+=MT_D){ const wd=new Date(D).getUTCDay(), h=s.hol[mtIso(D)]; if(wd===0||wd===6||(h&&h.v===0)) continue;
+    const P=h&&h.v==='h'?s.half:s.sum&&mtOff(D+432e5,s.tz)===72e5?s.sum:s.ph;
+    for(const [x,y,kind] of P){ const y2=h&&h.v>0?Math.min(y,h.v):y; if(y2<=x) continue; const a=mtZoned(D,x,s.tz), b=mtZoned(D,y2,s.tz), l=R[R.length-1]; if(l&&l.b===a&&l.k===kind) l.b=b; else R.push({a,b,k:kind}) } }
+  return R.filter(r=>r.b>from&&r.a<to) }
+/* k: open, pre, post, ov, pause of closed; at = volgende opening of sluiting, end = einde van wat er nu bezig is */
+function mtState(k,now){ const s=MT_S[k]; if(s.all) return {k:'open',at:null}; const P=mtPh(k,now-MT_D,now+13*MT_D), c=P.find(x=>now>=x.a&&now<x.b), n=P.find(x=>x.a>now), no=P.find(x=>x.a>now&&x.k==='open'), pr=P.filter(x=>x.b<=now).pop();
+  if(c&&c.k==='open') return {k:'open',at:c.b,end:c.b}; const at=no?no.a:null; if(c) return {k:c.k,at,end:c.b};
+  if(pr&&n&&n.a-pr.b<=72e5) return {k:'pause',at,end:n.a,nk:n.k};
+  /* binnen de normale tijden en toch dicht = feestdag; welke handelsdag hoort hierbij? */
+  const d=mtDay(now,s.tz), h=[d,d+MT_D].map(D=>[D,s.hol[mtIso(D)]]).find(([D,h])=>h&&s.ph.some(q=>now>=mtZoned(D,q[0],s.tz)&&now<mtZoned(D,q[1],s.tz)));
+  return {k:'closed',at,end:n?n.a:null,nk:n&&n.k,hol:h?h[1]:null} }
+function mtNextHol(k,now,skip){ const s=MT_S[k], t=mtDay(now,s.tz); for(const d of Object.keys(s.hol).sort()){ const D=Date.parse(d+'T00:00:00Z'), h=s.hol[d]; if(h===skip) continue; if(D>t||(D===t&&now<mtZoned(D,Math.max(...s.ph.map(p=>p[1])),s.tz))) return {D,...h,end:h.v===0?null:mtZoned(D,h.v==='h'?780:h.v,s.tz)} } return null }
+const mtHN=h=>mtL(...MT_N[h.n]), MT_KN={open:['Open','Open'],pre:['Pre-market','Pre-market'],post:['After-hours','After-hours'],ov:['Overnight','Overnight'],pause:['Pauze','Break'],closed:['Gesloten','Closed']}, mtKN=k=>mtL(...MT_KN[k]);
+const mtLeft=ms=>{ const s=Math.max(0,Math.ceil(ms/1000)), d=Math.floor(s/86400), p=n=>String(n).padStart(2,'0'), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60); return d?`${d}d ${p(h)}:${p(m)}:${p(s%60)}`:`${p(h)}:${p(m)}:${p(s%60)}` };
+/* keuze: in je profiel, dus gelijk op telefoon en Mac */
+const mtPref=()=>{ const p=prefsSafe().mtimes||{}; return {tz:MT_TZ.some(z=>z[0]===p.tz)?p.tz:'Europe/Amsterdam',off:Array.isArray(p.off)?p.off:MT_OFF,fav:Array.isArray(p.fav)?p.fav:[],col:Object.fromEntries(Object.entries(p.col||{}).filter(([,v])=>/^#[0-9a-f]{6}$/i.test(v)))} };
+async function mtSave(fn){ const o=mtPref(), n={tz:o.tz,off:o.off.slice(),fav:o.fav.slice(),col:{...o.col}}; fn(n); const p=profile(); await DB.put('profile',{...p,id:'me',prefs:{...(p.prefs||{}),mtimes:n}}) }
+const mtUtc=(now,tz)=>{ const m=Math.round(mtOff(now,tz)/6e4), a=Math.abs(m); return 'UTC'+(m?(m<0?'−':'+')+Math.floor(a/60)+(a%60?':'+String(a%60).padStart(2,'0'):''):'') };
+const mtSym=x=>LANG==='en'&&x[7]||x[0], mtLogo=x=>Array.isArray(x[6])?`<span class="sym" style="background:${x[6][1]}">${x[6][0]}</span>`:symBadge(x[6]||x[0]);
+const mtWhen=(ts,now,tz)=>{ const n=Math.round((mtDay(ts,tz)-mtDay(now,tz))/MT_D), t=mtHM(ts,tz); return n===0?mtL(`om ${t}`,`at ${t}`):n===1?mtL(`morgen om ${t}`,`tomorrow at ${t}`):`${mtFmt(ts,tz,{weekday:'long',day:'numeric',month:'long'})} ${mtL('om','at')} ${t}` };
+function mtBody(x,now,tz){ const s=mtState(x[3],now), sn=x[3]==='us', H=mtNextHol(x[3],now,s.hol), hd=H&&new Date(H.D).toLocaleDateString(locale(),{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'});
+  const w=s.at==null?(s.k==='open'?mtL('Altijd open, ook in het weekend','Always open, also at weekends'):''):s.k==='open'?`${mtL('Sluit','Closes')} ${mtWhen(s.at,now,tz)}`:`${sn?mtL('Beurs opent','Regular hours open'):mtL('Opent','Opens')} ${mtWhen(s.at,now,tz)}`;
+  const x2=s.end===s.at?'':['pre','post','ov'].includes(s.k)?`${mtKN(s.k)} ${mtL('tot','until')} ${mtHM(s.end,tz)}`:(s.k==='pause'||s.k==='closed')&&s.nk==='ov'?`Overnight ${mtL('begint','starts')} ${mtWhen(s.end,now,tz)}`:'';
+  return `<span class="mtst ${s.k} k-${s.k}"><i></i>${mtKN(s.k)}${s.at==null?'':`<b data-at="${s.at}">${mtLeft(s.at-now)}</b>`}</span><span class="mtw">${[s.hol?mtHN(s.hol):'',x2,w].filter(Boolean).join('. ')}<em>${MT_S[x[3]].all?mtL('Geen feestdagen','No holidays'):H?`${mtL('Eerstvolgende feestdag','Next holiday')}: ${hd}, ${mtHN(H)}${H.end?` (${mtL('sluit','closes')} ${mtHM(H.end,tz)})`:''}`:mtL(`Geen feestdag meer in ${MT_END}`,`No more holidays in ${MT_END}`)}</em></span><span class="mtmore">${mtL('Tijden van de week','Times this week')} ${ic('next',15)}</span>` }
+/* vandaag en de zes dagen erna, geknipt op middernacht in de gekozen tijdzone */
+function mtWeek(x,now,tz){ const s=MT_S[x[3]], t=mtDay(now,tz), t0=(ts,e)=>{ const v=mtHM(ts,tz); return e&&v==='00:00'?'24:00':v };
+  return Array.from({length:7},(_,i)=>{ const D=t+i*MT_D, a=mtZoned(D,0,tz), b=mtZoned(D+MT_D,0,tz), P=mtPh(x[3],a,b), h=s.hol[mtIso(D)], one=P.every(p=>p.k==='open');
+    return `<div class="mtd ${i?'':'now'}"><b>${i?new Date(D).toLocaleDateString(locale(),{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}):mtL('Vandaag','Today')}</b><div>${h?`<em>${mtHN(h)}${h.v===0?'':mtL(', sluit eerder',', closes early')}</em>`:''}${P.length?P.map(p=>`<p>${one?'':`<span>${mtKN(p.k)}</span>`}${t0(Math.max(p.a,a))} – ${t0(Math.min(p.b,b),1)}</p>`).join(''):`<p>${mtL('Gesloten','Closed')}</p>`}</div></div>` }).join('')+
+    `<small>${mtL('Tijden in','Times in')} ${mtTzN(tz)}.${x[4]==='cfd'||x[4]==='fx'?' '+mtCfd():''}</small>` }
+const mtTzN=tz=>{ const z=MT_TZ.find(z=>z[0]===tz); return mtL(z[1],z[2]||z[1]) };
+const mtCfd=()=>mtL('Tijden kunnen per broker verschillen, check MT5 &gt; Specificatie &gt; Sessies','Hours can differ per broker, check MT5 &gt; Specification &gt; Sessions');
+const _mtX=new Set();
+function mtCard(x,p,now){ const on=!p.off.includes(x[0]), f=p.fav.includes(x[0]), e=_mtX.has(x[0]), col=p.col[x[0]]; return `<div class="box mtc ${on?'':'off'} ${e?'exp':''} ${col?'hascol':''}" ${col?`style="--mc:${col}"`:''} data-mt="${x[0]}"><div class="mth"><button class="mtx" data-mtx="${x[0]}" tabindex="-1">${mtLogo(x)}<span><b>${mtSym(x)}</b><small>${esc(mtL(x[1],x[2]))}</small></span></button>
+    <button class="mtfav ${f?'on':''}" data-mtf="${x[0]}" aria-pressed="${f}" aria-label="${mtL('Favoriet','Favourite')}: ${mtSym(x)}">${ic('star',18)}</button><button class="sw ${on?'on':''}" data-mto="${x[0]}" role="switch" aria-checked="${on}" aria-label="${mtL('Tonen','Show')}: ${mtSym(x)}"></button></div>
+    <button class="mtb" data-mtx="${x[0]}" aria-expanded="${e}">${mtBody(x,now,p.tz)}</button>${e?`<div class="mtwk">${mtWeek(x,now,p.tz)}</div>`:''}</div>` }
+function mtCards(){ const p=mtPref(), now=Date.now(), nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,''), q=nz(S.mtQ||''), v=S.mtV||'on', fav=x=>p.fav.includes(x[0]);
+  const l=MT_M.filter(x=>q?nz([x[0],x[1],x[2],x[5],x[7]||''].join('')).includes(q):v==='all'||(v==='fav'?fav(x):!p.off.includes(x[0])));
+  if(!l.length) return `<div class="box empty" style="margin-top:20px"><div class="ei">${ic(q?'search':v==='fav'?'star':'clock',22)}</div><h4>${q?mtL('Geen markt gevonden','No market found'):v==='fav'?mtL('Nog geen favorieten','No favourites yet'):mtL('Alle markten staan uit','All markets are off')}</h4><div>${q?mtL('Probeer een andere naam, zoals goud of NAS100.','Try another name, such as gold or NAS100.'):v==='fav'?mtL('Tik op de ster bij een markt. Favorieten staan altijd vooraan.','Tap the star on a market. Favourites always come first.'):mtL('Zet ze aan met de knop Kiezen.','Switch them on with the Choose button.')}</div></div>`;
+  return [['fav',mtL('Favorieten','Favourites'),fav],...MT_GR.map(g=>[g[0],mtL(g[1],g[2]),x=>!fav(x)&&x[4]===g[0],g[0]==='cfd'||g[0]==='fx'?mtCfd():''])].map(([k,n,f,s])=>{ const g=l.filter(f); return g.length?`<div class="mtg"><h3>${n}</h3>${s?`<p>${s}</p>`:''}</div><div class="mtgrid">${g.map(x=>mtCard(x,p,now)).join('')}</div>`:'' }).join('') }
+/* tijdlijn: vandaag van 00:00 tot 24:00 in de gekozen tijdzone */
+function mtLine(){ const p=mtPref(), now=Date.now(), tz=p.tz, D=mtDay(now,tz), a=mtZoned(D,0,tz), b=mtZoned(D+MT_D,0,tz), X=ts=>((ts-a)/(b-a)*100).toFixed(3), clip=r=>r.map(x=>({...x,a:Math.max(x.a,a),b:Math.min(x.b,b)})).filter(x=>x.b>x.a);
+  const bars=(r,c)=>r.map(x=>`<i class="k-${x.k}" style="${c&&x.k==='open'?`background:${c};opacity:1;`:''}left:${X(x.a)}%;width:${((x.b-x.a)/(b-a)*100).toFixed(3)}%"></i>`).join(''), and=(P,Q)=>P.flatMap(x=>Q.map(y=>({k:'open',a:Math.max(x.a,y.a),b:Math.min(x.b,y.b)}))).filter(x=>x.b>x.a);
+  const fx=clip(mtPh('fx',a,b)), ses=k=>and(clip(mtPh(k,a,b)),fx), As=ses('sAs'), Ld=ses('sLd'), Ny=ses('sNy'), Ov=and(Ld,Ny), T=r=>r.map(x=>`${mtHM(x.a,tz)} – ${mtHM(x.b,tz)}`).join(', ');
+  const row=(n,r,c='',k)=>`<div class="mtrow ${c}" title="${esc(n)}: ${T(r)||mtL('gesloten','closed')}"><span>${esc(n)}</span><div>${bars(r,p.col[k])}</div></div>`;
+  /* 08:30 en 09:30 New York, alleen op dagen dat de Amerikaanse beurs open is */
+  const mk=[]; for(let d=mtDay(a,MT_NY);d<=mtDay(b,MT_NY);d+=MT_D){ const wd=new Date(d).getUTCDay(), h=MT_S.us.hol[mtIso(d)]; if(wd===0||wd===6||(h&&h.v===0)) continue; [[510,mtL('US nieuws','US news')],[570,'NY open']].forEach(([m,n],i)=>{ const ts=mtZoned(d,m,MT_NY); if(ts>=a&&ts<b) mk.push({ts,n,i}) }) }
+  const M=MT_M.filter(x=>!p.off.includes(x[0])).sort((x,y)=>p.fav.includes(y[0])-p.fav.includes(x[0])), al=[['open',mtKN('open')]], ov=!p.off.includes('s:ov'); if(M.some(x=>x[3]==='us')) al.push(['pre',mtKN('pre')],['post',mtKN('post')],['ov',mtKN('ov')]);
+  return `<div class="mttlh"><div><h2>${mtL('Tijdlijn van vandaag','Today\'s timeline')}</h2><small>${mtL('Tijden in','Times in')} ${mtTzN(tz)}</small></div><button class="btn btn-g mtpk" data-mtpk>${ic('edit',15)} ${mtL('Kiezen en kleuren','Choose and colours')}</button></div>
+   <div class="mtt">${mk.length?`<div class="mtmk">${mk.map(m=>`<span style="top:${m.i*16}px;${+X(m.ts)>55?`right:${100-X(m.ts)}%;padding-right:5px`:`left:${X(m.ts)}%;padding-left:5px`}">${m.n} ${mtHM(m.ts,tz)}</span>`).join('')}</div>`:''}
+    <div class="mtt"><div class="mta"><span></span><div>${[0,3,6,9,12,15,18,21,24].map(h=>`<i class="${h%6?'o':''}" style="left:${h===24?100:X(mtZoned(D,h*60,tz))}%${h===0?';transform:none':h===24?';transform:translateX(-100%)':''}">${String(h).padStart(2,'0')}</i>`).join('')}</div></div>
+    ${[[As,'ses'],[Ld,'ses'],[Ny,'ses'],[Ov,'ses lap']].map(([r,c],i)=>{ const q=MT_SES[i]; return p.off.includes(q[0])?'':row(i===3?'Overlap':mtL(q[1],q[2]),r,c,q[0]) }).join('')}${M.length&&MT_SES.some(q=>!p.off.includes(q[0]))?'<div class="mtsep"></div>':''}${M.map(x=>row(mtSym(x),clip(mtPh(x[3],a,b)),'',x[0])).join('')}
+    <div class="mtov">${(ov?Ov:[]).map(x=>`<s style="${p.col['s:ov']?`background:${p.col['s:ov']};`:''}left:${X(x.a)}%;width:${((x.b-x.a)/(b-a)*100).toFixed(3)}%"></s>`).join('')}${mk.map(m=>`<u style="left:${X(m.ts)}%"></u>`).join('')}<b style="left:${X(now)}%"></b></div></div></div>
+   <div class="mtlg"><span><i class="ln"></i>${mtL('Nu','Now')}</span>${al.map(([k,n])=>`<span class="k-${k}"><i></i>${n}</span>`).join('')}${ov?`<span style="--mk:${p.col['s:ov']||'var(--amber)'}"><i></i>${mtL('Overlap Londen en New York','London and New York overlap')}${Ov.length?' '+T(Ov):''}</span>`:''}</div>` }
+function pageTimes(){ const p=mtPref(), now=Date.now(), v=S.mtV||'on';
+  return `<div class="jpage mtp"><div class="jhead"><div><h1>${mtL('Markttijden','Market hours')}</h1></div></div>
+   <div class="box mtclock"><div><time id="mtNow"></time><p id="mtDate"></p></div>
+    <div class="field mttz"><label for="mtTz">${mtL('Tijdzone','Time zone')}</label><select class="inp" id="mtTz">${MT_TZ.map(z=>`<option value="${z[0]}" ${z[0]===p.tz?'selected':''}>${mtL(z[1],z[2]||z[1])} (${mtUtc(now,z[0])})</option>`).join('')}</select><small id="mtTzN"></small></div></div>
+   <div class="box mttl" id="mtLine">${mtLine()}</div>
+   <div class="mtbar"><h2>${mtL('Markten','Markets')}</h2><button class="btn btn-g mtpk" data-mtpk>${ic('edit',15)} ${mtL('Kiezen en kleuren','Choose and colours')}</button><div class="search">${ic('search',16)}<input class="inp" id="mtQ" type="search" autocomplete="off" placeholder="${mtL('Zoek een markt','Search a market')}" aria-label="${mtL('Zoek een markt','Search a market')}" value="${esc(S.mtQ||'')}"></div>
+    <div class="seg" role="group">${[['on',mtL('Mijn markten','My markets')],['fav',mtL('Favorieten','Favourites')],['all',mtL('Alle markten','All markets')]].map(([k,n])=>`<button data-mtv="${k}" class="${v===k?'on':''}" aria-pressed="${v===k}">${n}</button>`).join('')}</div></div>
+   <div id="mtGrid">${mtCards()}</div></div>` }
+/* keuzescherm: aan/uit en kleur per markt en per sessie; werkt meteen door in de tijdlijn en de kaarten */
+function mtPick(){ const cs=getComputedStyle(document.body), hex=(v,d)=>{ v=cs.getPropertyValue(v).trim(); return /^#[0-9a-f]{6}$/i.test(v)?v:d }, df=k=>k==='s:ov'?hex('--amber','#e0a33a'):k.startsWith('s:')?hex('--ink3','#8691a3'):hex('--accent','#4c74ff');
+  const p0=mtPref(), row=(k,n,sub)=>`<div class="mtpr"><label class="mtcol" title="${mtL('Kleur','Colour')}"><input type="color" data-mtc="${k}" value="${p0.col[k]||df(k)}" aria-label="${mtL('Kleur van','Colour of')} ${esc(n)}"><i style="background:${p0.col[k]||df(k)}"></i></label><span><b>${esc(n)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><button class="sw ${p0.off.includes(k)?'':'on'}" data-mtp="${k}" role="switch" aria-checked="${!p0.off.includes(k)}" aria-label="${mtL('Tonen','Show')}: ${esc(n)}"></button></div>`;
+  const html=`<div class="mtpick"><p>${mtL('Zet aan wat je wilt zien. Tik op een kleurvakje om de kleur te kiezen.','Switch on what you want to see. Tap a colour square to choose its colour.')}</p><div class="mtpa"><button class="btn btn-g" data-mtall="1">${mtL('Alles aan','All on')}</button><button class="btn btn-g" data-mtall="0">${mtL('Alles uit','All off')}</button><button class="btn btn-g" data-mtcr>${ic('undo',15)} ${mtL('Standaardkleuren','Default colours')}</button></div>
+    ${MT_GR.map(g=>`<h4>${mtL(g[1],g[2])}</h4><div class="mtpg">${MT_M.filter(x=>x[4]===g[0]).map(x=>row(x[0],mtSym(x),mtL(x[1],x[2]))).join('')}</div>`).join('')}
+    <h4>${mtL('Sessies in de tijdlijn','Sessions in the timeline')}</h4><div class="mtpg">${MT_SES.map(q=>row(q[0],mtL(q[1],q[2]))).join('')}</div></div>`, title=mtL('Kiezen en kleuren','Choose and colours');
+  let r; if(matchMedia('(max-width:900px)').matches) r=mSheet(title,html,'mtps'); else { r=modal(`<div class="mh"><h3>${title}</h3><div class="spacer"></div><button class="ib" data-x>${ic('x')}</button></div><div class="mbody single"><div class="mcont">${html}</div></div>`,'sm'); r.querySelector('[data-x]').onclick=()=>r.remove() }
+  const upd=()=>{ const g=$('#mtGrid'), l=$('#mtLine'); if(g) g.innerHTML=mtCards(); if(l) l.innerHTML=mtLine() }, sync=()=>{ const p=mtPref(); r.querySelectorAll('[data-mtp]').forEach(b=>{ const on=!p.off.includes(b.dataset.mtp); b.classList.toggle('on',on); b.setAttribute('aria-checked',on) }); r.querySelectorAll('[data-mtc]').forEach(i=>{ i.value=p.col[i.dataset.mtc]||df(i.dataset.mtc); i.nextElementSibling.style.background=i.value }); upd() };
+  r.querySelectorAll('[data-mtp]').forEach(b=>b.onclick=()=>{ const k=b.dataset.mtp; mtSave(n=>{ n.off=n.off.includes(k)?n.off.filter(x=>x!==k):[...n.off,k] }); sync() });
+  r.querySelectorAll('[data-mtc]').forEach(i=>{ i.oninput=()=>{ i.nextElementSibling.style.background=i.value }; i.onchange=()=>{ mtSave(n=>{ n.col[i.dataset.mtc]=i.value }); sync() } });
+  r.querySelectorAll('[data-mtall]').forEach(b=>b.onclick=()=>{ mtSave(n=>{ n.off=b.dataset.mtall==='1'?[]:MT_M.map(x=>x[0]).concat(n.off.filter(k=>k.startsWith('s:'))) }); sync() });
+  r.querySelector('[data-mtcr]').onclick=()=>{ mtSave(n=>{ n.col={} }); sync() } }
+let _mtT=0;
+function mtTick(){ clearTimeout(_mtT); const c=$('#mtNow'); if(!c) return; const now=Date.now(), tz=mtPref().tz, set=(e,h)=>{ if(e&&e._h!==h){ e._h=h; e.innerHTML=h } };
+  set(c,mtFmt(now,tz,{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).replace(/:(\d\d)$/,'<i>:$1</i>')); set($('#mtDate'),mtFmt(now,tz,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+  const d=Math.round((mtOff(now,tz)-mtOff(now,'Europe/Amsterdam'))/6e4), a=Math.abs(d), h=(a/60).toLocaleString(locale());
+  set($('#mtTzN'),(tz==='mt5'?mtL('New York + 7 uur. ','New York + 7 hours. '):'')+(tz==='Europe/Amsterdam'?'':d?mtL(`${h} uur ${d>0?'later':'vroeger'} dan Amsterdam`,`${h} ${a===60?'hour':'hours'} ${d>0?'ahead of':'behind'} Amsterdam`):mtL('Gelijk met Amsterdam','Same as Amsterdam')));
+  /* elke minuut de status en de tijdlijn, elke seconde alleen de afteller */
+  const mn=Math.floor(now/6e4); if(c._mn!=null&&mn!==c._mn){ const nd=mtDay(now,tz)!==c._d; document.querySelectorAll('#mtGrid [data-mt]').forEach(e=>{ const x=MT_M.find(x=>x[0]===e.dataset.mt), w=e.querySelector('.mtwk'); set(e.querySelector('.mtb'),mtBody(x,now,tz)); if(w&&nd) w.innerHTML=mtWeek(x,now,tz) }); const l=$('#mtLine'); if(l) l.innerHTML=mtLine() }
+  c._mn=mn; c._d=mtDay(now,tz); document.querySelectorAll('#mtGrid [data-at]').forEach(e=>{ e.textContent=mtLeft(e.dataset.at-now) });
+  if(!document.hidden) _mtT=setTimeout(mtTick,1005-Date.now()%1000) }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) mtTick() });
+function bindTimes(m){ const g=m.querySelector('#mtGrid'), l=m.querySelector('#mtLine'), draw=()=>{ g.innerHTML=mtCards() };
+  m.querySelector('#mtTz').onchange=e=>{ const v=e.target.value; mtSave(n=>n.tz=v); draw(); l.innerHTML=mtLine(); mtTick() };
+  m.querySelector('#mtQ').oninput=e=>{ S.mtQ=e.target.value; draw() };
+  m.querySelectorAll('[data-mtv]').forEach(b=>b.onclick=()=>{ S.mtV=b.dataset.mtv; S.mtQ=m.querySelector('#mtQ').value=''; m.querySelectorAll('[data-mtv]').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b) }); draw() });
+  g.onclick=e=>{ const b=e.target.closest('[data-mtf],[data-mto],[data-mtx]'); if(!b) return; const a=b.dataset.mtf?'mtf':b.dataset.mto?'mto':'mtx', k=b.dataset[a];
+    if(a==='mtx'){ if(!_mtX.delete(k)) _mtX.add(k); const c=b.closest('.mtc'); c.outerHTML=mtCard(MT_M.find(x=>x[0]===k),mtPref(),Date.now()) }
+    else { mtSave(n=>{ const L=a==='mtf'?'fav':'off'; n[L]=n[L].includes(k)?n[L].filter(x=>x!==k):[...n[L],k] }); draw(); l.innerHTML=mtLine() }
+    const f=g.querySelector(a==='mtx'?`.mtb[data-mtx="${k}"]`:`[data-${a}="${k}"]`); if(f) f.focus({preventScroll:true}) };
+  l.onclick=e=>{ if(e.target.closest('[data-mtpk]')) mtPick() }; m.querySelector('.mtbar [data-mtpk]').onclick=mtPick;
+  mtTick() }
 function pageMarkets(){
   const L=(nl,en)=>LANG==='en'?en:nl, cat=S.mkCat||'all', cats=[...new Set(ASSETS.map(a=>a.cat))];
   const list=ASSETS.filter(a=>cat==='all'||a.cat===cat);
