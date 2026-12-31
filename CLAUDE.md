@@ -36,3 +36,11 @@ Data en login via Supabase (online). Geen eigen server.
   mac/main.cjs (PASSKEY_JS) navigator.credentials door een Touch ID-vraag (systemPreferences.promptTouchID).
   De passkey van de site is alleen een lokaal slot rond het opgeslagen Supabase-token, dus dit werkt hetzelfde.
   Bij het starten klikt de app zelf op "Inloggen met passkey" als die op deze Mac is ingesteld.
+
+## Scrollen, toetsenbord en meldingen in beeld (vanaf v14.17)
+
+- Verversen op de achtergrond (na laden, nieuwe trades, koersen) altijd via `bgRender()` / `window.TWF.bg()`, nooit direct `render()`:
+  opnieuw tekenen terwijl iemand veegt breekt op iOS het scrollen af. Een nieuwe pagina begint bovenaan via `mainTop()`.
+- Geen luisteraars met `passive:false` voor touch of gesture op `document`; alleen op `#session` (de chart).
+- Toetsenbord open op de telefoon = `html.kb` met `--kbt` en `--kbh`; geldt voor `.tvsheet` en `.ov`.
+- Meldingen (`#toasts`): op de telefoon over de bovenbalk heen, op de Mac in de hoek rechtsboven.
