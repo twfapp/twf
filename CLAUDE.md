@@ -77,3 +77,9 @@ Data en login via Supabase (online). Geen eigen server.
 
 - `.jtw` (balk) met `.jtabs` (scrollt). `jtEdge` laat tabs aan de rand krimpen en vervagen, `jtBind` bewaart de stand bij opnieuw tekenen en schuift
   een gekozen tab naar het midden. Tabs nooit hard laten afkappen en niet samenpersen om alles te laten passen.
+
+## Tijden van MT5-trades (vanaf v14.28)
+
+- `trades.date` en `trades.open_time` van MT5-trades zijn BROKERTIJD (GMT+2, zomer +3 = Nederland + 1 uur) met een Z erachter. Nooit in de database
+  omzetten: de koppeling herkent dubbele trades aan die exacte datum. Omrekenen gebeurt bij het lezen (`srvUtc` in `index.html` en in `notify`)
+  en terug bij het opslaan (`utcSrv`). Handmatige trades (zonder EA) staan wel in echte UTC.

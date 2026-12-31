@@ -41,6 +41,15 @@ function isoWeek(day: string) {
 }
 const money = (v: number, sym: string, sign = false) => (sign && v > 0 ? "+" : v < 0 ? "−" : "") + sym + new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(v));
 
+// De EA stuurt brokertijd (GMT+2, zomer +3) met een Z erachter; zo staat het ook in de database (nodig om dubbele trades te herkennen).
+// Hier omrekenen naar echte tijd. Gelijk aan srvUtc/isSrv in index.html.
+const srvOff = (u: number) => {
+  const y = new Date(u).getUTCFullYear(), ls = (m: number) => { const d = new Date(Date.UTC(y, m + 1, 0, 1)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return +d; };
+  return (u >= ls(2) && u < ls(9) ? 3 : 2) * 3600000;
+};
+const srvUtc = (s: string) => { const w = +new Date(s); return new Date(w - srvOff(w - 3 * 3600000)).toISOString(); };
+const isSrv = (t: Any) => t.setup === "MT5 auto-sync" || !!(t.raw && (t.raw.ea || t.raw.srv));
+
 // ---------- versturen ----------
 async function deliver(uid: string, key: string, title: string, body: string, silent: boolean, url?: string, push: Any = {}) {
   const { error } = await admin.from("notif_log").insert({ user_id: uid, key, title, body, sent: !silent, mac_seen: silent });
@@ -144,7 +153,9 @@ async function runUser(uid: string, P: Any) {
     ...(las || []).map((a: Any) => ({ key: a.id, id: a.id, name: a.name || "Live", sym: a.currency || "€", capital: +(a.capital || 0) }))];
   const multi = accts.length > 1;
   const now = new Date(), L = local(now, tz), weekday = L.wd >= 1 && L.wd <= 5;
-  const TR = (trades || []).map((t: Any) => ({ ...t, pnl: +t.pnl || 0, day: local(new Date(t.date), tz).day }));
+  const TR = (trades || []).map((t: Any) => (isSrv(t) ? { ...t, date: srvUtc(t.date), open_time: t.open_time ? srvUtc(t.open_time) : null } : t))
+    .sort((a: Any, b: Any) => +new Date(a.date) - +new Date(b.date))
+    .map((t: Any) => ({ ...t, pnl: +t.pnl || 0, day: local(new Date(t.date), tz).day }));
 
   // 1. nieuwe trade binnen
   if (P.trade?.on !== false) {

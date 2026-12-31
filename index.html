@@ -2748,7 +2748,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.27', BUILD: '2026-12-31'
+  VERSION: 'v14.28', BUILD: '2026-12-31'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3243,6 +3243,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.28':{nl:['De tijden van je MT5-trades kloppen nu. MT5 stuurt de tijd van je broker, die een uur voorloopt op Nederland, en TWF las die verkeerd. De sessies, uren en je regel over tijden rekenen nu ook met de juiste tijd.'],en:['The times of your MT5 trades are now correct. MT5 sends your broker time, which is an hour ahead of the Netherlands, and TWF read it wrongly. Sessions, hours and your time rule now use the right time too.']},
   'v14.27':{nl:['TWF controleert een tijdregel in je plan, zoals "Trade tussen 9-17", nu zelf aan de hand van je openingstijd. Hoelang de trade daarna loopt, maakt niet uit.'],en:['TWF now checks a time rule in your plan, such as "Trade between 9-17", using your opening time. How long the trade runs after that does not matter.']},
   'v14.26':{nl:['Bij elke trade zie je nu de openingstijd en de sluitingstijd, in de lijst en als je hem opent. Daar staat ook hoelang hij liep.','Bij een forward-trade kun je de sluitingstijd invullen, bij een live trade de openingstijd.'],en:['Every trade now shows its opening and closing time, in the list and when you open it. You also see how long it ran.','You can enter the closing time of a forward trade and the opening time of a live trade.']},
   'v14.25':{nl:['Elke soort animatie heeft nu een eigen muziekthema. De opening bij het TWF-logo is overal dezelfde.','De muziek wordt gespeeld door echte opgenomen orkestinstrumenten.'],en:['Every kind of animation now has its own musical theme. The opening with the TWF logo is the same everywhere.','The music is played by real recorded orchestra instruments.']},
@@ -9002,8 +9003,13 @@ function photoList(v){ if(!v) return []; if(Array.isArray(v)) return v; const s=
 async function fetchSettings(){ const {data,error}=await sb.from('settings').select('*').eq('user_id',ME.id).maybeSingle(); if(error||!data) return;
   SETTINGS={ name:data.name||'Trader', login:data.login||'', broker:data.broker||'', server:data.server||'', capital:Number(data.capital)||0, currency:data.currency||'€',
     boeteEnabled:!!data.boete_enabled, boeteBedrag:Number(data.boete_bedrag)||0, goedDoel:data.goed_doel||'', apiKey:data.api_key||'', lockEnabled:data.lock_enabled!==false, lockPin:data.lock_pin||'0000' } }
+/* v14.28: de EA stuurt brokertijd (GMT+2, zomer +3) met een Z erachter alsof het UTC is. In de database blijft dat zo staan, want daar herkent de
+   koppeling dubbele trades aan. Alleen hier omrekenen: srvUtc bij lezen, utcSrv bij opslaan. Gelijk aan srvUtc in supabase/functions/notify. */
+const srvOff=u=>{ const y=new Date(u).getUTCFullYear(), ls=m=>{ const d=new Date(Date.UTC(y,m+1,0,1)); d.setUTCDate(d.getUTCDate()-d.getUTCDay()); return +d }; return (u>=ls(2)&&u<ls(9)?3:2)*36e5 };
+const srvUtc=s=>{ const w=+new Date(s); return s&&!isNaN(w)?new Date(w-srvOff(w-3*36e5)).toISOString():s }, utcSrv=d=>new Date(+new Date(d)+srvOff(+new Date(d))).toISOString();
+const isSrv=r=>(r.setup||'')==='MT5 auto-sync'||!!(r.raw&&(r.raw.ea||r.raw.srv));
 async function fetchTrades(){ const {data,error}=await sb.from('trades').select('*').eq('user_id',ME.id).order('date',{ascending:true}); D.trOk=!error; if(error){ console.error(error); D.trades=[]; return }
-  D.trades=(data||[]).map(r=>({ id:r.id, pair:r.pair||'', dir:/short|sell/i.test(r.dir||'')?'short':'long', pnl:Number(r.pnl)||0, rr:r.rr!=null&&r.rr!==''?Number(r.rr):null, date:r.date,
+  D.trades=(data||[]).map(r=>isSrv(r)?{...r,srv:{date:r.date,open:r.open_time||null,raw:r.raw||null},date:srvUtc(r.date),open_time:r.open_time?srvUtc(r.open_time):null}:r).sort((a,b)=>new Date(a.date)-new Date(b.date)).map(r=>({ id:r.id, srv:r.srv||null, pair:r.pair||'', dir:/short|sell/i.test(r.dir||'')?'short':'long', pnl:Number(r.pnl)||0, rr:r.rr!=null&&r.rr!==''?Number(r.rr):null, date:r.date,
     setup:r.setup||'', note:r.note||'', hadPlan:!!r.had_plan, syncedAt:r.created_at||r.date, photos:photoList(r.photo_url), mt5:(r.setup||'')==='MT5 auto-sync', lots:r.lots!=null?Number(r.lots):null, entry:r.entry!=null?Number(r.entry):null, exitPrice:r.exit_price!=null?Number(r.exit_price):null, sl:r.sl!=null?Number(r.sl):null, tp:r.tp!=null?Number(r.tp):null, openTime:r.open_time||null, account:r.account_id||null, closeReason:(r.raw&&r.raw.close_reason)||null, risk:r.raw&&r.raw.risk!=null&&+r.raw.risk>0?+r.raw.risk:null, plannedRR:r.raw&&r.raw.planned_rr!=null&&+r.raw.planned_rr>0?+r.raw.planned_rr:null, rrEst:!!(r.raw&&r.raw.rr_source==='mae'&&r.rr!=null&&r.raw.rr!=null&&Math.abs(+r.raw.rr-+r.rr)<0.005) })) }
 async function fetchPayouts(){ const {data,error}=await sb.from('payouts').select('*').eq('user_id',ME.id).order('date',{ascending:false}); D.payouts=error?[]:(data||[]).map(r=>({id:r.id,amount:Number(r.amount)||0,date:r.date,note:r.note||'',account:r.account_id||null})) }
 async function fetchAdjs(){ const {data,error}=await sb.from('adjustments').select('*').eq('user_id',ME.id).order('date',{ascending:false}); if(error){ D.adjs=[]; D.adjMissing=true; return } D.adjMissing=false; D.adjs=(data||[]).map(r=>({id:r.id,kind:r.kind,amount:Number(r.amount)||0,date:r.date,note:r.note||'',account:r.account_id||null})) }
@@ -9452,12 +9458,12 @@ function openEditor(t){
     const pair=q('#eP').value.trim().toUpperCase(), pnl=num(q('#eR').value), rrv=num(q('#eRR').value), dOnly=q('#eD').value, tOnly=q('#eT').value||'00:00';
     if(!pair||isNaN(pnl)||!dOnly){ toast(L('Bijna klaar','Almost there'),L('Vul minimaal markt, resultaat en datum in.','Fill in at least market, result and date.'),'bad'); return }
     /* zelfde minuut = de precieze tijd (met seconden) van MT5 laten staan */
-    const keep=(v,old)=>old&&Math.floor(new Date(old)/6e4)===Math.floor(v/6e4)?old:v.toISOString(), cAt=new Date(dOnly+'T'+tOnly), oT=q('#eOT').value, oD=q('#eOD').value; let oAt=null;
+    const sv=t&&t.srv, keep=(v,old,db)=>old&&Math.floor(new Date(old)/6e4)===Math.floor(v/6e4)?(sv?db:old):sv?utcSrv(v):v.toISOString(), cAt=new Date(dOnly+'T'+tOnly), oT=q('#eOT').value, oD=q('#eOD').value; let oAt=null;
     if(oT){ oAt=new Date((oD||dOnly)+'T'+oT); if(!oD&&oAt>cAt) oAt.setDate(oAt.getDate()-1); if(oAt>cAt){ toast(L('Bijna klaar','Almost there'),L('De openingstijd ligt na de sluitingstijd.','The opening time is after the closing time.'),'bad'); return } }
     const btn=q('[data-save]'); st.busy=true; btn.disabled=true; btn.textContent=L('Opslaan…','Saving…');
     try{ const urls=[]; for(const ph of st.photos){ if(ph.url){ urls.push(ph.url); continue } const ext=(ph.file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg'; const path=ME.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.'+ext;
         const {error}=await sb.storage.from('trade-photos').upload(path,ph.file); if(error) throw new Error(L('Screenshot uploaden mislukt: ','Screenshot upload failed: ')+error.message); urls.push(sb.storage.from('trade-photos').getPublicUrl(path).data.publicUrl) }
-      const row={ pair, dir:st.dir, pnl, rr:isNaN(rrv)?null:rrv, date:keep(cAt,t&&t.date), open_time:oAt?keep(oAt,t&&t.openTime):null, setup:q('#eS').value.trim()||(t&&t.mt5?'MT5 auto-sync':''), note:q('#eN').value.trim(), had_plan:st.plan, photo_url:urls.length>1?JSON.stringify(urls):(urls[0]||null) };
+      const row={ pair, dir:st.dir, pnl, rr:isNaN(rrv)?null:rrv, date:keep(cAt,t&&t.date,sv&&sv.date), open_time:oAt?keep(oAt,t&&t.openTime,sv&&sv.open):null, ...(sv&&!(sv.raw&&(sv.raw.ea||sv.raw.srv))?{raw:{...(sv.raw||{}),srv:1}}:{}), setup:q('#eS').value.trim()||(t&&t.mt5?'MT5 auto-sync':''), note:q('#eN').value.trim(), had_plan:st.plan, photo_url:urls.length>1?JSON.stringify(urls):(urls[0]||null) };
       if(t){ const {error}=await sb.from('trades').update(row).eq('id',t.id).eq('user_id',ME.id); if(error) throw error }
       else { const {error}=await sb.from('trades').insert({...row,user_id:ME.id,account_id:acct().liveId||null}).select().single(); if(error) throw error }
       await fetchTrades(); p.close(); render(); toast(t?L('Opgeslagen','Saved'):L('Trade toegevoegd','Trade added'),pair+' · '+fmtM(pnl,undefined,{sign:1}),'ok');
