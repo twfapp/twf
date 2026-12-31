@@ -65,6 +65,8 @@ Data en login via Supabase (online). Geen eigen server.
 - `stSnd` loopt mee met `stPlay`, nooit andersom: niets in de animatie wacht op geluid, en elke fout blijft binnen `stSnd`. `stSndPre()` laadt de
   bestanden alvast zodra er iets af te spelen is. Uit/aan = `twfj_stsnd` (per apparaat). `stLog` legt "geluid" vast (ms, of "niet geladen").
 - De klap van het logo valt op 1,25 s (`SCN.logo` en `stPhone`); verschuift die, pas dan ook `stSnd` en `rise` aan.
+- Vast TWF-deuntje: D - A - hoge Fis op 1,25 / 1,55 / 1,85 s, gelijk met de letters T, W en F. Nieuwe muziek hoort in D-groot, 100 bpm, en mag niet
+  dreigend klinken (Floris: "minder spannend, nu een soort horror movie").
 - Gedeelde foto's en video's hebben geen geluid. De stilteknop van de iPhone zet de muziek ook uit.
 
 ## Tabbalk van de Journal op de telefoon (vanaf v14.22)
