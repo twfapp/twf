@@ -2,9 +2,10 @@
 """Maakt de soundtrack van de animaties op volledig scherm (map snd/). Alles is hier zelf berekend: geen samples, geen rechten van anderen.
 Nodig: numpy en ffmpeg. Gebruik: python3 scripts/maak-muziek.py
   rise  1,25 s aanloop met drie trommels (kaarsen van het logo), hit = de klap als het logo af is, whoosh = logo vliegt weg
-  card  zachte klap bij een nieuwe kaart, bed-a / bed-b = twee lagen van 19,2 s die samen lopen (a rustig, b met slagwerk, strijkers en koper)
-Het TWF-deuntje: drie stijgende noten, D - A - hoge Fis, één per letter (T, W, F). Zit in hit, bed-a en bed-b. D-groot, 100 slagen per minuut.
-Wens van Floris: vet, maar niet spannend of dreigend. Dus geen mineur, geen glijdende tonen, geen hartslag-trommels.
+  card  korte klap bij een nieuwe kaart, bed-a / bed-b = twee lagen van 21,33 s die samen lopen (a rustig, b met trommels, strijkers en koper)
+Het TWF-motief: drie zware lage noten, D - A - D, één per letter (T, W, F). Zit in hit, bed-a en bed-b. 90 slagen per minuut.
+Wens van Floris: groots en stoer. v14.21 (d-klein, glijtonen, hartslag) was "een soort horror movie", v14.23 (D-groot, belletjes, klappen) was
+"meer kinderachtig". Dus: open kwinten, laag koper, grote trommels, lange strijkers; geen belletjes, handgeklap, glijtonen of hartslag.
 """
 import numpy as np, subprocess, os, sys, wave
 SR=44100; rng=np.random.default_rng(2027); OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','snd'); WAV=sys.argv[1] if len(sys.argv)>1 else '/tmp/snd'
@@ -63,69 +64,66 @@ fade=lambda x,a,b:x*np.minimum(1,np.minimum(np.arange(len(x))/max(1,a*SR),(len(x
 HALL=ir(3.4); ROOM=ir(1.5,6000)
 D=38 # D2
 
-BEAT=.6; HALF=BEAT/2; TWF=(62,69,78)
-def koper(nt,d,helder=1.0):
-    """warm koper: zachte inzet, zingende toon"""
-    t=T(d+.45); e=np.minimum(1,t/.045)*np.minimum(1,(d+.45-t)/.45)*(.72+.28*np.exp(-t*3)); c=(700+2300*e)*helder
-    return (ens(hz(nt),t,c,5,6)+.55*ens(hz(nt-12),t,c*.7,4,6)+.25*ens(hz(nt+12),t,c,3,5))*e[:,None]
-def bel(nt,d=2.6):
-    s=T(d); f=hz(nt); return sum(np.sin(2*np.pi*f*h*(1+.0004*h*h)*s)*np.exp(-s*(1.4+.9*h))/h**1.4 for h in range(1,8) if f*h<15000)*np.minimum(1,s*300)
-def klap(d=.28):
-    s=T(d); n=filt(rng.standard_normal((len(s),2)),900,7000); return n*(np.exp(-s*26)+.6*np.exp(-((s-.012)/.004)**2)+.5*np.exp(-((s-.024)/.004)**2))[:,None]
-def kick(d=.5):
-    s=T(d); return np.tanh(np.sin(2*np.pi*np.cumsum(52+110*np.exp(-s*32))/SR)*np.exp(-s*8)*1.8)*np.minimum(1,s*900)
+BEAT=60/90; HALF=BEAT/2; TWF=(50,57,62)
+def koper(nt,d,helder=1.0,n=6,uit=.5):
+    """diep koper: een hele groep, met de octaaf eronder en gloed die opengaat"""
+    t=T(d+uit); e=np.minimum(1,t/min(.06,uit/2))*np.minimum(1,(d+uit-t)/uit)*(.75+.25*np.exp(-t*2.5)); c=(380+1900*e*np.minimum(1,t/.12))*helder
+    x=np.tanh((ens(hz(nt),t,c,n,8)+.7*ens(hz(nt-12),t,c*.8,n-1,7))*1.5); return x*e[:,None]
+def strijk(nt,d,cut=1500,inz=.3,uit=.8):
+    t=T(d+uit); e=np.minimum(1,t/inz)*np.minimum(1,(d+uit-t)/uit); return ens(hz(nt),t,cut*(.7+.3*e),6,10)*e[:,None]
+def piano(nt,d=3.0):
+    s=T(d); f=hz(nt); return sum(np.sin(2*np.pi*f*h*(1+.0004*h*h)*s)*np.exp(-s*(1.1+.7*h))/h**1.5 for h in range(1,7))*np.minimum(1,s*160)
 
-# ---- aanloop: drie heldere tonen omhoog als de kaarsen landen (0,40 / 0,57 / 0,74 s), strijkers en glinstering zwellen aan
+# ---- aanloop: drie zware trommels als de kaarsen landen (0,40 / 0,57 / 0,74 s), strijkers op een open kwint zwellen aan zonder te glijden
 d=1.25; t=T(d); u=t/d; b=np.zeros((len(t),2)); n=rng.standard_normal((len(t),2))
-b+=filt(n,2500,9000)*(u**3*.13)[:,None]
-for nt,g in((50,.8),(57,.8),(62,.7),(66,.6),(69,.5)): b+=ens(hz(nt),t,500+3200*u**2,5,8)*(u**1.8*g*.5)[:,None]
-for i,(at,nt) in enumerate(((.40,62),(.57,66),(.74,69))): add(b,pan(bel(nt+12,.9),[-.5,0,.5][i]),at,.42); add(b,koper(nt,.12),at,.30); add(b,taiko(92+i*14,.4,.8),at,.28)
-for i in range(4): add(b,klap(.12),.95+i*.075,.08+.05*i)
-b*=np.where(u>.985,np.maximum(0,1-(u-.985)/.015),1)[:,None]; save('rise',fade(master(rev(b,ROOM,.25)[:len(t)],.62),.01,.004),'128k')
+b+=filt(n,700,3000)*(u**2.4*.20)[:,None]+filt(n,3000,9000)*(u**4*.16)[:,None]
+for nt,g in((38,.7),(50,1),(57,.8),(62,.6)): b+=ens(hz(nt),t,350+2600*u**2,6,8)*(u**2*g*.55)[:,None]
+for i,(at,f) in enumerate(((.40,66),(.57,74),(.74,84))): add(b,taiko(f,.7,1.1),at,.55+.12*i); add(b,taiko(f*2,.4,1.1),at+.004,.22)
+b*=np.where(u>.975,np.maximum(0,1-(u-.975)/.022),1)[:,None]; save('rise',fade(master(rev(b,ROOM,.25)[:len(t)],.68),.01,.004),'128k')
 
-# ---- de klap plus het TWF-deuntje: T op 0, W op 0,3 en F op 0,6 s, met een warm D-groot akkoord eronder
-d=6.0; t=T(d); b=np.zeros((len(t),2)); add(b,boom(3),0,.34); add(b,taiko(78,1.2,1.2),0,.45); add(b,taiko(147,.8,1.2),.01,.30); add(b,klap(),0,.35)
-add(b,taiko(110,.7),HALF,.3); add(b,taiko(78,1.2,1.2),2*HALF,.42); add(b,klap(),2*HALF,.4); add(b,boom(2),2*HALF,.16)
-for i,nt in enumerate(TWF): add(b,koper(nt,[.26,.26,2.6][i],1.25),i*HALF,[.95,1.0,1.15][i]); add(b,pan(bel(nt+12,3),[-.3,.3,0][i]),i*HALF,.22)
-for nt,g in((38,.7),(50,.8),(57,.7),(62,.6),(66,.6)): add(b,koper(nt,.5),0,g*.42)
-for nt,g in((38,.7),(50,.8),(57,.7),(62,.6),(66,.7),(69,.6),(74,.45)): add(b,koper(nt,2.4),2*HALF,g*.42)
-b*=np.minimum(1,np.exp(-(t-2.2)*.9))[:,None]
-b+=filt(rng.standard_normal((len(t),2)),4000,13000)*((np.exp(-t*2.4)*.05+np.where(t>.6,np.exp(-np.maximum(0,t-.6)*1.6)*.09,0)))[:,None]
-for i,nt in enumerate((74,78,81,86,90)): add(b,pan(bel(nt+12,2.5),[-.7,.7,-.35,.35,0][i]),.72+i*.07,.05)
-save('hit',fade(master(rev(b,HALL,.36),.93,1.35),.0005,1.2),'144k')
+# ---- de klap plus het TWF-motief: T op 0, W op 0,33 en F op 0,67 s, elke noot met een trommelslag; op de F gaat alles open
+d=6.0; t=T(d); b=np.zeros((len(t),2)); add(b,boom(4)*np.minimum(1,np.exp(-(T(4)-.22)*9)),0,.42); 
+for i,(at,g) in enumerate(((0,.85),(HALF,.6),(2*HALF,1.0))): add(b,taiko(64+i*6,[.5,.5,1.4][i],1.5),at,.5*g); add(b,taiko([128,110,147][i],[.35,.35,.9][i],1.4),at+.01,.36*g); add(b,taiko(190,.5,1.3),at+.018,.2*g)
+add(b,boom(3.5),2*HALF,.34)
+for i,nt in enumerate(TWF): u=[.08,.08,.8][i]; add(b,koper(nt,[.25,.27,3.0][i],1.35,7,u),i*HALF,[1.1,1.9,1.5][i]); add(b,strijk(nt+12,[.25,.27,2.8][i],2400,.03,u),i*HALF,[.5,.9,.6][i])
+for nt,g in((38,.9),(45,.5),(50,.8),(57,.7)): add(b,koper(nt,2.8,1.15,7),2*HALF,g*.5)
+for nt,g in((69,.5),(74,.45),(81,.18)): add(b,strijk(nt,2.8,2600,.12),2*HALF,g*.55)
+b*=np.minimum(1,np.exp(-(t-2.0)*.95))[:,None]
+b+=filt(rng.standard_normal((len(t),2)),3500,11000)*(np.exp(-t*3)*.06+np.where(t>2*HALF,np.exp(-np.maximum(0,t-2*HALF)*1.7)*.10,0))[:,None]
+save('hit',fade(master(rev(b,HALL,.45),.93,1.45),.0005,1.2),'144k')
 
-# ---- logo vliegt weg: licht suizen, top na 0,5 s
-d=1.0; t=T(d); e=np.exp(-((t-.5)/.17)**2); a=filt(rng.standard_normal(len(t)),700,2600); c=filt(rng.standard_normal(len(t)),2500,9000); p=np.clip((t-.5)*3,-1,1); an=(p+1)*np.pi/4
-b=np.stack([np.cos(an),np.sin(an)],1)*((a*.7+c*.6)*e)[:,None]; save('whoosh',fade(master(rev(b,ROOM,.3)[:len(t)],.42),.02,.1),'112k')
+# ---- logo vliegt weg: voorbij suizen, top na 0,5 s
+d=1.0; t=T(d); e=np.exp(-((t-.5)/.17)**2); a=filt(rng.standard_normal(len(t)),300,1400); c=filt(rng.standard_normal(len(t)),1200,6500); p=np.clip((t-.5)*3,-1,1); an=(p+1)*np.pi/4
+b=np.stack([np.cos(an),np.sin(an)],1)*((a*.9+c*.5)*e)[:,None]; save('whoosh',fade(master(rev(b,ROOM,.3)[:len(t)],.5),.02,.1),'112k')
 
-# ---- nieuwe kaart: ronde klap met een open D-A en een belletje, past boven elk akkoord
-d=3.2; t=T(d); b=np.zeros((len(t),2)); add(b,boom(1.8),0,.30); add(b,taiko(84,1.0,1.1),0,.5); add(b,taiko(147,.7),.01,.28); add(b,klap(),0,.32)
-for nt,g in((50,.8),(57,.7),(62,.8),(69,.6)): add(b,koper(nt,.35),0,g*.5)
-for i,nt in enumerate((74,81,86)): add(b,pan(bel(nt,2.4),[-.4,.4,0][i]),.02+i*.05,.20)
-b+=filt(rng.standard_normal((len(t),2)),5000,13000)*(np.exp(-t*4)*.05)[:,None]; save('card',fade(master(rev(b,HALL,.28),.8,1.15),.0005,.7),'128k')
+# ---- nieuwe kaart: trommel en koper op een open kwint, past boven elk akkoord
+d=3.2; t=T(d); b=np.zeros((len(t),2)); add(b,boom(2.4),0,.38); add(b,taiko(68,1.3,1.4),0,.6); add(b,taiko(130,.9,1.4),.01,.46); add(b,taiko(190,.5,1.2),.018,.18)
+for nt,g in((38,.7),(50,1),(57,.7),(62,.5)): add(b,koper(nt,.55,1.05),0,g*.55)
+b+=filt(rng.standard_normal((len(t),2)),4000,12000)*(np.exp(-t*4)*.07)[:,None]; save('card',fade(master(rev(b,HALL,.36),.85,1.2),.0005,.7),'128k')
 
-# ---- het bed: 8 maten in D-groot, D A Bm G / D A G A
-bar=4*BEAT; N=int(round(8*bar*SR)); A=np.zeros((N,2)); B=np.zeros((N,2)); beat=BEAT
-AK=dict(D=(38,(50,57,62,66)),A=(33,(52,57,61,64)),Bm=(35,(50,54,59,66)),G=(43,(50,55,59,62)))
-for m,ch in enumerate(('D','A','Bm','G','D','A','G','A')):
-    r,ns=AK[ch]; d=bar+.5; t=T(d); env=np.minimum(1,t/.35)*np.minimum(1,(d-t)/.5)
-    for nt in ns: add(A,ens(hz(nt),t,1100,6,8)*env[:,None],m*bar,.22,True); add(B,ens(hz(nt+12),t,2600,5,8)*env[:,None],m*bar,.10,True)
-    s=(np.sin(2*np.pi*hz(r)*t)+.6*np.sin(4*np.pi*hz(r)*t)+.3*np.sin(6*np.pi*hz(r)*t))*env; add(A,s,m*bar,.20,True)
-    for k,j in enumerate((0,1,2,3,2,1,2,3)): add(A,pan(bel(ns[j]+12,1.6),[-.4,-.15,.15,.4][j]),(m*4+k/2)*beat,.12 if k%4 else .17,True)
-    for k in range(8):
-        s=T(.34); nt=[ns[0],ns[2],ns[3],ns[2],ns[1],ns[2],ns[3],ns[2]][k]+12; add(B,ens(hz(nt),s,3200*np.exp(-s*7)+600,4,7)*(np.minimum(1,s*180)*np.exp(-s*9))[:,None],(m*4+k/2)*beat,.5 if k%2==0 else .34,True)
-        s=T(.32); add(B,ens(hz(r+12),s,1200*np.exp(-s*8)+300,3,6)*(np.minimum(1,s*150)*np.exp(-s*8))[:,None],(m*4+k/2)*beat,.42,True)
-    for k in range(4): add(B,kick(),(m*4+k)*beat,.62 if k%2==0 else .42,True)
-    for k in(1,3): add(B,klap(),(m*4+k)*beat,.34,True)
-    for k in range(8): add(B,pan(filt(rng.standard_normal(int(.07*SR)),6500,14000)*np.exp(-T(.07)*60),.35*(-1)**k),(m*4+k/2)*beat,.12 if k%2 else .06,True)
-    if m in(3,7):
-        for k in range(4): add(B,taiko(92+k*14,.5,1),(m*4+3+k/4)*beat,.22+.07*k,True)
-# het deuntje: (tel, lengte in tellen, noot). Maat 1 en 5 zijn letterlijk T - W - F
-LIED=((0,.5,62),(.5,.5,69),(1,3,78),(4,1.5,76),(5.5,.5,73),(6,2,69),(8,.5,62),(8.5,.5,69),(9,3,78),(12,1.5,79),(13.5,.5,78),(14,2,74),
-      (16,.5,62),(16.5,.5,69),(17,3,78),(20,1.5,81),(21.5,.5,78),(22,2,76),(24,1.5,79),(25.5,.5,78),(26,2,74),(28,3.5,76))
-for at,ln,nt in LIED: add(A,pan(bel(nt,2.4),.1),at*beat,.30,True); add(A,pan(bel(nt+12,1.8),-.1),at*beat,.09,True); add(B,koper(nt,ln*beat-.04,1.1),at*beat,.62,True)
-A=filt(rev(A,HALL,.38,True),45); B=filt(rev(B,HALL,.22,True),45)
-# begin en eind lopen door, zodat de herhaling geen tik of gat geeft (de app herhaalt van 0,5 s tot 0,5 s + 19,2 s)
+# ---- het bed: 8 maten, D (open) - F - C - G, twee maten per akkoord: groots en hoopvol, niet mineur en niet zoet
+beat=BEAT; bar=4*beat; N=int(round(8*bar*SR)); A=np.zeros((N,2)); B=np.zeros((N,2))
+CH=[(38,(50,57,62,69)),(41,(53,57,60,69)),(36,(52,55,60,67)),(43,(50,55,59,67))]
+for i,(r,ns) in enumerate(CH):
+    o=i*2*bar; L=2*bar
+    for nt in ns: add(A,strijk(nt,L,1000,.7),o,.27,True); add(B,strijk(nt+12,L,1900,.5),o,.11,True)
+    add(A,strijk(r+12,L,600,.5),o,.30,True); d=L+.6; t=T(d); s=(np.sin(2*np.pi*hz(r)*t)+.6*np.sin(4*np.pi*hz(r)*t)+.35*np.sin(6*np.pi*hz(r)*t))*np.minimum(1,t/.4)*np.minimum(1,(d-t)/.6); add(A,s,o,.17,True)
+    for k,j in enumerate((0,1,2,1,3,2,1,2)): add(A,pan(piano(ns[j]),[-.35,-.1,.15,.35][j]),o+k*beat,.30 if k%4==0 else .20,True)
+    # strijkers in achtsten: vaart, laag gehouden
+    for k in range(16):
+        nt=(ns[0],ns[0],ns[1],ns[0],ns[2],ns[0],ns[1],ns[0])[k%8]; s=T(.42); add(B,ens(hz(nt),s,2300*np.exp(-s*6)+500,5,8)*(np.minimum(1,s*150)*np.exp(-s*7))[:,None],o+k*beat/2,.62 if k%4==0 else .42,True)
+        s=T(.40); add(B,ens(hz(r+12),s,1000*np.exp(-s*7)+260,4,7)*(np.minimum(1,s*130)*np.exp(-s*8))[:,None],o+k*beat/2,.46 if k%2==0 else .28,True)
+# koper: eerst letterlijk T - W - F, daarna een brede lijn; bed-a speelt hetzelfde motief zacht op piano
+LIED=((0,.5,50),(.5,.5,57),(1,5,62),(6,2,60),(8,4,57),(12,2,60),(14,2,65),(16,5,64),(21,3,60),(24,4,59),(28,4,62))
+for at,ln,nt in LIED: add(B,koper(nt,ln*beat-.05,.95),at*beat,.62,True); add(A,piano(nt,3.4),at*beat,.34,True)
+# grote trommels, met ruimte ertussen
+for m in range(8):
+    for at,g,f in((0,1,60),(1.5,.5,74),(2,.8,64),(3.5,.55,80)): add(B,taiko(f,1.1,1.2),(m*4+at)*beat,g*.66,True); add(B,taiko(f*2,.5,1.1),(m*4+at)*beat+.006,g*.2,True)
+    if m%4==3:
+        for k in range(4): add(B,taiko(72+k*8,.6,1.2),(m*4+3+k/4)*beat,.26+.09*k,True)
+    if m%2==0: x=filt(rng.standard_normal((int(1.8*SR),2)),3500,11000)*np.exp(-T(1.8)*2.4)[:,None]; add(B,x,m*bar,.09,True)
+A=filt(rev(A,HALL,.45,True),45); B=filt(rev(B,HALL,.30,True),45)
+# begin en eind lopen door, zodat de herhaling geen tik of gat geeft (de app herhaalt van 0,5 s tot 0,5 s + 21,333 s)
 P=int(.5*SR)
 for nm,x,pk in(('bed-a',A,.7),('bed-b',B,.85)): x=master(x,pk,1.1); save(nm,np.concatenate([x[-P:],x,x[:P]]),'128k')
 print('klaar')
