@@ -1395,6 +1395,8 @@ body.theme-light .tvsheet .plist button{background:rgba(0,0,0,.035);border-color
 :where(.jpage,.jx) .pcr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
 :where(.jpage,.jx) .pcg+.pcr{border-top:0}
 :where(.jpage,.jx) .pcr.on{color:var(--ink)}
+:where(.jpage,.jx) .pcr .pct{display:block;font-size:12.5px;margin-top:2px}
+:where(.jpage,.jx) .pcr .pct:not(.neg){color:var(--ink3)}
 :where(.jpage,.jx) .pcb{width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);display:grid;place-items:center;flex:none;color:transparent;transition:background .12s,border-color .12s}
 :where(.jpage,.jx) .pcr.on .pcb{background:var(--pos);border-color:var(--pos);color:#06080c}
 :where(.jpage,.jx) .pcs{font-size:12.5px;color:var(--ink3);margin-top:8px}
@@ -2746,7 +2748,7 @@ body[data-fx="glow"] #main{background-image:radial-gradient(900px 480px at 88% -
 const CFG = {
   SUPABASE_URL: 'https://pntyqppxwibvpxqcchoo.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_KFShMCH-HTv6yAiGVPVytQ_LmJaWT6P',
-  VERSION: 'v14.26', BUILD: '2026-12-31'
+  VERSION: 'v14.27', BUILD: '2026-12-31'
 };
 
 /* ---------------- Icons ---------------- */
@@ -3241,6 +3243,7 @@ function updBoxHtml(){ const L=(nl,en)=>LANG==='en'?en:nl, up=updAvailable();
 function bindUpdBox(){ const g=document.querySelector('#updGo'); if(g) g.onclick=reloadForUpdate; const c=document.querySelector('#updChk'); if(c) c.onclick=async()=>{ c.disabled=true; await checkUpdate(true); const L=(nl,en)=>LANG==='en'?en:nl; if(!updAvailable()) toast(L('Je hebt de nieuwste versie','You are up to date'),CFG.VERSION,'ok',2000); const el=document.querySelector('#updBox'); if(el){ el.outerHTML=updBoxHtml(); bindUpdBox() } } }
 /* v11.1: update-scherm — geen uitloggen, je komt terug waar je was */
 const CHANGELOG={
+  'v14.27':{nl:['TWF controleert een tijdregel in je plan, zoals "Trade tussen 9-17", nu zelf aan de hand van je openingstijd. Hoelang de trade daarna loopt, maakt niet uit.'],en:['TWF now checks a time rule in your plan, such as "Trade between 9-17", using your opening time. How long the trade runs after that does not matter.']},
   'v14.26':{nl:['Bij elke trade zie je nu de openingstijd en de sluitingstijd, in de lijst en als je hem opent. Daar staat ook hoelang hij liep.','Bij een forward-trade kun je de sluitingstijd invullen, bij een live trade de openingstijd.'],en:['Every trade now shows its opening and closing time, in the list and when you open it. You also see how long it ran.','You can enter the closing time of a forward trade and the opening time of a live trade.']},
   'v14.25':{nl:['Elke soort animatie heeft nu een eigen muziekthema. De opening bij het TWF-logo is overal dezelfde.','De muziek wordt gespeeld door echte opgenomen orkestinstrumenten.'],en:['Every kind of animation now has its own musical theme. The opening with the TWF logo is the same everywhere.','The music is played by real recorded orchestra instruments.']},
   'v14.24':{nl:['De muziek bij de animaties is weer groots en filmisch: diep koper, grote trommels en lange strijkers.','TWF heeft een eigen motief: drie zware slagen, één voor elke letter van het logo.'],en:['The music in the animations is grand and cinematic again: deep brass, big drums and long strings.','TWF has its own motif: three heavy hits, one for each letter of the logo.']},
@@ -9023,13 +9026,22 @@ const prid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)
 async function fetchPlan(){ try{ const {data,error}=await sb.from('bt_items').select('id,kind,data').eq('user_id',ME.id).in('kind',['jplan','jchecks']); if(error) return;
   const chk={}; (data||[]).forEach(r=>{ if(r.kind==='jplan'&&r.id==='main'&&r.data){ const P=r.data; D.plan={rules:{'*':[],...(P.rules||{})},order:Array.isArray(P.order)?P.order:[],created:P.created||null,setups:Array.isArray(P.setups)?P.setups.filter(x=>typeof x==='string'&&x.trim()):[],risk:+P.risk>0?+P.risk:null,guard:P.guard&&typeof P.guard==='object'?P.guard:null} } else if(r.kind==='jchecks'&&r.data) chk[r.id]=r.data });
   D.chk=chk; _chkV++ }catch(e){} }
-async function savePlan(){ if(!D.plan.created&&(D.plan.rules['*'].length||D.plan.order.some(k=>(D.plan.rules[k]||[]).length))) D.plan.created=new Date().toISOString();
+async function savePlan(){ _chkV++; if(!D.plan.created&&(D.plan.rules['*'].length||D.plan.order.some(k=>(D.plan.rules[k]||[]).length))) D.plan.created=new Date().toISOString();
   const {error}=await sb.from('bt_items').upsert({user_id:ME.id,kind:'jplan',id:'main',data:D.plan,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(error) toast(L('Opslaan mislukt','Save failed'),error.message,'bad') }
 async function saveChk(key,v){ _chkV++; if(v){ D.chk[key]=v; const {error}=await sb.from('bt_items').upsert({user_id:ME.id,kind:'jchecks',id:key,data:v,updated_at:new Date().toISOString()},{onConflict:'user_id,kind,id'}); if(error) throw error }
   else { delete D.chk[key]; await sb.from('bt_items').delete().eq('user_id',ME.id).eq('kind','jchecks').eq('id',key) } }
 /* regels die bij een trade horen: eerst 'altijd', dan die van het pair (ook bij achtervoegsels als EURUSD.r of EURUSDm) */
 function planRules(t){ const ps=String(t&&t.pair||'').split(' + ').map(pnorm).filter(Boolean), out=(D.plan.rules['*']||[]).map(r=>({...r,g:L('Altijd','Always')}));
   D.plan.order.forEach(k=>{ if(ps.some(p=>p===k||p.startsWith(k))) (D.plan.rules[k]||[]).forEach(r=>out.push({...r,g:k})) }); return out }
+/* v14.27: een tijdregel ("Trade tussen 9-17") kijkt TWF zelf na. Alleen het openen telt, een swingtrade mag later sluiten. Tijd onbekend = null, dan vink je zelf af. */
+function ruleTime(txt){ const s=String(txt||''); if(!/tussen|between|\buur\b|\btijd|\btime\b|\d[:.]\d\d/i.test(s)||/\brr\b|r:r|risk|risico|\bniet\b|\bgeen\b|\bnot\b|\bno\b|n't|sluit|dicht|close|exit|\d\s*[ap]m\b/i.test(s)) return null;
+  const m=s.match(/(?:^|[^\d.,:])(\d{1,2})(?:[:.](\d\d))?\s*(?:uur|u|h)?\s*(?:-|–|—|tot(?: en met)?|t\/m|en|to|and|until)\s*(\d{1,2})(?:[:.](\d\d))?(?![\d:]|[.,]\d)(?!\s*(?:%|r\b|pips?|punt|point|lots?\b|trades?\b|min|sec|dag|day|€|\$))/i); if(!m) return null;
+  const a=+m[1]*60+(+m[2]||0), b=+m[3]*60+(+m[4]||0); return +m[1]>24||+m[3]>24||(+m[2]||0)>59||(+m[4]||0)>59||a===b?null:{a,b} }
+function timeHit(r,open){ const w=ruleTime(r.t); if(!w||!open) return null; const d=new Date(open), m=d.getHours()*60+d.getMinutes(); return w.a<w.b?m>=w.a&&m<=w.b:m>=w.a||m<=w.b }
+/* afgevinkte regels, met de tijdregels nagerekend */
+function autoIds(ids,R,open){ const on=new Set(ids||[]); R.forEach(r=>{ const h=timeHit(r,open); if(h!=null) h?on.add(r.id):on.delete(r.id) }); return [...on] }
+const timeWhy=(open,hit)=>L('Geopend om ','Opened at ')+fmtTime(open)+(hit?'':L(', buiten je tijden',', outside your hours'));
+const timeTip=()=>toast(L('Dit kijkt TWF zelf na','TWF checks this itself'),L('Klopt het niet, pas dan de openingstijd aan.','Not right? Change the opening time.'),'info',3000);
 const _ac=new WeakMap();
 /* v12.11: vast risico per trade (Plan) voor trades zonder R; leeg = mediaan van het risico dat de EA meestuurde */
 function planRiskAuto(){ const rs=D.trades.map(t=>t.risk).filter(x=>x>0).sort((a,b)=>a-b); return rs.length?+rs[Math.floor(rs.length/2)].toFixed(2):null }
@@ -9037,7 +9049,7 @@ function planRisk(){ return D.plan.risk>0?D.plan.risk:planRiskAuto() }
 /* v12.11: jij beslist zelf of je je aan je plan hield (ans = true/false; null = nog invullen). Oude records zonder ans: ok telt. */
 const planAns=c=>c&&typeof c.ans==='boolean'?c.ans:c&&c.ans===null?null:c?!!c.ok:null;
 function applyChecks(list,key){ const rk=String(key).startsWith('live')?planRisk():null; if(!Object.keys(D.chk).length&&!rk) return list; const ck=_ac.get(list); if(ck&&ck.v===_chkV&&ck.key===key&&ck.rk===rk) return ck.out;
-  const out=list.map(t=>{ const c=D.chk[key+'|'+t.id]; let o=c?{...t,hadPlan:!!planAns(c),pchk:c}:t;
+  const out=list.map(t=>{ const c=D.chk[key+'|'+t.id]; let o=c?{...t,hadPlan:!!planAns(c),pchk:Array.isArray(c.c)?{...c,c:autoIds(c.c,planRules(t),openOf(t))}:c}:t;
     if(c&&c.setup) o.planSetup=c.setup; if(c&&t.bt&&c.note) o.note=c.note;
     if(rk&&o.rr==null&&o.pnl&&!o.bt) o={...o,rr:+(o.pnl/rk).toFixed(2),rrEst:'plan',risk:o.risk!=null?o.risk:rk};
     return o }); _ac.set(list,{v:_chkV,key,rk,out}); return out }
@@ -9291,14 +9303,14 @@ async function manPlan(ids,plan){ const k0=acctKey(); for(const id of ids){ cons
 async function planSelected(plan){ const ids=[...SEL.ids]; if(!ids.length) return; try{ await manPlan(ids,plan); await setPlan(ids,plan); SEL.ids.clear(); render(); toast(L('Bijgewerkt','Updated'),plan?L('Aan plan gehouden','Plan followed'):L('Zonder plan','Without plan'),'ok',1800) }catch(e){ toast(L('Opslaan mislukt','Save failed'),e.message||String(e),'bad') } }
 function findTrade(id){ const A=acct(); return A.trades.find(t=>String(t.id)===String(id))||(A.raw||[]).find(t=>String(t.id)===String(id)) }
 /* v12.11: alles van je plan op één plek bij de trade: zelf invullen of je je aan je plan hield, setup uit je plan, checklist, notitie en screenshots */
-function planBox(t){ const R=planRules(t), c=t.pchk, on=new Set(c&&Array.isArray(c.c)?c.c:[]), ans=c?planAns(c):null, ps=D.plan.setups||[], cur=t.planSetup||'', live=!t.bt; let lastG='';
+function planBox(t){ const R=planRules(t), c=t.pchk, tO=openOf(t), on=new Set(autoIds(c&&Array.isArray(c.c)?c.c:[],R,tO)), ans=c?planAns(c):null, ps=D.plan.setups||[], cur=t.planSetup||'', live=!t.bt; let lastG='';
   const sets=[...ps,...(cur&&!ps.includes(cur)?[cur]:[])];
   return `<div class="pchk"><div class="pchh"><h4>${L('Mijn plan','My plan')}</h4>${R.length?`<span class="chip" data-pcnt></span>`:''}</div>
     <div class="pq">${L('Heb je je aan je plan gehouden?','Did you follow your plan?')}</div>
     <div class="pans"><button class="pa y${ans===true?' on':''}" data-pans="1">${ic('check',16)} ${L('Ja','Yes')}</button><button class="pa n${ans===false?' on':''}" data-pans="0">${ic('x',16)} ${L('Nee','No')}</button></div>
     <div class="pcg">Setup</div><div class="psets">${sets.map(x=>`<button class="chip${x===cur?' on':''}" data-pset="${esc(x)}">${esc(x)}</button>`).join('')}<button class="chip padds" data-psnew>${ic('plus',13)} ${L('Setup','Setup')}</button></div>
     ${!ps.length?`<div class="pcs" style="margin-top:4px">${L('Je setups staan in je Plan. Voeg ze hier of daar toe.','Your setups live in your Plan. Add them here or there.')}</div>`:''}
-    ${R.length?`<div class="pcg">${L('Wat zag je vóór je instapte?','What did you see before entering?')}</div>`+R.map(r=>{ const g=r.g!==lastG?`<div class="pcg sm">${esc(r.g)}</div>`:''; lastG=r.g; return g+`<button class="pcr${on.has(r.id)?' on':''}" data-pr="${esc(r.id)}"><span class="pcb">${ic('check',14)}</span><span>${esc(r.t)}</span></button>` }).join(''):`<div class="pcs">${L('Nog geen regels voor '+esc(t.pair)+' in je plan.','No rules for '+esc(t.pair)+' in your plan yet.')} <button class="lnk" data-pgo>${L('Naar Plan','Go to Plan')}</button></div>`}
+    ${R.length?`<div class="pcg">${L('Wat zag je vóór je instapte?','What did you see before entering?')}</div>`+R.map(r=>{ const g=r.g!==lastG?`<div class="pcg sm">${esc(r.g)}</div>`:''; lastG=r.g; const h=timeHit(r,tO); return g+`<button class="pcr${on.has(r.id)?' on':''}" data-pr="${esc(r.id)}"><span class="pcb">${ic('check',14)}</span><span>${esc(r.t)}${h!=null?`<small class="pct ${h?'':'neg'}">${timeWhy(tO,h)}</small>`:''}</span></button>` }).join(''):`<div class="pcs">${L('Nog geen regels voor '+esc(t.pair)+' in je plan.','No rules for '+esc(t.pair)+' in your plan yet.')} <button class="lnk" data-pgo>${L('Naar Plan','Go to Plan')}</button></div>`}
     <div class="pcg">${L('Notitie','Note')}</div><textarea class="inp pnote" data-pnote placeholder="${L('Wat zag je, wat ging goed, wat leer je ervan?','What did you see, what went well, what do you learn?')}">${esc(t.note||'')}</textarea>
     ${live?`<div class="pcg">Screenshots <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">${isPhone()?'':L('· plakken (⌘V) of slepen kan ook','· paste (⌘V) or drag works too')}</span></div><div class="shots" data-pshots></div><input type="file" data-pfile accept="image/*" multiple hidden>`:''}
     <div class="pcs" data-pst></div></div>` }
@@ -9306,8 +9318,8 @@ async function uploadShot(f){ const ext=(f.name.split('.').pop()||'jpg').toLower
   const {error}=await sb.storage.from('trade-photos').upload(path,f); if(error) throw new Error(L('Screenshot uploaden mislukt: ','Screenshot upload failed: ')+error.message); return sb.storage.from('trade-photos').getPublicUrl(path).data.publicUrl }
 function bindPlanBox(p,t){ p.querySelectorAll('[data-pgo]').forEach(g=>g.onclick=()=>{ p.close(); go('plan') });
   const R=planRules(t), key=acctKey()+'|'+t.id, q=s=>p.querySelector(s); let tm=null;
-  const base=()=>{ const c=t.pchk||{}; return {c:Array.isArray(c.c)?c.c:[],n:R.length,ans:t.pchk?planAns(t.pchk):null,ok:t.pchk?!!planAns(t.pchk):false,setup:c.setup||'',note:c.note,pair:t.pair,at:new Date().toISOString()} };
-  const paint=()=>{ const c=t.pchk, a=c?planAns(c):null, k=c&&Array.isArray(c.c)?R.filter(r=>c.c.includes(r.id)).length:0, el=q('[data-pcnt]'), st=q('[data-pst]'), pm=q('[data-pmeta]');
+  const base=()=>{ const c=t.pchk||{}; return {c:autoIds(Array.isArray(c.c)?c.c:[],R,openOf(t)),n:R.length,ans:t.pchk?planAns(t.pchk):null,ok:t.pchk?!!planAns(t.pchk):false,setup:c.setup||'',note:c.note,pair:t.pair,at:new Date().toISOString()} };
+  const paint=()=>{ const c=t.pchk, a=c?planAns(c):null, on=autoIds(c&&Array.isArray(c.c)?c.c:[],R,openOf(t)), k=R.filter(r=>on.includes(r.id)).length, el=q('[data-pcnt]'), st=q('[data-pst]'), pm=q('[data-pmeta]');
     if(el){ el.textContent=k+'/'+R.length; el.className='chip '+(k===R.length?'pos':k?'amber':'') }
     p.querySelectorAll('[data-pans]').forEach(b=>b.classList.toggle('on',a!=null&&(b.dataset.pans==='1')===a));
     if(st) st.textContent=a==null?L('Kies Ja of Nee: dat bepaalt of deze trade telt als plan gevolgd.','Pick Yes or No: that decides if this trade counts as plan followed.'):a?L('Telt als plan gevolgd.','Counts as plan followed.'):L('Telt als niet volgens plan.','Counts as not following your plan.');
@@ -9316,7 +9328,7 @@ function bindPlanBox(p,t){ p.querySelectorAll('[data-pgo]').forEach(g=>g.onclick
     tm=setTimeout(async()=>{ try{ await saveChk(key,v); if(thenPlan&&v.ans!=null) await setPlan([t.id],v.ans); render() }catch(e){ toast(L('Opslaan mislukt','Save failed'),e.message||String(e),'bad') } },now?0:700) };
   paint();
   p.querySelectorAll('[data-pans]').forEach(b=>b.onclick=()=>{ const v=base(), a=b.dataset.pans==='1'; v.ans=a; v.ok=a; haptic('ok'); save(v,1,1) });
-  p.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{ const v=base(), id=b.dataset.pr, on=new Set(v.c); on.has(id)?on.delete(id):on.add(id); v.c=R.filter(r=>on.has(r.id)).map(r=>r.id); b.classList.toggle('on',on.has(id)); haptic('tick'); save(v,0,0) });
+  p.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{ const tr=R.find(r=>r.id===b.dataset.pr); if(tr&&timeHit(tr,openOf(t))!=null) return timeTip(); const v=base(), id=b.dataset.pr, on=new Set(v.c); on.has(id)?on.delete(id):on.add(id); v.c=R.filter(r=>on.has(r.id)).map(r=>r.id); b.classList.toggle('on',on.has(id)); haptic('tick'); save(v,0,0) });
   const bindSets=()=>{ p.querySelectorAll('[data-pset]').forEach(b=>b.onclick=()=>{ const v=base(), x=b.dataset.pset; v.setup=v.setup===x?'':x; p.querySelectorAll('[data-pset]').forEach(y=>y.classList.toggle('on',y.dataset.pset===v.setup)); haptic('tick'); save(v,1,0) }) }; bindSets();
   const ns=q('[data-psnew]'); if(ns) ns.onclick=()=>{ if(q('[data-psin]')) return q('[data-psin]').focus(); ns.insertAdjacentHTML('beforebegin',`<input class="inp psin" data-psin placeholder="${L('Nieuwe setup, Enter = opslaan','New setup, Enter = save')}">`); const inp=q('[data-psin]'); inp.focus();
     inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); addSet(inp.value.trim()) } if(e.key==='Escape'){ e.stopPropagation(); inp.remove() } }; inp.onblur=()=>setTimeout(()=>{ if(document.body.contains(inp)) addSet(inp.value.trim()) },120) };
@@ -10555,7 +10567,7 @@ function fwdVerdict(x){ const g=fwdGood(x), low=x.plan===true&&!g; if(x.r==null)
   if(low) return [L('Volgens plan, maar te weinig RR','By the plan, but too little RR'),L(`1:${f1n(x.rr)} ligt onder je minimum van 1:${f1n(planMinRR())}.`,`1:${f1n(x.rr)} is below your minimum of 1:${f1n(planMinRR())}.`)];
   return x.r>0?[L('Winst, maar niet volgens plan','A win, but not by the plan'),L('Deze telt niet als bewijs. Kijk welke regel miste.','This one is not proof. Check which rule was missing.')]:[L('Niet volgens plan','Not by the plan'),L('Kijk welke regel miste, dan weet je waar je op moet letten.','Check which rule was missing, so you know what to watch for.')] }
 /* welke planregel kost je in de forwardtest het meest? */
-function fwdMiss(){ const R={}; fwdClosed().forEach(x=>{ if(!Array.isArray(x.c)) return; planRules({pair:x.pair}).forEach(r=>{ const o=R[r.id]||(R[r.id]={t:r.t,hit:[],miss:[]}); (x.c.includes(r.id)?o.hit:o.miss).push(+x.r) }) }); const av=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
+function fwdMiss(){ const R={}; fwdClosed().forEach(x=>{ if(!Array.isArray(x.c)) return; const PR=planRules({pair:x.pair}), on=autoIds(x.c,PR,x.date); PR.forEach(r=>{ const o=R[r.id]||(R[r.id]={t:r.t,hit:[],miss:[]}); (on.includes(r.id)?o.hit:o.miss).push(+x.r) }) }); const av=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
   return Object.values(R).filter(o=>o.miss.length>=3&&o.hit.length>=3).map(o=>({t:o.t,n:o.miss.length,miss:av(o.miss),hit:av(o.hit)})).filter(o=>o.miss<0&&o.hit>o.miss).sort((a,b)=>(a.miss-a.hit)*a.n-(b.miss-b.hit)*b.n) }
 /* v13.3: winst in geld = prijsverschil × lots × contractgrootte, daarna van de koersvaluta naar je eigen valuta */
 const fwdCfg=()=>{ try{ return DB.get('jorion','fwd')||{id:'fwd'} }catch(e){ return {id:'fwd'} } };
@@ -10701,10 +10713,13 @@ function openFwd(id,files){ const o=id?fwdAll().find(x=>x.id===id):null, now=o?n
   const auto=()=>{ const rr=numIn(q('#fwRR').value); uniq().forEach(r=>{ const m=ruleRR(r.t); if(m) rr>0?setV(r,rr>=m-1e-9?'yes':'no',L(`Nagerekend: 1:${f1n(rr,2)}`,`Calculated: 1:${f1n(rr,2)}`)):setV(r,'unclear',L('RR niet te berekenen','Cannot calculate RR')) }); rules() };
   const news=async()=>{ const R=uniq().filter(r=>/nieuws|news/i.test(r.t)); if(!R.length||!st.ai) return; const pair=pnorm(q('#fwP').value), d=q('#fwD').value, k=pair+d; const h=await fwdNews(pair,new Date(d+'T12:00')); if(!alive()||k!==pnorm(q('#fwP').value)+q('#fwD').value) return;
     R.forEach(r=>h?setV(r,h.length?'no':'yes',h.length?h.slice(0,2).map(n=>`${n.at} ${n.c} ${n.t}`).join(', ')+(h.length>2?` +${h.length-2}`:''):L('Geen groot nieuws in de kalender','No high-impact news in the calendar')):setV(r,'unclear',L('Geen kalender voor deze dag','No calendar for this day'))); rules() };
-  const rules=()=>{ const U=uniq(), box=q('#fwRules'); if(!U.length){ box.innerHTML=''; return }
+  /* tijdregel: altijd uit de instaptijd in het formulier. Stond de tijd niet op de foto, dan eerst zelf invullen. */
+  const tOpen=()=>{ const d=new Date(q('#fwD').value+'T'+q('#fwT').value); return st.tMiss||isNaN(d)?null:d };
+  const times=()=>uniq().forEach(r=>{ if(!ruleTime(r.t)) return; const d=tOpen(), h=timeHit(r,d); st.V[r.id]=h==null?{v:'unclear',why:L('Vul je instaptijd in','Enter your entry time'),own:true}:{v:h?'yes':'no',why:timeWhy(d,h),own:true}; same(r).forEach(i=>h?st.c.add(i):st.c.delete(i)) });
+  const rules=()=>{ times(); const U=uniq(), box=q('#fwRules'); if(!U.length){ box.innerHTML=''; return }
     box.innerHTML=st.ai?`<div class="field"><label>${L('Je tradingplan, regel voor regel','Your trading plan, rule by rule')}</label><div class="fwrl">${U.map(r=>{ const v=st.V[r.id]||{}, on=isOn(r), k=on?'yes':v.v==='no'?'no':'un'; return `<button type="button" class="fwru ${k}${on?' on':''}" data-frl="${esc(r.id)}"><i>${k==='un'?'?':ic(k==='yes'?'check':'x',13)}</i><span><b>${esc(r.t)}</b>${v.why?`<small>${esc(v.why)}</small>`:''}</span></button>` }).join('')}</div></div>`
-      :`<div class="field"><label>${L('Wat was er aanwezig? (tik aan)','What was present? (tap)')}</label><div class="psets">${U.map(r=>`<button type="button" class="chip${isOn(r)?' on':''}" data-frl="${esc(r.id)}">${esc(r.t)}</button>`).join('')}</div></div>`;
-    qa('[data-frl]').forEach(b=>b.onclick=()=>{ const r=U.find(x=>x.id===b.dataset.frl), on=!isOn(r); same(r).forEach(i=>on?st.c.add(i):st.c.delete(i)); st.touched=true; (st.my=st.my||new Set()).add(r.id); haptic('tick'); const y=b.closest('.mcont,.tvs-body'); const sc=y&&y.scrollTop; rules(); if(y) y.scrollTop=sc }); suggest() };
+      :`<div class="field"><label>${L('Wat was er aanwezig? (tik aan)','What was present? (tap)')}</label><div class="psets">${U.map(r=>`<button type="button" class="chip${isOn(r)?' on':''}" data-frl="${esc(r.id)}">${esc(r.t)}${ruleTime(r.t)&&(st.V[r.id]||{}).v==='no'?` · ${L('nee','no')}, ${fmtTime(tOpen())}`:''}</button>`).join('')}</div></div>`;
+    qa('[data-frl]').forEach(b=>b.onclick=()=>{ const r=U.find(x=>x.id===b.dataset.frl); if(ruleTime(r.t)) return timeTip(); const on=!isOn(r); same(r).forEach(i=>on?st.c.add(i):st.c.delete(i)); st.touched=true; (st.my=st.my||new Set()).add(r.id); haptic('tick'); const y=b.closest('.mcont,.tvs-body'); const sc=y&&y.scrollTop; rules(); if(y) y.scrollTop=sc }); suggest() };
   /* dag van sluiten vanzelf invullen, zichtbaar in het veld (na middernacht = de volgende dag) */
   q('#fwET').onchange=()=>{ const v=q('#fwET').value, c=q('#fwD').value; if(!v||q('#fwED').value||!c) return; const x=new Date(c+'T12:00'); if(v<q('#fwT').value) x.setDate(x.getDate()+1); q('#fwED').value=dKey(x) };
   /* foto's */
@@ -10725,7 +10740,7 @@ function openFwd(id,files){ const o=id?fwdAll().find(x=>x.id===id):null, now=o?n
       if(!a.chart){ say(`<b>${L('Ik zie hier geen trade op een chart.','I do not see a trade on a chart here.')}</b><small>${L('Neem een screenshot met je instap, stop en doel in beeld, of vul hem zelf in.','Take a screenshot showing your entry, stop and target, or fill it in yourself.')}</small>`,'bad'); return }
       st.manual=true; st.my=null; if(!o||o.plan==null) st.myPlan=false; const miss=[], F=(sel,v,name)=>{ if(v!=null&&v!=='') q(sel).value=v; else if(!q(sel).value) miss.push(name) };
       if(!keep){ if(a.pair) q('#fwP').value=a.pair; else miss.push('pair'); if(a.dir) st.dir=a.dir; F('#fwE',a.entry!=null?pxOut(a.entry):null,L('instap','entry')); F('#fwS',a.sl!=null?pxOut(a.sl):null,'stop loss'); F('#fwTp',a.tps.length?a.tps.map(pxOut).join(' / '):null,'take profit');
-        if(a.at){ q('#fwD').value=dKey(a.at); if(a.timeSeen) q('#fwT').value=hm(a.at) } if(!a.timeSeen||!a.at) miss.push(L('datum en tijd','date and time')) }
+        if(a.at){ q('#fwD').value=dKey(a.at); if(a.timeSeen) q('#fwT').value=hm(a.at) } st.tMiss=!a.timeSeen||!a.at; if(st.tMiss) miss.push(L('datum en tijd','date and time')) }
       else if(!pxList(q('#fwTp').value).length&&a.tps.length) q('#fwTp').value=a.tps.map(pxOut).join(' / ');
       st.out=a.outcome; st.tpHit=a.tpHit; if(a.endAt){ q('#fwED').value=dKey(a.endAt); q('#fwET').value=a.endSeen?hm(a.endAt):'' } q('#fwX').value=a.outcome==='manual'?pxOut(a.exit):''; q('#fwR').value='';
       if(a.setup&&(D.plan.setups||[]).includes(a.setup)) st.setup=a.setup; if(a.seen&&!q('#fwN').value.trim()) q('#fwN').value=a.seen;
@@ -10738,7 +10753,7 @@ function openFwd(id,files){ const o=id?fwdAll().find(x=>x.id===id):null, now=o?n
     catch(e){ if(alive()&&seq===st.seq){ say(`<b>${L('De foto is niet gelezen','The photo was not read')}</b><small>${esc(e.message||String(e))}</small><div class="oacts"><button type="button" class="btn btn-g sm" data-again>${L('Opnieuw proberen','Try again')}</button>${st.manual?'':`<button type="button" class="link" data-man2>${L('Zelf invullen','Fill in myself')}</button>`}</div>`,'bad'); q('[data-again]').onclick=read; const m2=q('[data-man2]'); if(m2) m2.onclick=()=>{ st.manual=true; m2.remove(); paint() } } }
     finally{ clearInterval(tk); if(alive()&&seq===st.seq){ st.busy=false; shots(); if(!st.manual&&!q('[data-man2]')){ q('.fwai').insertAdjacentHTML('beforeend',`<button type="button" class="link" data-man2>${L('Zelf invullen','Fill in myself')}</button>`); q('[data-man2]').onclick=e=>{ st.manual=true; e.currentTarget.remove(); paint() } } paint() } } };
   qa('[data-fd]').forEach(b=>b.onclick=()=>{ st.dir=b.dataset.fd; paint() }); qa('[data-fpl]').forEach(b=>b.onclick=()=>{ st.plan=b.dataset.fpl==='1'; st.myPlan=true; paint() }); qa('[data-fst]').forEach(b=>b.onclick=()=>{ st.setup=st.setup===b.dataset.fst?'':b.dataset.fst; paint() });
-  const rrCh=()=>{ if(st.ai) auto(); paint() }; qa('[data-frr]').forEach(b=>b.onclick=()=>{ q('#fwRR').value=f1n(+b.dataset.frr); rrCh() }); q('#fwRR').oninput=rrCh; q('#fwP').onchange=()=>{ spec(); paint(); rules(); if(st.ai) auto(); news() }; q('#fwD').onchange=news;
+  const rrCh=()=>{ if(st.ai) auto(); paint() }; qa('[data-frr]').forEach(b=>b.onclick=()=>{ q('#fwRR').value=f1n(+b.dataset.frr); rrCh() }); q('#fwRR').oninput=rrCh; q('#fwP').onchange=()=>{ spec(); paint(); rules(); if(st.ai) auto(); news() }; q('#fwD').onchange=()=>{ rules(); news() }; q('#fwT').onchange=()=>{ st.tMiss=false; rules() };
   ['#fwE','#fwS','#fwTp'].forEach(s=>q(s).onchange=calc); q('#fwX').onchange=()=>{ if(pxIn(q('#fwX').value)!=null) st.out='manual'; calc() }; q('#fwR').oninput=()=>{ st.out=''; cash() }; q('#fwL').oninput=()=>{ st.lotMine=true; cash() }; q('#fwC').oninput=cash;
   qa('[data-fr]').forEach(b=>b.onclick=()=>{ const k=b.dataset.fr, rr=numIn(q('#fwRR').value); if(k==='tp'&&!(rr>0)){ toast(L('Vul eerst je RR in','Enter your RR first'),'','bad'); q('#fwRR').focus(); return } st.out=k; st.tpHit=k==='tp'?pxList(q('#fwTp').value).length||null:null; q('#fwX').value=''; q('#fwR').value=k==='sl'?'-1':k==='be'?'0':f1n(rr,2); cash() });
   const zone=q('.fwf'); zone.addEventListener('dragover',e=>{ e.preventDefault(); q('#fwPh').classList.add('drag') }); zone.addEventListener('dragleave',()=>q('#fwPh').classList.remove('drag')); zone.addEventListener('drop',e=>{ e.preventDefault(); q('#fwPh').classList.remove('drag'); add(e.dataTransfer.files) });
@@ -10873,7 +10888,7 @@ function oriTool(name,a){ a=a&&typeof a==='object'?a:{}; const src=['forward','b
   if(name==='forward_edit') return fwdEdit(a);
   if(name==='chart_marks') return marksSave(a.marks);
   return {error:'Onbekend hulpmiddel: '+String(name).slice(0,40)} }
-function fwdInfo(){ const V=fwdForm(); return {closedTrades:fwdClosed().length,openTrades:fwdOpenL().map(x=>({date:x.date,pair:x.pair,dir:x.dir,plannedRR:x.rr})),askedToday:askState().k,form:{basedOnLast:V.n,netR:+V.net.toFixed(2),avgR:+V.avg.toFixed(2),winrate:Math.round(V.wr),planPct:Math.round(V.plan),checks:V.c.map(c=>({check:c.t,ok:c.ok}))},...rdInfo(),mostCostlyMissingRules:fwdMiss().slice(0,3).map(m=>({rule:m.t,timesMissing:m.n,avgRWhenMissing:+m.miss.toFixed(2),avgRWhenPresent:+m.hit.toFixed(2)})),last:fwdTrades().slice(-20).map((x,i,A)=>{ const R=planRules({pair:x.pair}); return {id:x.id,date:x.date,pair:x.pair,dir:x.dir,plannedRR:x.rr,r:x.r,...(x.entry!=null?{entry:x.entry,sl:x.sl,tps:x.tps,outcome:x.out,lots:x.lots||null,profit:(fwdMoney(x)||{}).v??null}:{}),plan:x.plan,setup:x.setup||'',missingRules:Array.isArray(x.c)?[...new Set(R.filter(r=>!x.c.includes(r.id)).map(r=>r.t))]:null,...(i>=A.length-4?{texts:fwdTexts(x)}:{note:String(x.note||'').slice(0,200)})} })} }
+function fwdInfo(){ const V=fwdForm(); return {closedTrades:fwdClosed().length,openTrades:fwdOpenL().map(x=>({date:x.date,pair:x.pair,dir:x.dir,plannedRR:x.rr})),askedToday:askState().k,form:{basedOnLast:V.n,netR:+V.net.toFixed(2),avgR:+V.avg.toFixed(2),winrate:Math.round(V.wr),planPct:Math.round(V.plan),checks:V.c.map(c=>({check:c.t,ok:c.ok}))},...rdInfo(),mostCostlyMissingRules:fwdMiss().slice(0,3).map(m=>({rule:m.t,timesMissing:m.n,avgRWhenMissing:+m.miss.toFixed(2),avgRWhenPresent:+m.hit.toFixed(2)})),last:fwdTrades().slice(-20).map((x,i,A)=>{ const R=planRules({pair:x.pair}); return {id:x.id,date:x.date,pair:x.pair,dir:x.dir,plannedRR:x.rr,r:x.r,...(x.entry!=null?{entry:x.entry,sl:x.sl,tps:x.tps,outcome:x.out,lots:x.lots||null,profit:(fwdMoney(x)||{}).v??null}:{}),plan:x.plan,setup:x.setup||'',missingRules:Array.isArray(x.c)?[...new Set(R.filter(r=>!autoIds(x.c,R,x.date).includes(r.id)).map(r=>r.t))]:null,...(i>=A.length-4?{texts:fwdTexts(x)}:{note:String(x.note||'').slice(0,200)})} })} }
 /* ---- v14.16: Orion past teksten in een forward-trade aan en onthoudt je charttekens ----
    Alleen tekst: prijzen, resultaat, vinkjes en "volgens plan" blijven van jou. prev = de vorige tekst, om terug te zetten. */
 const fwKey=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
