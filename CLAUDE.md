@@ -98,3 +98,9 @@ Data en login via Supabase (online). Geen eigen server.
 - Agenda en maand (v14.32): `mtNwAll` neemt alles van Forex Factory tot het einde van de laatst bekende week (`mtNwEnd`) en daarna `MT_AG` (rood nieuws) en `MT_AGH` (bank holidays), nooit door elkaar.
   Die lijsten zijn met de hand gevuld uit de officiële agenda's (bronnen staan in de opmerking erboven). Pagina's van Forex Factory overnemen mag niet van hun voorwaarden. `MT_AGE` = tot wanneer AUD,
   NZD en CHF compleet zijn. Floris gebruikt alleen USD en EUR: die staan standaard aan (`MT_NWOFF`, v14.33) en een maandelijkse taak kijkt alleen die na. In december alles voor het nieuwe jaar. Maand = `twfj_mtw` '2' (`mtMonth`).
+
+## Ideeën van Orion afvinken (vanaf v14.36)
+
+- `ruleHave(k,v)` kijkt of een voorgestelde regel al in het plan (vrije tekst, `ruleSays`/`rrMin`) of in de dagbewaker staat. Strenger telt ook; bij twijfel "nee".
+  Een nieuwe soort regel in `RNUM`/`RLST` hoort dus ook in `ruleSays`. Nieuw idee over een regel = `ruleHave(...)` meegeven aan `add` in `oriAll`.
+- `oriIdeas()` = alleen open ideeën (kaart, melding, Orion); `oriDone()` = afgevinkt.
