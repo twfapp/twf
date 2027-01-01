@@ -92,3 +92,6 @@ Data en login via Supabase (online). Geen eigen server.
 - MT5-servertijd is hier New York + 7 uur (wens van Floris). Keuzes staan in `profile.prefs.mtimes`.
 - Tijdlijn (v14.30): dag of week (`twfj_mtw` per apparaat), gekozen dag in `S.mtDay`. Bladeren kan alleen binnen `MT_D0`..`MT_END`, omdat daarbuiten de feestdagen ontbreken.
 - `srvOff` in `index.html` en in `notify` (v14) volgen allebei de New Yorkse zomertijd. Altijd samen aanpassen.
+- Nieuws (v14.31): rood nieuws en bank holidays uit `news_events` (functie `twf-news`, bron Forex Factory; `mtNews`, `mtNwSet`, `mtNwBox`). Forex Factory geeft alleen de
+  lopende week vrij, nieuw op zondag 00:00 New York, en staat maar 2 aanvragen per 5 minuten toe. Verzette tijden laten een oude regel achter; `mtNwSet` toont alleen de
+  laatst bewaarde. Geen vaste nieuwstijden tekenen. Een bank holiday hoort bij de datum in het land zelf. Filter staat in `prefs.mtimes.nw`.
