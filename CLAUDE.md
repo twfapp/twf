@@ -95,3 +95,6 @@ Data en login via Supabase (online). Geen eigen server.
 - Nieuws (v14.31): rood nieuws en bank holidays uit `news_events` (functie `twf-news`, bron Forex Factory; `mtNews`, `mtNwSet`, `mtNwBox`). Forex Factory geeft alleen de
   lopende week vrij, nieuw op zondag 00:00 New York, en staat maar 2 aanvragen per 5 minuten toe. Verzette tijden laten een oude regel achter; `mtNwSet` toont alleen de
   laatst bewaarde. Geen vaste nieuwstijden tekenen. Een bank holiday hoort bij de datum in het land zelf. Filter staat in `prefs.mtimes.nw`.
+- Agenda en maand (v14.32): `mtNwAll` neemt alles van Forex Factory tot het einde van de laatst bekende week (`mtNwEnd`) en daarna `MT_AG` (rood nieuws) en `MT_AGH` (bank holidays), nooit door elkaar.
+  Die lijsten zijn met de hand gevuld uit de officiële agenda's (bronnen staan in de opmerking erboven). Pagina's van Forex Factory overnemen mag niet van hun voorwaarden. `MT_AGE` = tot wanneer AUD,
+  NZD en CHF compleet zijn: vul die aan zodra ABS, Stats NZ en BFS nieuwe data geven, en in december alles voor het nieuwe jaar. Maand = `twfj_mtw` '2' (`mtMonth`).
